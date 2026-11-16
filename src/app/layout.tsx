@@ -1,0 +1,67 @@
+import type { Metadata, Viewport } from "next";
+
+import { heroIntroGateScript } from "@/components/site/home/hero-intro";
+import { loaderGateScript } from "@/components/site/loading-screen";
+import { ThemeProvider, themeScript } from "@/components/theme-provider";
+import { LiquidGlassFilters, liquidGlassScript } from "@/components/ui/liquid-glass";
+import { ToastProvider } from "@/components/ui/toast";
+import { buildBaseMetadata } from "@/lib/seo";
+import { getSiteSettings } from "@/modules/settings/queries";
+
+import "./globals.css";
+
+/**
+ * متادیتا از تنظیمات پایگاه داده ساخته می‌شود تا مدیر بتواند نام سایت و
+ * عنوان/توضیحات پیش‌فرض SEO را بدون تغییر کد عوض کند.
+ * `saveSettings` با revalidatePath("/", "layout") صفحه‌ها را تازه می‌کند.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  return buildBaseMetadata(await getSiteSettings());
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // کاربر باید بتواند زوم کند — محدود کردن آن نقض دسترس‌پذیری است
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ec" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fa" dir="rtl" data-theme="dark" suppressHydrationWarning>
+      <head>
+        {/* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم بدون پرش اعمال شود */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* شیشهٔ مایع: در Chromium فیلتر شکست نور روشن می‌شود */}
+        <script dangerouslySetInnerHTML={{ __html: liquidGlassScript }} />
+        {/*
+          دروازهٔ لایهٔ بارگذاری و انیمیشن ورود هیرو. باید این‌جا باشند نه داخل
+          کامپوننت‌ها: ریشه فقط روی سرور رندر می‌شود، ولی اسکریپتی که داخل
+          کامپوننت باشد با ناوبری سمت کلاینت رندر می‌شود، اجرا نمی‌شود و React
+          هشدار می‌دهد. هر دو فقط یک ویژگی روی <html> می‌گذارند.
+        */}
+        <script dangerouslySetInnerHTML={{ __html: loaderGateScript }} />
+        <script dangerouslySetInnerHTML={{ __html: heroIntroGateScript }} />
+        {/* بدون جاوااسکریپت، Reveal هرگز کلاس نمایش نمی‌گیرد؛ این‌جا محتوا را آشکار می‌کنیم */}
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                "[data-reveal],[data-hero]{opacity:1!important;transform:none!important;filter:none!important}",
+            }}
+          />
+        </noscript>
+      </head>
+      <body>
+        <LiquidGlassFilters />
+        <ThemeProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

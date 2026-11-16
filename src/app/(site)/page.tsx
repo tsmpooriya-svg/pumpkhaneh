@@ -1,0 +1,135 @@
+import { Reveal } from "@/components/motion/reveal";
+import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
+import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
+import { Hero } from "@/components/site/home/hero";
+import { PressureDial } from "@/components/site/home/pressure-dial";
+import { PumpShowcase } from "@/components/site/home/pump-showcase";
+import {
+  AdvantagesSection,
+  BrandsSection,
+  CategoriesSection,
+  CtaSection,
+  NewsSection,
+  ProcessSection,
+  ProjectsSection,
+} from "@/components/site/home/sections";
+import { ProductCard } from "@/components/site/product-card";
+import { Section, SectionHeading } from "@/components/site/section";
+import { toFaDigits } from "@/lib/utils";
+import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
+import { getProjects, getPublishedPosts } from "@/modules/content/queries";
+import { getSiteSettings } from "@/modules/settings/queries";
+import { listSolutionSummaries } from "@/modules/solutions/queries";
+
+/** صفحه اصلی هر ساعت به‌صورت ایستا بازتولید می‌شود */
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
+    getCategoryTree(),
+    getFeaturedProducts(8),
+    getBrands(),
+    getProjects(3),
+    getPublishedPosts({ pageSize: 3 }),
+    listSolutionSummaries(),
+    getSiteSettings(),
+    getPumpShowcase(),
+  ]);
+  const pumpTotal = pumpTypes.reduce((sum, t) => sum + t.productCount, 0);
+
+  // دسته‌های برگ با تعداد کالا، برای نمای انفجاری و عیب‌یاب
+  const leaves = categories.flatMap((g) => g.children);
+  const leaf = Object.fromEntries(leaves.map((c) => [c.slug, c]));
+
+  const symptoms = solutionSummaries.map((s) => ({
+    slug: s.solution.slug,
+    name: s.solution.name,
+    question: s.solution.question,
+    parts: s.solution.categorySlugs.filter((slug) => leaf[slug]),
+  }));
+  const diagParts = [...new Set(symptoms.flatMap((s) => s.parts))].map((slug) => ({
+    slug,
+    name: leaf[slug]!.name,
+    icon: leaf[slug]!.icon,
+    count: leaf[slug]!.productCount,
+  }));
+
+  return (
+    <>
+      <Hero categories={categories} settings={settings} />
+
+      <ExplodedPump3D
+        parts={leaves.map((c) => ({ slug: c.slug, name: c.name, count: c.productCount }))}
+      />
+
+      {pumpTypes.length > 0 && (
+        <Section className="border-t border-[var(--border-hairline)]">
+          <div className="shell">
+            <SectionHeading
+              eyebrow="پمپ آب"
+              title={`${toFaDigits(pumpTotal)} پمپ، از کف‌کش تا طبقاتی`}
+              description="نوع پمپ رو انتخاب کنید؛ برندها، بازهٔ توان و چندتا از مدل‌هاش همین‌جا معلومه."
+              action={{ label: "همه پمپ‌ها", href: "/products?category=pumps" }}
+            />
+            <PumpShowcase types={pumpTypes} />
+          </div>
+        </Section>
+      )}
+
+      <CategoriesSection categories={categories} />
+
+      {/* ورود از مسیر «مسئله»: علامت را انتخاب کنید، قطعه‌های احتمالی روشن می‌شوند */}
+      <Section className="border-t border-[var(--border-hairline)]">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="عیب‌یاب"
+            title="اسم قطعه رو نمی‌دونید؟ از علامتش شروع کنید"
+            description="روی علامتی که می‌بینید یا صدایی که می‌شنوید بزنید؛ قطعه‌هایی که معمولاً مقصرن روشن می‌شن."
+            action={{ label: "همه راهنماها", href: "/solutions" }}
+          />
+          <DiagnosisBeams symptoms={symptoms} parts={diagParts} />
+        </div>
+      </Section>
+
+      {featured.length > 0 && (
+        <Section className="border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
+          <div className="shell">
+            <SectionHeading
+              eyebrow="پرفروش‌ترین‌ها"
+              title="محصولات منتخب کارشناسان"
+              description="از هر دسته، قطعه‌ای که بیشتر از همه سراغش رو می‌گیرن."
+              action={{ label: "همه محصولات", href: "/products" }}
+            />
+
+            {/* روی موبایل فقط چهار تا، دوتا دوتا؛ بقیه از «همه محصولات» */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {featured.map((product, index) => (
+                <Reveal key={product.id} delay={index * 60} className={index >= 4 ? "max-sm:hidden" : undefined}>
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
+
+      <Section className="border-t border-[var(--border-hairline)]">
+        <div className="shell">
+          <SectionHeading
+            eyebrow="ابزار"
+            title="منبع و پرشر سوئیچ برای ساختمون شما"
+            description="تعداد طبقه و واحد رو بدید؛ رنج پرشر سوئیچ، باد منبع و حجم منبع رو تقریبی پیشنهاد می‌دیم."
+          />
+          <PressureDial />
+        </div>
+      </Section>
+
+      <AdvantagesSection />
+      <ProcessSection />
+      <BrandsSection brands={brands} />
+      <ProjectsSection projects={projects} />
+      <NewsSection posts={news.items} />
+      <CtaSection settings={settings} />
+    </>
+  );
+}

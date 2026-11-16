@@ -1,0 +1,52 @@
+/**
+ * اتصال پایگاه داده.
+ *
+ * در محیط توسعه، Next.js ماژول‌ها را در هر hot-reload دوباره ارزیابی می‌کند؛
+ * نگهداری pool روی globalThis از ساخت ده‌ها اتصال اضافی جلوگیری می‌کند.
+ */
+import "server-only";
+
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+
+import * as schema from "./schema";
+
+declare global {
+   
+  var __ariaPool: Pool | undefined;
+}
+
+function createPool() {
+  /*
+   * DATABASE_URL اولویت دارد (سرور خودتان، Neon، …). اگر نبود و سایت روی Netlify
+   * است، پایگاه دادهٔ خودِ Netlify (بستهٔ @netlify/database) نشانی‌اش را در
+   * NETLIFY_DB_URL می‌گذارد.
+   */
+  const netlifyUrl = process.env.NETLIFY_DB_URL || process.env.NETLIFY_DATABASE_URL;
+  const connectionString = process.env.DATABASE_URL || netlifyUrl;
+  const onNetlifyDb = !process.env.DATABASE_URL && Boolean(netlifyUrl);
+  if (!connectionString) {
+    throw new Error(
+      "متغیر محیطی DATABASE_URL تعریف نشده است. فایل .env را از روی .env.example بسازید.",
+    );
+  }
+
+  return new Pool({
+    connectionString,
+    // روی Netlify هر نمونهٔ تابع اتصال‌های خودش را باز می‌کند؛ عدد کوچک جلوی پر شدن سقف اتصال را می‌گیرد
+    max: Number(process.env.DATABASE_POOL_MAX ?? (onNetlifyDb ? 3 : 10)),
+    idleTimeoutMillis: 30_000,
+    connectionTimeoutMillis: 10_000,
+    ssl:
+      process.env.DATABASE_SSL === "true" || (onNetlifyDb && !/sslmode=/.test(connectionString))
+        ? { rejectUnauthorized: false }
+        : undefined,
+  });
+}
+
+const pool = globalThis.__ariaPool ?? createPool();
+if (process.env.NODE_ENV !== "production") globalThis.__ariaPool = pool;
+
+export const db = drizzle(pool, { schema, casing: "snake_case" });
+export { schema };
+export type Database = typeof db;
