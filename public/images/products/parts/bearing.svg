@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="bearing">
+  <defs>
+    <linearGradient id="bg-bearing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-bearing" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-bearing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-bearing" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-bearing)"/>
+  <rect width="480" height="360" fill="url(#grid-bearing)"/>
+  <rect width="480" height="360" fill="url(#lit-bearing)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-bearing)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="38"></circle><circle cx="50" cy="50" r="31"></circle><circle cx="50" cy="50" r="19"></circle><circle cx="50" cy="50" r="13"></circle><circle cx="75" cy="50" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="69.15111107797445" cy="66.06969024216349" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="54.34120444167326" cy="74.6201938253052" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="37.50000000000001" cy="71.65063509461098" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="26.507684480352292" cy="58.55050358314172" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="26.50768448035229" cy="41.44949641685828" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="37.499999999999986" cy="28.349364905389038" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="54.34120444167325" cy="25.379806174694796" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle><circle cx="69.15111107797445" cy="33.93030975783651" r="4.2" fill="#d08a5b" fill-opacity=".25"></circle>
+  </g>
+</svg>

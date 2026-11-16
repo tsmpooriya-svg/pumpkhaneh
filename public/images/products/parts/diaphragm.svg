@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="diaphragm">
+  <defs>
+    <linearGradient id="bg-diaphragm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-diaphragm" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-diaphragm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-diaphragm" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-diaphragm)"/>
+  <rect width="480" height="360" fill="url(#grid-diaphragm)"/>
+  <rect width="480" height="360" fill="url(#lit-diaphragm)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-diaphragm)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 22h40"></path><path d="M30 22c-6 0-10 6-10 14v18c0 14 14 26 30 26s30-12 30-26V36c0-8-4-14-10-14"></path><path d="M26 44c8 6 40 6 48 0" stroke-dasharray="3 3"></path><rect x="44" y="12" width="12" height="10"></rect>
+  </g>
+</svg>

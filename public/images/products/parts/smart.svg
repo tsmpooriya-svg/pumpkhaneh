@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="smart">
+  <defs>
+    <linearGradient id="bg-smart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-smart" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-smart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-smart" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-smart)"/>
+  <rect width="480" height="360" fill="url(#grid-smart)"/>
+  <rect width="480" height="360" fill="url(#lit-smart)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-smart)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="14" width="44" height="54" rx="6"></rect><circle cx="50" cy="36" r="12"></circle><path d="M50 36l-6 6"></path><path d="M36 56h28"></path><path d="M40 68v10h-8M60 68v10h8M50 68v18"></path><path d="M26 86h48"></path>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="impeller">
+  <defs>
+    <linearGradient id="bg-impeller" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-impeller" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-impeller" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-impeller" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-impeller)"/>
+  <rect width="480" height="360" fill="url(#grid-impeller)"/>
+  <rect width="480" height="360" fill="url(#lit-impeller)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-impeller)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="50" cy="50" r="40"></circle><circle cx="50" cy="50" r="10"></circle><circle cx="50" cy="50" r="4"></circle><path d="M60 50 Q74.06062994070595 56.78867342390282 68.1438448570231 85.64829440245742"></path><path d="M56.23489801858734 57.8183148246803 Q59.693958787325805 73.04402662360961 33.441543374730884 86.41177713582627"></path><path d="M47.77479066043686 59.74927912181823 Q38.027538946367045 71.94675776326066 11.20809746222595 59.75644902102397"></path><path d="M40.990311320975806 54.33883739117558 Q25.376626472492163 54.32313267490441 18.185745371269032 25.75431579809986"></path><path d="M40.990311320975806 45.66116260882442 Q31.267616490114058 33.44410050650967 49.12017590827249 10.009677301031743"></path><path d="M47.77479066043686 40.25072087818177 Q51.26447336166667 25.031998335516807 80.71713193148753 24.37856745020706"></path><path d="M56.23489801858733 42.1816851753197 Q70.30915600132832 35.42131067229603 89.18346109499097 58.04091889135364"></path>
+  </g>
+</svg>

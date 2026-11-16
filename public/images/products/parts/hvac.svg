@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="hvac">
+  <defs>
+    <linearGradient id="bg-hvac" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-hvac" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-hvac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-hvac" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-hvac)"/>
+  <rect width="480" height="360" fill="url(#grid-hvac)"/>
+  <rect width="480" height="360" fill="url(#lit-hvac)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-hvac)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="32" y="10" width="36" height="80" rx="8"></rect><rect x="38" y="18" width="24" height="16" rx="2"></rect><circle cx="50" cy="48" r="5"></circle><circle cx="42" cy="62" r="2.5"></circle><circle cx="58" cy="62" r="2.5"></circle><circle cx="42" cy="72" r="2.5"></circle><circle cx="58" cy="72" r="2.5"></circle>
+  </g>
+</svg>

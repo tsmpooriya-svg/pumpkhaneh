@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="seal">
+  <defs>
+    <linearGradient id="bg-seal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-seal" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-seal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-seal" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-seal)"/>
+  <rect width="480" height="360" fill="url(#grid-seal)"/>
+  <rect width="480" height="360" fill="url(#lit-seal)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-seal)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="20" y="30" width="16" height="40" rx="2"></rect><path d="M36 36h10M36 64h10"></path><path d="M46 34c3 0 3 4 6 4s3-4 6-4 3 4 6 4 3-4 6-4M46 66c3 0 3-4 6-4s3 4 6 4 3-4 6-4 3 4 6 4"></path><path d="M46 34v32M70 34v32"></path><rect x="70" y="30" width="10" height="40" rx="2"></rect><path d="M8 50h84" stroke-dasharray="4 3"></path>
+  </g>
+</svg>

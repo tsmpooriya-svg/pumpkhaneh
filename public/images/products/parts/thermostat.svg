@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="thermostat">
+  <defs>
+    <linearGradient id="bg-thermostat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-thermostat" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-thermostat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-thermostat" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-thermostat)"/>
+  <rect width="480" height="360" fill="url(#grid-thermostat)"/>
+  <rect width="480" height="360" fill="url(#lit-thermostat)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-thermostat)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="22" y="14" width="56" height="72" rx="6"></rect><circle cx="50" cy="44" r="16"></circle><path d="M50 44l8-8"></path><path d="M36 70h28M36 76h16"></path><path d="M34.628677106876 55.16791979355699L32.201626123751154 56.931275550434414"></path><path d="M31.05857065907057 45.49072281882905L28.067818657871186 45.72610010601258"></path><path d="M33.070876040421005 35.37418050494862L30.397856467855902 34.012209005729986"></path><path d="M40.07252727039696 27.799836877272256L38.50503157624912 25.24191638420998"></path><path d="M50 25L49.99999999999999 22"></path><path d="M59.92747272960303 27.799836877272252L61.494968423750876 25.241916384209976"></path><path d="M66.92912395957899 35.37418050494861L69.60214353214408 34.012209005729964"></path><path d="M68.94142934092943 45.49072281882904L71.93218134212881 45.726100106012574"></path><path d="M65.37132289312399 55.167919793557L67.79837387624883 56.93127555043442"></path>
+  </g>
+</svg>

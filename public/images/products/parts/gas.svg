@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="gas">
+  <defs>
+    <linearGradient id="bg-gas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1b1f"/>
+      <stop offset="1" stop-color="#111214"/>
+    </linearGradient>
+    <radialGradient id="lit-gas" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#d08a5b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#d08a5b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cu-gas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c09a"/>
+      <stop offset=".55" stop-color="#d08a5b"/>
+      <stop offset="1" stop-color="#9c5a33"/>
+    </linearGradient>
+    <pattern id="grid-gas" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="url(#bg-gas)"/>
+  <rect width="480" height="360" fill="url(#grid-gas)"/>
+  <rect width="480" height="360" fill="url(#lit-gas)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
+    <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>
+  </g>
+  <g transform="translate(125 65) scale(2.3)" fill="none" stroke="url(#cu-gas)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 26h28v-6a4 4 0 00-4-4H40a4 4 0 00-4 4z"></path><path d="M44 16V8h12v8"></path><path d="M30 34c0-5 4-8 8-8h24c4 0 8 3 8 8v44c0 5-4 8-8 8H38c-4 0-8-3-8-8z"></path><path d="M30 46h40M30 70h40"></path>
+  </g>
+</svg>
