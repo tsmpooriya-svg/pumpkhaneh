@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, sans-serif;
+  --font-display: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --color-paper: #f4f2ed;
+  --color-paper-2: #ebe8e1;
+  --color-surface: #ffffff;
+  --color-ink: #15191f;
+  --color-ink-2: #4a5260;
+  --color-ink-3: #6f7683;
+  --color-line: #d9d5cc;
+  --color-line-2: #c4bfb3;
+  --color-steel: #134074;
+  --color-steel-2: #0d2f57;
+  --color-steel-soft: #e3eaf3;
+  --color-brass: #a8741a;
+  --color-brass-soft: #f3e8d3;
+  --color-ok: #2f6b3a;
+  --color-danger: #b42318;
+
+  --radius-card: 6px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    line-height: 1.7;
+  }
+  ::selection {
+    background: var(--color-steel);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-steel);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button,
+  a,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* faint drafting grid used behind technical drawings */
+.drafting {
+  background-image:
+    linear-gradient(to right, rgb(19 64 116 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(19 64 116 / 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.sheet-in {
+  animation: sheet-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.sheet-in-right {
+  animation: sheet-in-right 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.fade {
+  animation: fade 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "project": {
+    "name": "site",
+    "productType": "Persian RTL parts catalog (pumps, HVAC controls, boiler-room, Azar valves)",
+    "stack": [
+      "react",
+      "tailwind-v4",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css",
+      "src/app.css"
+    ],
+    "components": [],
+    "assets": [
+      "src/assets"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {},
+    "typography": {
+      "body": "Vazirmatn",
+      "display": "Noto Kufi Arabic",
+      "mono": "ui-monospace for part codes"
+    },
+    "spacing": {},
+    "radius": {
+      "card": "6px"
+    },
+    "shadows": {},
+    "motion": {},
+    "density": "standard"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "dir=rtl, lang=fa",
+      "Persian digits via fa() helper",
+      "part codes in mono, LTR isolated",
+      "price by inquiry, no invented prices"
+    ],
+    "avoid": [
+      "hue gradients",
+      "glow",
+      "looping decorative motion",
+      "emoji icons"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-11-15",
+      "decision": "Technical datasheet direction: warm paper neutrals, steel-blue accent #134074, brass for part codes, line-art part drawings on a drafting grid instead of product photos (placeholders until real photos)"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light",
+      "source": "src/index.css, src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-11-15T17:50:59.441Z"
+}
