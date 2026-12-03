@@ -9,7 +9,7 @@
 #  لاگ:  journalctl -u nirooxen -f
 # =============================================================================
 [Unit]
-Description=Nirooxen — کاتالوگ تجهیزات صنعتی و آبرسانی
+Description=Pumpkhaneh — قطعات پمپ و لوازم موتورخانه
 Documentation=file:///var/www/nirooxen/README.md
 After=network-online.target postgresql.service
 Wants=network-online.target

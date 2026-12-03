@@ -20,7 +20,7 @@ const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? "Admin@12345";
 async function skipIntro(page: Page) {
   await page.addInitScript(() => {
     try {
-      sessionStorage.setItem("nirooxen-loader-seen", "1");
+      sessionStorage.setItem("pumpkhaneh-loader-seen", "1");
     } catch {
       /* در حالت خصوصی شکست می‌خورد؛ آزمون به آن وابسته نیست */
     }
@@ -51,7 +51,11 @@ test("صفحهٔ اصلی با دسته‌بندی‌ها بالا می‌آید
 
 test("از فهرست محصولات می‌شود به صفحهٔ یک محصول رفت", async ({ page }) => {
   await page.goto("/products");
-  const firstProduct = page.locator('main a[href^="/products/"]').first();
+  /*
+    پیوند تصویرِ کارت tabindex=-1 دارد و پوشش پیوند عنوان روی آن می‌نشیند؛ کلیک
+    روی آن هرگز به خودش نمی‌رسد. پیوندی را می‌زنیم که کاربر واقعاً می‌زند.
+  */
+  const firstProduct = page.locator('main a[href^="/products/"]:not([tabindex="-1"])').first();
   await expect(firstProduct).toBeVisible();
 
   const href = await firstProduct.getAttribute("href");
@@ -80,7 +84,7 @@ test("جست‌وجو نتیجه برمی‌گرداند", async ({ page, reques
 
 test("مشتری می‌تواند از صفحهٔ محصول استعلام ثبت کند", async ({ page }) => {
   await page.goto("/products");
-  await page.locator('main a[href^="/products/"]').first().click();
+  await page.locator('main a[href^="/products/"]:not([tabindex="-1"])').first().click();
   await page.waitForURL(/\/products\/.+/);
 
   /*
@@ -102,6 +106,25 @@ test("مشتری می‌تواند از صفحهٔ محصول استعلام ث�
   // شمارهٔ درخواست یعنی تراکنش تا انتها رفته، نه فقط فرم اعتبارسنجی شده
   await expect(page.getByText("درخواست شما ثبت شد")).toBeVisible({ timeout: 20_000 });
   await expect(modal).toContainText(/AR[QO]-/);
+
+  // همان پرونده باید با شمارهٔ تماسِ ثبت‌شده در صفحهٔ پیگیری پیدا شود
+  const number = (await modal.innerText()).match(/AR[QO]-\d{4}-\d+/)?.[0] ?? "";
+  expect(number).not.toBe("");
+  await modal.getByRole("link", { name: "پیگیری همین پرونده" }).click();
+  await page.waitForURL(/\/track\?number=/);
+  await page.getByLabel(/شمارهٔ تماس/).fill("09120000000");
+  await page.getByRole("button", { name: "نمایش وضعیت" }).click();
+  await expect(page.getByRole("heading", { name: number })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("ثبت درخواست").first()).toBeVisible();
+});
+
+test("پیگیری با شمارهٔ تماس اشتباه چیزی را آشکار نمی‌کند", async ({ page }) => {
+  await page.goto("/track?number=ARQ-1404-0001");
+  await page.getByLabel(/شمارهٔ تماس/).fill("09999999999");
+  await page.getByRole("button", { name: "نمایش وضعیت" }).click();
+  // Next.js هم یک role=alert برای اعلام مسیر دارد؛ پیام خودمان با متنش پیدا می‌شود
+  await expect(page.getByRole("alert").filter({ hasText: "پیدا نشد" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /اقلام پرونده/ })).toHaveCount(0);
 });
 
 test("فرم تماس پیام را می‌پذیرد", async ({ page }) => {

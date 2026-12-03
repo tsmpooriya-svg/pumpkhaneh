@@ -48,7 +48,28 @@ export const SETTING_KEYS = {
   seoMetaTitle: "seo.metaTitle",
   seoMetaDescription: "seo.metaDescription",
   featureCart: "features.cart",
+  featureOnlinePayment: "features.onlinePayment",
+  featureQuickContact: "features.quickContact",
+  contactWhatsapp: "contact.whatsapp",
+  socialInstagram: "social.instagram",
+  socialTelegram: "social.telegram",
+  socialLinkedin: "social.linkedin",
+  trustEnamadId: "trust.enamadId",
+  trustEnamadCode: "trust.enamadCode",
+  trustSamandehiUrl: "trust.samandehiUrl",
+  trustSamandehiImage: "trust.samandehiImage",
+  legalCompanyName: "legal.companyName",
+  legalRegistrationNo: "legal.registrationNo",
+  legalNationalId: "legal.nationalId",
+  legalReturnDays: "legal.returnDays",
+  legalReviewed: "legal.reviewed",
 } as const;
+
+export type SocialLink = {
+  icon: "instagram" | "telegram" | "whatsapp" | "linkedin";
+  label: string;
+  href: string;
+};
 
 export type SiteSettings = {
   name: string;
@@ -69,12 +90,62 @@ export type SiteSettings = {
     mapUrl: string;
     geo: { lat: number; lng: number };
   };
+  /** فقط حساب‌هایی که مدیر واقعاً ثبت کرده؛ خالی یعنی هیچ‌کدام */
+  social: SocialLink[];
+  /** شماره واتس‌اپ به شکل بین‌المللی بدون + (برای wa.me) — خالی یعنی ثبت نشده */
+  whatsappRaw: string;
+  trust: {
+    enamad: { href: string; image: string } | null;
+    samandehi: { href: string; image: string } | null;
+  };
+  legal: {
+    companyName: string;
+    registrationNo: string;
+    nationalId: string;
+    /** مهلت انصراف به روز؛ null یعنی ثبت نشده */
+    returnDays: number | null;
+    /** مدیر تأیید کرده که متن شرایط بازبینی حقوقی شده — کادر هشدار برداشته می‌شود */
+    reviewed: boolean;
+  };
   seo: { metaTitle: string; metaDescription: string };
-  features: { cart: boolean };
+  features: { cart: boolean; onlinePayment: boolean; quickContact: boolean };
 };
+
+/** شماره ایرانی را به شکل 98912… برای wa.me برمی‌گرداند؛ ورودی نامعتبر → رشته خالی */
+function whatsappNumber(display: string): string {
+  const digits = dialable(display, "");
+  if (/^09\d{9}$/.test(digits)) return `98${digits.slice(1)}`;
+  if (/^989\d{9}$/.test(digits)) return digits;
+  if (/^00989\d{9}$/.test(digits)) return digits.slice(2);
+  return "";
+}
+
+/** فقط نشانی http(s) پذیرفته می‌شود — جلوی javascript: و نشانی ناقص را می‌گیرد */
+function safeUrl(value: string): string {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+/** آیدی تلگرام (@name یا name) یا نشانی کامل را به نشانی t.me تبدیل می‌کند */
+function telegramUrl(value: string): string {
+  if (!value) return "";
+  const handle = value.replace(/^@/, "");
+  if (/^[A-Za-z0-9_]{4,64}$/.test(handle)) return `https://t.me/${handle}`;
+  return safeUrl(value);
+}
 
 /** فقط رشته غیرخالی جایگزین پیش‌فرض می‌شود */
 function str(value: unknown, fallback: string): string {
+  /*
+    عدد هم پذیرفته می‌شود: مقدار jsonb در مسیر pg → drizzle دو بار JSON.parse
+    می‌شود، پس رشتهٔ تمام‌رقمی مثل "123456" (شناسهٔ اینماد، شمارهٔ ثبت) به شکل
+    عدد می‌رسد و بی‌صدا دور ریخته می‌شد.
+  */
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
   return typeof value === "string" && value.trim() !== "" ? value.trim() : fallback;
 }
 
@@ -139,6 +210,10 @@ export function resolveSiteSettings(rows: { key: string; value: unknown }[]): Si
         lng: num(get(SETTING_KEYS.contactGeoLng), siteConfig.contact.geo.lng),
       },
     },
+    social: buildSocial(get),
+    whatsappRaw: whatsappNumber(str(get(SETTING_KEYS.contactWhatsapp), "")),
+    trust: buildTrust(get),
+    legal: buildLegal(get),
     seo: {
       metaTitle: str(
         get(SETTING_KEYS.seoMetaTitle),
@@ -149,7 +224,61 @@ export function resolveSiteSettings(rows: { key: string; value: unknown }[]): Si
     features: {
       // پیش‌فرض true است چون سبد استعلام روی سایت فعال و در حال کار است
       cart: bool(get(SETTING_KEYS.featureCart), true),
+      // پرداخت آنلاین پیش‌فرض خاموش است؛ کلید درگاه هم جداگانه لازم است
+      onlinePayment: bool(get(SETTING_KEYS.featureOnlinePayment), false),
+      quickContact: bool(get(SETTING_KEYS.featureQuickContact), true),
     },
+  };
+}
+
+type Getter = (key: string) => unknown;
+
+function buildSocial(get: Getter): SocialLink[] {
+  const links: SocialLink[] = [];
+  const instagram = safeUrl(str(get(SETTING_KEYS.socialInstagram), ""));
+  const telegram = telegramUrl(str(get(SETTING_KEYS.socialTelegram), ""));
+  const whatsapp = whatsappNumber(str(get(SETTING_KEYS.contactWhatsapp), ""));
+  const linkedin = safeUrl(str(get(SETTING_KEYS.socialLinkedin), ""));
+
+  if (instagram) links.push({ icon: "instagram", label: "اینستاگرام", href: instagram });
+  if (telegram) links.push({ icon: "telegram", label: "تلگرام", href: telegram });
+  if (whatsapp) links.push({ icon: "whatsapp", label: "واتس‌اپ", href: `https://wa.me/${whatsapp}` });
+  if (linkedin) links.push({ icon: "linkedin", label: "لینکدین", href: linkedin });
+  return links;
+}
+
+function buildTrust(get: Getter): SiteSettings["trust"] {
+  const enamadId = str(get(SETTING_KEYS.trustEnamadId), "").replace(/\D/g, "");
+  const enamadCode = str(get(SETTING_KEYS.trustEnamadCode), "").replace(/[^A-Za-z0-9]/g, "");
+  const samandehiHref = safeUrl(str(get(SETTING_KEYS.trustSamandehiUrl), ""));
+  const samandehiImage = safeUrl(str(get(SETTING_KEYS.trustSamandehiImage), ""));
+
+  const query = `id=${enamadId}&Code=${enamadCode}`;
+  return {
+    enamad:
+      enamadId && enamadCode
+        ? {
+            href: `https://trustseal.enamad.ir/?${query}`,
+            image: `https://trustseal.enamad.ir/logo.aspx?${query}`,
+          }
+        : null,
+    samandehi: samandehiHref && samandehiImage ? { href: samandehiHref, image: samandehiImage } : null,
+  };
+}
+
+function buildLegal(get: Getter): SiteSettings["legal"] {
+  const companyName = str(get(SETTING_KEYS.legalCompanyName), "");
+  const registrationNo = str(get(SETTING_KEYS.legalRegistrationNo), "");
+  const nationalId = str(get(SETTING_KEYS.legalNationalId), "");
+  const days = num(dialable(str(get(SETTING_KEYS.legalReturnDays), ""), ""), NaN);
+  const returnDays = Number.isFinite(days) && days > 0 ? Math.round(days) : null;
+
+  return {
+    companyName,
+    registrationNo,
+    nationalId,
+    returnDays,
+    reviewed: bool(get(SETTING_KEYS.legalReviewed), false),
   };
 }
 

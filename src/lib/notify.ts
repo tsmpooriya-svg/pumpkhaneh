@@ -301,7 +301,7 @@ export function newOrderMessage(input: {
   const phone = toEn(input.contactPhone);
   return {
     kind: "order",
-    text: `نیروکسن | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} قلم · ${phone}`,
+    text: `پمپ خانه | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} قلم · ${phone}`,
     parameters: {
       KIND: slot(kind),
       ORDER_NUMBER: slot(input.number),
@@ -312,12 +312,38 @@ export function newOrderMessage(input: {
   };
 }
 
+/**
+ * اعلان پرداخت آنلاین موفق.
+ *
+ * از همان قالب سفارش استفاده می‌کند تا قالب تازه‌ای در sms.ir لازم نباشد؛
+ * KIND «پرداخت موفق» است. مبلغ در متن انبوه هست و جزئیات کامل در پنل.
+ */
+export function paymentMessage(input: {
+  number: string;
+  contactName: string;
+  contactPhone: string;
+  amount: number;
+}): Notification {
+  const phone = toEn(input.contactPhone);
+  return {
+    kind: "order",
+    text: `پمپ خانه | پرداخت موفق ${input.number} · ${input.contactName} · ${toFa(input.amount)} تومان`,
+    parameters: {
+      KIND: slot("پرداخت موفق"),
+      ORDER_NUMBER: slot(input.number),
+      NAME: slot(input.contactName),
+      PHONE: slot(phone),
+      ITEMS_COUNT: slot("-"),
+    },
+  };
+}
+
 /** اعلان پیام تماس */
 export function newMessageMessage(input: { name: string; phone: string }): Notification {
   const phone = toEn(input.phone);
   return {
     kind: "contact",
-    text: `نیروکسن | پیام تماس تازه از ${input.name} · ${phone}`,
+    text: `پمپ خانه | پیام تماس تازه از ${input.name} · ${phone}`,
     parameters: { NAME: slot(input.name), PHONE: slot(phone) },
   };
 }

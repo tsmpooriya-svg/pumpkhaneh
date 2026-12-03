@@ -16,7 +16,10 @@ const GROUP_TITLES: Record<string, { title: string; description: string }> = {
   general: { title: "عمومی", description: "نام و شعار سایت که در هدر، فوتر و عنوان صفحات دیده می‌شود." },
   contact: { title: "اطلاعات تماس", description: "این اطلاعات در فوتر، صفحه تماس و داده‌های ساختاریافته سئو استفاده می‌شود." },
   orders: { title: "سفارش‌ها", description: "رفتار سیستم هنگام دریافت درخواست جدید." },
-  features: { title: "قابلیت‌ها", description: "فعال یا غیرفعال کردن ماژول‌ها. سبد استعلام و پرداخت آنلاین برای فاز بعدی آماده شده‌اند." },
+  social: { title: "شبکه‌های اجتماعی", description: "فقط موردهایی که پر شوند در فوتر، دکمه تماس سریع و داده ساختاریافته سئو نمایش داده می‌شوند." },
+  trust: { title: "نمادهای اعتماد", description: "شناسه و کد اینماد را از پنل enamad.ir بردارید. تا پر نشوند، نشانی در فوتر نمایش داده نمی‌شود." },
+  legal: { title: "اطلاعات حقوقی", description: "در صفحه شرایط و قوانین و حریم خصوصی نمایش داده می‌شود. کادر «بازبینی‌نشده» صفحه شرایط فقط با روشن کردن کلید بازبینی حقوقی برداشته می‌شود — آن را فقط پس از بررسی متن توسط مشاور حقوقی روشن کنید." },
+  features: { title: "قابلیت‌ها", description: "فعال یا غیرفعال کردن ماژول‌ها. پرداخت آنلاین علاوه بر این کلید، به ZARINPAL_MERCHANT_ID در متغیرهای محیطی هم نیاز دارد." },
   seo: { title: "سئو", description: "عنوان و توضیحات پیش‌فرض برای صفحاتی که مقدار اختصاصی ندارند." },
 };
 
@@ -76,7 +79,7 @@ export function SettingsForm({ settings }: { settings: Setting[] }) {
         <button
           type="submit"
           disabled={pending}
-          className="h-11 rounded-md bg-[var(--brand)] px-6 text-sm font-medium text-[var(--fg-on-brand)] transition-all hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)] disabled:opacity-60"
+          className="h-11 rounded-md bg-[var(--brand)] px-6 text-sm font-medium text-[var(--fg-on-brand)] transition-[background-color,border-color,color,box-shadow,opacity] hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)] disabled:opacity-60"
         >
           {pending ? "در حال ذخیره…" : "ذخیره تنظیمات"}
         </button>

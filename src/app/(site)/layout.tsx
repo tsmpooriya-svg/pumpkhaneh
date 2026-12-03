@@ -1,5 +1,6 @@
 import { CartPanel } from "@/components/site/cart-panel";
 import { LoadingScreen } from "@/components/site/loading-screen";
+import { QuickContact } from "@/components/site/quick-contact";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
 import { SiteSettingsProvider } from "@/components/site/settings-provider";
@@ -37,6 +38,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <SiteFooter settings={settings} />
         {settings.features.cart && <CartPanel />}
+        {settings.features.quickContact && (
+          <QuickContact
+            phone={settings.contact.phones[0] ?? ""}
+            phoneRaw={settings.contact.phonesRaw[0] ?? ""}
+            whatsappRaw={settings.whatsappRaw}
+            telegramHref={settings.social.find((s) => s.icon === "telegram")?.href ?? ""}
+          />
+        )}
         {/* فقط سایت عمومی — پنل مدیریت راهنمای تم نمی‌خواهد */}
       </SiteSettingsProvider>
     </>

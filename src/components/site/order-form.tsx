@@ -214,7 +214,7 @@ export function OrderForm({
         disabled={pending}
         className={cn(
           "flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[var(--brand)] text-sm font-medium",
-          "text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)]",
+          "text-[var(--fg-on-brand)] transition-[background-color,border-color,color,box-shadow,opacity] duration-300 hover:bg-[var(--brand-hover)]",
           "hover:shadow-[var(--shadow-brand)] disabled:opacity-60",
         )}
       >
@@ -251,16 +251,29 @@ function OrderSuccess({ message, orderNumber }: { message: string; orderNumber?:
 
       {orderNumber && orderNumber !== "—" && (
         <p className="mt-5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] px-4 py-2.5 font-mono text-sm">
-          شماره پیگیری: <span className="font-bold text-[var(--brand)]">{orderNumber}</span>
+          شماره پرونده:{" "}
+          <span className="font-bold text-[var(--brand)]" dir="ltr">
+            {orderNumber}
+          </span>
         </p>
       )}
 
-      <Link
-        href="/products"
-        className="mt-6 text-sm font-medium text-[var(--brand)] underline-offset-4 hover:underline"
-      >
-        بازگشت به کاتالوگ محصولات
-      </Link>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        {orderNumber && orderNumber !== "—" && (
+          <Link
+            href={`/track?number=${encodeURIComponent(orderNumber)}`}
+            className="inline-flex h-11 items-center rounded-md bg-[var(--brand)] px-5 text-sm font-medium text-[var(--fg-on-brand)] transition-[background-color,border-color,color,box-shadow] hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
+          >
+            پیگیری همین پرونده
+          </Link>
+        )}
+        <Link
+          href="/products"
+          className="text-sm font-medium text-[var(--brand)] underline-offset-4 hover:underline"
+        >
+          بازگشت به کاتالوگ محصولات
+        </Link>
+      </div>
     </div>
   );
 }

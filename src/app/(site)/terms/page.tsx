@@ -5,6 +5,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/site/breadcrumb";
 import { Section } from "@/components/site/section";
 import { pageMetadata } from "@/lib/seo";
+import { toFaDigits } from "@/lib/utils";
+import { onlinePaymentEnabled } from "@/modules/orders/lookup";
 import { getSiteSettings } from "@/modules/settings/queries";
 
 export const revalidate = 3600;
@@ -31,7 +33,8 @@ export const metadata: Metadata = pageMetadata({
 
 type Clause = { title: string; body: string[] };
 
-const clauses: Clause[] = [
+function buildClauses(opts: { paymentEnabled: boolean; returnDays: number | null }): Clause[] {
+  return [
   {
     title: "۱. دامنه این شرایط",
     body: [
@@ -52,7 +55,9 @@ const clauses: Clause[] = [
     body: [
       "بعضی کالاها قیمتشون روی سایته و بعضی «استعلامی»ان. قیمت کالاهای استعلامی به مشخصات دقیق، تعداد سفارش و شرایط تأمین بستگی داره و بعد از بررسی کارشناس اعلام می‌شه.",
       "قیمت‌هایی که روی سایت می‌بینید برای اطلاع‌ان و تعهد فروش نمیارن. قیمت قطعی همون عددیه که توی پیش‌فاکتور میاد و تا مهلتی که همون‌جا نوشته شده معتبره.",
-      "روی این سایت پرداخت آنلاین نداریم. هر سفارش قبل از نهایی شدن، یه بررسی فنی رو پشت سر می‌ذاره.",
+      opts.paymentEnabled
+        ? "هر سفارش قبل از نهایی شدن یه بررسی فنی رو پشت سر می‌ذاره. بعد از صدور پیش‌فاکتور، می‌تونید از صفحهٔ «پیگیری سفارش» از طریق درگاه زرین‌پال پرداختش کنید؛ با پرداخت، سفارش قطعی می‌شه."
+        : "روی این سایت پرداخت آنلاین نداریم. هر سفارش قبل از نهایی شدن، یه بررسی فنی رو پشت سر می‌ذاره و روش پرداخت رو کارشناس فروش هماهنگ می‌کنه.",
     ],
   },
   {
@@ -70,12 +75,20 @@ const clauses: Clause[] = [
       "موقع تحویل، سالم بودن ظاهر کالا رو خودتون چک کنید. اگه توی حمل آسیب دیده، همون موقع تحویل بهمون بگید.",
     ],
   },
+  ...(opts.returnDays
+    ? [
+        {
+          title: "۵-۱. انصراف از خرید",
+          body: [
+            `تا ${toFaDigits(opts.returnDays)} روز بعد از تحویل می‌تونید از خرید انصراف بدید. شرایط دقیق برگشت کالا (مثل سالم بودن بسته‌بندی و هزینهٔ ارسال برگشت) پیش از قطعی شدن سفارش توی پیش‌فاکتور نوشته می‌شه.`,
+          ],
+        },
+      ]
+    : []),
   {
     title: "۶. حریم خصوصی",
     body: [
-      "اطلاعاتی که توی فرم‌های استعلام، سفارش یا تماس وارد می‌کنید — اسم، شماره تماس، ایمیل و مشخصات پروژه — فقط برای جواب دادن به همون درخواست و پیگیری سفارش استفاده می‌شه.",
-      "این اطلاعات رو به کس دیگه‌ای نمی‌دیم، مگه به اندازه‌ای که برای انجام سفارش لازم باشه (مثلاً به شرکت حمل برای تحویل بسته).",
-      "اگه می‌خواید اطلاعاتتون پاک بشه یا اشتراک خبرنامه رو لغو کنید، از راه‌های تماس پایین همین صفحه بهمون بگید.",
+      "اطلاعاتی که توی فرم‌ها وارد می‌کنید فقط برای جواب دادن به همون درخواست و پیگیری سفارش استفاده می‌شه و به کسی فروخته نمی‌شه. جزئیات کامل در صفحهٔ «حریم خصوصی» اومده.",
     ],
   },
   {
@@ -91,10 +104,13 @@ const clauses: Clause[] = [
       "این شرایط ممکنه کم‌کم به‌روز بشه. نسخهٔ معتبر همونیه که موقع ثبت درخواستتون روی این صفحه بوده.",
     ],
   },
-];
+  ];
+}
 
 export default async function TermsPage() {
-  const settings = await getSiteSettings();
+  const [settings, paymentEnabled] = await Promise.all([getSiteSettings(), onlinePaymentEnabled()]);
+  const clauses = buildClauses({ paymentEnabled, returnDays: settings.legal.returnDays });
+  const { legal } = settings;
 
   return (
     <>
@@ -107,12 +123,34 @@ export default async function TermsPage() {
       <Section>
         <div className="shell">
           <div className="mx-auto max-w-3xl">
+            {/* اطلاعات ثبتی — فقط وقتی مدیر در «تنظیمات › اطلاعات حقوقی» واردشان کرده */}
+            {(legal.companyName || legal.registrationNo || legal.nationalId) && (
+              <Reveal>
+                <dl className="mb-10 grid gap-px overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--border-hairline)] sm:grid-cols-3">
+                  {[
+                    { label: "نام ثبتی", value: legal.companyName },
+                    { label: "شماره ثبت", value: legal.registrationNo },
+                    { label: "شناسه ملی", value: legal.nationalId },
+                  ]
+                    .filter((row) => row.value)
+                    .map((row) => (
+                      <div key={row.label} className="bg-[var(--bg-elev-1)] p-4">
+                        <dt className="text-micro text-[var(--fg-subtle)]">{row.label}</dt>
+                        <dd className="num mt-1 text-sm font-medium">{row.value}</dd>
+                      </div>
+                    ))}
+                </dl>
+              </Reveal>
+            )}
+
             {/*
               کادر هشدار — عمداً دیده می‌شود.
               تا وقتی متن حقوقی واقعی و اطلاعات ثبتی شرکت تأمین نشده، انتشار
               این صفحه به‌عنوان سند حقوقی کامل درست نیست. این کادر جلوی
-              انتشار ناخواسته را می‌گیرد و باید پس از تکمیل حذف شود.
+              انتشار ناخواسته را می‌گیرد. فقط با روشن کردن «بازبینی حقوقی شده» در
+              تنظیمات کنار می‌رود — پر بودن فیلدها به‌تنهایی کافی نیست.
             */}
+            {!legal.reviewed && (
             <Reveal>
               <div
                 role="note"
@@ -126,6 +164,7 @@ export default async function TermsPage() {
                 </p>
               </div>
             </Reveal>
+            )}
 
             <div className="stack-divider">
               {clauses.map((clause, index) => (
@@ -154,13 +193,13 @@ export default async function TermsPage() {
                 <div className="mt-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap xs:items-center">
                   <Link
                     href="/contact"
-                    className="inline-flex h-12 items-center justify-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
+                    className="inline-flex h-12 items-center justify-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-[background-color,border-color,color,box-shadow] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
                   >
                     تماس با ما
                   </Link>
                   <a
                     href={`tel:${settings.contact.phonesRaw[0]}`}
-                    className="inline-flex h-12 items-center justify-center rounded-md border border-[var(--border-default)] px-6 text-sm font-medium transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
+                    className="inline-flex h-12 items-center justify-center rounded-md border border-[var(--border-default)] px-6 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
                   >
                     <span className="num">{settings.contact.phones[0]}</span>
                   </a>

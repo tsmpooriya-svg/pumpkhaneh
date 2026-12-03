@@ -38,6 +38,7 @@ import {
   type OrderStatus,
   type UserRole,
 } from "@/db/schema";
+import { SETTING_DEFINITIONS } from "@/modules/settings/definitions";
 import { buildSpecRows } from "@/modules/catalog/spec-writer";
 import { logActivity } from "@/lib/activity";
 import { deleteAssetByPrefix } from "@/lib/media/assets";
@@ -1565,6 +1566,14 @@ export async function deleteUser(userId: string): Promise<ActionState> {
 /*  تنظیمات                                                                     */
 /* ========================================================================== */
 
+/** گروه و برچسب کلیدی که تازه ردیفش ساخته می‌شود — از فهرست تعریف‌ها، وگرنه از پیشوند کلید */
+function settingMeta(key: string): { group: string; label: string | null } {
+  const definition = SETTING_DEFINITIONS.find((d) => d.key === key);
+  return definition
+    ? { group: definition.group, label: definition.label }
+    : { group: key.split(".")[0] ?? "general", label: null };
+}
+
 export async function saveSettings(_prev: ActionState, formData: FormData): Promise<ActionState> {
   return guard(async () => {
     const user = await requireWritePermission("settings");
@@ -1578,7 +1587,7 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
 
       await db
         .insert(settings)
-        .values({ key, value: parsedValue, group: key.split(".")[0] ?? "general" })
+        .values({ key, value: parsedValue, ...settingMeta(key) })
         .onConflictDoUpdate({ target: settings.key, set: { value: parsedValue, updatedAt: new Date() } });
     }
 
@@ -1588,7 +1597,7 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
       if (formData.has(`setting:${key}`)) continue;
       await db
         .insert(settings)
-        .values({ key, value: false, group: key.split(".")[0] ?? "general" })
+        .values({ key, value: false, ...settingMeta(key) })
         .onConflictDoUpdate({ target: settings.key, set: { value: false, updatedAt: new Date() } });
     }
 

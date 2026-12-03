@@ -210,8 +210,10 @@ export const footerNav = [
       { title: "درباره ما", href: "/about" },
       { title: "تماس با ما", href: "/contact" },
       { title: "استعلام قیمت", href: "/products" },
+      { title: "پیگیری سفارش", href: "/track" },
       { title: "پرسش‌های متداول", href: "/about#faq" },
       { title: "شرایط و قوانین", href: "/terms" },
+      { title: "حریم خصوصی", href: "/privacy" },
     ],
   },
 ] as const;

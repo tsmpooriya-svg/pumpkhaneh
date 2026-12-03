@@ -80,6 +80,16 @@ export function rateLimit(
   return { success: true, remaining: limit - bucket.count, retryAfterSeconds: 0 };
 }
 
+/**
+ * بدون شمردن، فقط می‌پرسد آیا این کلید به سقف رسیده. برای جاهایی که فقط
+ * تلاش ناموفق باید شمرده شود: پیش از کار `secondsUntilAllowed` (صفر یعنی آزاد)، پس از شکست `rateLimit`.
+ */
+export function secondsUntilAllowed(key: string, { limit = 5 }: { limit?: number; windowMs?: number } = {}): number {
+  const bucket = buckets.get(key);
+  if (!bucket || bucket.resetAt <= Date.now() || bucket.count < limit) return 0;
+  return Math.ceil((bucket.resetAt - Date.now()) / 1000);
+}
+
 /** پیش‌تنظیم‌های رایج */
 export const RATE_LIMITS = {
   /** ثبت سفارش/استعلام: ۵ بار در ۱۰ دقیقه از هر IP */
@@ -115,6 +125,14 @@ export const RATE_LIMITS = {
    * با چند هزار ردیف جعلی بی‌معنا کند.
    */
   view: { limit: 60, windowMs: 60_000 },
+  /**
+   * پیگیری سفارش: شمارهٔ پرونده + تلفن. فقط جست‌وجوهای ناموفق شمرده می‌شوند،
+   * پس مشتری‌ای که صفحه را چند بار تازه می‌کند بیرون نمی‌افتد؛ ولی حدس زدن
+   * ترکیب شماره‌ها عملاً ناممکن می‌شود.
+   */
+  trackMiss: { limit: 8, windowMs: 15 * 60_000 },
+  /** رفتن به درگاه پرداخت */
+  payment: { limit: 6, windowMs: 10 * 60_000 },
 } as const;
 
 /** فقط برای بررسی و تست — اندازهٔ فعلی جدول سطل‌ها */

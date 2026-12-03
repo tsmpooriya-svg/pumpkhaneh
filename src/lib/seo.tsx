@@ -174,6 +174,7 @@ export function organizationJsonLd(settings?: {
   name: string;
   description: string;
   contact: { address: string; phonesRaw: readonly string[] };
+  social?: ReadonlyArray<{ href: string }>;
 }) {
   const address = settings?.contact.address ?? siteConfig.contact.address;
   const phonesRaw = settings?.contact.phonesRaw ?? siteConfig.contact.phonesRaw;
@@ -195,8 +196,16 @@ export function organizationJsonLd(settings?: {
   const addressRegistered = address.trim() !== "" && address !== siteConfig.contact.address;
   const phonesRegistered =
     phonesRaw.length > 0 && phonesRaw.join(",") !== siteConfig.contact.phonesRaw.join(",");
-  /* `sameAs` فقط حساب‌های تأییدشده — نه صفحهٔ اصلی یک شبکهٔ اجتماعی */
-  const verifiedSocial = siteConfig.social.filter((s) => s.verified).map((s) => s.href);
+  /*
+    `sameAs` فقط حساب‌هایی که مدیر در تنظیمات ثبت کرده — نه صفحهٔ اصلی یک شبکه.
+    حساب‌هایی که در کد `verified` خورده‌اند هم پذیرفته می‌شوند.
+  */
+  const verifiedSocial = Array.from(
+    new Set([
+      ...(settings?.social ?? []).map((s) => s.href),
+      ...siteConfig.social.filter((s) => s.verified).map((s) => s.href),
+    ]),
+  );
 
   return {
     "@context": "https://schema.org",

@@ -11,24 +11,11 @@ import { CopyChip } from "./copy-chip";
 import { OpenStatus, SocialDock } from "./footer-parts";
 import { FooterWordmark } from "./footer-wordmark";
 import { NewsletterForm } from "./newsletter-form";
-
-/** گوشی تلفن — جای لینکدین در داک شبکه‌ها */
-const PHONE_PATH =
-  "M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8Z";
+import { PHONE_PATH, SOCIAL_PATHS } from "./social-icons";
 
 /** نقشهٔ قطعه برای سرستون‌های لینک */
 const COLUMN_ICONS = ["part:impeller", "part:seal", "part:pressure"];
 
-const socialPaths: Record<string, string> = {
-  instagram:
-    "M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6Zm6.9-11.2a1.55 1.55 0 1 1-3.1 0 1.55 1.55 0 0 1 3.1 0Z",
-  telegram:
-    "M21.9 4.3 18.6 20c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.15 9.37-8.47c.4-.36-.09-.56-.63-.2L6.14 13.4l-4.98-1.56c-1.08-.34-1.1-1.08.23-1.6l19.47-7.5c.9-.33 1.69.2 1.4 1.56Z",
-  whatsapp:
-    "M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35ZM12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.2 21.8l5.15-1.35A9.7 9.7 0 1 0 12 2.2Zm0 17.75a8.05 8.05 0 0 1-4.1-1.12l-.3-.18-3.05.8.81-2.98-.19-.31A8.05 8.05 0 1 1 12 19.95Z",
-  linkedin:
-    "M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM3 9.5h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76v5.69h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.96 1.31-1.96 2.66v5.14h-4v-11Z",
-};
 
 /**
  * فوتر — الهام از «Footer With Newsletter» و «Giant Wordmark Footer» در 21st.dev.
@@ -137,20 +124,62 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
 
           {/*
-            لینکدین جایش را به تماس تلفنی داده: روی گوشی شماره‌گیر با شمارهٔ آماده
-            باز می‌شود و فقط دکمهٔ تماس می‌ماند.
+            فقط حساب‌هایی که مدیر در «تنظیمات › شبکه‌های اجتماعی» ثبت کرده، به‌علاوهٔ
+            دکمهٔ تماس تلفنی که همیشه هست. پیش‌تر لینک صفحهٔ اصلی هر شبکه نمایش
+            داده می‌شد که به حساب هیچ‌کس نمی‌رسید.
           */}
           <SocialDock
-            items={siteConfig.social.map((s) =>
-              s.icon === "linkedin"
-                ? {
-                    label: `تماس با ${contact.phones[0] ?? ""}`,
-                    href: `tel:${contact.phonesRaw[0] ?? ""}`,
-                    path: PHONE_PATH,
-                  }
-                : { label: s.label, href: s.href, path: socialPaths[s.icon] ?? "" },
-            )}
+            items={[
+              ...settings.social.map((s) => ({ label: s.label, href: s.href, path: SOCIAL_PATHS[s.icon] ?? "" })),
+              {
+                label: `تماس با ${contact.phones[0] ?? ""}`,
+                href: `tel:${contact.phonesRaw[0] ?? ""}`,
+                path: PHONE_PATH,
+              },
+            ]}
           />
+
+          {/* نمادهای اعتماد — فقط وقتی مدیر شناسه‌شان را ثبت کرده باشد */}
+          {(settings.trust.enamad || settings.trust.samandehi) && (
+            <div className="flex flex-wrap items-center gap-3" aria-label="نمادهای اعتماد">
+              {settings.trust.enamad && (
+                <a
+                  href={settings.trust.enamad.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="origin"
+                  className="grid size-[5.5rem] place-items-center rounded-xl border border-[var(--border-subtle)] bg-white p-1.5 transition-colors hover:border-[var(--border-brand)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- نشان اینماد باید مستقیم از دامنهٔ خودش بارگذاری شود */}
+                  <img
+                    src={settings.trust.enamad.image}
+                    alt="نماد اعتماد الکترونیکی"
+                    referrerPolicy="origin"
+                    className="size-full object-contain"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+              {settings.trust.samandehi && (
+                <a
+                  href={settings.trust.samandehi.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="origin"
+                  className="grid size-[5.5rem] place-items-center rounded-xl border border-[var(--border-subtle)] bg-white p-1.5 transition-colors hover:border-[var(--border-brand)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- نشان ساماندهی باید مستقیم از دامنهٔ خودش بارگذاری شود */}
+                  <img
+                    src={settings.trust.samandehi.image}
+                    alt="نشان ساماندهی"
+                    referrerPolicy="origin"
+                    className="size-full object-contain"
+                    loading="lazy"
+                  />
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* ستون‌های لینک — روی خط‌های نازک با «+» در محل اتصال */}
