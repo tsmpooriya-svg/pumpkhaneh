@@ -43,6 +43,20 @@ export function OrderForm({
   compact?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(createOrder, initialState);
+  const prefill = useCustomerPrefill();
+  /*
+    پر کردن خودکار فقط اگر کاربر هنوز چیزی ننوشته — تصمیم یک بار گرفته می‌شود و
+    دیگر برنمی‌گردد. کلید فیلدها با آن عوض می‌شود تا defaultValue تازه بنشیند.
+  */
+  const [touched, setTouched] = React.useState(false);
+  const [applied, setApplied] = React.useState<Prefill | null>(null);
+  const [offered, setOffered] = React.useState<Prefill | null>(null);
+  if (prefill && offered !== prefill) {
+    setOffered(prefill);
+    if (!touched) setApplied(prefill);
+  }
+  const fieldKey = applied ? "prefilled" : "blank";
+  const initialOf = (key: keyof NonNullable<typeof prefill>) => applied?.[key] ?? "";
 
   React.useEffect(() => {
     if (state.status === "success") onSuccess?.();
@@ -59,7 +73,7 @@ export function OrderForm({
   }
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form action={formAction} className="space-y-5" noValidate onInput={touched ? undefined : () => setTouched(true)}>
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="items" value={JSON.stringify(lines)} />
@@ -110,7 +124,8 @@ export function OrderForm({
           <Input
             id="contactName"
             name="contactName"
-            defaultValue={state.values?.contactName ?? ""}
+            defaultValue={state.values?.contactName ?? initialOf("fullName")}
+            key={`contactName-${fieldKey}`}
             autoComplete="name"
             placeholder="مثلاً: رضا کاظمی"
             invalid={Boolean(state.errors?.contactName)}
@@ -128,7 +143,8 @@ export function OrderForm({
           <Input
             id="contactPhone"
             name="contactPhone"
-            defaultValue={state.values?.contactPhone ?? ""}
+            defaultValue={state.values?.contactPhone ?? initialOf("phone")}
+            key={`contactPhone-${fieldKey}`}
             type="tel"
             inputMode="tel"
             dir="ltr"
@@ -145,7 +161,8 @@ export function OrderForm({
             id="contactCompany"
             name="contactCompany"
             autoComplete="organization"
-            defaultValue={state.values?.contactCompany ?? ""}
+            defaultValue={state.values?.contactCompany ?? initialOf("companyName")}
+            key={`contactCompany-${fieldKey}`}
             placeholder="اختیاری"
           />
         </Field>
@@ -154,7 +171,8 @@ export function OrderForm({
           <Input
             id="contactCity"
             name="contactCity"
-            defaultValue={state.values?.contactCity ?? ""}
+            defaultValue={state.values?.contactCity ?? initialOf("city")}
+            key={`contactCity-${fieldKey}`}
             list="province-list"
             placeholder="اختیاری"
             autoComplete="address-level1"
@@ -176,7 +194,8 @@ export function OrderForm({
         <Input
           id="contactEmail"
           name="contactEmail"
-          defaultValue={state.values?.contactEmail ?? ""}
+          defaultValue={state.values?.contactEmail ?? initialOf("email")}
+            key={`contactEmail-${fieldKey}`}
           type="email"
           dir="ltr"
           autoComplete="email"
@@ -276,4 +295,27 @@ function OrderSuccess({ message, orderNumber }: { message: string; orderNumber?:
       </div>
     </div>
   );
+}
+
+type Prefill = { fullName: string; phone: string; email: string; companyName: string; city: string };
+
+/** یک درخواست برای کل صفحه، هر چند فرم که باز شود */
+let prefillRequest: Promise<Prefill | null> | null = null;
+
+function useCustomerPrefill(): Prefill | null {
+  const [value, setValue] = React.useState<Prefill | null>(null);
+  React.useEffect(() => {
+    let alive = true;
+    prefillRequest ??= fetch("/api/account/me", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ customer: Prefill | null }>) : { customer: null }))
+      .then((b) => b.customer)
+      .catch(() => null);
+    prefillRequest.then((c) => {
+      if (alive) setValue(c);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return value;
 }

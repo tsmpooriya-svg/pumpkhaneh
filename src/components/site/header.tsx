@@ -360,6 +360,20 @@ export function SiteHeader({
             <SearchDialog />
             {/* سبد استعلام با کلید features.cart در تنظیمات مدیر خاموش می‌شود */}
             {settings.features.cart && <CartButton />}
+            {/*
+              حساب کاربری. وضعیت ورود این‌جا خوانده نمی‌شود تا هدرِ کش‌شده به کوکی
+              وابسته نشود؛ بدون ورود، خود صفحهٔ حساب به صفحهٔ ورود می‌برد.
+            */}
+            <Link
+              href="/account"
+              aria-label="حساب کاربری"
+              title="حساب کاربری"
+              className="grid size-10 shrink-0 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+            >
+              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+                <path d="M8 8a2.75 2.75 0 1 0 0-5.5A2.75 2.75 0 0 0 8 8Zm-5 5.5c.5-2.5 2.5-4 5-4s4.5 1.5 5 4" strokeLinecap="round" />
+              </svg>
+            </Link>
             <ThemeToggle className="hidden sm:grid" />
             <a
               href={`tel:${settings.contact.mobileRaw}`}

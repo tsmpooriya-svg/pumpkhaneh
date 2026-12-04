@@ -61,6 +61,29 @@ export function QuickContact({
     setOpen(false);
   }
 
+  /*
+    تا کاربر کمی پایین نرفته، دکمه نشان داده نمی‌شود: در صفحهٔ اصلی روی گوشی،
+    دکمهٔ «جستجو»ی هیرو دقیقاً همان گوشه‌ای است که این دکمه می‌نشیند.
+  */
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > Math.min(480, window.innerHeight * 0.6));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  const visible = scrolled || open;
+
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -113,7 +136,8 @@ export function QuickContact({
       ref={rootRef}
       className={cn(
         "fixed end-4 z-[35] flex flex-col items-end gap-3 lg:hidden",
-        "transition-[bottom] duration-300 [transition-timing-function:var(--ease-out-expo)]",
+        "transition-[bottom,opacity,translate] duration-300 [transition-timing-function:var(--ease-out-expo)]",
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
         onProductPage
           ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
           : "bottom-[calc(1.25rem+env(safe-area-inset-bottom))]",
@@ -180,6 +204,8 @@ export function QuickContact({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? "بستن راه‌های تماس" : "تماس سریع با کارشناس"}
+        // تا پنهان است، با Tab هم به آن نرسیم
+        tabIndex={visible ? 0 : -1}
         className={cn(
           "press relative grid size-14 place-items-center rounded-full bg-[var(--brand)] text-[var(--fg-on-brand)]",
           "shadow-[var(--shadow-brand)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-base)]",

@@ -131,6 +131,12 @@ export const RATE_LIMITS = {
    * ترکیب شماره‌ها عملاً ناممکن می‌شود.
    */
   trackMiss: { limit: 8, windowMs: 15 * 60_000 },
+  /** درخواست کد ورود از هر IP — هر پیامک هزینه دارد */
+  loginCodeIp: { limit: 8, windowMs: 60 * 60_000 },
+  /** درخواست کد برای یک شماره — جلوی بمباران پیامکی یک نفر را می‌گیرد */
+  loginCodePhone: { limit: 5, windowMs: 60 * 60_000 },
+  /** بررسی کد از هر IP؛ سقف هر کد جداگانه در خود ردیف شمرده می‌شود */
+  loginVerifyIp: { limit: 30, windowMs: 10 * 60_000 },
   /** رفتن به درگاه پرداخت */
   payment: { limit: 6, windowMs: 10 * 60_000 },
 } as const;

@@ -118,6 +118,38 @@ test("مشتری می‌تواند از صفحهٔ محصول استعلام ث�
   await expect(page.getByText("ثبت درخواست").first()).toBeVisible();
 });
 
+test("مشتری با کد پیامکی وارد حسابش می‌شود و سفارش‌هایش را می‌بیند", async ({ page }) => {
+  const code = process.env.E2E_LOGIN_CODE;
+  test.skip(!code, "E2E_LOGIN_CODE تنظیم نشده — کد ورود در آزمون قابل خواندن نیست");
+
+  await page.goto("/account");
+  await page.waitForURL(/\/account\/login\?next=/);
+  await page.getByLabel(/شمارهٔ موبایل/).fill("09120000000");
+  await page.getByRole("button", { name: "دریافت کد ورود" }).click();
+
+  // کد کامل که چسبانده شود، فرم خودش ارسال می‌شود
+  const first = page.getByLabel("رقم ۱");
+  await expect(first).toBeVisible();
+  await first.fill(code!);
+  await page.waitForURL("**/account", { timeout: 15_000 });
+  await expect(page.getByRole("heading", { name: "سفارش‌های من" })).toBeVisible();
+
+  // نشست جدا از پنل مدیریت است
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test("کد ورود اشتباه پذیرفته نمی‌شود", async ({ page }) => {
+  test.skip(!process.env.E2E_LOGIN_CODE, "E2E_LOGIN_CODE تنظیم نشده");
+  await page.goto("/account/login");
+  await page.getByLabel(/شمارهٔ موبایل/).fill("09120000001");
+  await page.getByRole("button", { name: "دریافت کد ورود" }).click();
+  const wrong = process.env.E2E_LOGIN_CODE === "00000" ? "11111" : "00000";
+  await page.getByLabel("رقم ۱").fill(wrong);
+  await expect(page.getByRole("alert").filter({ hasText: "کد درست نیست" })).toBeVisible();
+  await expect(page).toHaveURL(/\/account\/login/);
+});
+
 test("پیگیری با شمارهٔ تماس اشتباه چیزی را آشکار نمی‌کند", async ({ page }) => {
   await page.goto("/track?number=ARQ-1404-0001");
   await page.getByLabel(/شمارهٔ تماس/).fill("09999999999");

@@ -649,12 +649,56 @@ export const customers = pgTable(
       .notNull()
       .default(sql`ARRAY[]::text[]`),
     isBlocked: boolean("is_blocked").notNull().default(false),
+    /** آخرین ورود به حساب کاربری — تهی یعنی هرگز وارد نشده (فقط فرم پر کرده) */
+    lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex("customers_phone_key").on(t.phone),
     index("customers_created_idx").on(t.createdAt),
+  ],
+);
+
+/**
+ * کد یک‌بار مصرف ورود مشتری.
+ *
+ * خود کد ذخیره نمی‌شود، فقط درهم‌اش. هر کد چند دقیقه عمر و سقف تلاش دارد؛ با
+ * مصرف شدن یا رسیدن به سقف، دیگر پذیرفته نمی‌شود.
+ */
+export const customerOtps = pgTable(
+  "customer_otps",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    phone: varchar("phone", { length: 24 }).notNull(),
+    codeHash: varchar("code_hash", { length: 128 }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    ip: varchar("ip", { length: 64 }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("customer_otps_phone_idx").on(t.phone, t.createdAt)],
+);
+
+/** نشست‌های مشتری — جدا از نشست‌های پنل، با کوکی جدا */
+export const customerSessions = pgTable(
+  "customer_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    tokenHash: varchar("token_hash", { length: 128 }).notNull(),
+    userAgent: text("user_agent"),
+    ip: varchar("ip", { length: 64 }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("customer_sessions_token_key").on(t.tokenHash),
+    index("customer_sessions_customer_idx").on(t.customerId),
+    index("customer_sessions_expiry_idx").on(t.expiresAt),
   ],
 );
 

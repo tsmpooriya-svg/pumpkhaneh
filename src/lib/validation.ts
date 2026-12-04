@@ -269,6 +269,21 @@ export const customerFormSchema = z.object({
   tags: z.array(z.string().trim().max(48)).max(20).default([]),
 });
 
+/** ویرایش پروفایل توسط خود مشتری — شماره عوض نمی‌شود، چون هویت حساب است */
+export const customerProfileSchema = z.object({
+  fullName: z.string().trim().min(3, "نام و نام خانوادگی رو کامل بنویسید").max(160),
+  email: optionalEmail,
+  companyName: z.string().trim().max(190).optional(),
+  city: z.string().trim().max(80).optional(),
+  address: z.string().trim().max(500).optional(),
+  postalCode: z
+    .string()
+    .trim()
+    .transform((v) => v.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))))
+    .refine((v) => v === "" || /^\d{10}$/.test(v), "کد پستی ۱۰ رقمه")
+    .optional(),
+});
+
 /* ------------------------------- کاربران ---------------------------------- */
 
 export const userFormSchema = z.object({

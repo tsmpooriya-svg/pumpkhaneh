@@ -114,6 +114,16 @@ export function TrackClient({
           </a>{" "}
           تماس بگیرید.
         </p>
+        <Link
+          href="/account/login?next=/account"
+          className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] px-4 py-3 text-meta transition-colors hover:border-[var(--border-brand)]"
+        >
+          <span>
+            <span className="font-semibold">ورود به حساب کاربری</span>
+            <span className="mt-0.5 block text-micro text-[var(--fg-subtle)]">همهٔ سفارش‌ها با یه کد پیامکی، بدون شمارهٔ پرونده</span>
+          </span>
+          <span aria-hidden className="text-[var(--brand-text)]">←</span>
+        </Link>
       </div>
 
       {/* ------------------------------ نتیجه ------------------------------ */}
@@ -155,7 +165,7 @@ function EmptyState({ pending }: { pending: boolean }) {
 
 /* -------------------------------------------------------------------------- */
 
-function OrderResult({ order, number, phone }: { order: TrackedOrder; number: string; phone: string }) {
+export function OrderResult({ order, number, phone }: { order: TrackedOrder; number: string; phone: string }) {
   return (
     <article className="anim-pop overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-elev-1)] shadow-[var(--shadow-md)]">
       {/* سربرگ پرونده */}

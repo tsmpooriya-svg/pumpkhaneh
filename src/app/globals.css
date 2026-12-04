@@ -720,15 +720,20 @@
     background:
       linear-gradient(170deg, var(--lg-sheen), transparent 45%),
       var(--lg-tint-strong);
-    backdrop-filter: blur(18px) saturate(170%);
+    /*
+      ترتیب مهم است: -webkit- اول. وقتی استاندارد اول می‌آمد، Lightning CSS
+      (کامپایلر تیلویند ۴) آن را حذف و فقط نسخهٔ -webkit- را نگه می‌داشت که
+      کروم نمی‌شناسد — هدر و همهٔ سطوح .glass در کروم بی‌تار بودند.
+    */
     -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
     box-shadow:
       inset 0 1px 0 var(--lg-rim),
       inset 0 -1px 0 var(--lg-rim-soft);
   }
   html[data-lg="refract"] .glass {
-    backdrop-filter: url(#lg-refract-sm) blur(10px) saturate(180%);
     -webkit-backdrop-filter: url(#lg-refract-sm) blur(10px) saturate(180%);
+    backdrop-filter: url(#lg-refract-sm) blur(10px) saturate(180%);
   }
 
   .eyebrow {

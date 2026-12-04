@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // پنل مدیریت، API و صفحات تراکنشی نباید ایندکس شوند
-        disallow: ["/admin", "/admin/*", "/api/*", "/quote", "/track", "/payment/*"],
+        disallow: ["/admin", "/admin/*", "/api/*", "/quote", "/track", "/payment/*", "/account", "/account/*"],
       },
     ],
     sitemap: `${base}/sitemap.xml`,

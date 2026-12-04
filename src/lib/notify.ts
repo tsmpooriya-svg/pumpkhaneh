@@ -54,6 +54,12 @@ const TEMPLATES = {
   contact: (process.env.SMSIR_TEMPLATE_CONTACT ?? "").trim(),
 };
 
+/**
+ * قالب کد ورود مشتری — جدا از قالب‌های اعلان تیم، چون گیرنده‌اش خود مشتری است.
+ * متن پیشنهادی در README؛ تنها پارامترش CODE است.
+ */
+const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
+
 /** شماره‌ها با کاما جدا می‌شوند؛ فاصله و خط تیره نادیده گرفته می‌شود */
 function recipients(): string[] {
   return (process.env.SMS_RECIPIENTS ?? "")
@@ -239,6 +245,27 @@ export async function notifyStaff(notification: Notification): Promise<SmsResult
     mobiles: to,
   });
   return { ok: send.ok, attempted: true, method: "bulk", sends: [send] };
+}
+
+/** ورود با پیامک فقط وقتی ممکن است که کلید API و قالب کد ورود هر دو تنظیم باشند */
+export function loginSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(OTP_TEMPLATE);
+}
+
+/**
+ * ارسال کد ورود به خود مشتری.
+ *
+ * فقط از مسیر Verify: ارسال انبوه شب‌ها و به شماره‌های مسدودکنندهٔ تبلیغ
+ * نمی‌رسد، و کد ورودی که نرسد یعنی مشتری‌ای که نمی‌تواند وارد شود.
+ */
+export async function sendLoginCode(mobile: string, code: string): Promise<boolean> {
+  if (!loginSmsConfigured()) return false;
+  const send = await post(
+    "/v1/send/verify",
+    { mobile, templateId: OTP_TEMPLATE, parameters: [{ name: "CODE", value: code }] },
+    mobile,
+  );
+  return send.ok;
 }
 
 /**
