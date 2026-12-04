@@ -15,7 +15,7 @@ import { MoltenImpeller } from "./molten-impeller";
 /** علامت‌هایی که در خط اول تیتر می‌چرخند — «Text Cycle» از 21st.dev */
 const SYMPTOMS = ["پمپ خوابیده؟", "مشعل روشن نمی‌شه؟", "از پمپ آب می‌چکه؟", "فن‌کوئل باد نمی‌زنه؟"] as const;
 
-/** دسته‌هایی که دور پروانه می‌گردند */
+/** دسته‌هایی که دور الکتروپمپ می‌گردند */
 const ORBIT = ["bearing", "mechanical-seal", "coupling", "pressure-switch", "immersion-thermostat", "check-valve"];
 
 /**
@@ -130,7 +130,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
             </svg>
             <figcaption className="pointer-events-none absolute inset-x-0 -bottom-1 flex justify-center">
               <span dir="ltr" className="bg-[var(--bg-base)] px-3 font-mono text-label tracking-[0.18em] text-[var(--fg-subtle)]">
-                IMPELLER · Ø160 · 7 VANES
+                ELECTROPUMP · 2900 RPM
               </span>
             </figcaption>
           </figure>

@@ -70,7 +70,10 @@ const CHAPTERS = [
   { at: 0.8, title: "نقشهٔ کامل", body: "همهٔ قطعه‌ها روی محور؛ روی هر کدوم بزنید تا مدل‌هاش رو ببینید." },
 ] as const;
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/** باز شدن از کجای مسیر اسکرول شروع می‌شود و چه سهمی از انتها برای مکث پایانی می‌ماند */
+const EXPLODE_FROM = 0.04;
+const HOLD = 0.12;
+
 const easeQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 function hasWebGL() {
@@ -448,6 +451,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
       /* ---------------- scroll-driven pose ---------------- */
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let e = reduce ? 1 : 0;
+      // مکث پایانی (۰ تا ۱): بعد از ۱۰۰٪ دوربین آرام می‌چرخد و عقب می‌رود تا رها شدن بخش نرم باشد
+      let hold = 0;
       let visible = true;
       let raf = 0;
       const t0 = performance.now();
@@ -505,13 +510,13 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
           const r = section.getBoundingClientRect();
           const span = r.height - window.innerHeight;
           const raw = span > 0 ? -r.top / span : 1;
-          // دسکتاپ: باز شدن درست در انتهای بخش به ۱۰۰٪ می‌رسد و صفحه بی‌فاصله ادامه می‌یابد؛
-          // قبلاً بعد از ۱۰۰٪ چند اسکرول خالی می‌ماند. موبایل مثل قبل.
-          // انحنای درجهٔ دو در دسکتاپ، تا انتهای مسیر کند و «ایستاده» به نظر نرسد
-          e =
-            window.innerWidth >= 640
-              ? easeQuad(Math.min(1, Math.max(0, (raw - 0.04) / 0.96)))
-              : ease(Math.min(1, Math.max(0, (raw - 0.12) / 0.62)));
+          // باز شدن روی بیشتر مسیر چسبان پخش می‌شود و درست قبل از «مکث پایانی» به ۱۰۰٪ می‌رسد.
+          // در مکث، پمپ باز‌شده آرام می‌چرخد و دوربین کمی عقب می‌رود؛ وقتی بخش رها می‌شود
+          // حرکت خودش آهسته ایستاده، پس پرش یا اسکرول خالی حس نمی‌شود.
+          const t = (raw - EXPLODE_FROM) / (1 - EXPLODE_FROM - HOLD);
+          e = easeQuad(Math.min(1, Math.max(0, t)));
+          const h = Math.min(1, Math.max(0, (raw - (1 - HOLD)) / HOLD));
+          hold = 1 - Math.pow(1 - h, 3);
         }
         meterRef.current?.style.setProperty("--e", e.toFixed(4));
         // برچسب‌ها فقط وقتی پمپ باز شده دیده و قابل کلیک‌اند
@@ -532,7 +537,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         // آخر مسیر: لبه‌ها مسی و پررنگ، مثل نقشهٔ فنی
         const bp = Math.min(1, Math.max(0, (e - 0.78) / 0.2));
         edgeMat.color.lerpColors(white, glow, bp);
-        edgeMat.opacity = 0.1 + bp * 0.32;
+        edgeMat.opacity = 0.1 + bp * 0.32 + hold * 0.14;
         // لختی چرخاندن با دست
         if (!drag && Math.abs(yawVel) > 0.0001) {
           userYaw = Math.max(-1.1, Math.min(1.1, userYaw + yawVel));
@@ -551,11 +556,11 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         const fitW = length / (2 * Math.tan(vfov / 2) * camera.aspect * (wide ? 0.7 : 0.92));
         // ۳۸۰ و نه ۳۰۰: در حالت جمع، پمپ با ارتفاع صحنه اندازه می‌شود و نباید زیر ستون فصل‌ها برود
         const fitH = 380 / (2 * Math.tan(vfov / 2));
-        const dist = Math.max(fitW, fitH) * 1.06;
+        const dist = Math.max(fitW, fitH) * (1.06 + hold * 0.07);
         // پمپ آرام حول محور خودش می‌چرخد؛ دوربین کمی از بالا و جلو نگاه می‌کند
         spinner.rotation.x = reduce ? 0.35 : Math.sin(((now - t0) / 1000) * 0.25) * 0.35 + e * 0.6;
-        const yaw = -0.32 + e * 0.22 + userYaw;
-        const pitch = 0.28 - e * 0.08;
+        const yaw = -0.32 + e * 0.22 + hold * 0.38 + userYaw;
+        const pitch = 0.28 - e * 0.08 + hold * 0.07;
         camera.position.set(
           midX + Math.sin(yaw) * Math.cos(pitch) * dist,
           Math.sin(pitch) * dist,
@@ -651,7 +656,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[125vh] sm:motion-safe:h-[260vh]"
+      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[230vh] sm:motion-safe:h-[280vh]"
     >
       <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
         <div className="shell flex min-h-0 flex-1 flex-col">
