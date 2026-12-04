@@ -148,7 +148,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
               >
                 <DomainIcon name={group.icon} className="size-9 shrink-0 text-[var(--fg-muted)] transition-colors group-hover:text-[var(--brand)]" />
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-[var(--fg-primary)]">{group.name}</span>
+                  <span className="line-clamp-2 block text-sm leading-snug font-medium text-[var(--fg-primary)] sm:truncate">{group.name}</span>
                   <span className="mt-0.5 block font-mono text-micro text-[var(--fg-subtle)]">
                     {toFaDigits(String(i + 1).padStart(2, "0"))} · {toFaDigits(group.productCount)} قلم
                   </span>

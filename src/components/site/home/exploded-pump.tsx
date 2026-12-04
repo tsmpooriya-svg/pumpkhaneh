@@ -213,7 +213,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded-title"
-      className="relative border-b border-[var(--border-hairline)] sm:motion-safe:h-[260vh]"
+      className="relative border-b border-[var(--border-hairline)] sm:motion-safe:h-[190vh]"
     >
       <div
         ref={stageRef}

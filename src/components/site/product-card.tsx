@@ -79,8 +79,8 @@ export function ProductCard({
     el.style.setProperty("--py", (y / r.height - 0.5).toFixed(3));
     // کج‌شدن فقط با ماوس؛ روی لمسی کارت زیر انگشت نباید تکان بخورد
     if (event.pointerType === "mouse") {
-      el.style.setProperty("--ry", `${((x / r.width - 0.5) * 5).toFixed(2)}deg`);
-      el.style.setProperty("--rx", `${((0.5 - y / r.height) * 5).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${((x / r.width - 0.5) * 12).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((0.5 - y / r.height) * 12).toFixed(2)}deg`);
     }
   }
 

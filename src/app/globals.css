@@ -1250,6 +1250,37 @@ html:has(.ember-scope),
 }
 
 /*
+  یکدست کردن قاب عکس‌ها در تم تیره.
+  عکس‌هایی که پس‌زمینه‌شان برداشته نشده (روشن، تیره یا بررسی‌نشده) قبلاً یا کل
+  قاب را با پس‌زمینهٔ خودشان پر می‌کردند یا قاب روشن می‌گرفتند، و کنار
+  عکس‌های بریده‌شده روی قاب تیره ناهمگون بودند. حالا همه همان قاب تیرهٔ مسی را
+  می‌گیرند و عکس مثل یک برگهٔ چاپی با گوشهٔ گرد و سایه داخل آن می‌نشیند.
+  next/image اندازه را inline می‌نویسد، برای همین !important لازم است.
+*/
+:root:not([data-theme="light"]) .product-plate:is([data-fit="plain"], [data-fit="multiply"]):has(> img) {
+  --plate-from: var(--graphite-800);
+  --plate-to: var(--graphite-750);
+  --plate-grid: rgb(224 145 94 / 0.06);
+  --plate-glow: rgb(208 138 91 / 0.17);
+}
+:root:not([data-theme="light"]) .product-plate:is([data-fit="plain"], [data-fit="multiply"]) > img:not([src*=".svg"]) {
+  inset: 10% !important;
+  width: 80% !important;
+  height: 80% !important;
+  padding: 0 !important;
+  object-fit: cover;
+  mix-blend-mode: normal;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px rgb(255 244 236 / 0.08),
+    0 12px 22px -6px rgb(0 0 0 / 0.55);
+}
+/* برگهٔ سفید روی صفحهٔ تیره کمی کم‌نورتر، تا توی چشم نزند */
+:root:not([data-theme="light"]) .product-plate[data-fit="multiply"] > img {
+  filter: brightness(0.9);
+}
+
+/*
   در حالت اجباری پرکنتراست، ترکیب رنگ‌ها را سیستم تعیین می‌کند و multiply
   می‌تواند عکس را ناخوانا کند.
 */
@@ -2024,7 +2055,7 @@ html:has(.ember-scope),
   .pcard-product {
     z-index: 1;
     transform:
-      translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 8px), 0)
+      translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 14px), 0)
       translateY(var(--lift, 0%)) scale(var(--grow, 1));
     transition: transform 520ms var(--ease-out-expo);
     filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.38));
@@ -2044,7 +2075,7 @@ html:has(.ember-scope),
     height: 9%;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
-    transform: translateX(calc(var(--px, 0) * -14px)) scale(var(--shadow-s, 1));
+    transform: translateX(calc(var(--px, 0) * -22px)) scale(var(--shadow-s, 1));
     opacity: var(--shadow-o, 0.85);
     transition:
       transform 520ms var(--ease-out-expo),
@@ -2284,6 +2315,8 @@ html:has(.ember-scope),
   position: absolute;
   inset: 0;
   z-index: 5;
+  /* نسخهٔ بزرگ‌شده بیرون از کادر عکس نرود؛ وگرنه صفحه در موبایل افقی اسکرول می‌خورد */
+  overflow: clip;
   pointer-events: none;
   opacity: 0;
   transition: opacity 220ms ease;

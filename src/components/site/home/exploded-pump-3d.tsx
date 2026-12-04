@@ -644,7 +644,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[150vh] sm:motion-safe:h-[280vh]"
+      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[125vh] sm:motion-safe:h-[200vh]"
     >
       <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
         <div className="shell flex min-h-0 flex-1 flex-col">

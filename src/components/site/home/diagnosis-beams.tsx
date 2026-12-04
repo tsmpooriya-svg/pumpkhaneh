@@ -21,8 +21,12 @@ export type DiagPart = { slug: string; name: string; icon: string | null; count:
 
 type Beam = { slug: string; d: string };
 
+const PARTS_PREVIEW = 8;
+
 export function DiagnosisBeams({ symptoms, parts }: { symptoms: Symptom[]; parts: DiagPart[] }) {
   const [active, setActive] = React.useState(0);
+  // فهرست کامل قطعه‌ها بلند است: اول چند تا، بقیه با «بیشتر»
+  const [showAll, setShowAll] = React.useState(false);
   const [beams, setBeams] = React.useState<Beam[]>([]);
   const boxRef = React.useRef<HTMLDivElement>(null);
   const symRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -140,10 +144,12 @@ export function DiagnosisBeams({ symptoms, parts }: { symptoms: Symptom[]; parts
         <div>
           <p className="mb-3 text-micro text-[var(--fg-subtle)] lg:hidden">قطعه‌های احتمالی برای «{current.question}»</p>
           <ul className="grid grid-cols-2 gap-2 lg:grid-cols-1">
-            {parts.map((p) => {
+            {parts.map((p, i) => {
               const on = related.has(p.slug);
+              // قطعهٔ مرتبط همیشه دیده می‌شود تا پرتو به آن برسد
+              const folded = !on && !showAll && i >= PARTS_PREVIEW;
               return (
-                <li key={p.slug} className={cn(!on && "max-lg:hidden")}>
+                <li key={p.slug} className={cn(!on && "max-lg:hidden", folded && "lg:hidden")}>
                   <Link
                     ref={(el) => {
                       partRefs.current[p.slug] = el;
@@ -164,6 +170,16 @@ export function DiagnosisBeams({ symptoms, parts }: { symptoms: Symptom[]; parts
               );
             })}
           </ul>
+          {parts.length > PARTS_PREVIEW && (
+            <button
+              type="button"
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="mt-3 hidden rounded-md px-3 py-1.5 text-micro font-medium text-[var(--brand-text)] transition-colors hover:bg-[var(--bg-elev-1)] lg:inline-block"
+            >
+              {showAll ? "بستن" : `بیشتر — همهٔ ${toFaDigits(parts.length)} قطعه`}
+            </button>
+          )}
           <Link
             href={`/solutions/${current.slug}`}
             className="mt-4 inline-block text-micro font-medium text-[var(--brand-text)] lg:hidden"
