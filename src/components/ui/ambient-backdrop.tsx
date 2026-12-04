@@ -1,6 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import * as React from "react";
+
 import { useTheme } from "@/components/theme-provider";
 import { useMounted } from "@/lib/use-mounted";
 
@@ -37,9 +39,24 @@ export function AmbientBackdrop({
   const { theme } = useTheme();
   const reduce = mounted && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const colors = [...PALETTE[theme === "light" ? "light" : "dark"]];
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const [inView, setInView] = React.useState(true);
+
+  /*
+   * نسخهٔ contained (پشت هیرو) با اسکرول از دید بیرون می‌رود؛ آن‌وقت شیدر
+   * متوقف می‌شود تا GPU و باتری گوشی بی‌دلیل مصرف نشود و با صحنهٔ سه‌بعدی
+   * پایین‌تر رقابت نکند. نسخهٔ fixed همیشه دیده می‌شود.
+   */
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!contained || !el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry?.isIntersecting ?? true));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [contained]);
 
   return (
-    <div aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 -z-10 overflow-hidden ${className}`}>
+    <div ref={rootRef} aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 -z-10 overflow-hidden ${className}`}>
       <div
         className="absolute inset-0"
         style={{
@@ -58,7 +75,7 @@ export function AmbientBackdrop({
           swirl={0.45}
           grainMixer={0.06}
           grainOverlay={0.04}
-          speed={0.18}
+          speed={inView ? 0.18 : 0}
         />
       )}
       {/* گرافیت روی شیدر تا متن روی شیشه همیشه خوانا بماند */}

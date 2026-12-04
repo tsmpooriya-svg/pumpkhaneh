@@ -51,7 +51,7 @@ test("صفحهٔ اصلی با دسته‌بندی‌ها بالا می‌آید
 
 test("از فهرست محصولات می‌شود به صفحهٔ یک محصول رفت", async ({ page }) => {
   await page.goto("/products");
-  const firstProduct = page.locator('main a[href^="/products/"]').first();
+  const firstProduct = page.locator('main a[href^="/products/"]:not([aria-hidden="true"])').first();
   await expect(firstProduct).toBeVisible();
 
   const href = await firstProduct.getAttribute("href");
@@ -80,7 +80,7 @@ test("جست‌وجو نتیجه برمی‌گرداند", async ({ page, reques
 
 test("مشتری می‌تواند از صفحهٔ محصول استعلام ثبت کند", async ({ page }) => {
   await page.goto("/products");
-  await page.locator('main a[href^="/products/"]').first().click();
+  await page.locator('main a[href^="/products/"]:not([aria-hidden="true"])').first().click();
   await page.waitForURL(/\/products\/.+/);
 
   /*

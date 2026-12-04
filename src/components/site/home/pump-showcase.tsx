@@ -418,6 +418,7 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
                         <ProductThumb
                           src={p.imageUrl!}
                           backdrop={p.imageBackdrop}
+                          width={160}
                           className="size-16 shrink-0 rounded-md xl:aspect-square xl:size-auto xl:w-full"
                         />
                         <span className="min-w-0">
