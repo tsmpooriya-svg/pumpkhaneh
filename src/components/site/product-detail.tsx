@@ -116,7 +116,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
             <div className="relative aspect-4/3">
               {images[activeImage] ? (
                 // ذره‌بین بزرگ‌تر از کارت: پلاک، اتصال‌ها و کد حک‌شده خوانا شوند
-                <Lens zoom={1.9} size={150} className="absolute inset-0">
+                <Lens zoom={2} size={170} className="absolute inset-0">
                   <ProductPhoto
                     src={images[activeImage]!.url}
                     alt={images[activeImage]!.alt ?? product.name}

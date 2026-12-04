@@ -2329,13 +2329,9 @@ html:has(.ember-scope),
   transform: scale(var(--lens-z));
   transform-origin: var(--lx) var(--ly);
 }
-/*
-  عدسی شیشهٔ مایع — ایده از «Liquid Glass» در 21st.dev (manuarora700): لبهٔ
-  شیشه نور را خم می‌کند و رنگ‌ها از هم جدا می‌شوند. دایرهٔ ساده، بدون خط
-  نشانه‌گیر و برچسب. رنگ شیشه مسی/کهربایی است تا با سایت یکی باشد، و
-  شکست نور لبه آرام جابه‌جا می‌شود تا شیشه زنده به نظر برسد.
-*/
 .lens-ring {
+  /* عدسی ساده: یک حلقهٔ نازک و سایهٔ نرم. بی‌درخشش، بی‌پراش رنگی، بی‌چرخش —
+     نسخهٔ قبلی روی عکس شلوغ بود و چشم را از خود محصول دور می‌کرد. */
   position: absolute;
   z-index: 6;
   left: var(--lx);
@@ -2344,83 +2340,16 @@ html:has(.ember-scope),
   height: calc(var(--lens-r) * 2);
   translate: -50% -50%;
   border-radius: 9999px;
-  border: 1px solid color-mix(in oklab, var(--brand) 55%, rgb(255 255 255 / 0.6));
-  background:
-    /* درخشش بالا-چپ */
-    radial-gradient(110% 85% at 28% 15%, rgb(255 236 220 / 0.38), transparent 36%),
-    /* لبهٔ کهربایی شیشه */
-    radial-gradient(closest-side, transparent 64%, rgb(224 145 94 / 0.12) 84%, rgb(255 196 150 / 0.34) 100%),
-    /* ته‌رنگ مسی خیلی ملایم روی کل عدسی */
-    radial-gradient(closest-side, rgb(224 145 94 / 0.05), rgb(224 145 94 / 0.1));
+  border: 1.5px solid rgb(255 244 236 / 0.75);
   box-shadow:
-    inset 0 2px 1.5px rgb(255 240 228 / 0.6),
-    inset 0 -10px 18px -8px rgb(60 20 0 / 0.45),
-    inset 0 0 14px rgb(224 145 94 / 0.22),
-    0 0 18px -4px rgb(224 145 94 / 0.45),
-    0 14px 30px -10px rgb(0 0 0 / 0.6);
+    0 0 0 1px rgb(0 0 0 / 0.25),
+    0 10px 28px -8px rgb(0 0 0 / 0.55);
   pointer-events: none;
   opacity: 0;
-  scale: 0.6;
+  scale: 0.85;
   transition:
-    opacity 220ms ease,
-    scale 320ms var(--ease-out-expo);
-}
-/*
-  لبهٔ شکست‌دهنده: نوار بیرونی پهن‌تر و با فیلتر قوی‌تر (lg-lens). خودِ لایه
-  آرام می‌چرخد و الگوی موج فیلتر هم جابه‌جا می‌شود، پس خمیدگی نور حرکت می‌کند.
-*/
-.lens-ring::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  -webkit-backdrop-filter: blur(1.8px) saturate(1.5);
-  backdrop-filter: blur(1.8px) saturate(1.5);
-  -webkit-mask-image: radial-gradient(closest-side, transparent 52%, rgb(0 0 0 / 0.6) 70%, #000 86%);
-  mask-image: radial-gradient(closest-side, transparent 52%, rgb(0 0 0 / 0.6) 70%, #000 86%);
-}
-html[data-lg="refract"] .lens-ring::before {
-  backdrop-filter: url(#lg-lens) blur(0.5px) saturate(1.55);
-}
-/* درخشش مسی که دور لبه می‌چرخد، همراه با پراش رنگی مسی/طلایی */
-.lens-ring::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgb(255 190 140 / 0.55) 40deg,
-    transparent 95deg,
-    transparent 200deg,
-    rgb(255 220 170 / 0.35) 240deg,
-    transparent 290deg
-  );
-  -webkit-mask-image: radial-gradient(closest-side, transparent 82%, #000 97%);
-  mask-image: radial-gradient(closest-side, transparent 82%, #000 97%);
-  box-shadow:
-    inset 2.5px 0 2px -1px rgb(255 205 120 / 0.55),
-    inset -2.5px 0 2px -1px rgb(224 120 70 / 0.55);
-  mix-blend-mode: screen;
-}
-/* فقط وقتی عدسی دیده می‌شود می‌چرخد؛ وگرنه هر کارت صفحه بی‌دلیل انیمیشن اجرا می‌کرد */
-.lens[data-lens="on"] .lens-ring::before {
-  animation: lens-swirl 9s linear infinite;
-}
-.lens[data-lens="on"] .lens-ring::after {
-  animation: lens-swirl 5s linear infinite reverse;
-}
-@keyframes lens-swirl {
-  to {
-    rotate: 1turn;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lens-ring::before,
-  .lens-ring::after {
-    animation: none;
-  }
+    opacity 180ms ease,
+    scale 240ms var(--ease-out-expo);
 }
 .lens[data-lens="on"] .lens-layer {
   opacity: 1;
