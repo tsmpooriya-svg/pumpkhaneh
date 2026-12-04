@@ -79,7 +79,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
             id="subject"
             name="subject"
             defaultValue={state.values?.subject ?? defaultSubject}
-            placeholder="مثلاً: درخواست مشاوره فنی"
+            placeholder="مثلاً: کد بلبرینگ پمپ"
           />
         </Field>
       </div>
@@ -91,7 +91,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
           defaultValue={state.values?.message ?? ""}
           rows={6}
           required
-          placeholder="شرایط پروژه یا سؤال فنی‌تون رو بنویسید…"
+          placeholder="سؤالتون رو بنویسید. اگه دربارهٔ قطعه‌ست، مدل دستگاه رو هم بگید…"
           invalid={Boolean(state.errors?.message)}
         />
       </Field>

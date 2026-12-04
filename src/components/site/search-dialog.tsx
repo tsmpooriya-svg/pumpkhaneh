@@ -227,7 +227,7 @@ export function SearchDialog() {
                 <div className="px-5 py-12 text-center">
                   <p className="text-sm text-[var(--fg-muted)]">نتیجه‌ای برای «{query}» پیدا نشد.</p>
                   <p className="mt-2 text-meta text-[var(--fg-subtle)]">
-                    می‌تونید درخواست تأمین کالا ثبت کنید؛ کارشناس‌هامون پیگیری می‌کنن.
+                    همهٔ انبار روی سایت نیست. درخواست بدید، می‌گردیم براتون.
                   </p>
                 </div>
               )}

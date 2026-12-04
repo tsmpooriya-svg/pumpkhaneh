@@ -471,7 +471,7 @@ export function SiteHeader({
           <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-sunken)]/60">
             <div className="shell flex items-center justify-between py-3.5 text-meta">
               <span className="text-[var(--fg-muted)]">
-                محصولی که می‌خواید رو پیدا نکردید؟ کارشناس‌هامون براتون تأمینش می‌کنن.
+                چیزی که می‌خواید اینجا نیست؟ بپرسید، شاید توی انبار داشته باشیم.
               </span>
               <Link
                 href="/products"
@@ -566,7 +566,7 @@ export function SiteHeader({
               <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
                 <path d="M3 2.5h2.5l1 3-1.6 1a8 8 0 0 0 3.6 3.6l1-1.6 3 1V13a1 1 0 0 1-1.1 1A11 11 0 0 1 2 3.6 1 1 0 0 1 3 2.5Z" />
               </svg>
-              تماس با کارشناس فروش
+              تماس با فروش
             </a>
           </div>
         </nav>

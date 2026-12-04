@@ -24,7 +24,7 @@ export default function GlobalError({
 
       <h1 className="font-display text-xl font-bold">یه خطایی پیش اومد</h1>
       <p className="mt-4 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-        یه مشکلی توی نمایش این بخش پیش اومد. می‌تونید دوباره امتحان کنید؛ اگه باز تکرار شد باهامون تماس بگیرید.
+        این بخش درست باز نشد. یه بار دیگه امتحان کنید؛ اگه باز همین شد، بهمون خبر بدید.
       </p>
 
       {error.digest && (

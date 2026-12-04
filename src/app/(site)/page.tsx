@@ -96,8 +96,8 @@ export default async function HomePage() {
           <div className="shell">
             <SectionHeading
               eyebrow="پرفروش‌ترین‌ها"
-              title="محصولات منتخب کارشناسان"
-              description="از هر دسته، قطعه‌ای که بیشتر از همه سراغش رو می‌گیرن."
+              title="قطعه‌هایی که بیشتر از همه می‌برن"
+              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
               action={{ label: "همه محصولات", href: "/products" }}
             />
 

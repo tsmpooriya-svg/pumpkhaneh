@@ -35,7 +35,7 @@ export default async function SolutionsPage() {
           "@type": "CollectionPage",
           name: "راهکارها",
           description:
-            "تجهیزات بر اساس کاربرد و مشکلی که دارید، برای وقتی که اسم دقیق محصول رو نمی‌دونید.",
+            "وقتی اسم قطعه رو نمی‌دونید، از مشکل دستگاه شروع کنید.",
           url: absoluteUrl("/solutions", siteConfig.url),
           inLanguage: "fa-IR",
           isPartOf: { "@id": `${siteConfig.url}/#website` },
@@ -50,7 +50,7 @@ export default async function SolutionsPage() {
 
       <PageHeader
         title="راهکارها"
-        description="لازم نیست اسم دقیق محصول رو بدونید. از مشکلی که دارید شروع کنید؛ تجهیزات مرتبط رو کنار هم گذاشتیم."
+        description="لازم نیست اسم قطعه رو بدونید. بگید دستگاه چه کار می‌کنه که نباید بکنه؛ قطعه‌هایی که معمولاً مقصرن رو کنار هم گذاشتیم."
         crumbs={[{ name: "راهکارها", href: "/solutions" }]}
       />
 
@@ -92,10 +92,10 @@ export default async function SolutionsPage() {
                 <div>
                   <p className="eyebrow mb-4">مطمئن نیستید کدوم؟</p>
                   <h2 className="font-display text-[1.5rem] font-bold leading-[1.5] tracking-tight sm:text-[1.875rem]">
-                    شرایط پروژه‌تون رو بگید، تجهیز مناسب رو ما پیشنهاد می‌دیم
+                    بگید دستگاه چی کار می‌کنه، ما می‌گیم قطعه‌ش چیه
                   </h2>
                   <p className="mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
-                    اگه نمی‌دونید مشکلتون توی کدوم دسته‌ست، لازم نیست حدس بزنید. ارتفاع ساختمون، مساحت زمین یا کاربری‌ای که مدنظرتونه رو برای کارشناس‌هامون بفرستید؛ گزینهٔ مناسب، قیمت و زمان تحویل رو بهتون می‌گیم.
+                    اگه مشکلتون توی هیچ‌کدوم از این‌ها نیست، حدس نزنید. مدل دستگاه، عکس پلاک و اینکه چه علامتی داره رو بفرستید؛ قطعه، قیمت و زمان تحویل رو بهتون می‌گیم.
                   </p>
                 </div>
 

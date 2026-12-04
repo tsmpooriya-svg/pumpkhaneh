@@ -245,7 +245,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                 <div className="rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4">
                   <p className="text-sm font-semibold text-[var(--brand)]">استعلام قیمت</p>
                   <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
-                    قیمت این کالا به مشخصات دقیق و تعداد سفارش بستگی داره. درخواستتون رو ثبت کنید تا کارشناس باهاتون تماس بگیره.
+                    قیمتش به مشخصات دقیق و تعداد بستگی داره. درخواست بدید، قیمت همون روز رو بهتون می‌گیم.
                   </p>
                 </div>
               )}

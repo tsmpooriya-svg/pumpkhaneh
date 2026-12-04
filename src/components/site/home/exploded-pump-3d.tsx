@@ -655,7 +655,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
                 یه الکتروپمپ خطی، باز شده تا آخرین قطعه
               </h2>
               <p className="mt-2 max-w-[52ch] text-[var(--fg-muted)]">
-                اسکرول کنید تا پمپ در امتداد محورش باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
+                اسکرول کنید تا پمپ از روی محورش باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
               </p>
             </div>
             <div ref={meterRef} dir="ltr" className="hidden font-mono text-label tracking-[0.2em] text-[var(--fg-subtle)] sm:block">

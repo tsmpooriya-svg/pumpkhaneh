@@ -284,7 +284,7 @@ export function PressureDial() {
 
         {tall ? (
           <p className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 text-sm leading-7 text-[var(--fg-secondary)]">
-            برای ساختمان بیش از ۱۰ طبقه یا ۸ واحد، معمولاً بوستر پمپ و محاسبهٔ دقیق لازم است.{" "}
+            ساختمون بالای ۱۰ طبقه یا ۸ واحد معمولاً بوستر پمپ می‌خواد و باید دقیق حساب بشه.{" "}
             <Link href="/contact" className="font-medium text-[var(--brand-text)] underline underline-offset-4">
               مشخصات ساختمون رو بفرستید
             </Link>

@@ -198,7 +198,7 @@ export function CartPanel() {
             </div>
             {hasHiddenPrice && (
               <p className="mb-4 rounded-md border border-[var(--border-brand)] bg-[var(--brand-soft)] p-3 text-xs leading-6 text-[var(--fg-secondary)]">
-                قیمت بعضی اقلام بعد از بررسی کارشناس اعلام می‌شه؛ مبلغ بالا نهایی نیست.
+                قیمت بعضی اقلام رو بعد از چک کردن می‌گیم؛ پس این عدد هنوز نهایی نیست.
               </p>
             )}
             <Link

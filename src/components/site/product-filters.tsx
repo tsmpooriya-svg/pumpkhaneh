@@ -354,7 +354,7 @@ export function ProductFilters({
 
       <div className="rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4">
         <p className="text-meta leading-7 text-[var(--fg-secondary)]">
-          محصولی که می‌خواید توی فهرست نیست؟ درخواست تأمین ثبت کنید؛ کارشناس‌هامون پیداش می‌کنن.
+          چیزی که می‌خواید توی فهرست نیست؟ بگید، پیداش می‌کنیم.
         </p>
         <Link
           href="/contact"
@@ -630,7 +630,7 @@ export function ProductToolbar({
           )}
           aria-busy={sorting}
         >
-          <span className="font-mono text-[var(--fg-primary)]">{toFaDigits(total)}</span> کالا یافت شد
+          <span className="font-mono text-[var(--fg-primary)]">{toFaDigits(total)}</span> کالا
         </p>
 
         <div className="flex items-center gap-2">
