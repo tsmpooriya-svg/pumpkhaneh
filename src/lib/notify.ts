@@ -301,7 +301,7 @@ export function newOrderMessage(input: {
   const phone = toEn(input.contactPhone);
   return {
     kind: "order",
-    text: `نیروکسن | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} قلم · ${phone}`,
+    text: `پمپ خانه | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} قلم · ${phone}`,
     parameters: {
       KIND: slot(kind),
       ORDER_NUMBER: slot(input.number),
@@ -317,7 +317,7 @@ export function newMessageMessage(input: { name: string; phone: string }): Notif
   const phone = toEn(input.phone);
   return {
     kind: "contact",
-    text: `نیروکسن | پیام تماس تازه از ${input.name} · ${phone}`,
+    text: `پمپ خانه | پیام تماس تازه از ${input.name} · ${phone}`,
     parameters: { NAME: slot(input.name), PHONE: slot(phone) },
   };
 }
