@@ -616,7 +616,7 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <Reveal variant="scale">
           <div className="blueprint blueprint-dense grain relative overflow-hidden rounded-2xl border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-6 py-14 text-center sm:px-12 sm:py-16">
-            {/* همان پس‌زمینهٔ مسی کارت خبرنامه، تا با بقیهٔ سایت هم‌رنگ باشد */}
+            {/* پس‌زمینهٔ زندهٔ مسی هیرو، کم‌رنگ‌تر */}
             <AmbientBackdrop contained intensity={0.75} />
 
             <p className="eyebrow mb-5">آماده‌اید شروع کنیم؟</p>
