@@ -32,8 +32,8 @@ const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
  * اینرسی هم فقط با نشانگر دقیق (ماوس) روشن است، و با «کاهش حرکت» هیچ‌کدام اجرا نمی‌شوند.
  *
  * وقتی پنجره‌ای (جست‌وجو، منوی موبایل، مودال) اسکرول صفحه را با overflow: hidden روی
- * body قفل می‌کند، Lenis هم می‌ایستد. قفل صفحهٔ بارگذاری روی html است و autoToggle
- * همان را می‌بیند.
+ * body قفل می‌کند، یا صفحهٔ بارگذاری روی html، Lenis هم می‌ایستد. autoToggle خاموش است:
+ * آن روی html می‌گذارد overflow: clip و قفل body را از کار می‌اندازد (globals.css).
  */
 export function SmoothScroll() {
   const barRef = React.useRef<HTMLDivElement>(null);
@@ -46,7 +46,6 @@ export function SmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: true,
-      autoToggle: true,
       duration: 1.35,
       easing: easeOutExpo,
       wheelMultiplier: 0.95,
@@ -76,12 +75,14 @@ export function SmoothScroll() {
     onScroll(lenis);
 
     const body = document.body;
+    const root = document.documentElement;
     const sync = () => {
-      if (body.style.overflow === "hidden") lenis.stop();
+      if (body.style.overflow === "hidden" || root.style.overflow === "hidden") lenis.stop();
       else lenis.start();
     };
     const observer = new MutationObserver(sync);
     observer.observe(body, { attributes: true, attributeFilter: ["style"] });
+    observer.observe(root, { attributes: true, attributeFilter: ["style"] });
     sync();
 
     return () => {

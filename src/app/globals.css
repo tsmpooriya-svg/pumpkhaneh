@@ -2588,3 +2588,13 @@ html:has(.ember-scope),
     transition: none;
   }
 }
+
+/*
+  Lenis وقتی متوقف می‌شود (منوی موبایل، جست‌وجو، مودال) روی <html> می‌گذارد
+  overflow: clip. آن‌وقت overflow: hidden بدنه به viewport نمی‌رسد و خود body
+  اسکرول‌شونده می‌شود: هدر چسبان بالا می‌رود و بعد از بستن، صفحه به بالا می‌پرد.
+  قفل اسکرول همان overflow بدنه است؛ این‌جا فقط آن clip برداشته می‌شود.
+*/
+html.lenis.lenis-stopped {
+  overflow: visible !important;
+}

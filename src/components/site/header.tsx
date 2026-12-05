@@ -508,7 +508,7 @@ export function SiteHeader({
         */}
         <nav
           className={cn(
-            "liquid-glass-strong absolute bottom-3 end-3 top-[calc(var(--header-h)+0.5rem)] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl",
+            "liquid-glass-strong absolute bottom-3 end-3 top-[calc(var(--header-h)+0.5rem)] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl",
             "transition-[translate,opacity] duration-500",
             "[transition-timing-function:var(--ease-out-expo)]",
             mobileOpen
@@ -518,7 +518,7 @@ export function SiteHeader({
           aria-label="ناوبری موبایل"
         >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-5">
-            <span className="font-display font-bold">منو</span>
+            <span className="font-display text-xl font-bold">منو</span>
             <ThemeToggle />
           </div>
 
@@ -535,7 +535,7 @@ export function SiteHeader({
                 >
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
+                    className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
                   >
                     {item.title}
                     <svg viewBox="0 0 16 16" className="size-3.5 opacity-40" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -547,13 +547,13 @@ export function SiteHeader({
             </ul>
 
             <div className="mt-6 border-t border-[var(--border-hairline)] pt-6">
-              <p className="eyebrow mb-3">دسته‌بندی‌ها</p>
+              <p className="eyebrow mb-3 text-sm">دسته‌بندی‌ها</p>
               <ul className="grid grid-cols-2 gap-2">
                 {categories.slice(0, 6).map((category) => (
                   <li key={category.id}>
                     <Link
                       href={`/products?category=${category.slug}`}
-                      className="flex items-center gap-2 rounded-md border border-[var(--border-hairline)] p-2.5 text-meta text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+                      className="flex items-center gap-2 rounded-md border border-[var(--border-hairline)] p-2.5 text-sm text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
                     >
                       <DomainIcon name={category.icon} className="size-4 shrink-0 text-[var(--brand)]" />
                       <span className="truncate">{category.name}</span>
