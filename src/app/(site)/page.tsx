@@ -81,8 +81,15 @@ export default async function HomePage() {
 
       <CategoriesSection categories={categories} />
 
-      {/* ورود از مسیر «مسئله»: علامت را انتخاب کنید، قطعه‌های احتمالی روشن می‌شوند */}
-      <Section className="border-t border-[var(--border-hairline)]">
+      {/* ورود از مسیر «مسئله»: علامت را انتخاب کنید، قطعه‌های احتمالی روشن می‌شوند.
+          پس‌زمینهٔ هیرو با حالت «فولادی»: مسی با یک رگهٔ آبی‌خاکستری، آرام‌تر */}
+      <Section className="isolate overflow-clip border-t border-[var(--border-hairline)]">
+        <AmbientBackdrop
+          contained
+          variant="steel"
+          intensity={0.85}
+          className="[mask-image:radial-gradient(120%_80%_at_50%_45%,#000_35%,transparent_80%)]"
+        />
         <div className="shell">
           <SectionHeading
             eyebrow="عیب‌یاب"
@@ -116,14 +123,7 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* پس‌زمینهٔ هیرو با حالت «فولادی»: مسی با یک رگهٔ آبی‌خاکستری، آرام‌تر */}
-      <Section className="isolate overflow-hidden border-t border-[var(--border-hairline)]">
-        <AmbientBackdrop
-          contained
-          variant="steel"
-          intensity={0.85}
-          className="[mask-image:radial-gradient(120%_80%_at_50%_45%,#000_35%,transparent_80%)]"
-        />
+      <Section className="border-t border-[var(--border-hairline)]">
         <div className="shell">
           <SectionHeading
             eyebrow="ابزار"
