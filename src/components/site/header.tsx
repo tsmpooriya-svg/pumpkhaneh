@@ -502,16 +502,22 @@ export function SiteHeader({
             mobileOpen ? "opacity-100" : "opacity-0",
           )}
         />
+        {/*
+          کارت شیشه‌ای هم‌شکل کادر برند فوتر. زیر هدر شروع می‌شود تا لوگو و دکمهٔ
+          بستن هدر (که بالای این لایه‌اند) روی سربرگ منو و دکمهٔ تم نیفتند.
+        */}
         <nav
           className={cn(
-            "absolute inset-y-0 end-0 flex w-[min(21rem,88vw)] flex-col border-s border-[var(--border-subtle)]",
-            "bg-[var(--bg-elev-1)] shadow-[var(--shadow-xl)] transition-transform duration-500",
+            "liquid-glass-strong absolute bottom-3 end-3 top-[calc(var(--header-h)+0.5rem)] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl",
+            "transition-[translate,opacity] duration-500",
             "[transition-timing-function:var(--ease-out-expo)]",
-            mobileOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full",
+            mobileOpen
+              ? "translate-x-0 opacity-100"
+              : "translate-x-[calc(100%+1rem)] opacity-0 rtl:-translate-x-[calc(100%+1rem)]",
           )}
           aria-label="ناوبری موبایل"
         >
-          <div className="flex h-[var(--header-h)] items-center justify-between border-b border-[var(--border-hairline)] px-5">
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-5">
             <span className="font-display font-bold">منو</span>
             <ThemeToggle />
           </div>
