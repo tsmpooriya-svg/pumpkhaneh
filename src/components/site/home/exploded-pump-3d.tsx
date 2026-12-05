@@ -72,7 +72,9 @@ const CHAPTERS = [
 
 /** باز شدن از کجای مسیر اسکرول شروع می‌شود و چه سهمی از انتها برای مکث پایانی می‌ماند */
 const EXPLODE_FROM = 0.04;
-const HOLD = 0.12;
+const HOLD = 0.14;
+/** ثابت زمانی میرایی (ثانیه) برای دنبال کردن اسکرول */
+const SMOOTH = 0.22;
 
 const easeQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
@@ -514,9 +516,15 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
           // در مکث، پمپ باز‌شده آرام می‌چرخد و دوربین کمی عقب می‌رود؛ وقتی بخش رها می‌شود
           // حرکت خودش آهسته ایستاده، پس پرش یا اسکرول خالی حس نمی‌شود.
           const t = (raw - EXPLODE_FROM) / (1 - EXPLODE_FROM - HOLD);
-          e = easeQuad(Math.min(1, Math.max(0, t)));
+          const eTarget = easeQuad(Math.min(1, Math.max(0, t)));
           const h = Math.min(1, Math.max(0, (raw - (1 - HOLD)) / HOLD));
-          hold = 1 - Math.pow(1 - h, 3);
+          const holdTarget = h * h * (3 - 2 * h);
+          // هر تیک چرخ ماوس اسکرول را یک‌باره جابه‌جا می‌کند؛ مقدارها با میرایی نمایی
+          // دنبال هدف می‌روند تا باز شدن و چرخش دوربین بین تیک‌ها سُر بخورد، نه بپرد
+          const k = 1 - Math.exp(-dt / SMOOTH);
+          e += (eTarget - e) * k;
+          hold += (holdTarget - hold) * k;
+          if (Math.abs(eTarget - e) < 0.0005) e = eTarget;
         }
         meterRef.current?.style.setProperty("--e", e.toFixed(4));
         // برچسب‌ها فقط وقتی پمپ باز شده دیده و قابل کلیک‌اند
@@ -556,11 +564,11 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         const fitW = length / (2 * Math.tan(vfov / 2) * camera.aspect * (wide ? 0.7 : 0.92));
         // ۳۸۰ و نه ۳۰۰: در حالت جمع، پمپ با ارتفاع صحنه اندازه می‌شود و نباید زیر ستون فصل‌ها برود
         const fitH = 380 / (2 * Math.tan(vfov / 2));
-        const dist = Math.max(fitW, fitH) * (1.06 + hold * 0.07);
+        const dist = Math.max(fitW, fitH) * (1.06 + hold * 0.05);
         // پمپ آرام حول محور خودش می‌چرخد؛ دوربین کمی از بالا و جلو نگاه می‌کند
         spinner.rotation.x = reduce ? 0.35 : Math.sin(((now - t0) / 1000) * 0.25) * 0.35 + e * 0.6;
-        const yaw = -0.32 + e * 0.22 + hold * 0.38 + userYaw;
-        const pitch = 0.28 - e * 0.08 + hold * 0.07;
+        const yaw = -0.32 + e * 0.22 + hold * 0.24 + userYaw;
+        const pitch = 0.28 - e * 0.08 + hold * 0.05;
         camera.position.set(
           midX + Math.sin(yaw) * Math.cos(pitch) * dist,
           Math.sin(pitch) * dist,
@@ -656,7 +664,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[230vh] sm:motion-safe:h-[280vh]"
+      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[230vh] sm:motion-safe:h-[290vh]"
     >
       <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
         <div className="shell flex min-h-0 flex-1 flex-col">

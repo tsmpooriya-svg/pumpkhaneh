@@ -1,60 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
   <!-- electropump silhouette (side view) used as the liquid-metal mask in the hero.
-       Motor with cooling fins and fan cover on the left, terminal box on top,
-       lantern bracket, volute with tangential outlet and axial suction on the right. -->
+       Fan cover, finned motor with end bells, nameplate, terminal box with cable gland
+       and lifting eye, lantern with the shaft showing, bolted volute with a tangential
+       discharge and an axial suction flange, all on a bolted base frame. -->
   <defs>
     <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
       <rect width="512" height="512" fill="#fff"/>
-      <!-- cooling fins -->
       <g fill="#000">
-        <rect x="104" y="214" width="178" height="7" rx="3.5"/>
-        <rect x="98" y="238" width="190" height="7" rx="3.5"/>
-        <rect x="96" y="262" width="194" height="7" rx="3.5"/>
-        <rect x="96" y="286" width="194" height="7" rx="3.5"/>
-        <rect x="98" y="310" width="190" height="7" rx="3.5"/>
-        <rect x="104" y="334" width="178" height="7" rx="3.5"/>
+        <!-- cooling fins -->
+        <rect x="112" y="205" width="150" height="5" rx="2.5"/>
+        <rect x="104" y="222" width="166" height="5" rx="2.5"/>
+        <rect x="100" y="239" width="174" height="5" rx="2.5"/>
+        <rect x="100" y="256" width="40" height="5" rx="2.5"/>
+        <rect x="234" y="256" width="40" height="5" rx="2.5"/>
+        <rect x="100" y="273" width="40" height="5" rx="2.5"/>
+        <rect x="234" y="273" width="40" height="5" rx="2.5"/>
+        <rect x="100" y="290" width="174" height="5" rx="2.5"/>
+        <rect x="104" y="307" width="166" height="5" rx="2.5"/>
+        <rect x="112" y="324" width="150" height="5" rx="2.5"/>
+        <!-- nameplate outline -->
+        <rect x="148" y="252" width="80" height="30" rx="4" fill="none" stroke="#000" stroke-width="4"/>
+        <rect x="160" y="262" width="34" height="3" rx="1.5"/>
+        <rect x="160" y="270" width="52" height="3" rx="1.5"/>
+        <!-- end-bell seams -->
+        <rect x="92" y="196" width="5" height="148" rx="2.5"/>
+        <rect x="280" y="196" width="5" height="148" rx="2.5"/>
+        <!-- fan cover vents -->
+        <rect x="40" y="226" width="5" height="88" rx="2.5"/>
+        <rect x="52" y="214" width="5" height="112" rx="2.5"/>
+        <rect x="64" y="208" width="5" height="124" rx="2.5"/>
+        <!-- terminal box lid seam + screws -->
+        <rect x="160" y="168" width="70" height="4" rx="2"/>
+        <circle cx="166" cy="159" r="3"/>
+        <circle cx="224" cy="159" r="3"/>
+        <!-- lantern windows (shaft shows between them) -->
+        <rect x="300" y="248" width="30" height="24" rx="6"/>
+        <rect x="300" y="290" width="30" height="24" rx="6"/>
+        <!-- volute: casing bolts and eye -->
+        <circle cx="390" cy="210" r="3.5"/>
+        <circle cx="440" cy="234" r="3.5"/>
+        <circle cx="458" cy="284" r="3.5"/>
+        <circle cx="440" cy="334" r="3.5"/>
+        <circle cx="390" cy="356" r="3.5"/>
+        <circle cx="340" cy="334" r="3.5"/>
+        <circle cx="390" cy="284" r="16"/>
+        <!-- discharge bore + flange bolts -->
+        <rect x="438" y="146" width="18" height="40" rx="5"/>
+        <circle cx="426" cy="144" r="3"/>
+        <circle cx="468" cy="144" r="3"/>
+        <!-- suction flange bolts -->
+        <circle cx="497" cy="252" r="3"/>
+        <circle cx="497" cy="316" r="3"/>
+        <!-- lifting eye hole -->
+        <circle cx="124" cy="176" r="5"/>
+        <!-- base bolt holes -->
+        <circle cx="86" cy="412" r="3.5"/>
+        <circle cx="250" cy="412" r="3.5"/>
+        <circle cx="434" cy="412" r="3.5"/>
       </g>
-      <!-- fan cover vents -->
-      <g fill="#000">
-        <rect x="44" y="224" width="6" height="112" rx="3"/>
-        <rect x="58" y="214" width="6" height="132" rx="3"/>
-      </g>
-      <!-- terminal box lid line -->
-      <rect x="158" y="168" width="74" height="6" rx="3" fill="#000"/>
-      <!-- lantern window -->
-      <rect x="306" y="252" width="22" height="56" rx="8" fill="#000"/>
-      <!-- volute spiral and eye -->
-      <path d="M392 280 m-30 0 a30 30 0 1 1 60 0 a44 44 0 0 1 -44 44 a52 52 0 0 1 -38 -24" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="392" cy="280" r="13" fill="#000"/>
-      <!-- outlet bore -->
-      <rect x="414" y="150" width="20" height="40" rx="6" fill="#000"/>
+      <!-- volute spiral seam -->
+      <path d="M390 284 m-30 0 a30 30 0 1 1 60 0 a44 44 0 0 1 -44 44 a54 54 0 0 1 -44 -26" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
     </mask>
   </defs>
 
-  <g transform="translate(0 -24)" mask="url(#cut)" fill="#000">
-    <!-- base rail and feet -->
-    <rect x="66" y="402" width="388" height="16" rx="8"/>
-    <rect x="100" y="364" width="34" height="44" rx="6"/>
-    <rect x="232" y="364" width="34" height="44" rx="6"/>
-    <rect x="368" y="350" width="48" height="58" rx="8"/>
+  <g transform="translate(0 -26)" mask="url(#cut)" fill="#000">
+    <!-- base frame and feet -->
+    <rect x="62" y="402" width="396" height="20" rx="6"/>
+    <path d="M98 372h40l8 32h-56z"/>
+    <path d="M232 372h40l8 32h-56z"/>
+    <path d="M362 352h56l10 52h-76z"/>
 
-    <!-- fan cover -->
-    <rect x="30" y="202" width="50" height="156" rx="22"/>
-    <!-- motor body -->
-    <rect x="72" y="190" width="232" height="180" rx="34"/>
-    <!-- terminal box -->
-    <rect x="148" y="150" width="94" height="46" rx="10"/>
+    <!-- fan cover (domed) -->
+    <path d="M86 204 h-32 a30 30 0 0 0 -30 30 v72 a30 30 0 0 0 30 30 h32 z"/>
+    <!-- motor body with end bells -->
+    <rect x="84" y="196" width="210" height="148" rx="20"/>
+    <rect x="96" y="186" width="186" height="168" rx="30"/>
+    <!-- terminal box, cable gland, lifting eye -->
+    <rect x="152" y="150" width="86" height="44" rx="8"/>
+    <rect x="238" y="164" width="22" height="16" rx="4"/>
+    <circle cx="124" cy="176" r="12"/>
+    <rect x="118" y="176" width="12" height="16"/>
 
-    <!-- lantern bracket -->
-    <rect x="296" y="236" width="42" height="88" rx="10"/>
+    <!-- lantern bracket + shaft -->
+    <rect x="292" y="236" width="46" height="90" rx="8"/>
+    <rect x="290" y="276" width="56" height="10" rx="5"/>
 
-    <!-- volute -->
-    <circle cx="392" cy="280" r="84"/>
-    <!-- tangential outlet + flange -->
-    <rect x="404" y="148" width="40" height="80" rx="6"/>
-    <rect x="392" y="134" width="64" height="20" rx="6"/>
+    <!-- volute (snail casing: round body plus the widening upper-right quadrant) -->
+    <circle cx="390" cy="284" r="84"/>
+    <path d="M390 200 h80 v84 a84 84 0 0 0 -80 -84 z"/>
+    <!-- tangential discharge + flange -->
+    <rect x="430" y="150" width="34" height="80" rx="4"/>
+    <rect x="416" y="134" width="62" height="20" rx="5"/>
     <!-- axial suction + flange -->
-    <rect x="460" y="252" width="34" height="56" rx="6"/>
-    <rect x="488" y="240" width="18" height="80" rx="6"/>
+    <rect x="462" y="258" width="32" height="52" rx="5"/>
+    <rect x="488" y="240" width="18" height="88" rx="5"/>
   </g>
 </svg>

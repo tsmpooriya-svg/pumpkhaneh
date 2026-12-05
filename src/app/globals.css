@@ -1468,6 +1468,10 @@ html:has(.ember-scope),
   }
   .orbit-chip {
     position: absolute;
+    /* بدون left/top، در صفحهٔ راست‌به‌چپ جای ایستای دکمه از لبهٔ راست حساب می‌شد و
+       مرکزش نیم‌دکمه از مدار کنار می‌رفت؛ با چرخش، این فاصله به شکل لرزش دیده می‌شد */
+    left: 0;
+    top: 0;
     translate: -50% -50%;
     animation: orbit-spin 90s linear infinite reverse;
   }
