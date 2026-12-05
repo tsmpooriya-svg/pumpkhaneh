@@ -86,11 +86,10 @@ export default async function ProductPage({ params }: { params: Params }) {
         })}
       />
 
-      {/* بالای صفحهٔ محصول: پس‌زمینهٔ هیرو با حالت «برنجی»، رو به پایین محو می‌شه */}
+      {/* بالای صفحهٔ محصول: همان پس‌زمینهٔ مسی هیرو، رو به پایین محو می‌شه */}
       <div className="relative isolate overflow-clip">
         <AmbientBackdrop
           contained
-          variant="brass"
           intensity={0.75}
           className="[mask-image:linear-gradient(to_bottom,#000,transparent_65%)]"
         />

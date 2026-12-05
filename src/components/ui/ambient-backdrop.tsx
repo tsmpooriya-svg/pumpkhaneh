@@ -27,12 +27,11 @@ const PALETTE = {
 /**
  * حالت‌های هم‌خانواده تا پس‌زمینه در بخش‌های مختلف تکراری نشود: همان شیدر، با رنگ،
  * زاویه، چرخش و سرعت متفاوت.
- *   copper — هیرو و سربرگ صفحه‌ها
+ *   copper — هیرو، سربرگ صفحه‌ها، صفحهٔ محصول و کارت‌های دعوت
  *   ember  — همان رنگ‌های مسی با چرخش و زاویهٔ دیگر
  *   steel  — مسی با یک رگهٔ آبی‌خاکستری، برای ابزار فشار آب
- *   brass  — برنجی و طلایی، آرام، برای صفحهٔ محصول
  */
-export type BackdropVariant = "copper" | "ember" | "steel" | "brass";
+export type BackdropVariant = "copper" | "ember" | "steel";
 const VARIANTS: Record<
   BackdropVariant,
   { dark: string[]; light: string[]; distortion: number; swirl: number; speed: number; rotation: number }
@@ -53,14 +52,6 @@ const VARIANTS: Record<
     swirl: 0.3,
     speed: 0.14,
     rotation: 250,
-  },
-  brass: {
-    dark: ["#0b0b0c", "#4a2414", "#e8b04a", "#1c1c1f", "#f3c09a"],
-    light: ["#f4f1ec", "#f6e2b8", "#f3c09a", "#e9ddd0", "#fbf1ea"],
-    distortion: 0.8,
-    swirl: 0.55,
-    speed: 0.15,
-    rotation: 60,
   },
 };
 
