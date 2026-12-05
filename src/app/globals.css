@@ -511,6 +511,26 @@
   html.lenis {
     scroll-behavior: auto;
   }
+  /* نوار پیشرفت اسکرول صفحهٔ اصلی؛ از راست پر می‌شود (راست‌به‌چپ) */
+  .scroll-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 70;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: right;
+    background: linear-gradient(to left, var(--copper-300), var(--brand), var(--copper-600));
+    box-shadow: 0 0 10px rgb(224 145 94 / 0.55);
+    pointer-events: none;
+  }
+  html:not(.lenis) .scroll-progress {
+    display: none;
+  }
+  /* اینرسی اسکرول: بازگشت نرم به جا وقتی اسکرول می‌ایستد */
+  .scroll-drift {
+    transition: translate 520ms var(--ease-out-expo);
+  }
 
   body {
     background-color: var(--bg-base);
