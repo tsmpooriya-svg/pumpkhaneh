@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -56,6 +57,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <SmoothScroll />
       <Hero categories={categories} settings={settings} />
 
       <ExplodedPump3D

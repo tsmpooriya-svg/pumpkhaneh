@@ -507,6 +507,10 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
   }
+  /* Lenis خودش اسکرول را نرم می‌کند؛ scroll-behavior بومی با آن تداخل دارد */
+  html.lenis {
+    scroll-behavior: auto;
+  }
 
   body {
     background-color: var(--bg-base);
