@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { BestSellersList } from "@/components/site/home/best-sellers-list";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -75,20 +76,16 @@ export default async function HomePage() {
               action={{ label: "همه محصولات", href: "/products" }}
             />
 
-            {/*
-              ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه.
-              روی موبایل ردیف افقی که ورق می‌خورد؛ کارت بعدی کمی پیداست تا معلوم باشد
-              ادامه دارد.
-            */}
-            <div className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
+            {/* گوشی: فهرست رتبه‌بندی (Leaderboard Rankings از 21st.dev) */}
+            <BestSellersList products={featured} className="sm:hidden" />
+
+            {/* ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه */}
+            <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
               {featured.map((product, index) => (
                 <Reveal
                   key={product.id}
                   delay={index * 60}
-                  className={cn(
-                    "w-[72%] shrink-0 snap-start sm:w-auto",
-                    index === 0 && "w-[84%] sm:col-span-2 lg:col-span-1",
-                  )}
+                  className={cn(index === 0 && "sm:col-span-2 lg:col-span-1")}
                 >
                   <ProductCard product={product} rank={index + 1} spotlight={index === 0} />
                 </Reveal>
