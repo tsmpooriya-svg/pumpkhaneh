@@ -46,7 +46,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <section
           aria-labelledby="newsletter-title"
-          className="liquid-glass relative -mt-16 grid gap-4 overflow-hidden rounded-2xl p-5 grid-cols-1 sm:gap-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
+          className="liquid-glass relative -mt-16 grid gap-4 overflow-hidden rounded-2xl p-4 grid-cols-1 sm:gap-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
         >
           <DrawOnView className="pointer-events-none absolute -bottom-24 -start-16 size-72 text-[var(--brand)] opacity-20 max-sm:hidden">
             <PartArt art="impeller" className="size-full" strokeWidth={0.8} />
@@ -55,7 +55,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           {/* موبایل: نشان پاکت کنار تیتر کوچک‌تر، فهرست مزایا فقط از sm به بالا */}
           <div className="relative flex flex-wrap items-center gap-3 sm:block">
             <span
-              className="grid size-12 shrink-0 place-items-center rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)] sm:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)] sm:hidden"
               aria-hidden
             >
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -64,12 +64,12 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </svg>
             </span>
             <div className="min-w-0 flex-1 basis-0">
-              <p className="eyebrow mb-1.5 text-sm sm:mb-3">خبرنامه</p>
-              <h2 id="newsletter-title" className="font-display text-xl font-bold leading-8 sm:text-3xl sm:leading-[1.5]">
+              <p className="eyebrow mb-1 text-base! leading-6 sm:mb-3 sm:text-sm!">خبرنامه</p>
+              <h2 id="newsletter-title" className="font-display text-base font-bold leading-7 sm:text-3xl sm:leading-[1.5]">
                 فهرست قیمت و قطعه‌های تازه، ماهی یک‌بار
               </h2>
             </div>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-[0.8125rem] text-[var(--fg-muted)] max-sm:basis-full sm:mt-4 sm:gap-x-5 sm:gap-y-2 sm:text-sm">
+            <ul className="mt-4 hidden flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--fg-muted)] sm:flex">
               {["به‌روزرسانی قیمت", "اقلام تازه‌وارد", "نکته‌های عیب‌یابی"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden />
