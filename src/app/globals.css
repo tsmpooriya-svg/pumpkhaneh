@@ -2598,3 +2598,52 @@ html:has(.ember-scope),
 html.lenis.lenis-stopped {
   overflow: visible !important;
 }
+
+/*
+  عدد رتبهٔ ویترین پرفروش‌ها: توخالی با خط مسی، و با رفتن نشانگر روی کارت با
+  همان گرادیان مس مذاب پر می‌شود.
+*/
+.pcard-rank {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--brand) 70%, transparent);
+  background: linear-gradient(160deg, #f3c09a, var(--brand) 45%, #7a3418);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  transition: background-size 600ms var(--ease-out-expo);
+  filter: drop-shadow(0 2px 10px color-mix(in oklab, var(--brand) 25%, transparent));
+}
+.pcard:hover .pcard-rank,
+.pcard-rank[data-lit] {
+  background-size: 100% 100%;
+}
+
+/* کارت پرفروش‌ها روی گوشی: برچسب فلزی با گوشهٔ بالایی بریده و لبهٔ مسی روی برش */
+.bs-tag {
+  --cut: 1.75rem;
+  border-radius: var(--radius-lg, 0.75rem);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+.bs-tag::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: calc(var(--cut) * 1.4142);
+  height: 1.5px;
+  background: linear-gradient(90deg, #f3c09a, var(--brand));
+  transform-origin: 0 0;
+  transform: translateY(var(--cut)) rotate(-45deg);
+}
+[dir="rtl"] .bs-tag {
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+[dir="rtl"] .bs-tag::before {
+  transform-origin: 100% 0;
+  inset-inline-start: 0;
+  right: 0;
+  transform: translateY(var(--cut)) rotate(45deg);
+}

@@ -19,10 +19,16 @@ export function ProductCard({
   product,
   className,
   compact,
+  rank,
+  spotlight,
 }: {
   product: ProductCardData;
   className?: string;
   compact?: boolean;
+  /** رتبه در ویترین پرفروش‌ها؛ عدد توخالی مسی گوشهٔ قاب عکس */
+  rank?: number;
+  /** کارت اول ویترین: روی دسکتاپ قاب عکس همهٔ ارتفاع کارت را پر می‌کند */
+  spotlight?: boolean;
 }) {
   const add = useCart((s) => s.add);
   // اگر مدیر سبد استعلام را خاموش کند، دکمه افزودن هم باید برود
@@ -111,10 +117,13 @@ export function ProductCard({
       )}
     >
       {/* تصویر — قاب داخلی با فاصله از لبه، مثل برگهٔ نقشه */}
-      <div className="relative p-2 pb-0">
+      <div className={cn("relative p-2 pb-0", spotlight && "lg:flex lg:flex-1 lg:flex-col")}>
         <Link
           href={`/products/${product.slug}`}
-          className="pcard-frame relative block aspect-4/3 rounded-md"
+          className={cn(
+            "pcard-frame relative block aspect-4/3 rounded-md",
+            spotlight && "sm:aspect-[16/9] lg:aspect-auto lg:flex-1",
+          )}
           tabIndex={-1}
           aria-hidden
         >
@@ -190,6 +199,19 @@ export function ProductCard({
         </span>
 
         {/* کد فنی روی لبهٔ پایین تصویر — مثل برچسب قفسهٔ انبار */}
+        {rank !== undefined && (
+          <span
+            data-lit={spotlight || undefined}
+            aria-label={`رتبهٔ ${toFaDigits(rank)} پرفروش‌ها`}
+            className={cn(
+              "pcard-rank pointer-events-none absolute bottom-2 start-4 font-display font-black leading-none",
+              spotlight ? "text-6xl" : "text-4xl lg:text-5xl",
+            )}
+          >
+            {toFaDigits(rank)}
+          </span>
+        )}
+
         {product.model && (
           <span
             className="absolute bottom-0 end-4 translate-y-1/2 rounded-sm border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-2 py-0.5 font-mono text-micro tracking-wider text-[var(--brand-text)]"
@@ -201,7 +223,7 @@ export function ProductCard({
       </div>
 
       {/* محتوا */}
-      <div className={cn("flex flex-1 flex-col p-3 pt-5 sm:p-4 sm:pt-6", !compact && "lg:p-5 lg:pt-6")}>
+      <div className={cn("flex flex-1 flex-col p-3 pt-5 sm:p-4 sm:pt-6", !compact && "lg:p-5 lg:pt-6", spotlight && "lg:flex-none")}>
         {product.brandName && (
           <Link
             href={`/brands/${product.brandSlug}`}

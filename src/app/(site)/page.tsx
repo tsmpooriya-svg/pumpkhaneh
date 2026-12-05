@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { BestSellersStack } from "@/components/site/home/best-sellers-list";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -16,7 +17,7 @@ import {
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { toFaDigits } from "@/lib/utils";
+import { cn, toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
 import { getSiteSettings } from "@/modules/settings/queries";
@@ -28,7 +29,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
     getCategoryTree(),
-    getFeaturedProducts(8),
+    getFeaturedProducts(5),
     getBrands(),
     getProjects(3),
     getPublishedPosts({ pageSize: 3 }),
@@ -63,18 +64,33 @@ export default async function HomePage() {
         parts={leaves.map((c) => ({ slug: c.slug, name: c.name, count: c.productCount }))}
       />
 
-      {pumpTypes.length > 0 && (
+      {featured.length > 0 && (
         // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
         <Section className="pt-4 sm:pt-8 lg:pt-10">
           <div className="shell">
             <SectionHeading
-              eyebrow="پمپ آب"
-              title={`${toFaDigits(pumpTotal)} پمپ، از کف‌کش تا طبقاتی`}
-              description="نوع پمپ رو انتخاب کنید؛ برندها، بازهٔ توان و چندتا از مدل‌هاش همین‌جا معلومه."
-              action={{ label: "همه پمپ‌ها", href: "/products?category=pumps" }}
+              eyebrow="پرفروش‌ترین‌ها"
+              title="قطعه‌هایی که بیشتر از همه می‌برن"
+              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
+              action={{ label: "همه محصولات", href: "/products" }}
             />
-            <PumpShowcase types={pumpTypes} />
+
+            {/* گوشی: دستهٔ کارت‌هایی که با اسکرول روی هم می‌نشینند */}
+            <BestSellersStack products={featured} className="sm:hidden" />
+
+            {/* ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه */}
+            <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
+              {featured.map((product, index) => (
+                <Reveal
+                  key={product.id}
+                  delay={index * 60}
+                  className={cn(index === 0 && "sm:col-span-2 lg:col-span-1")}
+                >
+                  <ProductCard product={product} rank={index + 1} spotlight={index === 0} />
+                </Reveal>
+              ))}
+            </div>
           </div>
         </Section>
       )}
@@ -101,24 +117,16 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {featured.length > 0 && (
+      {pumpTypes.length > 0 && (
         <Section className="border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
           <div className="shell">
             <SectionHeading
-              eyebrow="پرفروش‌ترین‌ها"
-              title="قطعه‌هایی که بیشتر از همه می‌برن"
-              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
-              action={{ label: "همه محصولات", href: "/products" }}
+              eyebrow="پمپ آب"
+              title={`${toFaDigits(pumpTotal)} پمپ، از کف‌کش تا طبقاتی`}
+              description="نوع پمپ رو انتخاب کنید؛ برندها، بازهٔ توان و چندتا از مدل‌هاش همین‌جا معلومه."
+              action={{ label: "همه پمپ‌ها", href: "/products?category=pumps" }}
             />
-
-            {/* روی موبایل فقط چهار تا، دوتا دوتا؛ بقیه از «همه محصولات» */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {featured.map((product, index) => (
-                <Reveal key={product.id} delay={index * 60} className={index >= 4 ? "max-sm:hidden" : undefined}>
-                  <ProductCard product={product} />
-                </Reveal>
-              ))}
-            </div>
+            <PumpShowcase types={pumpTypes} />
           </div>
         </Section>
       )}
