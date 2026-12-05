@@ -133,7 +133,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
     after(() => logSearch(term, total, "catalog"));
   }
 
-  if (filters.page > pageCount) redirect(hrefForPage(pageCount));
+  // وقتی نتیجه‌ای نیست pageCount صفر است؛ بدون این شرط صفحه بی‌پایان به page=0 ری‌دایرکت می‌شد
+  if (pageCount > 0 && filters.page > pageCount) redirect(hrefForPage(pageCount));
 
   const hasActiveFilters = Boolean(
     filters.q ||

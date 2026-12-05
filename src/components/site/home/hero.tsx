@@ -15,7 +15,7 @@ import { MoltenImpeller } from "./molten-impeller";
 /** علامت‌هایی که در خط اول تیتر می‌چرخند — «Text Cycle» از 21st.dev */
 const SYMPTOMS = ["پمپ خوابیده؟", "مشعل روشن نمی‌شه؟", "از پمپ آب می‌چکه؟", "فن‌کوئل باد نمی‌زنه؟"] as const;
 
-/** دسته‌هایی که دور پروانه می‌گردند */
+/** دسته‌هایی که دور الکتروپمپ می‌گردند */
 const ORBIT = ["bearing", "mechanical-seal", "coupling", "pressure-switch", "immersion-thermostat", "check-valve"];
 
 /**
@@ -130,7 +130,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
             </svg>
             <figcaption className="pointer-events-none absolute inset-x-0 -bottom-1 flex justify-center">
               <span dir="ltr" className="bg-[var(--bg-base)] px-3 font-mono text-label tracking-[0.18em] text-[var(--fg-subtle)]">
-                IMPELLER · Ø160 · 7 VANES
+                ELECTROPUMP · 2900 RPM
               </span>
             </figcaption>
           </figure>
@@ -139,7 +139,11 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
 
       {/* ریل گروه‌ها */}
       <nav data-hero="rest" aria-label="گروه‌های کاتالوگ" className="relative border-t border-[var(--border-hairline)]">
-        <ul className="shell grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
+        {/* در دسکتاپ همهٔ گروه‌ها در یک ردیف؛ قبلاً با ۵ ستون، گروه ششم تنها به ردیف بعد می‌رفت */}
+        <ul
+          className="shell grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[repeat(var(--rail-cols),minmax(0,1fr))]"
+          style={{ "--rail-cols": categories.length } as React.CSSProperties}
+        >
           {categories.map((group, i) => (
             <li key={group.id} className="rail-cell relative">
               <Link
@@ -148,7 +152,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
               >
                 <DomainIcon name={group.icon} className="size-9 shrink-0 text-[var(--fg-muted)] transition-colors group-hover:text-[var(--brand)]" />
                 <span className="min-w-0">
-                  <span className="block truncate text-sm font-medium text-[var(--fg-primary)]">{group.name}</span>
+                  <span className="line-clamp-2 block text-sm leading-snug font-medium text-[var(--fg-primary)] sm:truncate lg:line-clamp-2 lg:whitespace-normal">{group.name}</span>
                   <span className="mt-0.5 block font-mono text-micro text-[var(--fg-subtle)]">
                     {toFaDigits(String(i + 1).padStart(2, "0"))} · {toFaDigits(group.productCount)} قلم
                   </span>

@@ -226,7 +226,7 @@ export function SiteHeader({
               <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-[var(--fg-primary)] sm:text-lg">
                 {settings.name}
               </span>
-              <span className="mt-1 font-mono text-label tracking-[0.22em] text-[var(--fg-subtle)]">
+              <span className="mt-1.5 font-mono text-[0.78rem] tracking-[0.18em] text-[var(--fg-subtle)]">
                 {siteConfig.latinName}
               </span>
             </span>
@@ -502,17 +502,23 @@ export function SiteHeader({
             mobileOpen ? "opacity-100" : "opacity-0",
           )}
         />
+        {/*
+          کارت شیشه‌ای هم‌شکل کادر برند فوتر. زیر هدر شروع می‌شود تا لوگو و دکمهٔ
+          بستن هدر (که بالای این لایه‌اند) روی سربرگ منو و دکمهٔ تم نیفتند.
+        */}
         <nav
           className={cn(
-            "absolute inset-y-0 end-0 flex w-[min(21rem,88vw)] flex-col border-s border-[var(--border-subtle)]",
-            "bg-[var(--bg-elev-1)] shadow-[var(--shadow-xl)] transition-transform duration-500",
+            "liquid-glass-strong absolute bottom-3 end-3 top-[calc(var(--header-h)+0.5rem)] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl",
+            "transition-[translate,opacity] duration-500",
             "[transition-timing-function:var(--ease-out-expo)]",
-            mobileOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full",
+            mobileOpen
+              ? "translate-x-0 opacity-100"
+              : "translate-x-[calc(100%+1rem)] opacity-0 rtl:-translate-x-[calc(100%+1rem)]",
           )}
           aria-label="ناوبری موبایل"
         >
-          <div className="flex h-[var(--header-h)] items-center justify-between border-b border-[var(--border-hairline)] px-5">
-            <span className="font-display font-bold">منو</span>
+          <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-5">
+            <span className="font-display text-xl font-bold">منو</span>
             <ThemeToggle />
           </div>
 
@@ -529,7 +535,7 @@ export function SiteHeader({
                 >
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
+                    className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
                   >
                     {item.title}
                     <svg viewBox="0 0 16 16" className="size-3.5 opacity-40" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -541,13 +547,13 @@ export function SiteHeader({
             </ul>
 
             <div className="mt-6 border-t border-[var(--border-hairline)] pt-6">
-              <p className="eyebrow mb-3">دسته‌بندی‌ها</p>
+              <p className="eyebrow mb-3 text-sm">دسته‌بندی‌ها</p>
               <ul className="grid grid-cols-2 gap-2">
                 {categories.slice(0, 6).map((category) => (
                   <li key={category.id}>
                     <Link
                       href={`/products?category=${category.slug}`}
-                      className="flex items-center gap-2 rounded-md border border-[var(--border-hairline)] p-2.5 text-meta text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+                      className="flex items-center gap-2 rounded-md border border-[var(--border-hairline)] p-2.5 text-sm text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
                     >
                       <DomainIcon name={category.icon} className="size-4 shrink-0 text-[var(--brand)]" />
                       <span className="truncate">{category.name}</span>

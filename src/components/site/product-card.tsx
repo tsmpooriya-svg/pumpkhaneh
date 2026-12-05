@@ -7,7 +7,6 @@ import * as React from "react";
 import { Scramble } from "@/components/motion/scramble";
 import { useSiteSettings } from "@/components/site/settings-provider";
 import { Badge } from "@/components/ui/badge";
-import { Lens } from "@/components/ui/lens";
 import { useToast } from "@/components/ui/toast";
 import { STOCK_STATUS } from "@/lib/constants";
 import { cn, formatPrice, toFaDigits } from "@/lib/utils";
@@ -79,8 +78,8 @@ export function ProductCard({
     el.style.setProperty("--py", (y / r.height - 0.5).toFixed(3));
     // کج‌شدن فقط با ماوس؛ روی لمسی کارت زیر انگشت نباید تکان بخورد
     if (event.pointerType === "mouse") {
-      el.style.setProperty("--ry", `${((x / r.width - 0.5) * 5).toFixed(2)}deg`);
-      el.style.setProperty("--rx", `${((0.5 - y / r.height) * 5).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${((x / r.width - 0.5) * 12).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${((0.5 - y / r.height) * 12).toFixed(2)}deg`);
     }
   }
 
@@ -119,8 +118,6 @@ export function ProductCard({
           tabIndex={-1}
           aria-hidden
         >
-          {/* ذره‌بین «Lens» از 21st.dev — فقط با ماوس؛ گوشه‌های نشانه‌گیر بیرونش می‌مانند */}
-          <Lens zoom={1.5} size={96} className="absolute inset-0">
           {popOut ? (
             <>
               {/* قاب نقشه‌کشی جدا از عکس است تا محصول بتواند از لبهٔ بالایش بیرون بزند */}
@@ -157,7 +154,6 @@ export function ProductCard({
               )}
             </span>
           )}
-          </Lens>
 
           {/* گوشه‌های نشانه‌گیر — با اشاره روی کارت به سمت محصول جمع می‌شوند */}
           <span className="pcard-corner" data-c="tl" aria-hidden />
