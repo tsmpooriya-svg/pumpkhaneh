@@ -28,7 +28,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
     getCategoryTree(),
-    getFeaturedProducts(9),
+    getFeaturedProducts(5),
     getBrands(),
     getProjects(3),
     getPublishedPosts({ pageSize: 3 }),
@@ -76,18 +76,18 @@ export default async function HomePage() {
             />
 
             {/*
-              ویترین رتبه‌دار: اولی کارت بزرگ (روی دسکتاپ دو در دو)، بقیه با شمارهٔ رتبه.
+              ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه.
               روی موبایل ردیف افقی که ورق می‌خورد؛ کارت بعدی کمی پیداست تا معلوم باشد
               ادامه دارد.
             */}
-            <div className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+            <div className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
               {featured.map((product, index) => (
                 <Reveal
                   key={product.id}
                   delay={index * 60}
                   className={cn(
                     "w-[72%] shrink-0 snap-start sm:w-auto",
-                    index === 0 && "w-[84%] sm:col-span-2 lg:row-span-2",
+                    index === 0 && "w-[84%] sm:col-span-2 lg:col-span-1",
                   )}
                 >
                   <ProductCard product={product} rank={index + 1} spotlight={index === 0} />

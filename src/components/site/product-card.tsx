@@ -122,7 +122,7 @@ export function ProductCard({
           href={`/products/${product.slug}`}
           className={cn(
             "pcard-frame relative block aspect-4/3 rounded-md",
-            spotlight && "sm:aspect-[16/9] lg:aspect-auto lg:min-h-64 lg:flex-1",
+            spotlight && "sm:aspect-[16/9] lg:aspect-auto lg:flex-1",
           )}
           tabIndex={-1}
           aria-hidden
@@ -205,7 +205,7 @@ export function ProductCard({
             aria-label={`رتبهٔ ${toFaDigits(rank)} پرفروش‌ها`}
             className={cn(
               "pcard-rank pointer-events-none absolute bottom-2 start-4 font-display font-black leading-none",
-              spotlight ? "text-6xl lg:text-8xl" : "text-4xl lg:text-5xl",
+              spotlight ? "text-6xl" : "text-4xl lg:text-5xl",
             )}
           >
             {toFaDigits(rank)}
