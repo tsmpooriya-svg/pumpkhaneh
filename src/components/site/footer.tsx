@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { DrawOnView } from "@/components/motion/draw-on-view";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { DomainIcon, Logomark } from "@/components/ui/icons";
 import { PartArt } from "@/components/ui/part-art";
 import { footerNav, siteConfig } from "@/config/site";
@@ -46,8 +47,10 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <section
           aria-labelledby="newsletter-title"
-          className="cross-tl cross-br relative -mt-16 grid gap-8 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-elev-2)] p-6 shadow-[var(--shadow-lg)] sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
+          className="cross-tl cross-br relative isolate -mt-16 grid gap-8 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-elev-2)] p-6 shadow-[var(--shadow-lg)] sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
         >
+          {/* پس‌زمینهٔ زندهٔ هیرو، کم‌رنگ‌تر، پشت کارت خبرنامه */}
+          <AmbientBackdrop contained intensity={0.75} />
           <DrawOnView className="pointer-events-none absolute -bottom-24 -start-16 size-72 text-[var(--brand)] opacity-20 max-sm:hidden">
             <PartArt art="impeller" className="size-full" strokeWidth={0.8} />
           </DrawOnView>

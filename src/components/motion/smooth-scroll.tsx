@@ -1,35 +1,45 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 import "lenis/dist/lenis.css";
 
 /** عنصرهایی که با سرعت اسکرول کمی «جا می‌مانند» — حس اینرسی، فقط با ماوس */
-const DRIFT_TARGETS = "main h2.text-section, main .pcard-frame";
+const DRIFT_TARGETS = "main h1, main h2.text-section, main .pcard-frame";
 /** سرعتی (پیکسل در فریم) که اثر در آن به بیشینه می‌رسد */
 const VELOCITY_FULL = 45;
+/** بیشینهٔ جابه‌جایی اینرسی (پیکسل) */
+const DRIFT_PX = 10;
+
+/** expo-out: تند شروع می‌شود و خیلی نرم می‌نشیند؛ در t=1 دقیقاً به ۱ می‌رسد */
+const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 /**
- * اسکرول نرم صفحهٔ اصلی — Lenis، به‌اضافهٔ دو حرکت کوچک که از خودِ اسکرول می‌آیند:
+ * اسکرول نرم کل سایت عمومی — Lenis، به‌اضافهٔ دو حرکت کوچک که از خودِ اسکرول می‌آیند:
  *
  *   • نوار پیشرفت مسی بالای صفحه که با اسکرول پر می‌شود.
- *   • «اینرسی»: تیترهای بخش‌ها و قاب عکس کارت‌ها به اندازهٔ سرعت اسکرول چند پیکسل
- *     عقب می‌مانند و با ایستادن اسکرول نرم سر جایشان برمی‌گردند. فقط translate
- *     (روی compositor)، و با ویژگی مستقل translate تا با transform کج‌شدن کارت قاطی نشود.
+ *   • «اینرسی»: تیترها و قاب عکس کارت‌ها به اندازهٔ سرعت اسکرول چند پیکسل عقب
+ *     می‌مانند و با ایستادن اسکرول نرم سر جایشان برمی‌گردند. فقط translate (روی
+ *     compositor)، با ویژگی مستقل translate تا با transform کج‌شدن کارت قاطی نشود.
+ *
+ * چرا duration و نه lerp؟ با lerp، Lenis در انتهای مسیر وقتی فاصله زیر حدود نیم
+ * پیکسل می‌شود یک‌باره به مقصد می‌پرد و سرعت ناگهان صفر می‌شود؛ همان «پرش ریز آخر»
+ * بود. منحنی زمانی expo-out دقیقاً با سرعت صفر روی مقصد می‌نشیند.
  *
  * فقط چرخ ماوس و تاچ‌پد نرم می‌شوند. روی لمسی اسکرول بومی می‌ماند (syncTouch خاموش)،
  * اینرسی هم فقط با نشانگر دقیق (ماوس) روشن است، و با «کاهش حرکت» هیچ‌کدام اجرا نمی‌شوند.
  *
- * Lenis خودِ اسکرول پنجره را جابه‌جا می‌کند، پس بخش‌هایی که جایشان را از
- * getBoundingClientRect می‌خوانند (نمای انفجاری، ویترین پمپ‌ها) بی‌تغییر کار می‌کنند.
- *
  * وقتی پنجره‌ای (جست‌وجو، منوی موبایل، مودال) اسکرول صفحه را با overflow: hidden روی
- * body قفل می‌کند، Lenis هم می‌ایستد؛ وگرنه چرخ ماوس صفحهٔ پشت پنجره را جابه‌جا می‌کرد.
- * قفل صفحهٔ بارگذاری روی html است و autoToggle همان را می‌بیند.
+ * body قفل می‌کند، Lenis هم می‌ایستد. قفل صفحهٔ بارگذاری روی html است و autoToggle
+ * همان را می‌بیند.
  */
 export function SmoothScroll() {
   const barRef = React.useRef<HTMLDivElement>(null);
+  const lenisRef = React.useRef<Lenis | null>(null);
+  const driftRef = React.useRef<HTMLElement[]>([]);
+  const pathname = usePathname();
 
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,29 +47,27 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       autoRaf: true,
       autoToggle: true,
-      // نرم و کمی کش‌دار، ولی نه آن‌قدر که نمای انفجاری از دست کاربر عقب بماند
-      lerp: 0.1,
+      duration: 1.35,
+      easing: easeOutExpo,
       wheelMultiplier: 0.95,
       smoothWheel: true,
       syncTouch: false,
+      stopInertiaOnNavigate: true,
       // پنل سبد، فهرست‌های بلند و هر جعبهٔ اسکرول‌دار دیگر بومی اسکرول می‌شوند
       allowNestedScroll: true,
       prevent: (node) => Boolean(node.closest?.('[role="dialog"], [data-lenis-prevent]')),
     });
-
-    const drift = window.matchMedia("(pointer: fine)").matches
-      ? Array.from(document.querySelectorAll<HTMLElement>(DRIFT_TARGETS))
-      : [];
-    drift.forEach((el) => el.classList.add("scroll-drift"));
+    lenisRef.current = lenis;
 
     let lastShift = "";
     const onScroll = (l: Lenis) => {
       const bar = barRef.current;
       if (bar) bar.style.transform = `scaleX(${l.progress.toFixed(4)})`;
+      const drift = driftRef.current;
       if (!drift.length) return;
       const v = Math.max(-1, Math.min(1, l.velocity / VELOCITY_FULL));
       // اسکرول رو به پایین: عنصر کمی پایین‌تر می‌ماند، انگار دنبال صفحه کشیده می‌شود
-      const shift = `0 ${(v * 10).toFixed(1)}px`;
+      const shift = `0 ${(Math.round(v * DRIFT_PX * 4) / 4).toFixed(2)}px`;
       if (shift === lastShift) return;
       lastShift = shift;
       for (const el of drift) el.style.translate = shift;
@@ -79,12 +87,30 @@ export function SmoothScroll() {
     return () => {
       observer.disconnect();
       lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // با هر صفحهٔ تازه: هدف اینرسی دوباره پیدا می‌شود و Lenis با جای واقعی اسکرول هم‌گام می‌شود
+  React.useEffect(() => {
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+    lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+    lenis.resize();
+
+    const drift = window.matchMedia("(pointer: fine)").matches
+      ? Array.from(document.querySelectorAll<HTMLElement>(DRIFT_TARGETS))
+      : [];
+    drift.forEach((el) => el.classList.add("scroll-drift"));
+    driftRef.current = drift;
+    return () => {
       drift.forEach((el) => {
         el.classList.remove("scroll-drift");
         el.style.translate = "";
       });
+      driftRef.current = [];
     };
-  }, []);
+  }, [pathname]);
 
   return <div ref={barRef} className="scroll-progress" aria-hidden />;
 }

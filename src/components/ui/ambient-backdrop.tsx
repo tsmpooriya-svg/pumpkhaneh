@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "@/components/theme-provider";
 import { useMounted } from "@/lib/use-mounted";
@@ -35,11 +36,33 @@ export function AmbientBackdrop({
 }) {
   const mounted = useMounted();
   const { theme } = useTheme();
+  const ref = React.useRef<HTMLDivElement>(null);
+  /*
+   * نسخهٔ contained (هیرو، سربرگ صفحه‌ها، کارت خبرنامه) فقط وقتی نزدیک دید است شیدر
+   * را می‌سازد و بیرون از دید متوقفش می‌کند؛ چند نمونه در یک صفحه GPU را بی‌دلیل
+   * مشغول نمی‌کنند. نسخهٔ fixed همیشه دیده می‌شود.
+   */
+  const [seen, setSeen] = React.useState(!contained);
+  const [visible, setVisible] = React.useState(!contained);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!contained || !el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const on = entry?.isIntersecting ?? true;
+        setVisible(on);
+        if (on) setSeen(true);
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [contained]);
   const reduce = mounted && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const colors = [...PALETTE[theme === "light" ? "light" : "dark"]];
 
   return (
-    <div aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 -z-10 overflow-hidden ${className}`}>
+    <div ref={ref} aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 -z-10 overflow-hidden ${className}`}>
       <div
         className="absolute inset-0"
         style={{
@@ -49,7 +72,7 @@ export function AmbientBackdrop({
               : "radial-gradient(60% 50% at 20% 10%, #a4522a44, transparent), radial-gradient(50% 50% at 90% 80%, #1c2a3666, transparent), #0b0b0c",
         }}
       />
-      {mounted && !reduce && (
+      {mounted && !reduce && seen && (
         <MeshGradient
           className="absolute inset-0 size-full"
           style={{ opacity: intensity }}
@@ -58,7 +81,7 @@ export function AmbientBackdrop({
           swirl={0.45}
           grainMixer={0.06}
           grainOverlay={0.04}
-          speed={0.18}
+          speed={visible ? 0.18 : 0}
         />
       )}
       {/* گرافیت روی شیدر تا متن روی شیشه همیشه خوانا بماند */}
