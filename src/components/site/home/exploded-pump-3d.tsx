@@ -74,7 +74,7 @@ const CHAPTERS = [
 const EXPLODE_FROM = 0.04;
 const HOLD = 0.14;
 /** ثابت زمانی میرایی (ثانیه) برای دنبال کردن اسکرول */
-const SMOOTH = 0.22;
+const SMOOTH = 0.18;
 
 const easeQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
@@ -516,15 +516,13 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
           // در مکث، پمپ باز‌شده آرام می‌چرخد و دوربین کمی عقب می‌رود؛ وقتی بخش رها می‌شود
           // حرکت خودش آهسته ایستاده، پس پرش یا اسکرول خالی حس نمی‌شود.
           const t = (raw - EXPLODE_FROM) / (1 - EXPLODE_FROM - HOLD);
-          const eTarget = easeQuad(Math.min(1, Math.max(0, t)));
+          // باز شدن مستقیم به اسکرول وصل است تا کاربر حس کند خودش پمپ را باز می‌کند
+          e = easeQuad(Math.min(1, Math.max(0, t)));
           const h = Math.min(1, Math.max(0, (raw - (1 - HOLD)) / HOLD));
           const holdTarget = h * h * (3 - 2 * h);
-          // هر تیک چرخ ماوس اسکرول را یک‌باره جابه‌جا می‌کند؛ مقدارها با میرایی نمایی
-          // دنبال هدف می‌روند تا باز شدن و چرخش دوربین بین تیک‌ها سُر بخورد، نه بپرد
-          const k = 1 - Math.exp(-dt / SMOOTH);
-          e += (eTarget - e) * k;
-          hold += (holdTarget - hold) * k;
-          if (Math.abs(eTarget - e) < 0.0005) e = eTarget;
+          // فقط چرخش دوربینِ مکث پایانی با میرایی دنبال اسکرول می‌رود، تا تیک‌های
+          // چرخ ماوس بین زاویه‌ها پرش نسازند
+          hold += (holdTarget - hold) * (1 - Math.exp(-dt / SMOOTH));
         }
         meterRef.current?.style.setProperty("--e", e.toFixed(4));
         // برچسب‌ها فقط وقتی پمپ باز شده دیده و قابل کلیک‌اند
@@ -581,6 +579,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         contact.position.x = midX;
         contact.scale.set(length * 1.1, 190, 1);
         shadowMat.opacity = 0.9 - e * 0.35;
+        // در مکث پایانی کف کم‌رنگ می‌شود تا صحنه نرم در بخش بعدی حل شود
+        floorMat.opacity = 0.55 - hold * 0.3;
 
         renderer.render(scene, camera);
 
@@ -664,7 +664,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[230vh] sm:motion-safe:h-[290vh]"
+      className="relative motion-safe:h-[230vh] sm:motion-safe:h-[290vh]"
     >
       <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
         <div className="shell flex min-h-0 flex-1 flex-col">
@@ -688,7 +688,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
             می‌خورد و بریده می‌شد. فصل‌ها و خوانش‌ها با --hud-pad در همان ستون
             محتوا می‌مانند.
           */}
-          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1">
+          {/* لبهٔ پایین صحنه (کف شبکه‌ای) نرم در پس‌زمینه محو می‌شود؛ قبلاً با یک خط تیز به بخش بعد می‌رسید */}
+          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
             {/* pan-y: روی گوشی کشیدن عمودی صفحه را اسکرول می‌کند، کشیدن افقی پمپ را می‌چرخاند */}
             <div ref={hostRef} className="absolute inset-0 touch-pan-y select-none" />
 

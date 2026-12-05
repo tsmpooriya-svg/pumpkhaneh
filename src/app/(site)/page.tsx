@@ -63,7 +63,9 @@ export default async function HomePage() {
       />
 
       {pumpTypes.length > 0 && (
-        <Section className="border-t border-[var(--border-hairline)]">
+        // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
+        // پایین صحنه خودش در پس‌زمینه محو می‌شود
+        <Section className="pt-4 sm:pt-8 lg:pt-10">
           <div className="shell">
             <SectionHeading
               eyebrow="پمپ آب"
