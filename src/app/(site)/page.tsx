@@ -1,5 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
-import { BestSellersList } from "@/components/site/home/best-sellers-list";
+import { BestSellersStack } from "@/components/site/home/best-sellers-list";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -76,8 +76,8 @@ export default async function HomePage() {
               action={{ label: "همه محصولات", href: "/products" }}
             />
 
-            {/* گوشی: فهرست رتبه‌بندی (Leaderboard Rankings از 21st.dev) */}
-            <BestSellersList products={featured} className="sm:hidden" />
+            {/* گوشی: دستهٔ کارت‌هایی که با اسکرول روی هم می‌نشینند */}
+            <BestSellersStack products={featured} className="sm:hidden" />
 
             {/* ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه */}
             <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
