@@ -116,7 +116,7 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* پس‌زمینهٔ هیرو با حالت «فولادی»: آبی‌خاکستری و آرام‌تر، کنار مس */}
+      {/* پس‌زمینهٔ هیرو با حالت «فولادی»: مسی با یک رگهٔ آبی‌خاکستری، آرام‌تر */}
       <Section className="isolate overflow-hidden border-t border-[var(--border-hairline)]">
         <AmbientBackdrop
           contained

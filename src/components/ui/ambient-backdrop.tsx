@@ -28,9 +28,9 @@ const PALETTE = {
  * حالت‌های هم‌خانواده تا پس‌زمینه در بخش‌های مختلف تکراری نشود: همان شیدر، با رنگ،
  * زاویه، چرخش و سرعت متفاوت.
  *   copper — هیرو و سربرگ صفحه‌ها
- *   ember  — گرم‌تر و پرچرخش‌تر، مثل شعلهٔ مشعل
- *   steel  — آبی آب و گرافیت با رگهٔ مسی، برای ابزار فشار آب
- *   brass  — برنجی و طلایی، آرام، برای صفحهٔ محصول و دعوت به اقدام
+ *   ember  — همان رنگ‌های مسی با چرخش و زاویهٔ دیگر
+ *   steel  — مسی با یک رگهٔ آبی‌خاکستری، برای ابزار فشار آب
+ *   brass  — برنجی و طلایی، آرام، برای صفحهٔ محصول
  */
 export type BackdropVariant = "copper" | "ember" | "steel" | "brass";
 const VARIANTS: Record<
@@ -39,16 +39,16 @@ const VARIANTS: Record<
 > = {
   copper: { dark: [...PALETTE.dark], light: [...PALETTE.light], distortion: 0.85, swirl: 0.45, speed: 0.18, rotation: 0 },
   ember: {
-    dark: ["#0b0b0c", "#4a1208", "#c2362f", "#2a1208", "#eaa577"],
-    light: ["#f4f1ec", "#f6c3b0", "#f3c09a", "#efe2d6", "#fbf1ea"],
+    dark: ["#0b0b0c", "#3a1a0c", "#b65a2c", "#1a1210", "#e0915e"],
+    light: ["#f4f1ec", "#f3c09a", "#e9ddd0", "#f6dfcf", "#fbf1ea"],
     distortion: 0.95,
     swirl: 0.75,
     speed: 0.24,
     rotation: 140,
   },
   steel: {
-    dark: ["#0b0b0c", "#24506f", "#151a20", "#5a95c0", "#a4522a"],
-    light: ["#f4f1ec", "#cfe0ee", "#a9cde6", "#e9ddd0", "#f6dfcf"],
+    dark: ["#0b0b0c", "#3a1a0c", "#a4522a", "#1f3d54", "#e0915e"],
+    light: ["#f4f1ec", "#f3c09a", "#e9ddd0", "#cfe0ee", "#f6dfcf"],
     distortion: 0.7,
     swirl: 0.3,
     speed: 0.14,

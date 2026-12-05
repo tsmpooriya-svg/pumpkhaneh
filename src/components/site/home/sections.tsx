@@ -223,7 +223,7 @@ const advantages = [
 export function AdvantagesSection() {
   return (
     <Section blueprint className="isolate overflow-clip border-y border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
-      {/* حالت «اخگر»: سرخ‌تر و پیچ‌وتاب بیشتر، از سمت تیتر محو می‌شه */}
+      {/* حالت «اخگر»: رنگ مسی، با چرخش و زاویهٔ دیگر؛ از سمت تیتر محو می‌شه */}
       <AmbientBackdrop
         contained
         variant="ember"
@@ -616,8 +616,8 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <Reveal variant="scale">
           <div className="blueprint blueprint-dense grain relative overflow-hidden rounded-2xl border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-6 py-14 text-center sm:px-12 sm:py-16">
-            {/* حالت «برنجی»: طلایی‌تر و گرم‌تر برای دعوت آخر صفحه */}
-            <AmbientBackdrop contained variant="brass" intensity={0.9} />
+            {/* همان پس‌زمینهٔ مسی کارت خبرنامه، تا با بقیهٔ سایت هم‌رنگ باشد */}
+            <AmbientBackdrop contained intensity={0.75} />
 
             <p className="eyebrow mb-5">آماده‌اید شروع کنیم؟</p>
             <h2 className="mx-auto max-w-2xl font-display text-[1.75rem] font-extrabold leading-tight sm:text-[2.25rem]">
