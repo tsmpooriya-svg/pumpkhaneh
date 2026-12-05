@@ -102,6 +102,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
   React.useEffect(() => {
     let disposed = false;
     let teardown = () => {};
+    let teardownWait = () => {};
 
     (async () => {
       if (!hasWebGL()) {
@@ -109,6 +110,43 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         if (!disposed) setStatus("fallback");
         return;
       }
+
+      /*
+       * three.js (~۷۰۰KB) و مدل CAD (~۲۶۰KB) بعد از رویداد load صفحه و فقط وقتی
+       * بخش به یک صفحه‌نمایش فاصله برسد بار می‌شوند. قبلاً همراه کد اولیه
+       * درخواست می‌شدند، پس load صفحه (و پردهٔ بارگذاری که منتظر load است) و
+       * عکس‌ها و فونت‌های بالای صفحه پشت این حجم صف می‌کشیدند. تا آن موقع همان
+       * نشانگر «در حال بارگذاری» سر جایش است.
+       */
+      if (document.readyState !== "complete") {
+        await new Promise<void>((resolve) => {
+          window.addEventListener("load", () => resolve(), { once: true });
+          teardownWait = resolve;
+        });
+        teardownWait = () => {};
+        if (disposed) return;
+      }
+      const target = sectionRef.current;
+      if (target && "IntersectionObserver" in window) {
+        await new Promise<void>((resolve) => {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                io.disconnect();
+                resolve();
+              }
+            },
+            { rootMargin: "100% 0px" },
+          );
+          io.observe(target);
+          teardownWait = () => {
+            io.disconnect();
+            resolve();
+          };
+        });
+        teardownWait = () => {};
+      }
+      if (disposed) return;
 
       const THREE = await import("three");
       const { TDSLoader } = await import("three/examples/jsm/loaders/TDSLoader.js");
@@ -634,6 +672,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
 
     return () => {
       disposed = true;
+      teardownWait();
       teardown();
     };
   }, []);
