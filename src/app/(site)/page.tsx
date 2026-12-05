@@ -16,7 +16,7 @@ import {
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { toFaDigits } from "@/lib/utils";
+import { cn, toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
 import { getSiteSettings } from "@/modules/settings/queries";
@@ -28,7 +28,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
     getCategoryTree(),
-    getFeaturedProducts(8),
+    getFeaturedProducts(9),
     getBrands(),
     getProjects(3),
     getPublishedPosts({ pageSize: 3 }),
@@ -75,11 +75,22 @@ export default async function HomePage() {
               action={{ label: "همه محصولات", href: "/products" }}
             />
 
-            {/* روی موبایل فقط چهار تا، دوتا دوتا؛ بقیه از «همه محصولات» */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {/*
+              ویترین رتبه‌دار: اولی کارت بزرگ (روی دسکتاپ دو در دو)، بقیه با شمارهٔ رتبه.
+              روی موبایل ردیف افقی که ورق می‌خورد؛ کارت بعدی کمی پیداست تا معلوم باشد
+              ادامه دارد.
+            */}
+            <div className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] scroll-px-[var(--gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
               {featured.map((product, index) => (
-                <Reveal key={product.id} delay={index * 60} className={index >= 4 ? "max-sm:hidden" : undefined}>
-                  <ProductCard product={product} />
+                <Reveal
+                  key={product.id}
+                  delay={index * 60}
+                  className={cn(
+                    "w-[72%] shrink-0 snap-start sm:w-auto",
+                    index === 0 && "w-[84%] sm:col-span-2 lg:row-span-2",
+                  )}
+                >
+                  <ProductCard product={product} rank={index + 1} spotlight={index === 0} />
                 </Reveal>
               ))}
             </div>

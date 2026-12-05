@@ -2598,3 +2598,25 @@ html:has(.ember-scope),
 html.lenis.lenis-stopped {
   overflow: visible !important;
 }
+
+/*
+  عدد رتبهٔ ویترین پرفروش‌ها: توخالی با خط مسی، و با رفتن نشانگر روی کارت با
+  همان گرادیان مس مذاب پر می‌شود.
+*/
+.pcard-rank {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--brand) 70%, transparent);
+  background: linear-gradient(160deg, #f3c09a, var(--brand) 45%, #7a3418);
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  transition: background-size 600ms var(--ease-out-expo);
+  filter: drop-shadow(0 2px 10px color-mix(in oklab, var(--brand) 25%, transparent));
+}
+.pcard:hover .pcard-rank,
+.pcard-rank[data-lit] {
+  background-size: 100% 100%;
+}
