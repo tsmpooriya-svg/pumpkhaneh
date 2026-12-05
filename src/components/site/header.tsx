@@ -226,7 +226,7 @@ export function SiteHeader({
               <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-[var(--fg-primary)] sm:text-lg">
                 {settings.name}
               </span>
-              <span className="mt-1 font-mono text-label tracking-[0.22em] text-[var(--fg-subtle)]">
+              <span className="mt-1.5 font-mono text-[0.78rem] tracking-[0.18em] text-[var(--fg-subtle)]">
                 {siteConfig.latinName}
               </span>
             </span>

@@ -252,10 +252,10 @@ export function AdvantagesSection() {
             </div>
           </Reveal>
 
-          <ul className="stack-divider">
+          <ul className="stack-divider [&>li:first-child>div]:pt-0">
             {advantages.map((item, index) => (
               <Reveal key={item.title} as="li" delay={index * 70}>
-                <div className="group flex gap-5 py-7 first:pt-0 sm:gap-8">
+                <div className="group flex gap-5 py-7 sm:gap-8">
                   <span
                     className="shrink-0 font-mono text-[1.75rem] font-bold leading-none text-[var(--fg-subtle)] transition-colors duration-500 group-hover:text-[var(--brand-text)] sm:text-[2.25rem]"
                     aria-hidden
