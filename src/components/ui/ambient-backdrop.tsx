@@ -24,11 +24,53 @@ const PALETTE = {
   light: ["#f4f1ec", "#f3c09a", "#e9ddd0", "#cfe0ee", "#f6dfcf"],
 } as const;
 
+/**
+ * حالت‌های هم‌خانواده تا پس‌زمینه در بخش‌های مختلف تکراری نشود: همان شیدر، با رنگ،
+ * زاویه، چرخش و سرعت متفاوت.
+ *   copper — هیرو و سربرگ صفحه‌ها
+ *   ember  — گرم‌تر و پرچرخش‌تر، مثل شعلهٔ مشعل
+ *   steel  — آبی آب و گرافیت با رگهٔ مسی، برای ابزار فشار آب
+ *   brass  — برنجی و طلایی، آرام، برای صفحهٔ محصول و دعوت به اقدام
+ */
+export type BackdropVariant = "copper" | "ember" | "steel" | "brass";
+const VARIANTS: Record<
+  BackdropVariant,
+  { dark: string[]; light: string[]; distortion: number; swirl: number; speed: number; rotation: number }
+> = {
+  copper: { dark: [...PALETTE.dark], light: [...PALETTE.light], distortion: 0.85, swirl: 0.45, speed: 0.18, rotation: 0 },
+  ember: {
+    dark: ["#0b0b0c", "#4a1208", "#c2362f", "#2a1208", "#eaa577"],
+    light: ["#f4f1ec", "#f6c3b0", "#f3c09a", "#efe2d6", "#fbf1ea"],
+    distortion: 0.95,
+    swirl: 0.75,
+    speed: 0.24,
+    rotation: 140,
+  },
+  steel: {
+    dark: ["#0b0b0c", "#24506f", "#151a20", "#5a95c0", "#a4522a"],
+    light: ["#f4f1ec", "#cfe0ee", "#a9cde6", "#e9ddd0", "#f6dfcf"],
+    distortion: 0.7,
+    swirl: 0.3,
+    speed: 0.14,
+    rotation: 250,
+  },
+  brass: {
+    dark: ["#0b0b0c", "#4a2414", "#e8b04a", "#1c1c1f", "#f3c09a"],
+    light: ["#f4f1ec", "#f6e2b8", "#f3c09a", "#e9ddd0", "#fbf1ea"],
+    distortion: 0.8,
+    swirl: 0.55,
+    speed: 0.15,
+    rotation: 60,
+  },
+};
+
 export function AmbientBackdrop({
   intensity = 1,
   className = "",
   contained = false,
+  variant = "copper",
 }: {
+  variant?: BackdropVariant;
   intensity?: number;
   className?: string;
   /** به‌جای کل صفحه (fixed)، فقط پشت والدش (absolute) — مثل هیرو */
@@ -59,7 +101,8 @@ export function AmbientBackdrop({
     return () => io.disconnect();
   }, [contained]);
   const reduce = mounted && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const colors = [...PALETTE[theme === "light" ? "light" : "dark"]];
+  const v = VARIANTS[variant];
+  const colors = theme === "light" ? v.light : v.dark;
 
   return (
     <div ref={ref} aria-hidden className={`pointer-events-none ${contained ? "absolute" : "fixed"} inset-0 -z-10 overflow-hidden ${className}`}>
@@ -77,11 +120,12 @@ export function AmbientBackdrop({
           className="absolute inset-0 size-full"
           style={{ opacity: intensity }}
           colors={colors}
-          distortion={0.85}
-          swirl={0.45}
+          distortion={v.distortion}
+          swirl={v.swirl}
+          rotation={v.rotation}
           grainMixer={0.06}
           grainOverlay={0.04}
-          speed={visible ? 0.18 : 0}
+          speed={visible ? v.speed : 0}
         />
       )}
       {/* گرافیت روی شیدر تا متن روی شیشه همیشه خوانا بماند */}

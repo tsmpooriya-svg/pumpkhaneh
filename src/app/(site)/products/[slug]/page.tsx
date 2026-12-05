@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/site/breadcrumb";
 import { ProductCard } from "@/components/site/product-card";
 import { ProductDetail } from "@/components/site/product-detail";
 import { SectionHeading } from "@/components/site/section";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { productSummary, productTitle } from "@/modules/catalog/summary";
 import { decodeRouteParam } from "@/lib/utils";
@@ -85,59 +86,68 @@ export default async function ProductPage({ params }: { params: Params }) {
         })}
       />
 
-      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
-        <div className="shell">
-          <Breadcrumb
-            items={[
-              { name: "محصولات", href: "/products" },
-              ...categoryPath.map((c) => ({ name: c.name, href: `/products?category=${c.slug}` })),
-              { name: product.name, href: `/products/${product.slug}` },
-            ]}
+      {/* بالای صفحهٔ محصول: پس‌زمینهٔ هیرو با حالت «برنجی»، رو به پایین محو می‌شه */}
+      <div className="relative isolate overflow-clip">
+        <AmbientBackdrop
+          contained
+          variant="brass"
+          intensity={0.75}
+          className="[mask-image:linear-gradient(to_bottom,#000,transparent_65%)]"
+        />
+        <div className="border-b border-[var(--border-hairline)] bg-[color-mix(in_oklab,var(--bg-elev-1)_50%,transparent)]">
+          <div className="shell">
+            <Breadcrumb
+              items={[
+                { name: "محصولات", href: "/products" },
+                ...categoryPath.map((c) => ({ name: c.name, href: `/products?category=${c.slug}` })),
+                { name: product.name, href: `/products/${product.slug}` },
+              ]}
+            />
+          </div>
+        </div>
+
+        <div className="shell py-10">
+          <ProductDetail
+            product={{
+              id: product.id,
+              name: product.name,
+              slug: product.slug,
+              sku: product.sku,
+              model: product.model,
+              shortDescription: product.shortDescription,
+              description: product.description,
+              priceMode: product.priceMode,
+              price: product.price,
+              comparePrice: product.comparePrice,
+              priceConditionText: product.priceConditionText,
+              isPromotional: product.isPromotional,
+              unit: product.unit,
+              stockStatus: product.stockStatus,
+              leadTimeDays: product.leadTimeDays,
+              minOrderQty: product.minOrderQty,
+              warrantyMonths: product.warrantyMonths,
+              tags: product.tags,
+            }}
+            category={{ name: category.name, slug: category.slug }}
+            brand={brand ? { name: brand.name, slug: brand.slug, latinName: brand.latinName } : null}
+            images={images.map((image) => ({
+              id: image.id,
+              url: image.url,
+              alt: image.alt,
+              backdrop: image.backdrop,
+            }))}
+            specGroups={specGroups.map((group) => ({
+              name: group.name,
+              items: group.items.map((item) => ({
+                id: item.id,
+                label: item.label,
+                value: item.value,
+                unit: item.unit,
+                isKey: item.isKey,
+              })),
+            }))}
           />
         </div>
-      </div>
-
-      <div className="shell py-10">
-        <ProductDetail
-          product={{
-            id: product.id,
-            name: product.name,
-            slug: product.slug,
-            sku: product.sku,
-            model: product.model,
-            shortDescription: product.shortDescription,
-            description: product.description,
-            priceMode: product.priceMode,
-            price: product.price,
-            comparePrice: product.comparePrice,
-            priceConditionText: product.priceConditionText,
-            isPromotional: product.isPromotional,
-            unit: product.unit,
-            stockStatus: product.stockStatus,
-            leadTimeDays: product.leadTimeDays,
-            minOrderQty: product.minOrderQty,
-            warrantyMonths: product.warrantyMonths,
-            tags: product.tags,
-          }}
-          category={{ name: category.name, slug: category.slug }}
-          brand={brand ? { name: brand.name, slug: brand.slug, latinName: brand.latinName } : null}
-          images={images.map((image) => ({
-            id: image.id,
-            url: image.url,
-            alt: image.alt,
-            backdrop: image.backdrop,
-          }))}
-          specGroups={specGroups.map((group) => ({
-            name: group.name,
-            items: group.items.map((item) => ({
-              id: item.id,
-              label: item.label,
-              value: item.value,
-              unit: item.unit,
-              isKey: item.isKey,
-            })),
-          }))}
-        />
       </div>
 
       {related.length > 0 && (

@@ -15,6 +15,7 @@ import {
 } from "@/components/site/home/sections";
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
@@ -115,7 +116,14 @@ export default async function HomePage() {
         </Section>
       )}
 
-      <Section className="border-t border-[var(--border-hairline)]">
+      {/* پس‌زمینهٔ هیرو با حالت «فولادی»: آبی‌خاکستری و آرام‌تر، کنار مس */}
+      <Section className="isolate overflow-hidden border-t border-[var(--border-hairline)]">
+        <AmbientBackdrop
+          contained
+          variant="steel"
+          intensity={0.85}
+          className="[mask-image:radial-gradient(120%_80%_at_50%_45%,#000_35%,transparent_80%)]"
+        />
         <div className="shell">
           <SectionHeading
             eyebrow="ابزار"
