@@ -5,6 +5,7 @@ import { DrawOnView } from "@/components/motion/draw-on-view";
 import { AutoRail } from "@/components/motion/auto-rail";
 import { Reveal } from "@/components/motion/reveal";
 import { SpotlightTile } from "@/components/motion/spotlight-tile";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { DomainIcon } from "@/components/ui/icons";
 import { Section, SectionHeading } from "@/components/site/section";
 import { SolutionCard } from "@/components/site/solution-card";
@@ -197,12 +198,12 @@ const advantages = [
   {
     icon: "certificate",
     title: "جدول مشخصات برای هر قلم",
-    body: "قطر، جنس، رنج فشار و دما قبل از خرید جلوی چشمتونه؛ لازم نیست قطعه رو بخرید تا ببینید جا می‌افته یا نه.",
+    body: "قطر، جنس، رنج فشار و دما رو قبل از خرید می‌بینید؛ لازم نیست اول بخرید بعد ببینید جا می‌افته یا نه.",
   },
   {
     icon: "install",
-    title: "موجودی روشن",
-    body: "کنار هر قلم نوشتیم موجوده یا سفارشی، و اگه سفارشیه چند روز طول می‌کشه.",
+    title: "موجوده یا باید سفارش داد؟",
+    body: "کنار هر قلم نوشتیم. اگه سفارشیه، چند روز طول می‌کشه رو هم نوشتیم.",
   },
   {
     icon: "support",
@@ -221,7 +222,14 @@ const advantages = [
  */
 export function AdvantagesSection() {
   return (
-    <Section blueprint className="border-y border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
+    <Section blueprint className="isolate overflow-clip border-y border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
+      {/* حالت «اخگر»: رنگ مسی، با چرخش و زاویهٔ دیگر؛ از سمت تیتر محو می‌شه */}
+      <AmbientBackdrop
+        contained
+        variant="ember"
+        intensity={0.8}
+        className="[mask-image:linear-gradient(to_left,#000_10%,transparent_75%)]"
+      />
       <div className="shell">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-20">
           <Reveal>
@@ -244,10 +252,10 @@ export function AdvantagesSection() {
             </div>
           </Reveal>
 
-          <ul className="stack-divider">
+          <ul className="stack-divider [&>li:first-child>div]:pt-0">
             {advantages.map((item, index) => (
               <Reveal key={item.title} as="li" delay={index * 70}>
-                <div className="group flex gap-5 py-7 first:pt-0 sm:gap-8">
+                <div className="group flex gap-5 py-7 sm:gap-8">
                   <span
                     className="shrink-0 font-mono text-[1.75rem] font-bold leading-none text-[var(--fg-subtle)] transition-colors duration-500 group-hover:text-[var(--brand-text)] sm:text-[2.25rem]"
                     aria-hidden
@@ -282,9 +290,9 @@ export function AdvantagesSection() {
 
 const steps = [
   { title: "انتخاب و استعلام", body: "قطعه‌ها رو به لیست استعلام اضافه کنید. اگه مطمئن نیستید، مدل پمپ یا مشعل رو بنویسید." },
-  { title: "بررسی کارشناس", body: "سازگاری قطعه با دستگاهتون رو چک می‌کنیم و اگه لازم باشه معادلش رو پیشنهاد می‌دیم." },
-  { title: "اعلام قیمت و تأیید", body: "قیمت روز و زمان تحویل براتون پیامک می‌شه." },
-  { title: "تحویل و راه‌اندازی", body: "تحویل حضوری یا ارسال با پست و باربری." },
+  { title: "چک کردن سازگاری", body: "می‌بینیم قطعه به دستگاهتون می‌خوره یا نه. اگه نخوره، معادلش رو می‌گیم." },
+  { title: "قیمت و تأیید", body: "قیمت همون روز و زمان تحویل رو براتون پیامک می‌کنیم. تا تأیید نکنید، چیزی قطعی نیست." },
+  { title: "تحویل", body: "حضوری بیاید ببرید، یا با پست و باربری می‌فرستیم." },
 ] as const;
 
 export function ProcessSection() {
@@ -293,8 +301,8 @@ export function ProcessSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="فرآیند خرید"
-          title="از استعلام تا تحویل، چهار قدم"
-          description="قیمت قطعات تأسیساتی مدام عوض می‌شه؛ برای همین قیمت روز رو بعد از بررسی سازگاری اعلام می‌کنیم."
+          title="خرید از ما چطوریه؟"
+          description="قیمت قطعه‌های تأسیساتی هر هفته عوض می‌شه. برای همین اول مطمئن می‌شیم قطعه درسته، بعد قیمت همون روز رو می‌دیم."
         />
 
         <AutoRail
@@ -462,7 +470,7 @@ export function ProjectsSection({
         <SectionHeading
           eyebrow="کارنامه اجرایی"
           title="پروژه‌هایی که تحویل دادیم"
-          description="موتورخانه‌ها و تأسیساتی که قطعه‌شون رو از ما گرفتن."
+          description="موتورخونه‌ها و ساختمون‌هایی که قطعه‌شون رو از ما گرفتن."
           action={{ label: "همه پروژه‌ها", href: "/projects" }}
         />
 
@@ -608,18 +616,15 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <Reveal variant="scale">
           <div className="blueprint blueprint-dense grain relative overflow-hidden rounded-2xl border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-6 py-14 text-center sm:px-12 sm:py-16">
-            <div
-              className="anim-drift pointer-events-none absolute -top-24 start-1/2 -z-10 size-[30rem] -translate-x-1/2 rounded-full blur-[100px]"
-              style={{ background: "radial-gradient(circle, var(--glow-brand), transparent 70%)" }}
-              aria-hidden
-            />
+            {/* پس‌زمینهٔ زندهٔ مسی هیرو، کم‌رنگ‌تر */}
+            <AmbientBackdrop contained intensity={0.75} />
 
-            <p className="eyebrow mb-5">آماده‌اید شروع کنیم؟</p>
+            <p className="eyebrow mb-5">کد قطعه رو ندارید؟</p>
             <h2 className="mx-auto max-w-2xl font-display text-[1.75rem] font-extrabold leading-tight sm:text-[2.25rem]">
               مدل دستگاه یا عکس پلاک رو بفرستید، پیدا کردن قطعه‌ش با ما
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
-              فرقی نمی‌کنه یه بلبرینگ لازم دارید یا قطعات یه موتورخونهٔ کامل؛ قطعهٔ سازگار، قیمت روز و زمان تحویل رو بهتون می‌گیم.
+              یه بلبرینگ باشه یا قطعه‌های یه موتورخونهٔ کامل، می‌گیم چی می‌خوره، چند درمیاد و کی می‌رسه.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

@@ -131,9 +131,24 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
           })),
           ...strip,
         ]);
+        // کارت تازه اول به شکل ستون باریک و بیرون از دید می‌نشیند (بی‌انیمیشن)،
+        // بعد با همان انیمیشن جلو رفتن باز می‌شود. قبلاً یک‌باره تمام‌عرض ظاهر
+        // می‌شد و بقیهٔ کارت‌ها جا می‌پریدند.
+        columnRef.current += by;
+        setColumn(columnRef.current);
         setSlid((s) => s + by);
         setStill(true);
-        timers.current.push(window.setTimeout(() => setSlid(0), 0));
+        timers.current.push(
+          window.setTimeout(() =>
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => {
+                columnRef.current = 0;
+                setColumn(0);
+                setSlid(0);
+              }),
+            ),
+          ),
+        );
       }
       timers.current.push(window.setTimeout(settle, ms + 20));
     },
@@ -228,9 +243,14 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
         </div>
       </div>
 
-      {/* نوار — آینه‌شده برای راست‌به‌چپ */}
+      {/*
+        نوار — چیدمان چپ‌به‌راست. منطق جابه‌جایی (translateX منفی برای جلو رفتن)
+        برای چیدمان LTR نوشته شده؛ قبلاً نوار جهت rtl صفحه را به ارث می‌برد و
+        آینه هم می‌شد، پس حرکت در جهت اشتباه انجام می‌شد و در پایان انیمیشن
+        کارت‌ها ناگهان سر جایشان می‌پریدند. ظاهر همان قبلی است: پنل باز سمت چپ.
+      */}
       <div className="w-full overflow-hidden" style={{ height: "var(--sq-h)" }}>
-        <div style={{ transform: "scaleX(-1)", height: "100%" }}>
+        <div dir="ltr" style={{ height: "100%" }}>
           <div
             role="tablist"
             aria-label="انواع پمپ"
@@ -271,8 +291,8 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
                     transitionTimingFunction: "var(--ease-out-expo)",
                   }}
                 >
-                  {/* محتوای کارت دوباره برمی‌گردد تا خوانا باشد */}
-                  <span className="absolute inset-0" style={{ transform: "scaleX(-1)" }}>
+                  {/* محتوای کارت راست‌به‌چپ */}
+                  <span dir="rtl" className="absolute inset-0">
                     {/* عکس همیشه در یک قاب ثابت ۱۶:۹ کشیده می‌شود؛ کارت فقط مقدارش را نشان می‌دهد */}
                     <span
                       className="absolute inset-y-0 left-1/2 -translate-x-1/2"
@@ -418,6 +438,7 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
                         <ProductThumb
                           src={p.imageUrl!}
                           backdrop={p.imageBackdrop}
+                          width={160}
                           className="size-16 shrink-0 rounded-md xl:aspect-square xl:size-auto xl:w-full"
                         />
                         <span className="min-w-0">

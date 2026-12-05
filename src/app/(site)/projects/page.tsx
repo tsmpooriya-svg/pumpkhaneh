@@ -23,7 +23,7 @@ export default async function ProjectsPage() {
     <>
       <PageHeader
         title="پروژه‌های اجراشده"
-        description="کارنامهٔ ما توی محل اجرا نوشته شده. این نمونه‌ها نشون می‌ده چه جور کارهایی و توی چه مقیاسی انجام می‌دیم."
+        description="چندتا از موتورخونه‌ها و ساختمون‌هایی که قطعه یا تجهیزاتشون رو ما دادیم."
         crumbs={[{ name: "پروژه‌ها", href: "/projects" }]}
       />
 
@@ -35,13 +35,13 @@ export default async function ProjectsPage() {
               نمونه‌کارها دارن آماده می‌شن
             </h2>
             <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-              داریم مستندات و عکس‌های پروژه‌های اجراشده رو جمع می‌کنیم. تا اون موقع، اگه سوابق کاری مرتبط با پروژهٔ خودتون رو می‌خواید، مستقیم با کارشناس‌هامون تماس بگیرید.
+              داریم عکس‌ها و توضیح کارها رو جمع می‌کنیم. تا اون موقع اگه می‌خواید بدونید برای کاری شبیه کار شما چی دادیم، زنگ بزنید تا براتون بگیم.
             </p>
             <Link
               href="/contact"
               className="mt-8 inline-flex h-12 items-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
             >
-              تماس با کارشناسان
+              تماس با ما
             </Link>
           </div>
         ) : (

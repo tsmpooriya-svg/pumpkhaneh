@@ -175,7 +175,7 @@ export function ConfirmDialog({
       }
     >
       <p className="text-sm leading-7 text-[var(--fg-secondary)]">
-        این عملیات قابل بازگشت نیست. لطفاً پیش از تأیید مطمئن شوید.
+        این کار برگشت نداره. قبل از تأیید یه بار دیگه نگاه کنید.
       </p>
     </Modal>
   );

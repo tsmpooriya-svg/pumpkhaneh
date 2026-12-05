@@ -83,7 +83,7 @@ export async function sendContactMessage(
   if (!parsed.success) {
     return {
       status: "error",
-      message: "لطفاً خطاهای فرم رو درست کنید.",
+      message: "چندتا از خونه‌های فرم درست پر نشده؛ قرمزها رو یه نگاه بندازید.",
       errors: toFieldErrors(parsed.error),
       values: echo(formData),
     };
@@ -124,13 +124,13 @@ export async function sendContactMessage(
 
     return {
       status: "success",
-      message: "پیامتون ثبت شد. همکارهامون اولین فرصت کاری جواب می‌دن.",
+      message: "پیامتون رسید. اولین فرصت کاری جواب می‌دیم.",
     };
   } catch (error) {
     console.error("[contact]", error);
     return {
       status: "error",
-      message: "ارسال پیام ناموفق بود. لطفاً تلفنی تماس بگیرید.",
+      message: "پیامتون نرسید. لطفاً زنگ بزنید تا از دست نره.",
       values: echo(formData),
     };
   }

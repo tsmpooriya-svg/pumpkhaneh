@@ -36,7 +36,7 @@ export function QuoteClient() {
           href="/products"
           className="mt-6 flex h-11 items-center rounded-md bg-[var(--brand)] px-6 text-sm font-medium text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
         >
-          مشاهده کاتالوگ محصولات
+          رفتن به کاتالوگ
         </Link>
       </div>
     );
@@ -156,7 +156,7 @@ export function QuoteClient() {
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
         <h2 className="mb-1 font-display text-base font-bold">اطلاعات تماس</h2>
         <p className="mb-5 text-xs leading-6 text-[var(--fg-muted)]">
-          بعد از ثبت، کارشناس فروش اولین فرصت کاری باهاتون تماس می‌گیره.
+          بعد از ثبت، توی اولین فرصت کاری باهاتون تماس می‌گیریم.
         </p>
         <OrderForm lines={orderLines} type="QUOTE" source="CART" compact />
       </div>

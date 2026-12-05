@@ -122,7 +122,7 @@ export async function createOrder(
   try {
     itemsRaw = JSON.parse(String(formData.get("items") ?? "[]"));
   } catch {
-    return { status: "error", message: "اطلاعات محصولات درست نیست.", values: echo(formData) };
+    return { status: "error", message: "اطلاعات سبد به‌هم ریخته. صفحه رو تازه کنید و دوباره بزنید.", values: echo(formData) };
   }
 
   const parsed = orderInputSchema.safeParse({
@@ -141,7 +141,7 @@ export async function createOrder(
   if (!parsed.success) {
     return {
       status: "error",
-      message: "لطفاً خطاهای فرم رو درست کنید.",
+      message: "چندتا از خونه‌های فرم درست پر نشده؛ قرمزها رو یه نگاه بندازید.",
       errors: toFieldErrors(parsed.error),
       values: echo(formData),
     };
@@ -204,7 +204,7 @@ export async function createOrder(
       return {
         status: "error",
         message:
-          "بعضی از اقلام سبدتون دیگه موجود نیستن. لطفاً سبد رو یه نگاه بندازید و دوباره امتحان کنید.",
+          "بعضی از اقلام سبدتون دیگه موجود نیستن. سبد رو یه نگاه بندازید و دوباره امتحان کنید.",
         values: echo(formData),
       };
     }
@@ -337,7 +337,7 @@ export async function createOrder(
       status: "success",
       message:
         input.type === "QUOTE"
-          ? "درخواست استعلامتون ثبت شد. کارشناس‌هامون اولین فرصت کاری باهاتون تماس می‌گیرن."
+          ? "درخواستتون رسید. اولین فرصت کاری زنگ می‌زنیم."
           : "سفارشتون ثبت شد. برای هماهنگی نهایی باهاتون تماس می‌گیریم.",
       orderNumber: number,
     };
@@ -345,7 +345,7 @@ export async function createOrder(
     console.error("[orders] ثبت سفارش ناموفق:", error);
     return {
       status: "error",
-      message: "در ثبت درخواست خطایی رخ داد. لطفاً دوباره تلاش کنید یا تلفنی تماس بگیرید.",
+      message: "درخواستتون ثبت نشد. یه بار دیگه امتحان کنید؛ اگه نشد، زنگ بزنید.",
       values: echo(formData),
     };
   }

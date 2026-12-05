@@ -109,7 +109,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
                 <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
                   <p className="mb-4 font-mono text-micro tracking-[0.2em] text-[var(--fg-subtle)]">
-                    چیزهایی که انتخاب تجهیز رو مشخص می‌کنن
+                    قبل از خرید اینا رو بدونید
                   </p>
                   <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {solution.considerations.map((item) => (
@@ -144,8 +144,8 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
           <div className="shell">
             <SectionHeading
               eyebrow="از کجا شروع کنم"
-              title="دسته‌بندی‌های مرتبط با این راهکار"
-              description="هر کدوم از این دسته‌ها بخشی از تجهیزات لازم برای این کاربری رو پوشش می‌دن."
+              title="قطعه‌هایی که باید چک کنید"
+              description="هر دسته یکی از مقصرهای احتمالیه. از اولی شروع کنید."
             />
 
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -194,7 +194,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             title="محصولات مرتبط"
             description={
               products.length > 0
-                ? "نمونه‌ای از کالاهایی که توی این کاربری بیشتر استفاده می‌شن."
+                ? "چندتا از پرفروش‌ترین‌های همین دسته‌ها."
                 : undefined
             }
             action={
@@ -219,7 +219,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   هنوز کالایی برای این راهکار ثبت نشده
                 </h3>
                 <p className="mx-auto mt-4 max-w-lg text-sm leading-8 text-[var(--fg-muted)]">
-                  کاتالوگ این بخش داره کامل می‌شه. اگه تجهیزی که لازم دارید اینجا نیست، مشخصات پروژه رو بفرستید؛ کارشناس‌هامون گزینهٔ مناسب رو پیدا و تأمین می‌کنن.
+                  هنوز قطعه‌های این بخش رو روی سایت نیاوردیم. مدل دستگاه یا عکس قطعهٔ قبلی رو بفرستید، پیداش می‌کنیم.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                   <Link
@@ -248,10 +248,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] p-8 sm:p-10 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="font-display text-[1.375rem] font-bold leading-[1.6] tracking-tight sm:text-[1.625rem]">
-                  برای انتخاب دقیق تجهیزات این کاربری مشاوره می‌خواید؟
+                  هنوز مطمئن نیستید کدوم قطعه‌ست؟
                 </h2>
                 <p className="mt-4 text-sm leading-8 text-[var(--fg-muted)]">
-                  مشخصات پروژه رو بفرستید تا هد و دبی لازم رو حساب کنیم و گزینهٔ مناسب رو پیشنهاد بدیم.
+                  مدل دستگاه و عکس پلاکش رو بفرستید، یا علامتی که می‌بینید رو برامون بنویسید. قطعهٔ درست رو با هم پیدا می‌کنیم.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
@@ -265,7 +265,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   href="/contact"
                   className="inline-flex h-12 items-center rounded-md border border-[var(--border-default)] px-6 text-sm font-medium transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
                 >
-                  تماس با کارشناسان
+                  تماس با ما
                 </Link>
               </div>
             </div>

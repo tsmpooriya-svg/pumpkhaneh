@@ -70,7 +70,13 @@ const CHAPTERS = [
   { at: 0.8, title: "نقشهٔ کامل", body: "همهٔ قطعه‌ها روی محور؛ روی هر کدوم بزنید تا مدل‌هاش رو ببینید." },
 ] as const;
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/** باز شدن از کجای مسیر اسکرول شروع می‌شود و چه سهمی از انتها برای مکث پایانی می‌ماند */
+const EXPLODE_FROM = 0.04;
+const HOLD = 0.14;
+/** ثابت زمانی میرایی (ثانیه) برای دنبال کردن اسکرول */
+const SMOOTH = 0.18;
+
+const easeQuad = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 function hasWebGL() {
   try {
@@ -102,6 +108,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
   React.useEffect(() => {
     let disposed = false;
     let teardown = () => {};
+    let teardownWait = () => {};
 
     (async () => {
       if (!hasWebGL()) {
@@ -109,6 +116,43 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         if (!disposed) setStatus("fallback");
         return;
       }
+
+      /*
+       * three.js (~۷۰۰KB) و مدل CAD (~۲۶۰KB) بعد از رویداد load صفحه و فقط وقتی
+       * بخش به یک صفحه‌نمایش فاصله برسد بار می‌شوند. قبلاً همراه کد اولیه
+       * درخواست می‌شدند، پس load صفحه (و پردهٔ بارگذاری که منتظر load است) و
+       * عکس‌ها و فونت‌های بالای صفحه پشت این حجم صف می‌کشیدند. تا آن موقع همان
+       * نشانگر «در حال بارگذاری» سر جایش است.
+       */
+      if (document.readyState !== "complete") {
+        await new Promise<void>((resolve) => {
+          window.addEventListener("load", () => resolve(), { once: true });
+          teardownWait = resolve;
+        });
+        teardownWait = () => {};
+        if (disposed) return;
+      }
+      const target = sectionRef.current;
+      if (target && "IntersectionObserver" in window) {
+        await new Promise<void>((resolve) => {
+          const io = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((entry) => entry.isIntersecting)) {
+                io.disconnect();
+                resolve();
+              }
+            },
+            { rootMargin: "100% 0px" },
+          );
+          io.observe(target);
+          teardownWait = () => {
+            io.disconnect();
+            resolve();
+          };
+        });
+        teardownWait = () => {};
+      }
+      if (disposed) return;
 
       const THREE = await import("three");
       const { TDSLoader } = await import("three/examples/jsm/loaders/TDSLoader.js");
@@ -447,6 +491,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
       /* ---------------- scroll-driven pose ---------------- */
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let e = reduce ? 1 : 0;
+      // مکث پایانی (۰ تا ۱): بعد از ۱۰۰٪ دوربین آرام می‌چرخد و عقب می‌رود تا رها شدن بخش نرم باشد
+      let hold = 0;
       let visible = true;
       let raf = 0;
       const t0 = performance.now();
@@ -504,7 +550,17 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
           const r = section.getBoundingClientRect();
           const span = r.height - window.innerHeight;
           const raw = span > 0 ? -r.top / span : 1;
-          e = ease(Math.min(1, Math.max(0, (raw - 0.12) / 0.62)));
+          // باز شدن روی بیشتر مسیر چسبان پخش می‌شود و درست قبل از «مکث پایانی» به ۱۰۰٪ می‌رسد.
+          // در مکث، پمپ باز‌شده آرام می‌چرخد و دوربین کمی عقب می‌رود؛ وقتی بخش رها می‌شود
+          // حرکت خودش آهسته ایستاده، پس پرش یا اسکرول خالی حس نمی‌شود.
+          const t = (raw - EXPLODE_FROM) / (1 - EXPLODE_FROM - HOLD);
+          // باز شدن مستقیم به اسکرول وصل است تا کاربر حس کند خودش پمپ را باز می‌کند
+          e = easeQuad(Math.min(1, Math.max(0, t)));
+          const h = Math.min(1, Math.max(0, (raw - (1 - HOLD)) / HOLD));
+          const holdTarget = h * h * (3 - 2 * h);
+          // فقط چرخش دوربینِ مکث پایانی با میرایی دنبال اسکرول می‌رود، تا تیک‌های
+          // چرخ ماوس بین زاویه‌ها پرش نسازند
+          hold += (holdTarget - hold) * (1 - Math.exp(-dt / SMOOTH));
         }
         meterRef.current?.style.setProperty("--e", e.toFixed(4));
         // برچسب‌ها فقط وقتی پمپ باز شده دیده و قابل کلیک‌اند
@@ -525,7 +581,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         // آخر مسیر: لبه‌ها مسی و پررنگ، مثل نقشهٔ فنی
         const bp = Math.min(1, Math.max(0, (e - 0.78) / 0.2));
         edgeMat.color.lerpColors(white, glow, bp);
-        edgeMat.opacity = 0.1 + bp * 0.32;
+        edgeMat.opacity = 0.1 + bp * 0.32 + hold * 0.14;
         // لختی چرخاندن با دست
         if (!drag && Math.abs(yawVel) > 0.0001) {
           userYaw = Math.max(-1.1, Math.min(1.1, userYaw + yawVel));
@@ -544,11 +600,11 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         const fitW = length / (2 * Math.tan(vfov / 2) * camera.aspect * (wide ? 0.7 : 0.92));
         // ۳۸۰ و نه ۳۰۰: در حالت جمع، پمپ با ارتفاع صحنه اندازه می‌شود و نباید زیر ستون فصل‌ها برود
         const fitH = 380 / (2 * Math.tan(vfov / 2));
-        const dist = Math.max(fitW, fitH) * 1.06;
+        const dist = Math.max(fitW, fitH) * (1.06 + hold * 0.05);
         // پمپ آرام حول محور خودش می‌چرخد؛ دوربین کمی از بالا و جلو نگاه می‌کند
         spinner.rotation.x = reduce ? 0.35 : Math.sin(((now - t0) / 1000) * 0.25) * 0.35 + e * 0.6;
-        const yaw = -0.32 + e * 0.22 + userYaw;
-        const pitch = 0.28 - e * 0.08;
+        const yaw = -0.32 + e * 0.22 + hold * 0.24 + userYaw;
+        const pitch = 0.28 - e * 0.08 + hold * 0.05;
         camera.position.set(
           midX + Math.sin(yaw) * Math.cos(pitch) * dist,
           Math.sin(pitch) * dist,
@@ -561,6 +617,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         contact.position.x = midX;
         contact.scale.set(length * 1.1, 190, 1);
         shadowMat.opacity = 0.9 - e * 0.35;
+        // در مکث پایانی کف کم‌رنگ می‌شود تا صحنه نرم در بخش بعدی حل شود
+        floorMat.opacity = 0.55 - hold * 0.3;
 
         renderer.render(scene, camera);
 
@@ -634,6 +692,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
 
     return () => {
       disposed = true;
+      teardownWait();
       teardown();
     };
   }, []);
@@ -644,7 +703,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative border-b border-[var(--border-hairline)] motion-safe:h-[150vh] sm:motion-safe:h-[280vh]"
+      className="relative motion-safe:h-[230vh] sm:motion-safe:h-[290vh]"
     >
       <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
         <div className="shell flex min-h-0 flex-1 flex-col">
@@ -655,7 +714,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
                 یه الکتروپمپ خطی، باز شده تا آخرین قطعه
               </h2>
               <p className="mt-2 max-w-[52ch] text-[var(--fg-muted)]">
-                اسکرول کنید تا پمپ در امتداد محورش باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
+                اسکرول کنید تا پمپ از روی محورش باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
               </p>
             </div>
             <div ref={meterRef} dir="ltr" className="hidden font-mono text-label tracking-[0.2em] text-[var(--fg-subtle)] sm:block">
@@ -668,7 +727,8 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
             می‌خورد و بریده می‌شد. فصل‌ها و خوانش‌ها با --hud-pad در همان ستون
             محتوا می‌مانند.
           */}
-          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1">
+          {/* لبهٔ پایین صحنه (کف شبکه‌ای) نرم در پس‌زمینه محو می‌شود؛ قبلاً با یک خط تیز به بخش بعد می‌رسید */}
+          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
             {/* pan-y: روی گوشی کشیدن عمودی صفحه را اسکرول می‌کند، کشیدن افقی پمپ را می‌چرخاند */}
             <div ref={hostRef} className="absolute inset-0 touch-pan-y select-none" />
 

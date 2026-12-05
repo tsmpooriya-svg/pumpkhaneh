@@ -1,3 +1,4 @@
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { CartPanel } from "@/components/site/cart-panel";
 import { LoadingScreen } from "@/components/site/loading-screen";
 import { SiteFooter } from "@/components/site/footer";
@@ -31,6 +32,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </a>
 
       <ViewTracker />
+      {/* اسکرول نرم برای کل سایت عمومی (نه پنل مدیریت) */}
+      <SmoothScroll />
 
       <SiteSettingsProvider settings={settings}>
         <SiteHeader categories={categories} settings={settings} />

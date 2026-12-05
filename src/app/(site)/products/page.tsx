@@ -85,7 +85,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: "کاتالوگ محصولات",
     description:
-      "همهٔ قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، با کد فنی و جدول مشخصات؛ قیمتش رو هم آنلاین استعلام بگیرید.",
+      "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، هر کدوم با کد فنی و جدول مشخصات. قیمت رو هم از همین‌جا بپرسید.",
     path: "/products",
   });
 }
@@ -133,7 +133,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
     after(() => logSearch(term, total, "catalog"));
   }
 
-  if (filters.page > pageCount) redirect(hrefForPage(pageCount));
+  // وقتی نتیجه‌ای نیست pageCount صفر است؛ بدون این شرط صفحه بی‌پایان به page=0 ری‌دایرکت می‌شد
+  if (pageCount > 0 && filters.page > pageCount) redirect(hrefForPage(pageCount));
 
   const hasActiveFilters = Boolean(
     filters.q ||
@@ -148,7 +149,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const description =
     category?.description ??
     brand?.description ??
-    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخانه و شیرآلات آذر؛ هر قلم با کد فنی، جدول مشخصات و استعلام قیمت آنلاین.";
+    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر. هر قلم کد فنی و جدول مشخصات داره؛ قیمت رو هم از همین‌جا بپرسید.";
 
   const filtersPanel = (
     <ProductFilters
@@ -243,10 +244,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 function EmptyResults({ query, hasActiveFilters }: { query?: string; hasActiveFilters: boolean }) {
   const heading = hasActiveFilters ? "نتیجه‌ای پیدا نشد" : "هنوز کالایی توی کاتالوگ ثبت نشده";
   const body = query
-    ? `کالایی مطابق «${query}» توی کاتالوگ نبود. شاید بتونیم براتون تأمینش کنیم.`
+    ? `«${query}» توی کاتالوگ نیست، ولی همهٔ انبار هم روی سایت نیومده. بپرسید، شاید داشته باشیم یا بتونیم بیاریم.`
     : hasActiveFilters
-      ? "با این ترکیب فیلترها کالایی نیست. چندتا فیلتر رو بردارید."
-      : "کاتالوگ داره کامل می‌شه. برای استعلام مستقیم با کارشناس‌هامون تماس بگیرید.";
+      ? "با این فیلترها چیزی پیدا نشد. یکی دوتاشون رو بردارید."
+      : "داریم کاتالوگ رو کامل می‌کنیم. تا اون موقع زنگ بزنید و مستقیم بپرسید.";
 
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-default)] px-6 py-20 text-center">
@@ -292,7 +293,7 @@ function EmptyResults({ query, hasActiveFilters }: { query?: string; hasActiveFi
           href="/contact"
           className="mt-6 inline-flex h-11 items-center rounded-md border border-[var(--border-default)] px-6 text-sm font-medium transition-all duration-300 hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
         >
-          تماس با کارشناسان
+          تماس با ما
         </Link>
       )}
     </div>

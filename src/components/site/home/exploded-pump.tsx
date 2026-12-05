@@ -213,7 +213,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded-title"
-      className="relative border-b border-[var(--border-hairline)] sm:motion-safe:h-[260vh]"
+      className="relative border-b border-[var(--border-hairline)] sm:motion-safe:h-[190vh]"
     >
       <div
         ref={stageRef}
@@ -228,7 +228,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
                 یک الکتروپمپ، هفت قطعهٔ یدکی
               </h2>
               <p className="mt-3 max-w-[52ch] text-[var(--fg-muted)]">
-                <span className="max-sm:hidden">اسکرول کنید تا پمپ در امتداد محورش باز شود. </span>
+                <span className="max-sm:hidden">اسکرول کنید تا پمپ از روی محورش باز بشه. </span>
                 روی هر قطعه بزنید تا همهٔ مدل‌هاش رو ببینید.
               </p>
             </div>

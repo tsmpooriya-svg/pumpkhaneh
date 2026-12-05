@@ -34,13 +34,13 @@ export function NewsletterForm() {
       }
     } catch {
       setState("idle");
-      toast({ title: "خطای شبکه", description: "لطفاً دوباره امتحان کنید.", tone: "error" });
+      toast({ title: "خطای شبکه", description: "اینترنت قطع و وصل شد. یه بار دیگه بزنید.", tone: "error" });
     }
   }
 
   return (
     <form onSubmit={onSubmit} className="w-full">
-      <label htmlFor="newsletter-email" className="mb-2 block text-micro text-[var(--fg-muted)]">
+      <label htmlFor="newsletter-email" className="mb-2 text-micro text-[var(--fg-muted)] max-sm:sr-only sm:block">
         نشانی ایمیل
       </label>
       <div className="flex gap-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-inset)] p-1.5 transition-[border-color,box-shadow] duration-200 focus-within:border-[var(--brand)] focus-within:shadow-[0_0_0_3px_var(--brand-soft)]">
@@ -73,7 +73,7 @@ export function NewsletterForm() {
           <span aria-live="polite">{state === "pending" ? "در حال ثبت…" : state === "done" ? "ثبت شد" : "عضویت"}</span>
         </button>
       </div>
-      <p className="mt-2 text-micro text-[var(--fg-subtle)]">ماهی یه ایمیل. هر وقت خواستید لغوش کنید.</p>
+      <p className="mt-2 text-micro text-[var(--fg-subtle)] max-sm:hidden">ماهی یه ایمیل. هر وقت خواستید لغوش کنید.</p>
     </form>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -54,11 +55,8 @@ export function PageHeader({
 }) {
   return (
     <div className="blueprint relative overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
-      <div
-        className="anim-drift pointer-events-none absolute -top-40 start-1/3 -z-10 size-[28rem] rounded-full blur-[110px]"
-        style={{ background: "radial-gradient(circle, var(--glow-brand), transparent 70%)" }}
-        aria-hidden
-      />
+      {/* همان پس‌زمینهٔ زندهٔ هیرو صفحهٔ اصلی، تا صفحه‌های داخلی هم از همان خانواده باشند */}
+      <AmbientBackdrop contained className="[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
       <div className="shell pb-10 pt-2">
         <Breadcrumb items={crumbs} />
         <h1 className="mt-2 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2.25rem]">

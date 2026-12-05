@@ -99,7 +99,7 @@ export function OrderForm({
           )}
           {hasUnpriced && (
             <p className="mt-3 text-micro leading-6 text-[var(--fg-subtle)]">
-              قیمت بعضی اقلام بعد از بررسی کارشناس اعلام می‌شه.
+              قیمت بعضی اقلام رو بعد از چک کردن می‌گیم.
             </p>
           )}
         </div>
@@ -123,7 +123,7 @@ export function OrderForm({
           htmlFor="contactPhone"
           required
           error={state.errors?.contactPhone}
-          hint="کارشناس ما با همین شماره باهاتون تماس می‌گیره."
+          hint="با همین شماره باهاتون تماس می‌گیریم."
         >
           <Input
             id="contactPhone"
@@ -187,16 +187,16 @@ export function OrderForm({
       </Field>
 
       <Field
-        label="توضیحات و شرایط پروژه"
+        label="توضیحات"
         htmlFor="note"
-        hint="هر چی دقیق‌تر بنویسید، پیشنهاد فنی ما دقیق‌تر می‌شه: ارتفاع، دبی لازم، نوع کاربری…"
+        hint="مدل دستگاه، کد قطعهٔ قبلی یا مشکلی که داره. هر چی بیشتر بنویسید، زودتر به جواب می‌رسیم."
       >
         <Textarea
           id="note"
           name="note"
           defaultValue={state.values?.note ?? ""}
           rows={4}
-          placeholder="مثلاً: ساختمان ۸ طبقه، ۲۴ واحد، نیاز به تثبیت فشار در طبقات بالا…"
+          placeholder="مثلاً: پمپ پنتاکس CM، از پشتش آب می‌چکه. قطر شفت ۱۶…"
         />
       </Field>
 

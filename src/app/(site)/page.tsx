@@ -15,6 +15,7 @@ import {
 } from "@/components/site/home/sections";
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
@@ -63,7 +64,9 @@ export default async function HomePage() {
       />
 
       {pumpTypes.length > 0 && (
-        <Section className="border-t border-[var(--border-hairline)]">
+        // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
+        // پایین صحنه خودش در پس‌زمینه محو می‌شود
+        <Section className="pt-4 sm:pt-8 lg:pt-10">
           <div className="shell">
             <SectionHeading
               eyebrow="پمپ آب"
@@ -78,8 +81,15 @@ export default async function HomePage() {
 
       <CategoriesSection categories={categories} />
 
-      {/* ورود از مسیر «مسئله»: علامت را انتخاب کنید، قطعه‌های احتمالی روشن می‌شوند */}
-      <Section className="border-t border-[var(--border-hairline)]">
+      {/* ورود از مسیر «مسئله»: علامت را انتخاب کنید، قطعه‌های احتمالی روشن می‌شوند.
+          پس‌زمینهٔ هیرو با حالت «فولادی»: مسی با یک رگهٔ آبی‌خاکستری، آرام‌تر */}
+      <Section className="isolate overflow-clip border-t border-[var(--border-hairline)]">
+        <AmbientBackdrop
+          contained
+          variant="steel"
+          intensity={0.85}
+          className="[mask-image:radial-gradient(120%_80%_at_50%_45%,#000_35%,transparent_80%)]"
+        />
         <div className="shell">
           <SectionHeading
             eyebrow="عیب‌یاب"
@@ -96,8 +106,8 @@ export default async function HomePage() {
           <div className="shell">
             <SectionHeading
               eyebrow="پرفروش‌ترین‌ها"
-              title="محصولات منتخب کارشناسان"
-              description="از هر دسته، قطعه‌ای که بیشتر از همه سراغش رو می‌گیرن."
+              title="قطعه‌هایی که بیشتر از همه می‌برن"
+              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
               action={{ label: "همه محصولات", href: "/products" }}
             />
 

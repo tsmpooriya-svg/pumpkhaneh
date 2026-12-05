@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMetadata({
   title: "برندها",
   description:
-    "برندهای معتبر ایرانی و خارجی که قطعه‌هاشون رو داریم؛ از گراندفوس و ابارا تا پمپیران و سمنان انرژی.",
+    "برندهای ایرانی و خارجی که قطعه‌هاشون رو داریم؛ از گراندفوس و ابارا تا پمپیران و سمنان انرژی.",
   path: "/brands",
 });
 
@@ -23,7 +23,7 @@ export default async function BrandsPage() {
     <>
       <PageHeader
         title="برندها"
-        description="تجهیزات رو از سازنده‌هایی می‌گیریم که توی پروژه‌های واقعی امتحانشون رو پس دادن و خدمات پس از فروش دارن."
+        description="برندهایی که قطعه‌شون رو داریم. روی هر کدوم بزنید تا ببینید چی ازش موجوده."
         crumbs={[{ name: "برندها", href: "/brands" }]}
       />
 

@@ -39,7 +39,7 @@ export default function GlobalError({
 
           <h1 className="font-display text-xl font-bold">سرویس در دسترس نیست</h1>
           <p className="mt-4 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-            فعلاً نمی‌تونیم این صفحه رو نشون بدیم. لطفاً کمی بعد دوباره امتحان کنید؛ اگه تکرار شد باهامون تماس بگیرید.
+            فعلاً نمی‌تونیم این صفحه رو نشون بدیم. چند دقیقهٔ دیگه دوباره سر بزنید؛ اگه تکرار شد باهامون تماس بگیرید.
           </p>
 
           {error.digest && (

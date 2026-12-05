@@ -6,19 +6,19 @@ import dynamic from "next/dynamic";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
- * پروانهٔ مس مذاب — لحظهٔ اصلی صفحه.
+ * الکتروپمپ مس مذاب — لحظهٔ اصلی صفحه (قبلاً پروانهٔ پمپ بود؛ همان شیدر و رنگ).
  *
  * شیدر Liquid Metal از Paper Shaders (Apache-2.0)، همان چیزی که کامپوننت‌های
- * «Liquid Metal» در 21st.dev رویش ساخته شده‌اند، روی سیلوئت پروانهٔ پمپ.
+ * «Liquid Metal» در 21st.dev رویش ساخته شده‌اند، روی سیلوئت یک الکتروپمپ.
  *
  * چرا ShaderMount به‌جای کامپوننت آمادهٔ LiquidMetal؟
  *   LiquidMetal هر بار تصویر را در مرورگر بیننده «پیش‌پردازش» می‌کند (حل
  *   معادلهٔ پواسون روی رشتهٔ اصلی). این کار صفحه را چند صد میلی‌ثانیه
  *   فریز می‌کرد و پروانه بعدش یک‌دفعه ظاهر می‌شد. حالا همان خروجی یک‌بار
- *   ساخته و در public/images/hero/impeller-processed.webp ذخیره شده است و
+ *   ساخته و در public/images/hero/electropump-processed.webp ذخیره شده است و
  *   مستقیم به شیدر داده می‌شود؛ هیچ محاسبهٔ سنگینی در مرورگر اجرا نمی‌شود.
  *
- *   اگر سیلوئت (impeller-mask.svg) عوض شد، فایل پردازش‌شده را با
+ *   اگر سیلوئت (electropump-mask.svg) عوض شد، فایل پردازش‌شده را با
  *   toProcessedLiquidMetal از @paper-design/shaders دوباره بسازید.
  *
  * تا آماده‌شدن تصویر و WebGL (و برای «کاهش حرکت» یا مرورگر بدون WebGL)،
@@ -28,8 +28,8 @@ const ShaderMount = dynamic(() => import("@paper-design/shaders-react").then((m)
   ssr: false,
 });
 
-const MASK = "/images/hero/impeller-mask.svg";
-const PROCESSED = "/images/hero/impeller-processed.webp";
+const MASK = "/images/hero/electropump-mask.svg";
+const PROCESSED = "/images/hero/electropump-processed.webp";
 
 let webglSupport: boolean | null = null;
 function canUseWebGL() {

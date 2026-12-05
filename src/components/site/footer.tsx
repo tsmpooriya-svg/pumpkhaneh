@@ -46,18 +46,30 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="shell">
         <section
           aria-labelledby="newsletter-title"
-          className="cross-tl cross-br relative -mt-16 grid gap-8 overflow-hidden rounded-xl border border-[var(--border-default)] bg-[var(--bg-elev-2)] p-6 shadow-[var(--shadow-lg)] sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
+          className="liquid-glass relative -mt-16 grid gap-4 overflow-hidden rounded-2xl p-4 grid-cols-1 sm:gap-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
         >
           <DrawOnView className="pointer-events-none absolute -bottom-24 -start-16 size-72 text-[var(--brand)] opacity-20 max-sm:hidden">
             <PartArt art="impeller" className="size-full" strokeWidth={0.8} />
           </DrawOnView>
 
-          <div className="relative">
-            <p className="eyebrow mb-3">خبرنامه</p>
-            <h2 id="newsletter-title" className="font-display text-2xl font-bold leading-10 sm:text-3xl sm:leading-[1.5]">
-              فهرست قیمت و قطعه‌های تازه، ماهی یک‌بار
-            </h2>
-            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--fg-muted)]">
+          {/* موبایل: نشان پاکت کنار تیتر کوچک‌تر، فهرست مزایا فقط از sm به بالا */}
+          <div className="relative flex flex-wrap items-center gap-3 sm:block">
+            <span
+              className="grid size-11 shrink-0 place-items-center rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)] sm:hidden"
+              aria-hidden
+            >
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <div className="min-w-0 flex-1 basis-0">
+              <p className="eyebrow mb-1 text-base! leading-6 sm:mb-3 sm:text-sm!">خبرنامه</p>
+              <h2 id="newsletter-title" className="font-display text-base font-bold leading-7 sm:text-3xl sm:leading-[1.5]">
+                فهرست قیمت و قطعه‌های تازه، ماهی یک‌بار
+              </h2>
+            </div>
+            <ul className="mt-4 hidden flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--fg-muted)] sm:flex">
               {["به‌روزرسانی قیمت", "اقلام تازه‌وارد", "نکته‌های عیب‌یابی"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden />
@@ -104,26 +116,28 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       <div className="shell grid gap-6 py-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)] lg:gap-10">
         {/* کارت برند — شیشه‌ای، با نشانگر زندهٔ باز/بسته و داک شبکه‌ها */}
         <div className="flex flex-col gap-5">
-          <div className="liquid-glass relative overflow-hidden rounded-2xl p-6">
+          <div className="liquid-glass relative overflow-hidden rounded-2xl p-5 sm:p-6">
             <DrawOnView className="pointer-events-none absolute -bottom-10 -end-10 size-44 text-[var(--brand)] opacity-15">
               <PartArt art="impeller" className="size-full" strokeWidth={1} />
             </DrawOnView>
 
             <div className="relative flex items-center justify-between gap-3">
               <Link href="/" className="flex w-fit items-center gap-2.5">
-                <Logomark className="size-11 text-[var(--brand)]" />
+                <Logomark className="size-10 text-[var(--brand)] sm:size-11" />
                 <span className="flex flex-col leading-none">
                   <span className="font-display text-xl font-extrabold">{settings.name}</span>
-                  <span className="mt-1 font-mono text-label tracking-[0.22em] text-[var(--fg-subtle)]">
+                  <span className="mt-1.5 font-mono text-[0.78rem] tracking-[0.18em] text-[var(--fg-subtle)]">
                     {siteConfig.latinName}
                   </span>
                 </span>
               </Link>
             </div>
 
-            <p className="relative mt-4 max-w-sm text-sm leading-7 text-[var(--fg-muted)]">{settings.description}</p>
+            <p className="relative mt-3 max-w-sm text-sm leading-7 text-[var(--fg-muted)] max-sm:line-clamp-3 sm:mt-4">
+              {settings.description}
+            </p>
 
-            <div className="relative mt-5 flex flex-wrap items-center gap-2">
+            <div className="relative mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
               <OpenStatus />
               {contact.phones[0] && (
                 <CopyChip

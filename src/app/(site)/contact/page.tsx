@@ -39,7 +39,7 @@ export default async function ContactPage({
     <>
       <PageHeader
         title="تماس با ما"
-        description="برای مشاوره فنی، استعلام قیمت یا درخواست بازدید، از هر کدوم از این راه‌ها باهامون در تماس باشید."
+        description="قیمت می‌خواید، کد قطعه رو نمی‌دونید یا فقط یه سؤال دارید؟ هر راهی که راحت‌ترید."
         crumbs={[{ name: "تماس با ما", href: "/contact" }]}
       />
 
@@ -169,7 +169,7 @@ export default async function ContactPage({
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 sm:p-8">
               <h2 className="font-display text-lg font-bold">ارسال پیام</h2>
               <p className="mt-2 text-meta leading-7 text-[var(--fg-muted)]">
-                فرم زیر رو پر کنید؛ درخواستتون مستقیم توی پنل کارشناس‌ها ثبت و پیگیری می‌شه.
+                پیامتون مستقیم به دست همکارهای فروش می‌رسه و از همون‌جا پیگیری می‌شه.
               </p>
               <div className="mt-6">
                 <ContactForm defaultSubject={defaultSubject} />

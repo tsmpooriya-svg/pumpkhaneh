@@ -99,32 +99,36 @@ export function ProductPhoto({
 /**
  * بندانگشتی با اندازهٔ ثابت — سبد، فهرست استعلام، و نتایج جست‌وجوی سریع.
  *
- * اینجا `next/image` به کار نمی‌رود چون اندازه کوچک و ثابت است و بهینه‌سازی
- * چیزی اضافه نمی‌کند. قاب اما لازم است: بدون آن، عکسِ سفید در پنل تیره یک
- * مربع سفید می‌شود.
+ * عکس از بهینه‌ساز تصویر Next.js (`/_next/image`) در اندازهٔ بندانگشتی گرفته
+ * می‌شود، نه فایل اصلی؛ عکس‌های بریدهٔ کاتالوگ تا ۲۰۰KB اند و اینجا در قابی
+ * ۴۰ تا ۱۶۰ پیکسلی می‌نشینند. `width` بیشترین پهنای قاب به پیکسل CSS است.
+ * نشانی‌های بیرونی، data: و blob: (پیش‌نمایش آپلود) همان‌طور مستقیم بار
+ * می‌شوند. قاب لازم است: بدون آن، عکسِ سفید در پنل تیره یک مربع سفید می‌شود.
  */
 export function ProductThumb({
   src,
   backdrop,
   className,
+  width = 80,
 }: {
   src: string;
   backdrop?: string | null;
   className?: string;
+  width?: number;
 }) {
   const fit = fitFor(src, backdrop);
+  const imageClassName = cn("size-full", fit === "plain" ? "object-cover" : "object-contain p-[7%]");
   return (
     <span
       className={cn("product-plate shrink-0 border border-[var(--border-hairline)]", className)}
       data-fit={fit}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={src}
-        alt=""
-        loading="lazy"
-        className={cn("size-full", fit === "plain" ? "object-cover" : "object-contain p-[7%]")}
-      />
+      {src.startsWith("/") && !src.startsWith("//") ? (
+        <Image src={src} alt="" width={width} height={width} className={imageClassName} />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" loading="lazy" className={imageClassName} />
+      )}
     </span>
   );
 }
