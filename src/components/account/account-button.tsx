@@ -55,7 +55,7 @@ export function AccountButton() {
       </Link>
 
       {state?.login && (
-        <Modal open={open} onClose={() => setOpen(false)} size="xl" bare>
+        <Modal open={open} onClose={() => setOpen(false)} size="auth" bare>
           <button
             type="button"
             onClick={() => setOpen(false)}

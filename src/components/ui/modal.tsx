@@ -9,7 +9,7 @@ export type ModalProps = {
   onClose: () => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "auth" | "xl";
   children: React.ReactNode;
   footer?: React.ReactNode;
   /** بستن با کلیک روی پس‌زمینه */
@@ -22,6 +22,7 @@ const sizes = {
   sm: "max-w-md",
   md: "max-w-xl",
   lg: "max-w-3xl",
+  auth: "max-w-[54rem]",
   xl: "max-w-5xl",
 } as const;
 
