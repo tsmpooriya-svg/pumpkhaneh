@@ -30,8 +30,9 @@ const PALETTE = {
  *   copper — هیرو، سربرگ صفحه‌ها، صفحهٔ محصول و کارت‌های دعوت
  *   ember  — همان رنگ‌های مسی با چرخش و زاویهٔ دیگر
  *   steel  — مسی با یک رگهٔ آبی‌خاکستری، برای ابزار فشار آب
+ *   forge  — همان رنگ‌های هیرو با چرخش بیشتر و زاویهٔ دیگر، برای پنل صفحهٔ ورود
  */
-export type BackdropVariant = "copper" | "ember" | "steel";
+export type BackdropVariant = "copper" | "ember" | "steel" | "forge";
 const VARIANTS: Record<
   BackdropVariant,
   { dark: string[]; light: string[]; distortion: number; swirl: number; speed: number; rotation: number }
@@ -44,6 +45,14 @@ const VARIANTS: Record<
     swirl: 0.75,
     speed: 0.24,
     rotation: 140,
+  },
+  forge: {
+    dark: ["#0b0b0c", "#4a200c", "#c0622f", "#151a20", "#e9a06c"],
+    light: ["#f4f1ec", "#f3c09a", "#e9ddd0", "#f6dfcf", "#efb488"],
+    distortion: 0.9,
+    swirl: 0.65,
+    speed: 0.22,
+    rotation: 60,
   },
   steel: {
     dark: ["#0b0b0c", "#3a1a0c", "#a4522a", "#1f3d54", "#e0915e"],
