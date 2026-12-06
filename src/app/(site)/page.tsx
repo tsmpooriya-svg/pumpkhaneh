@@ -65,17 +65,25 @@ export default async function HomePage() {
       {featured.length > 0 && (
         // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
-        <Section className="pt-4 sm:pt-8 lg:pt-10">
+        <Section className="pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
           <div className="shell">
-            <SectionHeading
-              eyebrow="پرفروش‌ترین‌ها"
-              title="قطعه‌هایی که بیشتر از همه می‌برن"
-              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
-              action={{ label: "همه محصولات", href: "/products" }}
-            />
-
-            {/* ردیف اسکرولی کارت‌ها روی همهٔ اندازه‌ها؛ دسکتاپ پنج تا در دید */}
-            <BestSellersCarousel products={featured} />
+            {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات */}
+            <div className="bs-glass relative isolate overflow-hidden rounded-3xl p-5 sm:p-8 lg:p-10">
+              <AmbientBackdrop contained intensity={0.7} />
+              <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
+              <BestSellersCarousel
+                products={featured}
+                action={{ label: "همه محصولات", href: "/products" }}
+                heading={
+                  <SectionHeading
+                    align="stack"
+                    eyebrow="پرفروش‌ترین‌ها"
+                    title="قطعه‌هایی که بیشتر از همه می‌برن"
+                    description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
+                  />
+                }
+              />
+            </div>
           </div>
         </Section>
       )}

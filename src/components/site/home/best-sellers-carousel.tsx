@@ -26,7 +26,16 @@ import { ProductPhoto } from "../product-photo";
  *  scroll-snap خود مرورگر است، پس روی گوشی با انگشت هم کشیده می‌شود.
  * =============================================================================
  */
-export function BestSellersCarousel({ products }: { products: ProductCardData[] }) {
+export function BestSellersCarousel({
+  products,
+  heading,
+  action,
+}: {
+  products: ProductCardData[];
+  /** تیتر بخش؛ هم‌ردیف دکمه‌های قبلی/بعدی می‌نشیند تا فضای خالی بالای ردیف نماند */
+  heading?: React.ReactNode;
+  action?: { label: string; href: string };
+}) {
   const railRef = React.useRef<HTMLOListElement>(null);
   const [edge, setEdge] = React.useState({ start: true, end: false });
 
@@ -60,16 +69,32 @@ export function BestSellersCarousel({ products }: { products: ProductCardData[] 
 
   return (
     <div className="relative">
-      <div className="mb-4 flex items-center justify-end gap-2">
-        <RailButton label="قبلی" disabled={edge.start} onClick={() => step(-1)} flip />
-        <RailButton label="بعدی" disabled={edge.end} onClick={() => step(1)} />
+      <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
+        {heading}
+        <div className="flex shrink-0 items-center gap-2">
+          {action && (
+            <Link
+              href={action.href}
+              className="group me-1 inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-4 text-meta font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
+            >
+              {action.label}
+              <svg viewBox="0 0 16 16" className="size-3 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          )}
+          <RailButton label="قبلی" disabled={edge.start} onClick={() => step(-1)} flip />
+          <RailButton label="بعدی" disabled={edge.end} onClick={() => step(1)} />
+        </div>
       </div>
+
+      <RailStats products={products} />
 
       <ol
         ref={railRef}
         onScroll={readEdges}
         aria-label="پرفروش‌ترین‌ها"
-        className="carousel-rail -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:-mx-0 sm:scroll-px-0 sm:px-0"
+        className="carousel-rail -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 pt-1 sm:-mx-0 sm:scroll-px-0 sm:px-0"
       >
         {products.map((product, index) => (
           <li
@@ -81,6 +106,33 @@ export function BestSellersCarousel({ products }: { products: ProductCardData[] 
         ))}
       </ol>
     </div>
+  );
+}
+
+/** یک ردیف آمار کوتاه از همین داده‌ها، تا بالای کارت‌ها خالی و خشک نباشد */
+function RailStats({ products }: { products: ProductCardData[] }) {
+  const categories = new Set(products.map((p) => p.categorySlug)).size;
+  const brands = new Set(products.map((p) => p.brandSlug).filter(Boolean)).size;
+  const inStock = products.filter((p) => p.stockStatus === "IN_STOCK" || p.stockStatus === "LOW_STOCK").length;
+  const stats = [
+    { value: products.length, label: "قطعه‌ی پرفروش" },
+    { value: categories, label: "دسته" },
+    ...(brands > 0 ? [{ value: brands, label: "برند" }] : []),
+    { value: inStock, label: "تا آماده‌ی ارسال", dot: true },
+  ];
+  return (
+    <ul className="carousel-rail -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:mb-6 sm:flex-wrap sm:px-0">
+      {stats.map((stat) => (
+        <li
+          key={stat.label}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1 text-micro text-[var(--fg-muted)]"
+        >
+          {stat.dot && <span className="size-1.5 rounded-full bg-[var(--ok)]" aria-hidden />}
+          <span className="font-display text-sm font-bold text-[var(--fg-primary)]">{toFaDigits(stat.value)}</span>
+          {stat.label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -182,7 +234,7 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-3.5">
+      <div className="flex flex-1 flex-col gap-0 p-3.5">
         <h3>
           <Link
             href={`/products/${product.slug}`}
@@ -198,7 +250,22 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
           </p>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-micro">
+        {product.keySpecs.length > 0 && (
+          <dl className="mt-2.5 space-y-1">
+            {product.keySpecs.slice(0, 2).map((spec) => (
+              <div key={spec.label} className="flex items-baseline gap-2 text-micro">
+                <dt className="shrink-0 text-[var(--fg-subtle)]">{spec.label}</dt>
+                <span className="mb-1 min-w-3 flex-1 border-b border-dotted border-[var(--border-default)]" aria-hidden />
+                <dd className="truncate font-medium text-[var(--fg-secondary)]">
+                  {spec.value}
+                  {spec.unit && <span className="font-normal text-[var(--fg-subtle)]"> {spec.unit}</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 text-micro">
           <span className="inline-flex items-center gap-1.5 text-[var(--fg-secondary)]">
             <span className={cn("size-1.5 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
             {STOCK_STATUS[product.stockStatus].label}
