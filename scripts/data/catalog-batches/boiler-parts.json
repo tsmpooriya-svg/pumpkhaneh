@@ -1,0 +1,7910 @@
+{
+ "code": "cb-boiler-parts",
+ "brands": [
+  {
+   "slug": "akhgar",
+   "name": "اخگر",
+   "latinName": "Akhgar",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج اخگر."
+  },
+  {
+   "slug": "ariston",
+   "name": "آریستون",
+   "latinName": "Ariston",
+   "country": "ایتالیا",
+   "description": "قطعات یدکی پکیج آریستون."
+  },
+  {
+   "slug": "bita",
+   "name": "بیتا",
+   "latinName": "Bita",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج بیتا."
+  },
+  {
+   "slug": "bosch",
+   "name": "بوش",
+   "latinName": "Bosch",
+   "country": "آلمان",
+   "description": "قطعات یدکی پکیج بوش."
+  },
+  {
+   "slug": "butane",
+   "name": "بوتان",
+   "latinName": "Butane",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج بوتان."
+  },
+  {
+   "slug": "calorpak",
+   "name": "کالورپک",
+   "latinName": "Calorpak",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج کالورپک."
+  },
+  {
+   "slug": "chauffagekar",
+   "name": "شوفاژکار",
+   "latinName": "Chauffagekar",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج شوفاژکار."
+  },
+  {
+   "slug": "ferroli",
+   "name": "فرولی",
+   "latinName": "Ferroli",
+   "country": "ایتالیا",
+   "description": "قطعات یدکی پکیج فرولی."
+  },
+  {
+   "slug": "immergas",
+   "name": "ایمرگاس",
+   "latinName": "Immergas",
+   "country": "ایتالیا",
+   "description": "قطعات یدکی پکیج ایمرگاس."
+  },
+  {
+   "slug": "irtorpen",
+   "name": "ایرتورپن",
+   "latinName": "Irtorpen",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج ایرتورپن."
+  },
+  {
+   "slug": "isatis",
+   "name": "ایساتیس",
+   "latinName": "Isatis",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج ایساتیس."
+  },
+  {
+   "slug": "lorch",
+   "name": "لورچ",
+   "latinName": "Lorch",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج لورچ."
+  },
+  {
+   "slug": "mi3",
+   "name": "ام آی تری",
+   "latinName": "MI3",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج ام آی تری."
+  },
+  {
+   "slug": "tachi",
+   "name": "تاچی",
+   "latinName": "Tachi",
+   "country": "ایران",
+   "description": "قطعات یدکی پکیج تاچی."
+  },
+  {
+   "slug": "vaillant",
+   "name": "وایلانت",
+   "latinName": "Vaillant",
+   "country": "آلمان",
+   "description": "قطعات یدکی پکیج وایلانت."
+  },
+  {
+   "slug": "viessmann",
+   "name": "ویزمن",
+   "latinName": "Viessmann",
+   "country": "آلمان",
+   "description": "قطعات یدکی پکیج ویزمن."
+  }
+ ],
+ "categories": [
+  {
+   "slug": "boiler-parts",
+   "name": "قطعات پکیج",
+   "parent": "boiler-room",
+   "description": "مبدل، پمپ و روتور، فن، برد، شیر گاز، پرشر سوئیچ، منبع انبساط و دیگر قطعات یدکی پکیج دیواری و زمینی."
+  }
+ ],
+ "products": [
+  {
+   "slug": "iran-radiator-boiler-board",
+   "name": "دستگاه تست برد پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "قطعه مخصوص پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-flue",
+   "name": "دودکش پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-flue",
+   "name": "دودکش پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-flue-chauffagekar",
+   "name": "دودکش پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-flue",
+   "name": "دودکش پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-pump-rotor-chauffagekar",
+   "name": "روتور پمپ پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-pump-rotor-calorpack",
+   "name": "روتور پمپ پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-flue",
+   "name": "دودکش پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-flue-calorpack",
+   "name": "دودکش پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-flue",
+   "name": "دودکش پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-flue-irturpan",
+   "name": "دودکش پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-pump-rotor-irturpan",
+   "name": "روتور پمپ پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-flue",
+   "name": "دودکش پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "لوله دوجداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-flue",
+   "name": "دودکش پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "لوله دوجداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-flue",
+   "name": "دودکش پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "لوله دوجداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-flue",
+   "name": "دودکش پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "لوله دوجداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-pump-rotor-bita",
+   "name": "روتور پمپ پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-flue-bita",
+   "name": "دودکش پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "لوله دوجداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-igniter",
+   "name": "جرقه زن پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "جنس بدنه",
+     "پلاستیک"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-igniter",
+   "name": "جرقه زن پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "جنس بدنه",
+     "پلاستیک"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-fill-valve",
+   "name": "شیر پرکن پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی آب پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-igniter-chauffagekar",
+   "name": "جرقه زن پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "جنس بدنه",
+     "پلاستیک"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-fill-valve",
+   "name": "شیر پرکن پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی آب پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-fill-valve-chauffagekar",
+   "name": "شیر پرکن پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی آب پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-igniter",
+   "name": "جرقه زن پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "جنس بدنه",
+     "پلاستیک"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-fill-valve",
+   "name": "شیر پرکن پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی آب پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-igniter-calorpack",
+   "name": "جرقه زن پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "جنس بدنه",
+     "پلاستیک"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-fill-valve-calorpack",
+   "name": "شیر پرکن پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی آب پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-fill-valve",
+   "name": "شیر پرکن پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-igniter",
+   "name": "جرقه زن پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "محل نصب",
+     "کنار مشعل پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-fill-valve",
+   "name": "شیر پرکن پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-fill-valve",
+   "name": "شیر پرکن پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-fill-valve-irturpan",
+   "name": "شیر پرکن پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه مشترک"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-igniter",
+   "name": "جرقه زن پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "محل نصب",
+     "کنار مشعل پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-igniter",
+   "name": "جرقه زن پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "محل نصب",
+     "کنار مشعل پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-igniter-irturpan",
+   "name": "جرقه زن پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "محل نصب",
+     "کنار مشعل پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-fill-valve",
+   "name": "شیر پرکن پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-fill-valve",
+   "name": "شیر پرکن پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-fill-valve",
+   "name": "شیر پرکن پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-fill-valve-bita",
+   "name": "شیر پرکن پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "در قسمت ورودی جریان آب به پمپ پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-igniter",
+   "name": "جرقه زن پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-igniter",
+   "name": "جرقه زن پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-igniter",
+   "name": "جرقه زن پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-igniter-bita",
+   "name": "جرقه زن پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-pump",
+   "name": "پمپ پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-pump",
+   "name": "پمپ پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-pump",
+   "name": "پمپ پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-pump-irturpan",
+   "name": "پمپ پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه مشترک"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-pump",
+   "name": "پمپ پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-pump",
+   "name": "پمپ پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-pressure-switch-calorpack",
+   "name": "پرشر سوئیچ آب پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-pump-chauffagekar",
+   "name": "پمپ پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-pump",
+   "name": "پمپ پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-pump-calorpack",
+   "name": "پمپ پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه مشترک"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-pump",
+   "name": "پمپ پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-pump",
+   "name": "پمپ پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-pump",
+   "name": "پمپ پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-pump-bita",
+   "name": "پمپ پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سیستم ضد گیرپاژ",
+     "دارد"
+    ],
+    [
+     "خازن موتور",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-pressure-switch-irturpan",
+   "name": "پرشر سوئیچ آب پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-pressure-switch-bita",
+   "name": "پرشر سوئیچ آب پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-board",
+   "name": "برد پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-board",
+   "name": "برد پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-board",
+   "name": "برد پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-board-bita",
+   "name": "برد پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-pressure-switch-30308",
+   "name": "پرشر سوئیچ هوا پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-pressure-switch-30297",
+   "name": "پرشر سوئیچ هوا پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-board",
+   "name": "برد پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-pressure-switch-chauffagekar",
+   "name": "پرشر سوئیچ هوا پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-pressure-switch-30285",
+   "name": "پرشر سوئیچ هوا پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-board",
+   "name": "برد پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-board",
+   "name": "برد پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-board-irturpan",
+   "name": "برد پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-pressure-switch-calorpack-30263",
+   "name": "پرشر سوئیچ هوا پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-pressure-switch-30259",
+   "name": "پرشر سوئیچ هوا پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-pressure-switch-30255",
+   "name": "پرشر سوئیچ هوا پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-pressure-switch-30251",
+   "name": "پرشر سوئیچ هوا پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-pressure-switch-irturpan-30200",
+   "name": "پرشر سوئیچ هوا پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-pressure-switch-30177",
+   "name": "پرشر سوئیچ هوا پکیج ایمرگاس Immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-pressure-switch-30173",
+   "name": "پرشر سوئیچ هوا پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-pressure-switch-30162",
+   "name": "پرشر سوئیچ هوا پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-pressure-switch-bita-30096",
+   "name": "پرشر سوئیچ هوا پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فن پکیج"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-board",
+   "name": "برد پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-flow-meter",
+   "name": "فلومتر پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-board",
+   "name": "برد پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-flow-meter",
+   "name": "فلومتر پکیج ایساتیس Isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-board-chauffagekar",
+   "name": "برد پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-flow-meter-chauffagekar",
+   "name": "فلومتر پکیج شوفاژکار Chauffagekar",
+   "model": "Chauffagekar",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج شوفاژکار (Chauffagekar)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-board",
+   "name": "برد پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-board-calorpack",
+   "name": "برد پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/smart.svg",
+   "short": "برد پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "قابلیت تعمیر",
+     "دارد"
+    ],
+    [
+     "محل قرارگیری",
+     "پشت صفحه کنترل"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-flow-meter",
+   "name": "فلومتر پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-flow-meter-calorpack",
+   "name": "فلومتر پکیج کالورپک Calorpack",
+   "model": "Calorpack",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج کالورپک (Calorpack)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-burner",
+   "name": "مشعل پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-flow-meter",
+   "name": "فلومتر پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-flow-meter",
+   "name": "فلومتر پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-flow-meter",
+   "name": "فلومتر پکیج فرولی FERROLI",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-flow-meter-irturpan",
+   "name": "فلومتر پکیج ایرتورپن Irturpan",
+   "model": "Irturpan",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج ایرتورپن (Irturpan)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-flow-meter",
+   "name": "فلومتر پکیج ایمرگاس IMMERGAS",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-flow-meter",
+   "name": "فلومتر پکیج تاچی Tachi",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-flow-meter",
+   "name": "فلومتر پکیج ویزمن Viessmann",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-flow-meter-bita",
+   "name": "فلومتر پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلومتر پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کاربرد",
+     "محاسبه دبی پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-burner",
+   "name": "مشعل پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-burner",
+   "name": "مشعل پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-burner",
+   "name": "مشعل پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-burner",
+   "name": "مشعل پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-burner",
+   "name": "مشعل پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-burner",
+   "name": "مشعل پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-burner",
+   "name": "مشعل پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-burner",
+   "name": "مشعل پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ],
+    [
+     "گارانتی",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-burner",
+   "name": "مشعل پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ],
+    [
+     "گارانتی",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-burner",
+   "name": "مشعل پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ],
+    [
+     "گارانتی",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-burner",
+   "name": "مشعل پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ],
+    [
+     "گارانتی",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-burner",
+   "name": "مشعل پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن اتوماتیک",
+     "دارد"
+    ],
+    [
+     "گارانتی",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-expansion-vessel",
+   "name": "منبع انبساط پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-benesser",
+   "name": "منبع انبساط پکیج بوتان مدل بنسر پرو Benesser Pro",
+   "model": "Benesser",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Benesser)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-benesser",
+   "name": "مشعل پکیج بوتان مدل BENESSER PRO",
+   "model": "BENESSER",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (BENESSER)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-optima",
+   "name": "منبع انبساط پکیج بوتان مدل اپتیما Optima",
+   "model": "Optima",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Optima)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-pavia",
+   "name": "مشعل پکیج بوتان مدل PAVIA",
+   "model": "PAVIA",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (PAVIA)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-parma",
+   "name": "منبع انبساط پکیج بوتان مدل پارما Parma",
+   "model": "Parma",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Parma)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-perla",
+   "name": "مشعل پکیج بوتان مدل PERLA PRO",
+   "model": "PERLA",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (PERLA)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-venezia",
+   "name": "مشعل پکیج بوتان مدل CALDA VENEZIA",
+   "model": "VENEZIA",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (VENEZIA)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-perla",
+   "name": "منبع انبساط پکیج بوتان مدل پرلا پرو Perla Pro",
+   "model": "Perla",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Perla)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-optima",
+   "name": "مشعل پکیج بوتان مدل OPTIMA",
+   "model": "OPTIMA",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (OPTIMA)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-burner-parma",
+   "name": "مشعل پکیج بوتان مدل PARMA",
+   "model": "PARMA",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج بوتان (PARMA)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "سنسور یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-venezia",
+   "name": "منبع انبساط پکیج بوتان مدل کالدا ونزیا Calda Venezia",
+   "model": "Venezia",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Venezia)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-expansion-vessel-pavia",
+   "name": "منبع انبساط پکیج بوتان مدل پاویا Pavia",
+   "model": "Pavia",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/tank.svg",
+   "short": "منبع انبساط پکیج بوتان (Pavia)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "محل نصب",
+     "پشت پکیج"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه مشترک"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-heat-exchanger",
+   "name": "مبدل صفحه ای پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "نوع مبدل",
+     "صفحه ای"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-fan",
+   "name": "فن پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم / فلز"
+    ],
+    [
+     "جنس پروانه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-fan",
+   "name": "فن پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم / فلز"
+    ],
+    [
+     "جنس پروانه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-fan",
+   "name": "فن پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم / فلز"
+    ],
+    [
+     "جنس پروانه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-fan",
+   "name": "فن پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم / فلز"
+    ],
+    [
+     "جنس پروانه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-fan",
+   "name": "فن پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم / فلز"
+    ],
+    [
+     "جنس پروانه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-heat-exchanger-29700",
+   "name": "مبدل پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "نوع مبدل",
+     "اصلی"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-heat-exchanger-29697",
+   "name": "مبدل پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "اصلی"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-heat-exchanger-29688",
+   "name": "مبدل پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "نوع مبدل",
+     "اصلی"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-fan",
+   "name": "فن پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-heat-exchanger-29682",
+   "name": "مبدل پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "اصلی"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-fan",
+   "name": "فن پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-fan",
+   "name": "فن پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-fan",
+   "name": "فن پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-fan",
+   "name": "فن پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-heat-exchanger-29662",
+   "name": "مبدل پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "نوع مبدل",
+     "اصلی"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-heat-exchanger-29656",
+   "name": "مبدل پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-heat-exchanger-29643",
+   "name": "مبدل پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-heat-exchanger-29623",
+   "name": "مبدل پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-fan",
+   "name": "فن پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-heat-exchanger-29572",
+   "name": "مبدل پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-heat-exchanger-29558",
+   "name": "مبدل پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-heat-exchanger-29521",
+   "name": "مبدل پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-heat-exchanger-29513",
+   "name": "مبدل پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-heat-exchanger-29509",
+   "name": "مبدل پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-heat-exchanger-29505",
+   "name": "مبدل پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-heat-exchanger-29494",
+   "name": "مبدل پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "مبدل پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع مبدل",
+     "لوله ای"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-flow-switch-bita",
+   "name": "فلوسوئیچ پکیج بیتا Bita",
+   "model": "Bita",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج بیتا (Bita)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-fan",
+   "name": "فن پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-fan",
+   "name": "فن پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fan",
+   "name": "فن پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-fan",
+   "name": "فن پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "جنس بدنه",
+     "فلز"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج فرولی Ferroli",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج بوش Bosch",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-gas-valve",
+   "name": "شیر گاز پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه مشترک"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-gas-valve",
+   "name": "شیر گاز پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج لورچ Lorch",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-gas-valve",
+   "name": "شیر گاز پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج آریستون Ariston",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-gas-valve",
+   "name": "شیر گاز پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-gas-valve",
+   "name": "شیر گاز پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-gas-valve",
+   "name": "شیر گاز پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج ایمرگاس immergas",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-sensor",
+   "name": "سنسور پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "کشور سازنده",
+     "ایران و ترکیه"
+    ],
+    [
+     "جنس",
+     "NTC"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-sensor",
+   "name": "سنسور پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس",
+     "NTC"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-sensor",
+   "name": "سنسور پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "کشور سازنده",
+     "چین"
+    ],
+    [
+     "جنس",
+     "NTC"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-flow-switch",
+   "name": "فلوسوئیچ پکیج ایساتیس isatis",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-gas-valve",
+   "name": "شیر گاز پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-gas-valve",
+   "name": "شیر گاز پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-gas-valve",
+   "name": "شیر گاز پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-sensor",
+   "name": "سنسور پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-sensor",
+   "name": "سنسور پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-gas-valve",
+   "name": "شیر گاز پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-gas-valve",
+   "name": "شیر گاز پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-sensor",
+   "name": "سنسور پکیج MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-sensor",
+   "name": "سنسور پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-sensor",
+   "name": "سنسور پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-gas-valve",
+   "name": "شیر گاز پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-sensor",
+   "name": "سنسور پکیج شوفاژکار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "ابعاد",
+     "40*10*20 سانتی متر"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-gas-valve",
+   "name": "شیر گاز پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-gas-valve",
+   "name": "شیر گاز پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-gas-valve",
+   "name": "شیر گاز پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "vaillant-boiler-gas-valve",
+   "name": "شیر گاز پکیج وایلانت",
+   "model": "",
+   "brand": "vaillant",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج وایلانت؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج وایلانت"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "akhgar-boiler-gas-valve",
+   "name": "شیر گاز پکیج اخگر",
+   "model": "",
+   "brand": "akhgar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/gas.svg",
+   "short": "شیر گاز پکیج اخگر؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج اخگر"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "ولتاژ",
+     "220",
+     "ولت"
+    ],
+    [
+     "محل قرارگیری",
+     "زیر محفظه احتراق"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-sensor",
+   "name": "سنسور پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-sensor",
+   "name": "سنسور پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-sensor",
+   "name": "سنسور پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-sensor",
+   "name": "سنسور پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-sensor",
+   "name": "سنسور پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "irtorpen-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ایرتورپن",
+   "model": "",
+   "brand": "irtorpen",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ایرتورپن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایرتورپن"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "calorpak-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج کالورپک",
+   "model": "",
+   "brand": "calorpak",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج کالورپک؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج کالورپک"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "tachi-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج تاچی",
+   "model": "",
+   "brand": "tachi",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج تاچی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج تاچی"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "bita-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج بیتا",
+   "model": "",
+   "brand": "bita",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج بیتا؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بیتا"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "mi3-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ام آی تری MI3",
+   "model": "",
+   "brand": "mi3",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ام آی تری؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ام آی تری"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "lorch-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج لورچ",
+   "model": "",
+   "brand": "lorch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج لورچ؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج لورچ"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "viessmann-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ویزمن",
+   "model": "",
+   "brand": "viessmann",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ویزمن؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ویزمن"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "chauffagekar-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج شوفاژ کار",
+   "model": "",
+   "brand": "chauffagekar",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج شوفاژکار؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج شوفاژکار"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "bosch-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج بوش",
+   "model": "",
+   "brand": "bosch",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج بوش؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوش"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "immergas-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ایمرگاس",
+   "model": "",
+   "brand": "immergas",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ایمرگاس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایمرگاس"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-sensor",
+   "name": "سنسور پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل دمای آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "ferroli-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج فرولی",
+   "model": "",
+   "brand": "ferroli",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج فرولی؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج فرولی"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "ariston-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج آریستون",
+   "model": "",
+   "brand": "ariston",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج آریستون؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج آریستون"
+    ],
+    [
+     "کشور سازنده",
+     "ایتالیا"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "isatis-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ایساتیس",
+   "model": "",
+   "brand": "isatis",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ایساتیس؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایساتیس"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-drain-valve",
+   "name": "شیر تخلیه پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر تخلیه پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "حداکثر فشار کاری",
+     "2.5",
+     "بار"
+    ],
+    [
+     "دیافراگم لاستیکی",
+     "دارد"
+    ],
+    [
+     "فنر",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج بوتان گراندفوس Grundfos",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "دانمارک"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pump-rotor-29260",
+   "name": "روتور پمپ پکیج بوتان ویلو Wilo",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "0.4",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump-rotor",
+   "name": "روتور پمپ پکیج ایران رادیاتور آی آر جی IRG",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "دانمارک"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump-rotor-29253",
+   "name": "روتور پمپ پکیج ایران رادیاتور گراندفوس Grundfos",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "دانمارک"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump-rotor-29234",
+   "name": "روتور پمپ پکیج ایران رادیاتور ویلو Wilo",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/impeller.svg",
+   "short": "روتور پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ],
+    [
+     "وزن",
+     "0.4",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "جلوگیری از کاهش افت فشار"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-flue",
+   "name": "دودکش پکیج بدون فن بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "لوله تک جداره",
+     "دارد"
+    ],
+    [
+     "فن",
+     "ندارد"
+    ],
+    [
+     "جنس بدنه",
+     "استیل"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-flue-29242",
+   "name": "دودکش پکیج فن دار بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-flue",
+   "name": "دودکش پکیج زمینی ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "فن",
+     "ندارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fan-verona",
+   "name": "فن پکیج بوتان ورونا Verona",
+   "model": "Verona",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/fan.svg",
+   "short": "فن پکیج بوتان (Verona)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-flue-29228",
+   "name": "دودکش پکیج بدون فن ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "فن",
+     "ندارد"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-flue-29216",
+   "name": "دودکش پکیج فن دار ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pipe.svg",
+   "short": "دودکش پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جنس بدنه",
+     "آلومینیوم"
+    ],
+    [
+     "فن",
+     "دارد"
+    ],
+    [
+     "لوله دو جداره",
+     "دارد"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-flow-switch-verona",
+   "name": "فلوسوئیچ پکیج بوتان مدل ورونا Verona",
+   "model": "Verona",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "فلوسوئیچ پکیج بوتان (Verona)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-igniter",
+   "name": "جرقه زن پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-igniter",
+   "name": "جرقه زن پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جرقه‌زن پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کاربرد",
+     "روشن کردن مشعل پکیج"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pump",
+   "name": "پمپ پکیج بوتان گراندفوس Grundfos",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "تعداد پروانه",
+     "1"
+    ],
+    [
+     "درجه حفاظت",
+     "IP44"
+    ],
+    [
+     "ابعاد",
+     "200×170×150 سانتی متر"
+    ],
+    [
+     "توان مصرفی",
+     "75",
+     "وات"
+    ],
+    [
+     "جنس پروانه",
+     "تکنوپلیمر"
+    ],
+    [
+     "کلاس عایق",
+     "F"
+    ],
+    [
+     "کشور سازنده",
+     "دانمارک"
+    ],
+    [
+     "نوع پمپ",
+     "سیرکولاتور"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "گردش و سیرکولاسیون آب پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pump-29201",
+   "name": "پمپ پکیج بوتان ویلو Wilo",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "تعداد پروانه",
+     "1"
+    ],
+    [
+     "درجه حفاظت",
+     "IP44"
+    ],
+    [
+     "ابعاد",
+     "15x13x13 سانتی متر"
+    ],
+    [
+     "توان مصرفی",
+     "82",
+     "وات"
+    ],
+    [
+     "جنس پروانه",
+     "تکنوپلیمر"
+    ],
+    [
+     "کلاس عایق",
+     "H"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "نوع پمپ",
+     "سیرکولاتور"
+    ],
+    [
+     "وزن",
+     "1.7",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "گردش و سیرکولاسیون آب پکیج"
+    ],
+    [
+     "هد",
+     "6",
+     "متر"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-pressure-switch-29191",
+   "name": "پرشر سوئیچ هوا پکیج بوتان",
+   "model": "",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج بوتان؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump",
+   "name": "پمپ پکیج ایران رادیاتور آی آر جی IRG",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "تعداد پروانه",
+     "1"
+    ],
+    [
+     "درجه حفاظت",
+     "IP44"
+    ],
+    [
+     "ابعاد",
+     "200×170×150 سانتی متر"
+    ],
+    [
+     "توان مصرفی",
+     "75",
+     "وات"
+    ],
+    [
+     "جنس پروانه",
+     "تکنوپلیمر"
+    ],
+    [
+     "کلاس عایق",
+     "H"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "نوع پمپ",
+     "سیرکولاتور"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "گردش و سیرکولاسیون آب پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump-29170",
+   "name": "پمپ پکیج ایران رادیاتور گراندفوس Grundfos",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "تعداد پروانه",
+     "1"
+    ],
+    [
+     "درجه حفاظت",
+     "IP44"
+    ],
+    [
+     "ابعاد",
+     "200×170×150 سانتی متر"
+    ],
+    [
+     "توان مصرفی",
+     "75",
+     "وات"
+    ],
+    [
+     "جنس پروانه",
+     "تکنوپلیمر"
+    ],
+    [
+     "کلاس عایق",
+     "F"
+    ],
+    [
+     "کشور سازنده",
+     "دانمارک"
+    ],
+    [
+     "نوع پمپ",
+     "سیرکولاتور"
+    ],
+    [
+     "وزن",
+     "1",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "گردش و سیرکولاسیون آب پکیج"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pump-29156",
+   "name": "پمپ پکیج ایران رادیاتور ویلو Wilo",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pump.svg",
+   "short": "پمپ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "تعداد پروانه",
+     "1"
+    ],
+    [
+     "درجه حفاظت",
+     "IP44"
+    ],
+    [
+     "ابعاد",
+     "15x13x13 سانتی متر"
+    ],
+    [
+     "توان مصرفی",
+     "82",
+     "وات"
+    ],
+    [
+     "جنس پروانه",
+     "تکنوپلیمر"
+    ],
+    [
+     "کلاس عایق",
+     "H"
+    ],
+    [
+     "کشور سازنده",
+     "آلمان"
+    ],
+    [
+     "نوع پمپ",
+     "سیرکولاتور"
+    ],
+    [
+     "وزن",
+     "1.7",
+     "کیلوگرم"
+    ],
+    [
+     "کاربرد",
+     "گردش و سیرکولاسیون آب پکیج"
+    ],
+    [
+     "هد",
+     "6",
+     "متر"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pressure-switch",
+   "name": "پرشر سوئیچ آب پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل مدار آب"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-pressure-switch-29132",
+   "name": "پرشر سوئیچ هوا پکیج ایران رادیاتور",
+   "model": "",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/pressure.svg",
+   "short": "پرشر سوئیچ پکیج ایران رادیاتور؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "کاربرد",
+     "تنظیم و کنترل فشار"
+    ],
+    [
+     "گارانتی",
+     "6 ماه"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fill-valve-venezia",
+   "name": "شیر پرکن پکیج بوتان کالدا ونزیا Calda Venezia",
+   "model": "Venezia",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بوتان (Venezia)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fill-valve-benessere",
+   "name": "شیر پرکن پکیج بوتان بنسر پرو Benessere Pro",
+   "model": "Benessere",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بوتان (Benessere)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fill-valve-perla",
+   "name": "شیر پرکن پکیج بوتان پرلا پرو Perla pro",
+   "model": "Perla",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بوتان (Perla)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  },
+  {
+   "slug": "iran-radiator-boiler-burner-d",
+   "name": "مشعل پکیج ایران رادیاتور مدل D",
+   "model": "D",
+   "brand": "iran-radiator",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/burner.svg",
+   "short": "مشعل پکیج ایران رادیاتور (D)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج ایران رادیاتور"
+    ],
+    [
+     "مدل دستگاه",
+     "D"
+    ],
+    [
+     "کشور سازنده",
+     "ایران"
+    ],
+    [
+     "جرقه زن خودکار",
+     "دارد"
+    ],
+    [
+     "سیستم یونیزاسیون",
+     "دارد"
+    ],
+    [
+     "جنس بدنه",
+     "فولاد ضد زنگ"
+    ]
+   ]
+  },
+  {
+   "slug": "butane-boiler-fill-valve-pavia",
+   "name": "شیر پرکن پکیج بوتان پاویا Pavia",
+   "model": "Pavia",
+   "brand": "butane",
+   "category": "boiler-parts",
+   "image": "/images/products/parts/valve.svg",
+   "short": "شیر پرکن پکیج بوتان (Pavia)؛ قطعه یدکی برای تعمیر پکیج دیواری و زمینی.",
+   "specs": [
+    [
+     "مناسب برای",
+     "پکیج بوتان"
+    ]
+   ]
+  }
+ ]
+}
