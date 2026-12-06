@@ -1,5 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
-import { BestSellersStack } from "@/components/site/home/best-sellers-list";
+import { BestSellersCarousel } from "@/components/site/home/best-sellers-carousel";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -14,10 +13,9 @@ import {
   ProcessSection,
   ProjectsSection,
 } from "@/components/site/home/sections";
-import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { cn, toFaDigits } from "@/lib/utils";
+import { toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
 import { getSiteSettings } from "@/modules/settings/queries";
@@ -29,7 +27,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
     getCategoryTree(),
-    getFeaturedProducts(5),
+    getFeaturedProducts(10),
     getBrands(),
     getProjects(3),
     getPublishedPosts({ pageSize: 3 }),
@@ -76,21 +74,8 @@ export default async function HomePage() {
               action={{ label: "همه محصولات", href: "/products" }}
             />
 
-            {/* گوشی: دستهٔ کارت‌هایی که با اسکرول روی هم می‌نشینند */}
-            <BestSellersStack products={featured} className="sm:hidden" />
-
-            {/* ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه */}
-            <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
-              {featured.map((product, index) => (
-                <Reveal
-                  key={product.id}
-                  delay={index * 60}
-                  className={cn(index === 0 && "sm:col-span-2 lg:col-span-1")}
-                >
-                  <ProductCard product={product} rank={index + 1} spotlight={index === 0} />
-                </Reveal>
-              ))}
-            </div>
+            {/* ردیف اسکرولی کارت‌ها روی همهٔ اندازه‌ها؛ دسکتاپ پنج تا در دید */}
+            <BestSellersCarousel products={featured} />
           </div>
         </Section>
       )}

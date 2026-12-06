@@ -7,6 +7,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { SpotlightTile } from "@/components/motion/spotlight-tile";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { DomainIcon } from "@/components/ui/icons";
+import { NotchedCard } from "@/components/site/notched-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { SolutionCard } from "@/components/site/solution-card";
 import { cn, formatDate, toFaDigits, truncate } from "@/lib/utils";
@@ -562,42 +563,20 @@ export function NewsSection({
         <AutoRail mode="deck" interval={3500} label="مقاله‌ها" className="grid gap-4 md:grid-cols-3">
           {posts.slice(0, 3).map((post, index) => (
             <Reveal key={post.id} delay={index * 90}>
-              <Link
+              <NotchedCard
                 href={`/news/${post.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] transition-all duration-500 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1 hover:border-[var(--border-brand)] hover:shadow-[var(--shadow-lg)]"
-              >
-                <div className="relative aspect-16/9 overflow-hidden bg-[var(--bg-inset)]">
-                  {post.coverUrl && (
-                    <Image
-                      src={post.coverUrl}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 [transition-timing-function:var(--ease-out-expo)] group-hover:scale-105"
-                    />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <div className="mb-3 flex items-center gap-2.5 text-micro text-[var(--fg-subtle)]">
-                    <span className="rounded-full bg-[var(--brand-soft)] px-2.5 py-1 font-medium text-[var(--brand)]">
-                      {post.category}
-                    </span>
+                title={post.title}
+                image={post.coverUrl}
+                badge={post.category}
+                excerpt={post.excerpt ? truncate(post.excerpt, 140) : null}
+                meta={
+                  <>
                     <span>{formatDate(post.publishedAt)}</span>
                     <span aria-hidden>·</span>
                     <span>{toFaDigits(post.readingMinutes)} دقیقه</span>
-                  </div>
-
-                  <h3 className="mb-2 clamp-2 font-display text-sm font-bold leading-7 transition-colors group-hover:text-[var(--brand)]">
-                    {post.title}
-                  </h3>
-
-                  {post.excerpt && (
-                    <p className="clamp-3 text-meta leading-7 text-[var(--fg-muted)]">
-                      {truncate(post.excerpt, 140)}
-                    </p>
-                  )}
-                </div>
-              </Link>
+                  </>
+                }
+              />
             </Reveal>
           ))}
         </AutoRail>
