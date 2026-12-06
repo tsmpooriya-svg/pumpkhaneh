@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { useActionState } from "react";
 
 import { Logomark } from "@/components/ui/icons";
@@ -223,7 +224,12 @@ export function LoginForm() {
       </div>
 
       {/* دایرهٔ مسی که از دکمه بزرگ می‌شود و صفحه را می‌پوشاند */}
-      {iris && (
+      {/*
+        پرده باید به body پورتال شود: والد کارت فیلتر/transform دارد و
+        `position: fixed` را به کادر خودش محدود می‌کرد؛ نتیجه یک مستطیل سیاه
+        هم‌اندازهٔ کارت بود به‌جای پوشاندن کل صفحه.
+      */}
+      {iris && createPortal(
         <div
           aria-hidden
           className="login-iris fixed inset-0 z-[300] bg-[var(--bg-base)]"
@@ -231,7 +237,8 @@ export function LoginForm() {
         >
           <div className="login-iris-ring absolute inset-0" />
           <Logomark className="login-iris-mark absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 text-[var(--brand)]" />
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
