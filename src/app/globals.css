@@ -2691,16 +2691,28 @@ html.lenis.lenis-stopped {
   color: var(--fg-on-brand);
 }
 
-/* PRODUCT HOVER SHOWCASE — محصولات مشابه روی دسکتاپ (ایدهٔ Product Hover Showcase در 21st.dev) */
+/* PRODUCT HOVER SHOWCASE — محصولات مشابه و صفحهٔ برند روی دسکتاپ (ایدهٔ Product Hover Showcase در 21st.dev) */
 .showcase-glow {
-  background: radial-gradient(circle, var(--glow-brand), transparent 70%);
-  opacity: 0.55;
+  background: radial-gradient(circle, var(--glow-brand), transparent 65%);
+  filter: blur(40px);
+}
+.showcase-index {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border-brand);
+}
+.showcase-sheen {
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.07) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: aria-shimmer 6s ease-in-out infinite;
 }
 .showcase-swap {
-  animation: aria-fade-up 280ms var(--ease-out-expo) both;
+  animation: aria-fade-up 320ms var(--ease-out-expo) both;
+}
+.showcase-callout {
+  animation: showcase-callout 420ms var(--ease-out-expo) both;
 }
 .showcase-stage {
-  animation: showcase-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: showcase-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .showcase-float {
   animation: showcase-float 4s ease-in-out infinite;
@@ -2709,14 +2721,25 @@ html.lenis.lenis-stopped {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent);
   mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent);
 }
+.showcase-progress {
+  width: 100%;
+}
+.showcase-progress[data-run] {
+  width: 0;
+  animation: deck-bar var(--interval, 4500ms) linear forwards;
+}
 @keyframes showcase-in {
-  from { opacity: 0; transform: translate3d(-16px, 0, 0) scale(0.97); }
+  from { opacity: 0; transform: translate3d(-20px, 0, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes showcase-callout {
+  from { opacity: 0; transform: translate3d(12px, 0, 0); }
   to { opacity: 1; transform: none; }
 }
 @keyframes showcase-float {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -5px, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .showcase-swap, .showcase-stage, .showcase-float { animation: none; }
+  .showcase-swap, .showcase-stage, .showcase-float, .showcase-callout, .showcase-sheen { animation: none; }
 }

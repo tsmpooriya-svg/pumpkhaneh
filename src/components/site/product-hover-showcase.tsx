@@ -3,8 +3,11 @@
 import Link from "next/link";
 import * as React from "react";
 
+import { useSiteSettings } from "@/components/site/settings-provider";
+import { useToast } from "@/components/ui/toast";
 import { STOCK_STATUS } from "@/lib/constants";
-import { cn, formatPrice } from "@/lib/utils";
+import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { useCart } from "@/modules/cart/store";
 import type { ProductCardData } from "@/modules/catalog/queries";
 
 import { ProductPhoto } from "./product-photo";
@@ -15,15 +18,20 @@ import { ProductPhoto } from "./product-photo";
  * =============================================================================
  *  از «Product Hover Showcase» در 21st.dev
  *  (https://21st.dev/@wrapcoders/components/product-hover-showcase): بالای
- *  پنل نام و توضیح کالای فعال، وسط عکس درشتش که آرام بالا و پایین می‌رود و
- *  بازتابش روی زمین پیداست، پایین ردیف بندانگشتی‌ها که با بردن ماوس روی هر
- *  کدام کالای وسط عوض می‌شود.
+ *  پنل عنوان درشت دوخطی، توضیح و قیمت درشت با دکمهٔ خرید؛ وسط عکس درشت کالا که
+ *  آرام شناور است و بازتابش روی زمین پیداست، با نور هم‌رنگ پشتش؛ پایین ردیف
+ *  بندانگشتی‌ها که با بردن ماوس کالای وسط را عوض می‌کنند، و پخش خودکار.
  *
  *  تفاوت‌ها: بی framer-motion (جابه‌جایی‌ها با کلید React و انیمیشن CSS)،
- *  راست‌به‌چپ، رنگ‌ها و نور پشت عکس مسی، و دکمهٔ خرید به صفحهٔ همان کالا می‌رود.
- *  با «حرکت کمتر» شناور شدن و محو شدن خاموش است.
+ *  راست‌به‌چپ، رنگ‌ها مسی، و دو طرف عکس برچسب‌های دیتاشیت (مشخصات کلیدی،
+ *  کد کالا، شمارهٔ کالا) تا پنل پر از اطلاعات به‌درد بخور باشد.
+ *  پخش خودکار فقط وقتی پنل دیده می‌شود و ماوس رویش نیست جلو می‌رود؛
+ *  با «حرکت کمتر» خاموش است.
  * =============================================================================
  */
+
+const INTERVAL = 4500;
+
 export function ProductHoverShowcase({
   products,
   label = "محصولات مشابه",
@@ -35,12 +43,28 @@ export function ProductHoverShowcase({
   className?: string;
 }) {
   const [active, setActive] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const [playing, setPlaying] = React.useState(false);
+  const rootRef = React.useRef<HTMLDivElement>(null);
   const thumbs = React.useRef<(HTMLButtonElement | null)[]>([]);
+
+  // پخش خودکار فقط وقتی پنل در دید است و «حرکت کمتر» خاموش است
+  React.useEffect(() => {
+    const el = rootRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([entry]) => setPlaying(entry!.isIntersecting), { threshold: 0.45 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  React.useEffect(() => {
+    if (!playing || paused || products.length < 2) return;
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % products.length), INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [playing, paused, active, products.length]);
+
   const product = products[active] ?? products[0];
   if (!product) return null;
-
-  const hasPrice = product.priceMode === "PUBLIC" && product.price;
-  const blurb = product.shortDescription ?? product.keySpecs.map((s) => `${s.label}: ${s.value}${s.unit ? ` ${s.unit}` : ""}`).join(" · ");
 
   function onKeyDown(event: React.KeyboardEvent, index: number) {
     // راست‌به‌چپ: چپ یعنی بعدی
@@ -52,74 +76,77 @@ export function ProductHoverShowcase({
     thumbs.current[next]?.focus();
   }
 
+  const autoRunning = playing && !paused;
+
   return (
     <div
+      ref={rootRef}
       role="region"
       aria-label={`ویترین ${label}`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] shadow-[var(--shadow-lg)]",
+        "blueprint relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] shadow-[var(--shadow-lg)]",
         className,
       )}
     >
-      <div aria-hidden className="showcase-glow pointer-events-none absolute -top-24 left-1/2 size-96 -translate-x-1/2 rounded-full blur-3xl" />
+      <div aria-hidden className="showcase-glow pointer-events-none absolute -top-40 left-1/2 size-[42rem] -translate-x-1/2 rounded-full" />
+      <div aria-hidden className="showcase-glow pointer-events-none absolute -bottom-56 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full opacity-40" />
 
-      <div className="relative z-10 flex items-start justify-between gap-8 p-8">
-        <div key={`${product.id}-text`} className="showcase-swap max-w-xl">
-          <p className="text-micro font-medium tracking-wide text-[var(--fg-subtle)]">
-            {[product.brandName, product.categoryName].filter(Boolean).join(" · ")}
-          </p>
-          <h3 className="mt-2 font-display text-3xl font-black leading-[1.35] xl:text-4xl">{product.name}</h3>
-          {product.model && (
-            <p className="mt-2 font-mono text-sm tracking-wider text-[var(--brand-text)]">
-              <span dir="ltr">{product.model}</span>
-            </p>
-          )}
-          {blurb && <p className="mt-3 clamp-2 text-meta leading-7 text-[var(--fg-muted)]">{blurb}</p>}
-        </div>
+      <ShowcaseHeader product={product} />
 
-        <div className="flex shrink-0 items-center gap-5 pt-1">
-          <div key={`${product.id}-price`} className="showcase-swap text-start">
-            {hasPrice ? (
-              <span className="font-display text-2xl font-light tabular-nums xl:text-3xl">{formatPrice(product.price)}</span>
-            ) : (
-              <span className="text-sm text-[var(--fg-secondary)]">{STOCK_STATUS[product.stockStatus].label}</span>
-            )}
-          </div>
-          <Link
-            href={`/products/${product.slug}`}
-            className="press group/cta inline-flex h-11 items-center gap-2 rounded-md bg-[var(--brand)] px-6 text-sm font-medium text-[var(--fg-on-brand)] transition-[background-color,box-shadow] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
-          >
-            {hasPrice ? "دیدن و سفارش" : "استعلام قیمت"}
-            <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-              <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </Link>
-        </div>
-      </div>
+      {/* صحنهٔ وسط: برچسب‌های دیتاشیت، عکس درشت، شمارنده */}
+      <div className="relative z-10 grid grid-cols-[1fr_minmax(0,30rem)_1fr] items-center gap-6 px-8">
+        <SpecCallouts key={`${product.id}-specs`} product={product} />
 
-      {/* صحنهٔ وسط: عکس درشت، سایهٔ کف و بازتاب */}
-      <div className="relative flex h-[340px] items-center justify-center xl:h-[380px]">
-        <span aria-hidden className="absolute bottom-6 left-1/2 h-6 w-1/2 -translate-x-1/2 rounded-full bg-black/40 blur-xl" />
-        <div key={product.id} className="showcase-stage relative h-full w-full max-w-[520px] px-6 pb-10">
-          <div className="showcase-float relative h-full overflow-hidden rounded-xl border border-[var(--border-subtle)]">
-            {product.imageUrl && (
-              <ProductPhoto src={product.imageUrl} alt={product.name} backdrop={product.imageBackdrop} sizes="520px" />
-            )}
+        <div className="relative h-[340px] xl:h-[380px]">
+          <span aria-hidden className="absolute bottom-3 left-1/2 h-8 w-2/3 -translate-x-1/2 rounded-full bg-black/55 blur-xl" />
+          <div key={product.id} className="showcase-stage absolute inset-0 pb-8">
+            <div className="showcase-float relative h-full overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75)]">
+              {product.imageUrl && (
+                <ProductPhoto src={product.imageUrl} alt={product.name} backdrop={product.imageBackdrop} sizes="480px" />
+              )}
+              <span className="showcase-sheen pointer-events-none absolute inset-0" aria-hidden />
+            </div>
           </div>
           {product.imageUrl && (
-            <div aria-hidden className="showcase-reflection pointer-events-none absolute inset-x-12 -bottom-2 h-12 overflow-hidden rounded-xl opacity-25 blur-[1px]">
-              <div className="relative h-[340px] -scale-y-100 xl:h-[380px]">
-                <ProductPhoto src={product.imageUrl} alt="" backdrop={product.imageBackdrop} sizes="520px" />
+            <div aria-hidden className="showcase-reflection pointer-events-none absolute inset-x-8 -bottom-10 h-16 overflow-hidden rounded-2xl opacity-30 blur-[1.5px]">
+              <div key={`${product.id}-ref`} className="showcase-stage relative h-[340px] -scale-y-100 xl:h-[380px]">
+                <ProductPhoto src={product.imageUrl} alt="" backdrop={product.imageBackdrop} sizes="480px" />
               </div>
             </div>
           )}
         </div>
+
+        <div key={`${product.id}-side`} className="showcase-swap flex flex-col items-end gap-5 text-end">
+          <div className="font-display leading-none">
+            <span className="showcase-index text-7xl font-black xl:text-8xl">{toFaDigits(String(active + 1).padStart(2, "0"))}</span>
+            <span className="ms-2 text-sm font-medium text-[var(--fg-subtle)]">از {toFaDigits(String(products.length).padStart(2, "0"))}</span>
+          </div>
+          {product.sku && (
+            <div>
+              <p className="text-micro text-[var(--fg-subtle)]">کد کالا</p>
+              <p className="mt-1 font-mono text-sm tracking-wider text-[var(--fg-secondary)]" dir="ltr">
+                {product.sku}
+              </p>
+            </div>
+          )}
+          <Link
+            href={`/products?category=${product.categorySlug}`}
+            className="text-micro text-[var(--fg-muted)] underline-offset-4 transition-colors hover:text-[var(--brand)] hover:underline"
+          >
+            همهٔ {product.categoryName}
+          </Link>
+        </div>
       </div>
 
       {/* بندانگشتی‌ها */}
-      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-6 pb-6 pt-2">
+      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-6 pb-6 pt-10">
         {products.map((item, index) => {
           const selected = index === active;
+          const inStock = item.stockStatus === "IN_STOCK" || item.stockStatus === "LOW_STOCK";
           return (
             <button
               key={item.id}
@@ -135,26 +162,160 @@ export function ProductHoverShowcase({
               onClick={() => setActive(index)}
               onKeyDown={(e) => onKeyDown(e, index)}
               className={cn(
-                "relative flex flex-col items-stretch rounded-xl border p-2 text-start outline-none transition-[background-color,border-color,translate,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[var(--brand)]",
+                "relative flex flex-col items-stretch overflow-hidden rounded-xl border p-2 text-start outline-none transition-[background-color,border-color,translate,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[var(--brand)]",
                 selected
                   ? "z-20 -translate-y-3 border-[var(--border-brand)] bg-[var(--bg-elev-3)] shadow-[var(--shadow-lg)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-elev-1)] hover:bg-[var(--bg-elev-3)]",
               )}
             >
-              {selected && <span aria-hidden className="absolute -top-px inset-x-4 h-0.5 rounded-full bg-[var(--brand)]" />}
+              {selected && (
+                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-[var(--border-subtle)]">
+                  <span
+                    key={`${active}-${autoRunning}`}
+                    className="showcase-progress block h-full bg-[var(--brand)]"
+                    data-run={autoRunning || undefined}
+                    style={{ "--interval": `${INTERVAL}ms` } as React.CSSProperties}
+                  />
+                </span>
+              )}
               <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[var(--bg-inset)]">
                 {item.imageUrl && <ProductPhoto src={item.imageUrl} alt="" backdrop={item.imageBackdrop} sizes="160px" />}
               </span>
-              <span className={cn("mt-2 truncate text-micro font-semibold", selected ? "text-[var(--fg-primary)]" : "text-[var(--fg-secondary)]")}>
+              {item.brandName && <span className="mt-2 truncate text-micro text-[var(--fg-subtle)]">{item.brandName}</span>}
+              <span className={cn("truncate text-micro font-semibold", !item.brandName && "mt-2", selected ? "text-[var(--fg-primary)]" : "text-[var(--fg-secondary)]")}>
                 {item.name}
               </span>
-              <span className="truncate text-micro text-[var(--fg-subtle)]">
-                {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "استعلامی"}
+              <span className="mt-1 flex items-center justify-between gap-2 text-micro">
+                <span className={cn("size-1.5 shrink-0 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
+                <span className={cn("truncate", selected ? "text-[var(--brand-text)]" : "text-[var(--fg-subtle)]")}>
+                  {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "استعلامی"}
+                </span>
               </span>
             </button>
           );
         })}
       </div>
     </div>
+  );
+}
+
+function ShowcaseHeader({ product }: { product: ProductCardData }) {
+  const add = useCart((s) => s.add);
+  const cartEnabled = useSiteSettings()?.features.cart ?? true;
+  const { toast } = useToast();
+  const hasPrice = product.priceMode === "PUBLIC" && product.price;
+  const inStock = product.stockStatus === "IN_STOCK" || product.stockStatus === "LOW_STOCK";
+  // اسم دوخطی مثل نسخهٔ اصلی: خط دوم مدل است؛ اگر مدل توی اسم آمده، از اسم برداشته می‌شود
+  const title = product.model ? product.name.replace(product.model, "").replace(/\s*مدل\s*$/, "").trim() || product.name : product.name;
+
+  function onAdd() {
+    add({
+      productId: product.id,
+      name: product.name,
+      slug: product.slug,
+      sku: product.sku,
+      imageUrl: product.imageUrl,
+      unit: product.unit,
+      unitPrice: product.price,
+      priceMode: product.priceMode,
+    });
+    toast({ title: "به سبد استعلام اضافه شد", description: product.name, tone: "success" });
+  }
+
+  return (
+    <div className="relative z-10 flex items-start justify-between gap-10 p-8 pb-4">
+      <div key={`${product.id}-text`} className="showcase-swap min-w-0 max-w-2xl">
+        <div className="flex flex-wrap items-center gap-2 text-micro">
+          <span className="font-medium tracking-wide text-[var(--fg-subtle)]">{product.categoryName}</span>
+          {product.brandName && (
+            <Link
+              href={`/brands/${product.brandSlug}`}
+              className="rounded-full border border-[var(--border-brand)] bg-[var(--brand-soft)] px-2.5 py-0.5 font-semibold text-[var(--brand-text)] transition-colors hover:bg-[var(--brand)] hover:text-[var(--fg-on-brand)]"
+            >
+              {product.brandName}
+            </Link>
+          )}
+          {product.isNew && (
+            <span className="rounded-full bg-[var(--bg-elev-3)] px-2.5 py-0.5 font-semibold text-[var(--fg-secondary)]">جدید</span>
+          )}
+        </div>
+        <h3 className="mt-3 font-display leading-[1.2]">
+          <span className="block text-4xl font-black xl:text-5xl">{title}</span>
+          {product.model && (
+            <span className="mt-1 block font-mono text-2xl font-medium tracking-wide text-[var(--brand-text)] xl:text-3xl">
+              <span dir="ltr">{product.model}</span>
+            </span>
+          )}
+        </h3>
+        {product.shortDescription && (
+          <p className="mt-3 max-w-xl clamp-2 text-meta leading-7 text-[var(--fg-muted)]">{product.shortDescription}</p>
+        )}
+      </div>
+
+      <div className="flex shrink-0 flex-col items-end gap-4 pt-1">
+        <div key={`${product.id}-price`} className="showcase-swap text-end">
+          <p className="text-micro text-[var(--fg-subtle)]">{hasPrice ? "قیمت" : "قیمت روز"}</p>
+          <p className="mt-1 font-display text-3xl font-light tabular-nums xl:text-4xl">
+            {hasPrice ? formatPrice(product.price) : "استعلامی"}
+          </p>
+          <p className="mt-2 inline-flex items-center gap-1.5 text-micro text-[var(--fg-secondary)]">
+            <span className={cn("size-1.5 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
+            {STOCK_STATUS[product.stockStatus].label}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {cartEnabled && (
+            <button
+              type="button"
+              onClick={onAdd}
+              aria-label={`افزودن ${product.name} به سبد استعلام`}
+              title="افزودن به سبد استعلام"
+              className="press grid size-11 place-items-center rounded-md border border-[var(--border-default)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
+            >
+              <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+                <path d="M10 4v12M4 10h12" />
+              </svg>
+            </button>
+          )}
+          <Link
+            href={`/products/${product.slug}`}
+            className="press group/cta inline-flex h-11 items-center gap-2 rounded-md bg-[var(--brand)] px-6 text-sm font-bold text-[var(--fg-on-brand)] transition-[background-color,box-shadow] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
+          >
+            {hasPrice ? "دیدن و سفارش" : "استعلام قیمت"}
+            <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** برچسب‌های دیتاشیت سمت راست عکس، هر کدام با یک خط راهنما به سمت کالا */
+function SpecCallouts({ product }: { product: ProductCardData }) {
+  const rows = product.keySpecs.length
+    ? product.keySpecs
+    : [{ label: "دسته", value: product.categoryName, unit: null }];
+  return (
+    <dl className="flex flex-col gap-4">
+      {rows.map((spec, index) => (
+        <div
+          key={spec.label}
+          className="showcase-callout relative flex items-center gap-3"
+          style={{ animationDelay: `${80 + index * 70}ms` }}
+        >
+          <div className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3.5 py-2.5 backdrop-blur-sm">
+            <dt className="text-micro text-[var(--fg-subtle)]">{spec.label}</dt>
+            <dd className="mt-0.5 truncate font-display text-base font-bold text-[var(--fg-primary)]">
+              {spec.value}
+              {spec.unit && <span className="ms-1 text-micro font-normal text-[var(--fg-muted)]">{spec.unit}</span>}
+            </dd>
+          </div>
+          <span aria-hidden className="h-px min-w-6 flex-1 bg-gradient-to-l from-[var(--border-brand)] to-transparent" />
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[var(--brand)] shadow-[0_0_0_4px_var(--brand-soft)]" />
+        </div>
+      ))}
+    </dl>
   );
 }
