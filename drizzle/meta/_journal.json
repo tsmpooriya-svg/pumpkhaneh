@@ -57,6 +57,13 @@
       "when": 1789676447130,
       "tag": "0007_exotic_valkyrie",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796598024334,
+      "tag": "0008_customer_accounts",
+      "breakpoints": true
     }
   ]
 }

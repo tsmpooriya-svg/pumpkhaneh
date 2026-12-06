@@ -862,6 +862,15 @@
   .anim-pop { animation: aria-pop var(--dur-base) var(--ease-spring) both; }
   .anim-drift { animation: aria-drift 22s var(--ease-in-out-soft) infinite; }
   .anim-spin { animation: aria-spin 900ms linear infinite; }
+  /* لرزش کوتاه برای کد اشتباه در ورود مشتری */
+  .anim-shake { animation: aria-shake 360ms var(--ease-out-expo) both; }
+  @keyframes aria-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
 
   .skeleton {
     background: linear-gradient(

@@ -177,6 +177,15 @@ test("هر کاربری به حساب خودش دسترسی دارد", async ({ 
   await expect(page.locator("main")).toContainText("همین دستگاه");
 });
 
+test("حساب مشتری بدون ورود به صفحهٔ ورود می‌رود", async ({ page }) => {
+  await page.goto("/account/orders");
+  await expect(page).toHaveURL(/\/account\/login\?next=%2Faccount%2Forders/);
+  await expect(page.getByLabel("شماره موبایل")).toBeVisible();
+  // پرونده‌ها فقط با نشست خود مشتری باز می‌شوند، نه با شماره‌شان
+  await page.goto("/account/orders/ARQ-1404-0001");
+  await expect(page).toHaveURL(/\/account\/login/);
+});
+
 test("نشانی ناموجود صفحهٔ ۴۰۴ می‌دهد، نه خطای سرور", async ({ page }) => {
   const response = await page.goto("/products/this-slug-does-not-exist-404");
   expect(response?.status()).toBe(404);

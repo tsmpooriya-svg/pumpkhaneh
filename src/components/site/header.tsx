@@ -11,6 +11,8 @@ import type { CategoryNode } from "@/modules/catalog/queries";
 import type { SiteSettings } from "@/modules/settings/queries";
 import { cn, toFaDigits } from "@/lib/utils";
 
+import { AccountButton } from "@/components/account/account-button";
+
 import { CartButton } from "./cart-panel";
 import { SearchDialog } from "./search-dialog";
 
@@ -360,6 +362,7 @@ export function SiteHeader({
             <SearchDialog />
             {/* سبد استعلام با کلید features.cart در تنظیمات مدیر خاموش می‌شود */}
             {settings.features.cart && <CartButton />}
+            <AccountButton />
             <ThemeToggle className="hidden sm:grid" />
             <a
               href={`tel:${settings.contact.mobileRaw}`}

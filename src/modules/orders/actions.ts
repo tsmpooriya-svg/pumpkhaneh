@@ -33,6 +33,7 @@ import { getClientIp } from "@/lib/auth";
 import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { toFieldErrors, orderInputSchema, type FieldErrors } from "@/lib/validation";
 import { normalizePhone, toFaDigits } from "@/lib/utils";
+import { getCurrentCustomer } from "@/modules/account/session";
 
 /**
  * مقادیری که کاربر فرستاده بود، تا فرم پس از خطا خالی برنگردد.
@@ -230,6 +231,11 @@ export async function createOrder(
 
     const subtotal = lines.reduce((sum, l) => sum + (l.lineTotal ?? 0), 0);
     const phone = normalizePhone(input.contactPhone);
+    /*
+      مشتریِ واردشده: پرونده به حساب خودش می‌رود، حتی اگر برای همکارش با شمارهٔ
+      دیگری استعلام گرفته باشد؛ وگرنه در «سفارش‌های من» پیدایش نمی‌کرد.
+    */
+    const signedIn = await getCurrentCustomer();
 
     /*
       شماره‌گذاری، مشتری، پرونده، اقلام و رویداد یک واحد منطقی‌اند: اگر میان دو
@@ -274,7 +280,7 @@ export async function createOrder(
           source: input.source,
           status: "NEW",
           priority: lines.length > 3 ? "HIGH" : "NORMAL",
-          customerId: customer!.id,
+          customerId: signedIn?.id ?? customer!.id,
           contactName: input.contactName,
           contactPhone: phone,
           contactEmail: input.contactEmail ?? null,
