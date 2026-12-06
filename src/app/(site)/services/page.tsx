@@ -77,38 +77,35 @@ export default async function ServicesPage() {
         crumbs={[{ name: "خدمات", href: "/services" }]}
       />
 
+      {/* شبکهٔ سه‌ستونه به‌جای کارت‌های تمام‌عرض پشت سر هم، تا صفحه کوتاه بماند */}
       <Section>
-        <div className="shell space-y-6">
+        <div className="shell grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {services.map((service, index) => (
-            <Reveal key={service.id} delay={index * 60}>
+            <Reveal key={service.id} delay={(index % 3) * 70} className="h-full">
               <article
                 id={service.id}
-                className="edge-lit grid gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 sm:p-8 lg:grid-cols-[auto_1fr_16rem] lg:items-start lg:gap-10"
+                className="edge-lit group flex h-full flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-5 transition-[border-color,box-shadow] duration-300 hover:border-[var(--border-brand)] hover:shadow-[var(--shadow-lg)] sm:p-6"
               >
-                <span className="grid size-14 shrink-0 place-items-center rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)]">
-                  <DomainIcon name={service.icon} className="size-7" />
-                </span>
-
-                <div className="min-w-0">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)]">
+                    <DomainIcon name={service.icon} className="size-6" />
+                  </span>
                   <span className="font-mono text-micro tracking-[0.2em] text-[var(--fg-subtle)]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h2 className="mt-2 font-display text-xl font-bold">{service.title}</h2>
-                  <p className="mt-1.5 text-sm font-medium text-[var(--brand)]">{service.lead}</p>
-                  <p className="mt-4 text-sm leading-8 text-[var(--fg-muted)]">{service.body}</p>
                 </div>
 
-                <ul className="space-y-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elev-2)] p-4">
+                <h2 className="mt-4 font-display text-lg font-bold">{service.title}</h2>
+                <p className="mt-1 text-meta font-medium text-[var(--brand)]">{service.lead}</p>
+                <p className="mt-3 text-meta leading-7 text-[var(--fg-muted)]">{service.body}</p>
+
+                <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
                   {service.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5 text-xs leading-6 text-[var(--fg-secondary)]">
-                      <svg
-                        viewBox="0 0 16 16"
-                        className="mt-1 size-3.5 shrink-0 text-[var(--brand)]"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        aria-hidden
-                      >
+                    <li
+                      key={point}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-elev-2)] px-2.5 py-1 text-micro text-[var(--fg-secondary)]"
+                    >
+                      <svg viewBox="0 0 16 16" className="size-3 shrink-0 text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                         <path d="m3 8.5 3 3 7-7" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       {point}

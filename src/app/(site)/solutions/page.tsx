@@ -7,7 +7,7 @@ import { Section } from "@/components/site/section";
 import { SolutionCard } from "@/components/site/solution-card";
 import { siteConfig } from "@/config/site";
 import { JsonLd, pageMetadata } from "@/lib/seo";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, cn } from "@/lib/utils";
 import { getSiteSettings } from "@/modules/settings/queries";
 import { listSolutionSummaries } from "@/modules/solutions/queries";
 
@@ -71,8 +71,14 @@ export default async function SolutionsPage() {
           </div>
 
           {/* بقیه راهکارها */}
+          {/* تعداد ستون طوری که کارت آخر تنها در ردیف خودش نماند (۴ تا ← چهارستونه) */}
           {rest.length > 0 && (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={cn(
+                "mt-4 grid gap-4 sm:grid-cols-2",
+                rest.length === 4 ? "lg:grid-cols-4" : rest.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3",
+              )}
+            >
               {rest.map((summary, i) => (
                 <Reveal key={summary.solution.slug} delay={160 + i * 60}>
                   <SolutionCard summary={summary} index={i + 2} headingLevel="h2" />

@@ -7,7 +7,7 @@ import { useActionState } from "react";
 import { useAccountPrefill } from "@/components/account/use-account";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { PROVINCES } from "@/lib/constants";
-import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { cn, formatDateTime, formatPrice, toFaDigits } from "@/lib/utils";
 import { createOrder, type OrderActionState } from "@/modules/orders/actions";
 
 export type OrderLineInput = {
@@ -59,7 +59,16 @@ export function OrderForm({
   const hasUnpriced = lines.some((line) => !line.unitPrice);
 
   if (state.status === "success") {
-    return <OrderSuccess message={state.message!} orderNumber={state.orderNumber} />;
+    return (
+      <OrderSuccess
+        message={state.message!}
+        orderNumber={state.orderNumber}
+        type={type}
+        itemCount={lines.length}
+        subtotal={subtotal}
+        hasUnpriced={hasUnpriced}
+      />
+    );
   }
 
   return (
@@ -241,29 +250,78 @@ export function OrderForm({
   );
 }
 
-function OrderSuccess({ message, orderNumber }: { message: string; orderNumber?: string }) {
+/**
+ * کارت تأیید درخواست — از «Order Confirmation Card» در 21st.dev
+ * (https://21st.dev/@kavikatiyar/components/order-confirmation-card)، با تم مسی سایت
+ * و بی framer-motion: تیک با کشیده‌شدن خط ظاهر می‌شود و ردیف‌ها پشت سر هم بالا می‌آیند.
+ */
+function OrderSuccess({
+  message,
+  orderNumber,
+  type,
+  itemCount,
+  subtotal,
+  hasUnpriced,
+}: {
+  message: string;
+  orderNumber?: string;
+  type: "QUOTE" | "ORDER";
+  itemCount: number;
+  subtotal: number;
+  hasUnpriced: boolean;
+}) {
+  // لحظهٔ ثبت؛ فقط بعد از پاسخ سرور ساخته می‌شود، پس ناهمخوانی هیدریشن ندارد
+  const [submittedAt] = React.useState(() => formatDateTime(new Date()));
+  const rows: { label: string; value: React.ReactNode; mono?: boolean }[] = [];
+  if (orderNumber && orderNumber !== "—") rows.push({ label: "شماره پیگیری", value: orderNumber, mono: true });
+  rows.push({ label: "نوع درخواست", value: type === "QUOTE" ? "استعلام قیمت" : "سفارش" });
+  if (itemCount > 0) rows.push({ label: "اقلام", value: `${toFaDigits(itemCount)} قلم` });
+  rows.push({ label: "تاریخ و ساعت", value: submittedAt });
+
   return (
-    <div className="anim-pop flex flex-col items-center rounded-lg border border-[color-mix(in_oklab,var(--ok)_40%,transparent)] bg-[var(--ok-soft)] p-8 text-center">
-      <span className="mb-5 grid size-16 place-items-center rounded-full border border-[color-mix(in_oklab,var(--ok)_45%,transparent)] bg-[var(--bg-elev-1)]">
-        <svg viewBox="0 0 24 24" className="size-8 text-[var(--ok-text)]" fill="none" stroke="currentColor" strokeWidth="1.6">
-          <path d="m5 12.5 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
+    <div className="confirm-card anim-pop mx-auto w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 shadow-[var(--shadow-lg)] sm:p-8">
+      <div className="flex flex-col items-center text-center">
+        <span className="confirm-check mb-5 grid size-14 place-items-center rounded-full border-2 border-[var(--ok)] text-[var(--ok-text)]">
+          <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+            <path d="m5 12.5 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+          </svg>
+        </span>
+        <h3 className="font-display text-xl font-bold leading-9">درخواست شما ثبت شد</h3>
+        <p className="mt-2 max-w-sm text-meta leading-7 text-[var(--fg-muted)]">{message}</p>
+      </div>
 
-      <h3 className="font-display text-lg font-bold">درخواست شما ثبت شد</h3>
-      <p className="mt-3 max-w-md text-meta leading-8 text-[var(--fg-secondary)]">{message}</p>
-
-      {orderNumber && orderNumber !== "—" && (
-        <p className="mt-5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] px-4 py-2.5 font-mono text-sm">
-          شماره پیگیری: <span className="font-bold text-[var(--brand)]">{orderNumber}</span>
-        </p>
-      )}
+      <dl className="mt-6">
+        {rows.map((row, index) => (
+          <div
+            key={row.label}
+            className="confirm-row flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] py-3.5 text-meta"
+            style={{ animationDelay: `${180 + index * 70}ms` }}
+          >
+            <dt className="text-[var(--fg-subtle)]">{row.label}</dt>
+            <dd className={cn("text-[var(--fg-secondary)]", row.mono && "font-mono font-bold text-[var(--brand-text)]")}>
+              {row.value}
+            </dd>
+          </div>
+        ))}
+        <div
+          className="confirm-row flex items-center justify-between gap-4 pt-4"
+          style={{ animationDelay: `${180 + rows.length * 70}ms` }}
+        >
+          <dt className="text-sm font-bold">جمع</dt>
+          <dd className="font-display text-lg font-bold">
+            {subtotal > 0 ? formatPrice(subtotal) : "بعد از بررسی خبر می‌دیم"}
+            {subtotal > 0 && hasUnpriced && (
+              <span className="block text-micro font-normal text-[var(--fg-subtle)]">+ اقلام استعلامی</span>
+            )}
+          </dd>
+        </div>
+      </dl>
 
       <Link
         href="/products"
-        className="mt-6 text-sm font-medium text-[var(--brand)] underline-offset-4 hover:underline"
+        className="press mt-6 flex h-12 w-full items-center justify-center rounded-md bg-[var(--brand)] text-sm font-medium text-[var(--fg-on-brand)] transition-[background-color,box-shadow] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
       >
-        بازگشت به کاتالوگ محصولات
+        برگشت به محصولات
       </Link>
     </div>
   );
