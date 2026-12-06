@@ -1,5 +1,4 @@
-import { Reveal } from "@/components/motion/reveal";
-import { BestSellersStack } from "@/components/site/home/best-sellers-list";
+import { BestSellersCarousel } from "@/components/site/home/best-sellers-carousel";
 import { DiagnosisBeams } from "@/components/site/home/diagnosis-beams";
 import { ExplodedPump3D } from "@/components/site/home/exploded-pump-3d";
 import { Hero } from "@/components/site/home/hero";
@@ -14,10 +13,9 @@ import {
   ProcessSection,
   ProjectsSection,
 } from "@/components/site/home/sections";
-import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { cn, toFaDigits } from "@/lib/utils";
+import { toFaDigits } from "@/lib/utils";
 import { getBrands, getCategoryTree, getFeaturedProducts, getPumpShowcase } from "@/modules/catalog/queries";
 import { getProjects, getPublishedPosts } from "@/modules/content/queries";
 import { getSiteSettings } from "@/modules/settings/queries";
@@ -29,7 +27,7 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const [categories, featured, brands, projects, news, solutionSummaries, settings, pumpTypes] = await Promise.all([
     getCategoryTree(),
-    getFeaturedProducts(5),
+    getFeaturedProducts(10),
     getBrands(),
     getProjects(3),
     getPublishedPosts({ pageSize: 3 }),
@@ -67,29 +65,25 @@ export default async function HomePage() {
       {featured.length > 0 && (
         // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
-        <Section className="pt-4 sm:pt-8 lg:pt-10">
-          <div className="shell">
-            <SectionHeading
-              eyebrow="پرفروش‌ترین‌ها"
-              title="قطعه‌هایی که بیشتر از همه می‌برن"
-              description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
-              action={{ label: "همه محصولات", href: "/products" }}
-            />
-
-            {/* گوشی: دستهٔ کارت‌هایی که با اسکرول روی هم می‌نشینند */}
-            <BestSellersStack products={featured} className="sm:hidden" />
-
-            {/* ویترین رتبه‌دار: پنج تا در یک ردیف، اولی کمی پهن‌تر؛ همه با شمارهٔ رتبه */}
-            <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-[1.45fr_repeat(4,minmax(0,1fr))]">
-              {featured.map((product, index) => (
-                <Reveal
-                  key={product.id}
-                  delay={index * 60}
-                  className={cn(index === 0 && "sm:col-span-2 lg:col-span-1")}
-                >
-                  <ProductCard product={product} rank={index + 1} spotlight={index === 0} />
-                </Reveal>
-              ))}
+        <Section className="pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
+          {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات؛ پهن‌تر از ستون معمول صفحه */}
+          <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[92rem] sm:w-[calc(100%-3rem)]">
+            <div className="bs-glass relative isolate overflow-hidden rounded-3xl px-5 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
+              <AmbientBackdrop contained intensity={0.7} />
+              <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
+              <BestSellersCarousel
+                products={featured}
+                action={{ label: "همه محصولات", href: "/products" }}
+                heading={
+                  <SectionHeading
+                    align="stack"
+                    eyebrow="پرفروش‌ترین‌ها"
+                    title="پرفروش‌ترین محصولات"
+                    description="قطعه‌هایی که بیشتر از همه می‌برن."
+                    className="[&_.eyebrow]:text-sm [&_.eyebrow]:font-bold sm:[&_.eyebrow]:text-base"
+                  />
+                }
+              />
             </div>
           </div>
         </Section>

@@ -6,11 +6,12 @@ import { Reveal } from "@/components/motion/reveal";
 import { Breadcrumb } from "@/components/site/breadcrumb";
 import { ProductCard } from "@/components/site/product-card";
 import { ProductDetail } from "@/components/site/product-detail";
+import { ProductHoverShowcase } from "@/components/site/product-hover-showcase";
 import { SectionHeading } from "@/components/site/section";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { productSummary, productTitle } from "@/modules/catalog/summary";
-import { decodeRouteParam } from "@/lib/utils";
+import { cn, decodeRouteParam } from "@/lib/utils";
 import {
   getAllProductSlugs,
   getCategoryPath,
@@ -63,7 +64,7 @@ export default async function ProductPage({ params }: { params: Params }) {
   const { product, category, brand, images, specs, specGroups } = data;
 
   const [related, categoryPath] = await Promise.all([
-    getRelatedProducts(product.id, product.categoryId, category.parentId, product.brandId),
+    getRelatedProducts(product.id, product.categoryId, category.parentId, product.brandId, 6),
     getCategoryPath(category.slug),
   ]);
 
@@ -157,8 +158,10 @@ export default async function ProductPage({ params }: { params: Params }) {
               title="محصولات مرتبط"
               action={{ label: `همه ${category.name}`, href: `/products?category=${category.slug}` }}
             />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {related.map((item, index) => (
+            {/* دسکتاپ: ویترین اشاره‌ای؛ گوشی و تبلت: همان کارت‌ها */}
+            {related.length >= 3 && <ProductHoverShowcase products={related} className="hidden lg:block" />}
+            <div className={cn("grid gap-4 sm:grid-cols-2", related.length >= 3 ? "lg:hidden" : "lg:grid-cols-4")}>
+              {related.slice(0, 4).map((item, index) => (
                 <Reveal key={item.id} delay={index * 70}>
                   <ProductCard product={item} />
                 </Reveal>

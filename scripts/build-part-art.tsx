@@ -43,7 +43,6 @@ for (const key of Object.keys(partDrawings) as ArtKey[]) {
     </pattern>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#bg-${id})"/>
-  <rect width="${W}" height="${H}" fill="url(#grid-${id})"/>
   <rect width="${W}" height="${H}" fill="url(#lit-${id})"/>
   <g fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="1">
     <path d="M24 40V24h16M456 40V24h-16M24 320v16h16M456 320v16h-16"/>

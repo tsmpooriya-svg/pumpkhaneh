@@ -13,7 +13,6 @@
     </pattern>
   </defs>
   <rect width="480" height="360" fill="url(#bg-n1)"/>
-  <rect width="480" height="360" fill="url(#grid-n1)"/>
   <rect width="480" height="360" fill="url(#glow-n1)"/>
   <g fill="none" stroke="#00748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
     <rect x="160" y="96" width="160" height="128" rx="10"/>
