@@ -21,8 +21,11 @@ export function AuthPanel() {
       />
 
       <div className="relative flex h-full flex-col items-center justify-center p-10 text-center xl:p-12">
-        <h2 className="font-display text-5xl font-black leading-tight text-[var(--brand)] xl:text-6xl">پمپ خانه</h2>
-        <p className="mt-3 text-lg font-medium text-[var(--brand)]">ورود به حساب</p>
+        {/* همان نام‌نشان خط‌دور فوتر، با اندازهٔ پنل */}
+        <div className="w-full [&_.wordmark]:!text-[clamp(2rem,4.4vw,4.25rem)]">
+          <FooterWordmark text="PUMPKHANEH" />
+        </div>
+        <p className="mt-4 text-lg font-medium text-[var(--brand)]">ورود به حساب</p>
 
         <ul className="mt-6 flex w-full max-w-[18rem] flex-col gap-2.5">
           {POINTS.map((line) => (
@@ -37,11 +40,6 @@ export function AuthPanel() {
             </li>
           ))}
         </ul>
-
-        {/* همان نام‌نشان خط‌دور فوتر، با اندازهٔ پنل */}
-        <div className="mt-10 w-full [&_.wordmark]:!text-[clamp(2rem,4.4vw,4.25rem)]">
-          <FooterWordmark text="PUMPKHANEH" />
-        </div>
       </div>
     </div>
   );
