@@ -5,6 +5,8 @@ import * as React from "react";
 import { useActionState } from "react";
 
 import { OtpInput } from "@/components/account/otp-input";
+import { markAccountStale, notifyAccountChanged } from "@/components/account/use-account";
+import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { toFaDigits } from "@/lib/utils";
@@ -41,6 +43,16 @@ export function LoginClient({
   const [codeState, requestAction, requesting] = useActionState(requestCode, { step: "phone" } as LoginState);
   const [verifyState, verifyAction, verifying] = useActionState(verifyCode, { step: "code" } as LoginState);
   const [passState, passAction, signingIn] = useActionState(passwordLogin, { step: "password" } as LoginState);
+
+  /* ورود موفق با redirect تمام می‌شود و اگر مقصد همین صفحه باشد مسیر عوض نمی‌شود؛
+     پس بعد از هر تلاش ورود به هدر خبر می‌دهیم تا حساب را دوباره بخواند */
+  const signingInAny = verifying || signingIn;
+  const wasSigningIn = React.useRef(false);
+  React.useEffect(() => {
+    if (signingInAny) markAccountStale();
+    else if (wasSigningIn.current) notifyAccountChanged();
+    wasSigningIn.current = signingInAny;
+  }, [signingInAny]);
 
   /* مرحلهٔ کد وقتی باز می‌شود که سرور گفته کد رفته، و تا کسی «تغییر شماره» نزده می‌ماند */
   const [codeStepFor, setCodeStepFor] = React.useState<LoginState | null>(null);
@@ -182,7 +194,18 @@ export function LoginClient({
             </>
           )}
 
-          <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)] lg:hidden">
+          <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-muted)]">
+            مشکلی در ورود دارید؟{" "}
+            <a href={`tel:${siteConfig.contact.phonesRaw[0]}`} className="font-medium text-[var(--brand)] underline-offset-4 hover:underline">
+              زنگ بزنید
+            </a>
+            {" "}یا{" "}
+            <Link href="/contact" className="font-medium text-[var(--brand)] underline-offset-4 hover:underline">
+              پیام بدید
+            </Link>
+          </p>
+
+          <p className="mt-2 text-center text-micro leading-6 text-[var(--fg-subtle)] lg:hidden">
             با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
           </p>
         </>

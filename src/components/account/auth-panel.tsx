@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { FooterWordmark } from "@/components/site/footer-wordmark";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 
@@ -41,9 +42,21 @@ export function AuthPanel() {
             </li>
           ))}
         </ul>
-            <p className="mt-5 text-micro leading-6 text-[var(--fg-subtle)]">
-              با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
-            </p>
+        <p className="mt-5 text-micro leading-6 text-[var(--fg-subtle)]">
+          با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** نسخهٔ کوچک همان پنل برای موبایل، بالای فرم: نوار مسی با نام‌نشان */
+export function AuthStrip() {
+  return (
+    <div className="relative isolate overflow-hidden border-b border-[var(--border-hairline)] lg:hidden">
+      <AmbientBackdrop contained variant="forge" />
+      <div className="relative px-6 py-5 [container-type:inline-size] [&_.wordmark]:!text-[clamp(1.6rem,11cqw,2.6rem)]">
+        <FooterWordmark text="PUMPKHANEH" breathe />
       </div>
     </div>
   );

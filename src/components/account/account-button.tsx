@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { LoginClient } from "@/app/(site)/account/login/login-client";
-import { AuthPanel } from "@/components/account/auth-panel";
+import { AuthPanel, AuthStrip } from "@/components/account/auth-panel";
 import { Modal } from "@/components/ui/modal";
 import { initials } from "@/lib/utils";
 
@@ -13,8 +13,8 @@ import { useAccountState } from "./use-account";
 
 /**
  * آیکون «حساب من» کنار سبد؛ هم‌اندازه و هم‌شکل دکمهٔ سبد.
- * مهمان با کلیک، فرم ورود را همان‌جا در یک پنجره می‌بیند و از صفحه بیرون
- * نمی‌رود؛ واردشده به پنل حساب می‌رود.
+ * مهمان با کلیک، فرم ورود را همان‌جا در یک پنجره می‌بیند و بعد از ورود روی
+ * همان صفحه می‌ماند؛ واردشده با کلیک به پنل حساب می‌رود.
  */
 export function AccountButton() {
   const state = useAccountState();
@@ -24,7 +24,10 @@ export function AccountButton() {
 
   /* بعد از ورود، سرور به /account می‌برد؛ با عوض شدن مسیر پنجره بسته می‌شود */
   const [openedAt, setOpenedAt] = React.useState(pathname);
+  const [returnTo, setReturnTo] = React.useState("/account");
   if (open && openedAt !== pathname) setOpen(false);
+  /* ورود همین‌جا تمام شد (مقصد همین صفحه بود): پنجره بسته و آیکون عوض می‌شود */
+  if (open && account) setOpen(false);
 
   const label = account ? `حساب من${account.fullName ? ` — ${account.fullName}` : ""}` : "ورود / حساب من";
   const canOpenInPlace = Boolean(state && !account && state.login && pathname !== "/account/login");
@@ -40,6 +43,7 @@ export function AccountButton() {
           if (!canOpenInPlace || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
           e.preventDefault();
           setOpenedAt(pathname);
+          setReturnTo(window.location.pathname + window.location.search);
           setOpen(true);
         }}
         className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
@@ -68,10 +72,11 @@ export function AccountButton() {
           </button>
           {/* همان چیدمان دوستونهٔ صفحهٔ ورود: فرم یک طرف، پنل مسی با باکس‌ها طرف دیگر */}
           <div className="grid lg:min-h-[34rem] lg:grid-cols-2">
+            {open && <AuthStrip />}
             <div className="flex items-center justify-center px-5 py-10 sm:px-10">
               <div className="w-full max-w-[25rem]">
                 {open && (
-                  <LoginClient next="/account" otpEnabled={state.login.otp} googleEnabled={state.login.google} googleEmail={null} />
+                  <LoginClient next={returnTo} otpEnabled={state.login.otp} googleEnabled={state.login.google} googleEmail={null} />
                 )}
               </div>
             </div>

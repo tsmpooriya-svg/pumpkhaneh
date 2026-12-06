@@ -23,7 +23,13 @@ type AccountData = { customer: AccountSummary | null; login?: LoginOptions };
 let pending: Promise<AccountData> | null = null;
 let lastPath: string | null = null;
 
+let stale = false;
+
 function load(): Promise<AccountData> {
+  if (stale) {
+    stale = false;
+    pending = null;
+  }
   pending ??= fetch("/api/account/me", { cache: "no-store", credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : { customer: null }))
     .then((data: AccountData) => data)
@@ -38,8 +44,24 @@ function syncPath(pathname: string) {
   lastPath = pathname;
 }
 
+const CHANGED = "pk:account-changed";
+
 export function resetAccountCache() {
   pending = null;
+}
+
+/**
+ * وقتی فرم ورود فرستاده می‌شود: redirect سرور ممکن است هدر را از نو سوار کند،
+ * پس خواندن بعدی حتماً از سرور باشد نه از کش.
+ */
+export function markAccountStale() {
+  stale = true;
+}
+
+/** بعد از تلاش ورود/خروج؛ همهٔ مصرف‌کننده‌ها حساب را دوباره می‌خوانند */
+export function notifyAccountChanged() {
+  pending = null;
+  window.dispatchEvent(new Event(CHANGED));
 }
 
 function useAccountData(): AccountData | null {
@@ -48,9 +70,12 @@ function useAccountData(): AccountData | null {
   React.useEffect(() => {
     syncPath(pathname);
     let alive = true;
-    load().then((value) => alive && setData(value));
+    const refresh = () => load().then((value) => alive && setData(value));
+    refresh();
+    window.addEventListener(CHANGED, refresh);
     return () => {
       alive = false;
+      window.removeEventListener(CHANGED, refresh);
     };
   }, [pathname]);
   return data;
