@@ -1,11 +1,11 @@
 "use client";
 
+import { BrandMark } from "@/components/ui/brand-mark";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { useActionState } from "react";
 
-import { Logomark } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 import { login, type LoginState } from "@/modules/auth/actions";
 
@@ -110,7 +110,7 @@ export function LoginForm() {
                 <path className="login-check" d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
               </svg>
             ) : (
-              <Logomark className={cn("size-9 transition-colors duration-300", anyError && !pending ? "text-[var(--danger)]" : "text-[var(--brand)]")} />
+              <BrandMark priority className={cn("size-11 transition-[filter] duration-300", anyError && !pending && "hue-rotate-[-25deg] saturate-150")} />
             )}
           </span>
 
@@ -236,7 +236,7 @@ export function LoginForm() {
           style={{ "--ix": `${iris.x}px`, "--iy": `${iris.y}px` } as React.CSSProperties}
         >
           <div className="login-iris-ring absolute inset-0" />
-          <Logomark className="login-iris-mark absolute left-1/2 top-1/2 size-14 -translate-x-1/2 -translate-y-1/2 text-[var(--brand)]" />
+          <BrandMark className="login-iris-mark absolute left-1/2 top-1/2 size-16" />
         </div>,
         document.body,
       )}

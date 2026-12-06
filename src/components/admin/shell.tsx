@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
 
 import { ThemeToggle } from "@/components/theme-provider";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { Logomark } from "@/components/ui/icons";
 import { siteConfig } from "@/config/site";
 import { USER_ROLE, can, isReadOnly, type PermissionKey } from "@/lib/constants";
 import type { SessionUser } from "@/lib/auth";
@@ -395,7 +395,7 @@ function SidebarBody({
   return (
     <>
       <div className={cn("flex h-16 shrink-0 items-center gap-2.5 px-4", rail && "justify-center px-0")}>
-        <Logomark className="size-9 shrink-0 text-[var(--brand)]" />
+        <BrandMark className="size-10" />
         {!rail && (
           <div className="min-w-0 leading-none">
             <p className="truncate font-display text-sm font-bold">{siteConfig.name}</p>

@@ -1,8 +1,9 @@
 import Link from "next/link";
 
+import { BrandMark } from "@/components/ui/brand-mark";
 import { DrawOnView } from "@/components/motion/draw-on-view";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
-import { DomainIcon, Logomark } from "@/components/ui/icons";
+import { DomainIcon } from "@/components/ui/icons";
 import { PartArt } from "@/components/ui/part-art";
 import { footerNav, siteConfig } from "@/config/site";
 import { cn, currentJalaliYear, toFaDigits } from "@/lib/utils";
@@ -127,7 +128,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
             <div className="relative flex items-center justify-between gap-3">
               <Link href="/" className="flex w-fit items-center gap-2.5">
-                <Logomark className="size-10 text-[var(--brand)] sm:size-11" />
+                <BrandMark className="size-11 sm:size-12" />
                 <span className="flex flex-col leading-none">
                   <span className="font-display text-xl font-extrabold">{settings.name}</span>
                   <span className="mt-1.5 font-mono text-[0.78rem] tracking-[0.18em] text-[var(--fg-subtle)]">
