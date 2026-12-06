@@ -86,23 +86,6 @@ export function LoginClient({
         </p>
       )}
 
-      {!inCodeStep && googleEnabled && googleEmail === null && (
-        <>
-          <a
-            href={`/api/account/google?next=${encodeURIComponent(next)}`}
-            className="press flex h-12 w-full items-center justify-center gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-elev-2)] text-sm font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--border-brand)]"
-          >
-            <GoogleMark />
-            ورود با گوگل
-          </a>
-          <div className="my-6 flex items-center gap-3 text-micro text-[var(--fg-subtle)]">
-            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-            یا با شماره موبایل
-            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-          </div>
-        </>
-      )}
-
       {inCodeStep ? (
         <CodeStep
           phone={codeStepFor!.phone!}
@@ -182,6 +165,22 @@ export function LoginClient({
             </button>
           )}
 
+          {googleEnabled && googleEmail === null && (
+            <>
+              <div className="my-6 flex items-center gap-3 text-micro text-[var(--fg-subtle)]">
+                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+                یا
+                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+              </div>
+              <a
+                href={`/api/account/google?next=${encodeURIComponent(next)}`}
+                className="press flex h-12 w-full items-center justify-center gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-elev-2)] text-sm font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--border-brand)]"
+              >
+                <GoogleMark />
+                ورود با گوگل
+              </a>
+            </>
+          )}
 
           <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)] lg:hidden">
             با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
