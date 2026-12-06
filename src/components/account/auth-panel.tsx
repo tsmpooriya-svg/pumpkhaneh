@@ -23,7 +23,7 @@ export function AuthPanel() {
 
       <div className="relative flex h-full flex-col items-center justify-center p-10 text-center xl:p-12">
         {/* همان نام‌نشان خط‌دور فوتر، با اندازهٔ پنل */}
-        <div className="w-full [&_.wordmark]:!text-[clamp(2rem,4.4vw,4.25rem)]">
+        <div className="w-full [container-type:inline-size] [&_.wordmark]:!text-[clamp(1.75rem,11.5cqw,4.25rem)]">
           <FooterWordmark text="PUMPKHANEH" breathe />
         </div>
         <p className="mt-4 text-lg font-medium text-[var(--brand)]">ورود به حساب</p>

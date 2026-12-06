@@ -27,7 +27,6 @@ export function LoginClient({
   googleEnabled,
   googleEmail,
   notice,
-  inDialog = false,
 }: {
   next: string;
   otpEnabled: boolean;
@@ -35,8 +34,6 @@ export function LoginClient({
   /** فقط وقتی از گوگل برگشته و حساب تازه است؛ رشتهٔ خالی یعنی ایمیل نداشت */
   googleEmail: string | null;
   notice?: string;
-  /** در پنجرهٔ هدر پنل کناری نیست، پس جملهٔ قوانین همیشه زیر فرم می‌آید */
-  inDialog?: boolean;
 }) {
   const [mode, setMode] = React.useState<"code" | "password">(otpEnabled ? "code" : "password");
   const [phone, setPhone] = React.useState("");
@@ -186,7 +183,7 @@ export function LoginClient({
           )}
 
 
-          <p className={`mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)]${inDialog ? "" : " lg:hidden"}`}>
+          <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)] lg:hidden">
             با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
           </p>
         </>

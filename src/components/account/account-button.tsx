@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { LoginClient } from "@/app/(site)/account/login/login-client";
+import { AuthPanel } from "@/components/account/auth-panel";
 import { Modal } from "@/components/ui/modal";
 import { initials } from "@/lib/utils";
 
@@ -54,7 +55,7 @@ export function AccountButton() {
       </Link>
 
       {state?.login && (
-        <Modal open={open} onClose={() => setOpen(false)} size="sm">
+        <Modal open={open} onClose={() => setOpen(false)} size="xl" bare>
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -65,10 +66,16 @@ export function AccountButton() {
               <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
             </svg>
           </button>
-          <div className="px-1 py-3 sm:px-3">
-            {open && (
-              <LoginClient next="/account" otpEnabled={state.login.otp} googleEnabled={state.login.google} googleEmail={null} inDialog />
-            )}
+          {/* همان چیدمان دوستونهٔ صفحهٔ ورود: فرم یک طرف، پنل مسی با باکس‌ها طرف دیگر */}
+          <div className="grid lg:min-h-[34rem] lg:grid-cols-2">
+            <div className="flex items-center justify-center px-5 py-10 sm:px-10">
+              <div className="w-full max-w-[25rem]">
+                {open && (
+                  <LoginClient next="/account" otpEnabled={state.login.otp} googleEnabled={state.login.google} googleEmail={null} />
+                )}
+              </div>
+            </div>
+            {open && <AuthPanel />}
           </div>
         </Modal>
       )}
