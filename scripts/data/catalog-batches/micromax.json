@@ -1,0 +1,1266 @@
+{
+ "code": "cb-micromax",
+ "brands": [
+  {
+   "slug": "micromax",
+   "name": "میکرومکس",
+   "latinName": "Micromax Electronic",
+   "country": "ایران",
+   "website": "https://irmicro.com/",
+   "description": "کنترل فاز، کنترل بار، تایمر صنعتی، ترموستات تابلویی و محافظ ولتاژ؛ ساخت میکرو الکترونیک ایران."
+  }
+ ],
+ "categories": [
+  {
+   "slug": "phase-control",
+   "name": "کنترل فاز و کنترل بار",
+   "parent": "controls",
+   "description": "رله کنترل فاز، کنترل بار و رله اضافه جریان برای حفاظت الکتروموتور و پمپ."
+  },
+  {
+   "slug": "timers",
+   "name": "تایمر و رله زمانی",
+   "parent": "controls",
+   "description": "تایمر تابلویی، تایمر ریلی و رله زمانی برای تابلو برق موتورخونه."
+  },
+  {
+   "slug": "voltage-protectors",
+   "name": "محافظ ولتاژ و فیوز ولتاژ",
+   "parent": "controls",
+   "description": "فیوز ولتاژ ریلی و محافظ برق برای پکیج، کولر و لوازم خانگی."
+  },
+  {
+   "slug": "panel-meters",
+   "name": "ولت‌متر، آمپرمتر و نمایشگر تابلویی",
+   "parent": "controls",
+   "description": "ولت‌متر، آمپرمتر، فرکانس‌متر و مولتی‌متر دیجیتال تابلویی."
+  },
+  {
+   "slug": "photocells",
+   "name": "فتوسل و ساعت نجومی",
+   "parent": "controls",
+   "description": "روشن و خاموش کردن خودکار روشنایی محوطه و پارکینگ."
+  },
+  {
+   "slug": "digital-thermostat",
+   "name": "ترموستات دیجیتال",
+   "parent": "controls",
+   "description": "ترموستات دیجیتال تابلویی و ریلی برای موتورخونه، سردخونه و کوره."
+  },
+  {
+   "slug": "electrical-misc",
+   "name": "سایر تجهیزات تابلو برق",
+   "parent": "controls",
+   "description": "چنج‌آور، شمارنده، رگولاتور خازن، چراغ سیگنال و سنسورها."
+  }
+ ],
+ "products": [
+  {
+   "slug": "micromax-tele-101-max",
+   "name": "رله کنترل فاز میکرومکس TELE-101-MAX",
+   "model": "TELE-101-MAX",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز با نول؛ قطع و جابجایی فاز، افزایش و کاهش ولتاژ و عدم تقارن رو تشخیص می‌ده.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز با نول"
+    ],
+    [
+     "حفاظت‌ها",
+     "قطع فاز، جابجایی فاز، افزایش/کاهش ولتاژ، عدم تقارن"
+    ],
+    [
+     "خروجی",
+     "یک کنتاکت دوطرفه (۱۵-۱۶-۱۸)"
+    ]
+   ],
+   "source": "https://irmicromaxshop.com/"
+  },
+  {
+   "slug": "micromax-mp-101",
+   "name": "رله کنترل فاز میکرومکس MP-101",
+   "model": "MP-101-MAX",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز با نول؛ برای حفاظت موتور و پمپ در برابر دوفاز شدن، جابجایی فاز و نوسان ولتاژ.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز با نول"
+    ],
+    [
+     "حفاظت‌ها",
+     "قطع فاز، جابجایی فاز، افزایش/کاهش ولتاژ، عدم تقارن"
+    ],
+    [
+     "خروجی",
+     "یک کنتاکت دوطرفه (۱۵-۱۶-۱۸)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-phase-control-din-3ph",
+   "name": "رله کنترل سه‌فاز کتابی میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز ریلی (کتابی)؛ تأخیر قطع ۱ تا ۱۵ ثانیه و حساسیت قطع فاز قابل تنظیم.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز با نول"
+    ],
+    [
+     "نوع نصب",
+     "ریلی (کتابی)"
+    ],
+    [
+     "تأخیر در قطع",
+     "۱ تا ۱۵ ثانیه"
+    ],
+    [
+     "حساسیت عدم تقارن",
+     "۵ تا ۳۰ درصد"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-phase-control-no-neutral",
+   "name": "رله کنترل فاز بدون نول میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز برای تابلوهایی که نول ندارن؛ تغذیه داخلی با ترانس ۳۸۰ ولت.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز بدون نول"
+    ],
+    [
+     "تأخیر در قطع",
+     "۱ تا ۱۵ ثانیه"
+    ],
+    [
+     "تأخیر در وصل",
+     "۱ تا ۳۰ ثانیه"
+    ],
+    [
+     "حساسیت عدم تقارن",
+     "۳ تا ۳۰ درصد"
+    ],
+    [
+     "جریان کنتاکت",
+     "۱۰ آمپر"
+    ],
+    [
+     "خروجی",
+     "یک کنتاکت دوطرفه SPDT"
+    ],
+    [
+     "تلفات داخلی",
+     "کمتر از ۱٫۵ وات"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-3000p",
+   "name": "رله کنترل فاز میکرومکس 3000P",
+   "model": "3000P",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله کنترل فاز سه‌فاز سری 3000P.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-3000p-na",
+   "name": "کنترل سه‌فاز آنالوگ میکرومکس 3000P سری NA",
+   "model": "3000P-NA",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز آنالوگ سری NA.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "آنالوگ"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-tele-n",
+   "name": "کنترل سه‌فاز میکروپروسسوری میکرومکس TELE سری N",
+   "model": "TELE-101N",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز میکروپروسسوری سری N.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "میکروپروسسوری"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-tele-na",
+   "name": "کنترل سه‌فاز آنالوگ میکرومکس TELE سری NA",
+   "model": "TELE-101NA",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز آنالوگ سری NA.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "آنالوگ"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-mp-101n",
+   "name": "کنترل فاز سه‌فاز میکروپروسسوری میکرومکس MP سری N",
+   "model": "MP-101N",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز میکروپروسسوری سری N.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "میکروپروسسوری"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-mp-101na",
+   "name": "کنترل فاز میکرومکس MP101 سری NA",
+   "model": "MP-101NA",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز آنالوگ سری NA.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "آنالوگ"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-super-phase-control",
+   "name": "سوپر کنترل فاز میکروپروسسوری میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز سه‌فاز میکروپروسسوری.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "میکروپروسسوری"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-sdp101",
+   "name": "کنترل فاز میکرومکس SDP101",
+   "model": "SDP101",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله کنترل فاز مدل SDP101.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-sdp103",
+   "name": "کنترل فاز میکرومکس SDP103",
+   "model": "SDP103",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله کنترل فاز مدل SDP103.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-3ph-load-phase-63a",
+   "name": "کنترل فاز و بار سه‌فاز صنعتی ۶۳ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل فاز و جریان سه‌فاز صنعتی تا ۶۳ آمپر.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "حداکثر جریان",
+     "۶۳ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-spc-103",
+   "name": "رله کنترل فاز تک‌فاز میکرومکس SPC-103",
+   "model": "SPC-103",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل ولتاژ تک‌فاز با تأخیر وصل ۳۰ ثانیه تا ۵ دقیقه؛ مناسب کمپرسور و مصرف‌کننده تک‌فاز.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "ولتاژ تغذیه",
+     "۱۷۰ تا ۲۵۰ ولت AC"
+    ],
+    [
+     "فرکانس",
+     "۵۰ یا ۶۰ هرتز"
+    ],
+    [
+     "تأخیر در وصل",
+     "۳۰ ثانیه تا ۵ دقیقه"
+    ],
+    [
+     "جریان کنتاکت",
+     "۶ آمپر"
+    ],
+    [
+     "تلفات داخلی",
+     "۳ وات"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-spc-101-s",
+   "name": "کنترل فاز تک‌فاز میکرومکس سری S",
+   "model": "SPC-101-S",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل ولتاژ تک‌فاز سری S.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-spc-101n",
+   "name": "کنترل تک‌فاز میکروپروسسوری میکرومکس سری N",
+   "model": "SPC-101N",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل ولتاژ تک‌فاز میکروپروسسوری سری N.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "میکروپروسسوری"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-1ph-din",
+   "name": "کنترل تک‌فاز کتابی میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل ولتاژ تک‌فاز ریلی (کتابی).",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "نوع نصب",
+     "ریلی (کتابی)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-1ph-panel-na",
+   "name": "کنترل تک‌فاز تابلویی آنالوگ میکرومکس سری NA",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل ولتاژ تک‌فاز سه‌ترمینال، آنالوگ.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "نوع مدار",
+     "آنالوگ"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-vlc101",
+   "name": "کنترل ولتاژ سه‌فاز و تک‌فاز میکرومکس VLC101",
+   "model": "VLC101",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله کنترل ولتاژ برای شبکه سه‌فاز و تک‌فاز.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز و تک‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ocr-3ph",
+   "name": "کنترل بار سه‌فاز (رله اضافه جریان) میکرومکس",
+   "model": "OCR-101N",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "جایگزین بی‌متال؛ سه ترانس جریان داخلی، تأخیر قطع ۰٫۱ تا ۳۰ ثانیه، ۸ رنج از ۰٫۴ تا ۵۰ آمپر.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ],
+    [
+     "رنج جریان",
+     "۰٫۴ تا ۵۰ آمپر (۸ رنج)"
+    ],
+    [
+     "تأخیر در قطع",
+     "۰٫۱ تا ۳۰ ثانیه"
+    ],
+    [
+     "ریست",
+     "دستی، اتوماتیک، از روی تابلو"
+    ],
+    [
+     "جریان کنتاکت",
+     "۱۰ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ocr-1ph-direct-32a",
+   "name": "کنترل بار مستقیم تک‌فاز ۳۲ آمپر میکرومکس",
+   "model": "OCR-101",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله اضافه جریان تک‌فاز که مستقیم بار رو قطع می‌کنه و کنتاکتور نمی‌خواد.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "تنظیمات",
+     "جریان مجاز و زمان عکس‌العمل"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-load-control-1ph-din",
+   "name": "کنترل بار کتابی تک‌فاز میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "رله کنترل جریان تک‌فاز ریلی.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ],
+    [
+     "نوع نصب",
+     "ریلی (کتابی)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-load-control-digital",
+   "name": "کنترل بار دیجیتال با تنظیم دستی میکرومکس",
+   "brand": "micromax",
+   "category": "phase-control",
+   "image": "/images/products/parts/relay.svg",
+   "short": "کنترل جریان دیجیتال در دو رنج تأخیر ۳ تا ۲۵ و ۲۰ تا ۵۵ ثانیه.",
+   "specs": [
+    [
+     "رنج تأخیر",
+     "۳ تا ۲۵ یا ۲۰ تا ۵۵ ثانیه"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-level-relay",
+   "name": "رله کنترل سطح مایعات میکرومکس",
+   "brand": "micromax",
+   "category": "smart-controller",
+   "image": "/images/products/parts/smart.svg",
+   "short": "جلوی خشک‌کار کردن پمپ شناور رو می‌گیره و سطح آب مخزن رو با الکترود کنترل می‌کنه.",
+   "specs": [
+    [
+     "ولتاژ تغذیه",
+     "تک‌فاز ۲۲۰ ولت AC"
+    ],
+    [
+     "حساسیت",
+     "۱ تا ۲۰ کیلواهم"
+    ],
+    [
+     "جریان الکترود",
+     "حداکثر ۵ میلی‌آمپر AC، ایزوله"
+    ],
+    [
+     "خروجی",
+     "یک کنتاکت دوطرفه"
+    ],
+    [
+     "جریان کنتاکت",
+     "۱۰ آمپر"
+    ],
+    [
+     "ابعاد",
+     "۵۳×۷۵×۹۸ میلی‌متر"
+    ],
+    [
+     "تلفات داخلی",
+     "۲ وات"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-din",
+   "name": "رله تایمر کتابی میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر On Delay ریلی با حالت تک‌ضربه؛ برای ستاره‌مثلث و اتوماسیون تابلو.",
+   "specs": [
+    [
+     "نوع",
+     "On Delay و تک‌ضربه (Mono Stable)"
+    ],
+    [
+     "ولتاژ تغذیه",
+     "۲۲۰ ولت AC یا ۲۴ ولت"
+    ],
+    [
+     "نوع نصب",
+     "ریلی (کتابی)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-n",
+   "name": "تایمر میکرومکس سری N",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر صنعتی سری N.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-multi-timer-n",
+   "name": "تایمر مولتی میکرومکس سری N",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر چندرنج سری N.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-tm101s",
+   "name": "تایمر میکروپروسسوری مولتی‌رنج کوارتزی میکرومکس سری S",
+   "model": "TM101S",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر چندرنج با نوسانگر کوارتز؛ زمان‌گیری تکراری بدون خطا.",
+   "specs": [
+    [
+     "نوع مدار",
+     "میکروپروسسوری، نوسانگر کوارتز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-on-delay",
+   "name": "تایمر تأخیر در وصل میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر On Delay.",
+   "specs": [
+    [
+     "نوع",
+     "تأخیر در وصل"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-one-shot",
+   "name": "تایمر تک‌ضربه‌ای میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر تک‌ضربه در دو مدل ۱۶ و ۳۲ آمپر.",
+   "specs": [
+    [
+     "جریان",
+     "۱۶ یا ۳۲ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-industrial-sec-min",
+   "name": "تایمر صنعتی ثانیه و دقیقه میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر صنعتی با رنج ثانیه و دقیقه.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-timer-digital-8pin",
+   "name": "تایمر دیجیتال ۸ پایه سوکتی ۴۸×۴۸ میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر دیجیتال سوکتی ۸ پایه، ابعاد ۴۸×۴۸.",
+   "specs": [
+    [
+     "ابعاد جلوی پنل",
+     "۴۸×۴۸ میلی‌متر"
+    ],
+    [
+     "پایه",
+     "۸ پایه سوکتی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-timer-digital-din",
+   "name": "تایمر دیجیتال ریلی تابلویی میکرومکس",
+   "brand": "micromax",
+   "category": "timers",
+   "image": "/images/products/parts/relay.svg",
+   "short": "تایمر دیجیتال ریلی برای تابلو.",
+   "specs": [
+    [
+     "نوع نصب",
+     "ریلی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-thermostat-4848",
+   "name": "ترموستات دیجیتال ۴۸×۴۸ میکروپروسسوری میکرومکس",
+   "brand": "micromax",
+   "category": "digital-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات تابلویی دیجیتال، ابعاد ۴۸×۴۸.",
+   "specs": [
+    [
+     "ابعاد جلوی پنل",
+     "۴۸×۴۸ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-pi-50-400",
+   "name": "ترموستات میکرومکس PI -50/400K (بدون ترموکوپل)",
+   "model": "PI -50/400K",
+   "brand": "micromax",
+   "category": "digital-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات تابلویی با رنج ‎-50 تا 400 درجه؛ ترموکوپل جدا فروخته می‌شه.",
+   "specs": [
+    [
+     "رنج دما",
+     "‎-50 تا 400 درجه سانتی‌گراد"
+    ],
+    [
+     "سنسور",
+     "ترموکوپل K (همراه ندارد)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-pi-40-1300",
+   "name": "ترموستات میکرومکس PI -40/1300K (بدون ترموکوپل)",
+   "model": "PI -40/1300K",
+   "brand": "micromax",
+   "category": "digital-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات تابلویی با رنج ‎-40 تا 1300 درجه؛ ترموکوپل جدا فروخته می‌شه.",
+   "specs": [
+    [
+     "رنج دما",
+     "‎-40 تا 1300 درجه سانتی‌گراد"
+    ],
+    [
+     "سنسور",
+     "ترموکوپل K (همراه ندارد)"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ammeter-9696",
+   "name": "آمپرمتر مولتی‌رنج ۹۶×۹۶ میکرومکس",
+   "brand": "micromax",
+   "category": "panel-meters",
+   "image": "/images/products/parts/relay.svg",
+   "short": "آمپرمتر تابلویی با CT از ۵۰/۵ تا ۴۰۰۰/۵ آمپر.",
+   "specs": [
+    [
+     "رنج",
+     "CT ۵۰/۵ تا ۴۰۰۰/۵ آمپر"
+    ],
+    [
+     "دقت",
+     "۰٫۵٪ ±۱ رقم"
+    ],
+    [
+     "توان مصرفی",
+     "۲ ولت‌آمپر"
+    ],
+    [
+     "نمایشگر",
+     "چهار رقمی"
+    ],
+    [
+     "ابعاد",
+     "۹۶×۹۶×۸۷ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltmeter-9696",
+   "name": "ولت‌متر دیجیتال تک‌فاز ۹۶×۹۶ میکرومکس",
+   "brand": "micromax",
+   "category": "panel-meters",
+   "image": "/images/products/parts/relay.svg",
+   "short": "ولت‌متر تابلویی تک‌فاز.",
+   "specs": [
+    [
+     "ابعاد جلوی پنل",
+     "۹۶×۹۶ میلی‌متر"
+    ],
+    [
+     "نوع شبکه",
+     "تک‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltmeter-3ph",
+   "name": "ولت‌متر سه‌فاز دیجیتال با فرکانس‌متر میکرومکس",
+   "brand": "micromax",
+   "category": "panel-meters",
+   "image": "/images/products/parts/relay.svg",
+   "short": "نمایش ولتاژ سه فاز و فرکانس.",
+   "specs": [
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-multimeter-3ph-9696",
+   "name": "مولتی‌متر سه‌فاز دیجیتال یکپارچه ۹۶×۹۶ میکرومکس",
+   "brand": "micromax",
+   "category": "panel-meters",
+   "image": "/images/products/parts/relay.svg",
+   "short": "نمایشگر تابلویی سه‌فاز یکپارچه.",
+   "specs": [
+    [
+     "ابعاد جلوی پنل",
+     "۹۶×۹۶ میلی‌متر"
+    ],
+    [
+     "نوع شبکه",
+     "سه‌فاز"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-frequency-meter",
+   "name": "فرکانس‌متر دیجیتال میکروپروسسوری میکرومکس",
+   "brand": "micromax",
+   "category": "panel-meters",
+   "image": "/images/products/parts/relay.svg",
+   "short": "فرکانس‌متر تابلویی دیجیتال.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-photocell-10a",
+   "name": "رله روشنایی فتوسل ۱۰ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "photocells",
+   "image": "/images/products/parts/relay.svg",
+   "short": "لامپ‌های محوطه رو غروب روشن و طلوع خاموش می‌کنه.",
+   "specs": [
+    [
+     "حداکثر جریان خروجی",
+     "۱۰ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-photocell-16a",
+   "name": "رله روشنایی فتوسل ۱۶ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "photocells",
+   "image": "/images/products/parts/relay.svg",
+   "short": "لامپ‌های محوطه رو غروب روشن و طلوع خاموش می‌کنه.",
+   "specs": [
+    [
+     "حداکثر جریان خروجی",
+     "۱۶ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-photocell-30a",
+   "name": "رله روشنایی فتوسل ۳۰ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "photocells",
+   "image": "/images/products/parts/relay.svg",
+   "short": "فتوسل پرقدرت برای روشنایی معابر و محوطه.",
+   "specs": [
+    [
+     "حداکثر جریان خروجی",
+     "۳۰ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltage-fuse-digital",
+   "name": "فیوز ولتاژ دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "فیوز ولتاژ ریلی دیجیتال برای حفاظت کل ساختمون یا تابلو.",
+   "specs": [
+    [
+     "نوع نصب",
+     "ریلی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltage-fuse-analog",
+   "name": "فیوز ولتاژ آنالوگ میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "فیوز ولتاژ ریلی آنالوگ.",
+   "specs": [
+    [
+     "نوع نصب",
+     "ریلی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltage-fuse-40a",
+   "name": "محافظ فیوز ولتاژ آمپردار ۴۰ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "فیوز ولتاژ با حفاظت جریان تا ۴۰ آمپر.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۴۰ آمپر"
+    ],
+    [
+     "نوع نصب",
+     "ریلی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-voltage-current-63a",
+   "name": "محافظ صنعتی ولتاژ و جریان ۶۳ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ ولتاژ و جریان صنعتی تا ۶۳ آمپر.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۶۳ آمپر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-terminal-protector-30a",
+   "name": "محافظ دیجیتال ترمینالی ۳۰ آمپر میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ ولتاژ با خروجی ترمینالی ۳۰ آمپر؛ مناسب کولر و پکیج.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "خروجی",
+     "ترمینالی"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ac-protector-full-digital",
+   "name": "محافظ فول دیجیتال کولر گازی میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ کولر گازی با سه نوع خروجی و نمایشگر ولتاژ.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۱۰ ثانیه (ثابت)"
+    ],
+    [
+     "خروجی",
+     "دوشاخه، سه‌شاخه ارت‌دار، ترمینالی"
+    ],
+    [
+     "ابعاد",
+     "۲۵۰×۱۵۰×۶۰ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ac-protector-digital",
+   "name": "محافظ میکروپروسسوری کولر گازی دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "برای کولر گازی با دوشاخه معمولی؛ نمایشگر ولتاژ.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۱۰ ثانیه (ثابت)"
+    ],
+    [
+     "ابعاد",
+     "۱۴۲×۷۳×۵۲ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ac-protector-analog",
+   "name": "محافظ میکروپروسسوری کولر گازی آنالوگ میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "برای کولر گازی با دوشاخه معمولی.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۱۰ ثانیه (ثابت)"
+    ],
+    [
+     "ابعاد",
+     "۱۴۲×۷۳×۵۲ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ac-protector-3pin",
+   "name": "محافظ دیجیتال کولر گازی سه‌شاخه ارت‌دار میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "برای کولر گازی با دوشاخه سه‌شاخه ارت‌دار.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۳۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۱۰ ثانیه (ثابت)"
+    ],
+    [
+     "ابعاد",
+     "۱۵۵×۷۵×۵۶ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-ac-protector-single-digital",
+   "name": "محافظ تک‌خانه کولر گازی دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ تک‌خانه کولر گازی، دیجیتال.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-ac-protector-single-analog",
+   "name": "محافظ تک‌خانه کولر گازی آنالوگ میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ تک‌خانه کولر گازی، آنالوگ.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-protector-fridge-4-digital",
+   "name": "محافظ یخچال و فریزر چهارخانه ارت‌دار دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ چهارخانه برای یخچال و فریزر.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-protector-fridge-4",
+   "name": "محافظ چهار خروجی یخچال فریزری ارت‌دار میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "با ولوم انتخاب حالت برای یخچال، صوتی‌تصویری و کامپیوتر.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۱۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۰ تا ۲۵۵ ثانیه"
+    ],
+    [
+     "طول کابل",
+     "۲ یا ۴ متر"
+    ],
+    [
+     "ابعاد",
+     "۱۴۵×۹۲×۵۲ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-multi-digital",
+   "name": "محافظ مولتی‌سیستم لوازم خانگی دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ چندخانه با نمایشگر ولتاژ و ولوم انتخاب حالت.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۱۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۰ تا ۲۵۵ ثانیه"
+    ],
+    [
+     "ابعاد",
+     "۲۶۰×۷۰×۶۰ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-3-digital",
+   "name": "محافظ مولتی سه‌خانه دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "سه خروجی، بدون سیم.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۱۰ آمپر"
+    ],
+    [
+     "تأخیر خروجی",
+     "۲۰ تا ۲۵۵ ثانیه"
+    ],
+    [
+     "ابعاد",
+     "۱۴۰×۶۷×۵۱ میلی‌متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-2500",
+   "name": "محافظ ۲۵۰۰ ارت‌دار میکرومکس",
+   "model": "2500X",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ جمع‌وجور با دو خروجی.",
+   "specs": [
+    [
+     "حداکثر جریان",
+     "۱۰ آمپر"
+    ],
+    [
+     "تعداد خروجی",
+     "۲"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-super-digital",
+   "name": "محافظ سوپر دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ کابل‌دار دیجیتال.",
+   "specs": []
+  },
+  {
+   "slug": "micromax-protector-super-analog",
+   "name": "محافظ سوپر آنالوگ میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ کابل‌دار آنالوگ، کابل ۲ یا ۴ متر.",
+   "specs": [
+    [
+     "طول کابل",
+     "۲ یا ۴ متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-super-digital-audio",
+   "name": "محافظ سوپر دیجیتال صوتی میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ صوتی و تصویری کابل‌دار، کابل ۲ یا ۴ متر.",
+   "specs": [
+    [
+     "طول کابل",
+     "۲ یا ۴ متر"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-av-8-digital",
+   "name": "محافظ ۸ خانه صوتی و تصویری دیجیتال میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ ۸ خانه دیجیتال.",
+   "specs": [
+    [
+     "تعداد خروجی",
+     "۸"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-av-8-analog",
+   "name": "محافظ ۸ خانه صوتی و تصویری آنالوگ میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ ۸ خانه آنالوگ.",
+   "specs": [
+    [
+     "تعداد خروجی",
+     "۸"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-av-2",
+   "name": "محافظ صوتی و تصویری دوخانه کابل‌دار میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ دوخانه کابل‌دار.",
+   "specs": [
+    [
+     "تعداد خروجی",
+     "۲"
+    ]
+   ]
+  },
+  {
+   "slug": "micromax-protector-4-analog",
+   "name": "محافظ چهار خروجی آنالوگ کابل‌دار میکرومکس",
+   "brand": "micromax",
+   "category": "voltage-protectors",
+   "image": "/images/products/parts/relay.svg",
+   "short": "محافظ چهار خروجی آنالوگ.",
+   "specs": [
+    [
+     "تعداد خروجی",
+     "۴"
+    ]
+   ]
+  }
+ ]
+}

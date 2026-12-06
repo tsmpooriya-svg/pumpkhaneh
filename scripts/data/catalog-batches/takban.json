@@ -1,0 +1,615 @@
+{
+ "code": "cb-takban",
+ "brands": [
+  {
+   "slug": "takban",
+   "name": "تکبان",
+   "latinName": "Takban",
+   "country": "ایران",
+   "website": "https://takban.com/",
+   "description": "ترموستات مستغرق، جداری، اتاقی فن‌کوئل، لوله مویین و شیر ترموستاتیک رادیاتور."
+  }
+ ],
+ "categories": [
+  {
+   "slug": "capillary-thermostat",
+   "name": "ترموستات لوله مویین و ایمنی",
+   "parent": "controls",
+   "description": "ترموستات بالب و لوله مویین، محدودکننده ایمنی و سنسور یدکی."
+  }
+ ],
+ "products": [
+  {
+   "slug": "takban-ty-93-mn",
+   "name": "ترموستات مستغرق تکبان TY 93 MN",
+   "model": "TY 93 MN",
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "ترموستات غوطه‌وری با تنظیم بیرونی؛ با غلاف مستقیم روی دیگ یا منبع نصب می‌شه.",
+   "specs": [
+    [
+     "نوع",
+     "مستغرق (غوطه‌وری) با تنظیم خارجی"
+    ],
+    [
+     "نصب",
+     "با غلاف"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tlv-93-m",
+   "name": "ترموستات مستغرق تکبان TLV 93 M",
+   "model": "TLV 93 M",
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "ترموستات غوطه‌وری با تنظیم بیرونی برای کنترل گرمایش.",
+   "specs": [
+    [
+     "نوع",
+     "مستغرق (غوطه‌وری) با تنظیم خارجی"
+    ],
+    [
+     "نصب",
+     "با غلاف"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-ty-93-mm",
+   "name": "ترموستات ایمنی (محدودکننده) مستغرق تکبان TY 93 MM",
+   "model": "TY 93 MM",
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "محدودکننده ایمنی دیگ؛ با بالا رفتن دما مدار رو قطع می‌کنه و ریست دستی داره.",
+   "specs": [
+    [
+     "نوع",
+     "محدودکننده ایمنی مستغرق"
+    ],
+    [
+     "ریست",
+     "دستی (پین قرمز)"
+    ],
+    [
+     "نصب",
+     "با غلاف"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-ty-93-aa",
+   "name": "ترموستات دوبل مستغرق تکبان TY 93 AA",
+   "model": "TY 93 AA",
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "دو ترموستات مستغرق با دو تنظیم بیرونی کنار هم.",
+   "specs": [
+    [
+     "نوع",
+     "دوبل مستغرق، دو تنظیم خارجی"
+    ],
+    [
+     "نصب",
+     "با غلاف"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-ty-93-am",
+   "name": "ترموستات دوبل مستغرق با ایمنی ثابت تکبان TY 93 AM",
+   "model": "TY 93 AM",
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "ترموستات کنترل با تنظیم بیرونی کنار یک ترموستات ایمنی ثابت.",
+   "specs": [
+    [
+     "نوع",
+     "دوبل مستغرق: کنترل + ایمنی ثابت"
+    ],
+    [
+     "نصب",
+     "با غلاف"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-ty-93-gn",
+   "name": "ترموستات جداری (تماسی) تکبان TY 93 GN",
+   "model": "TY 93 GN",
+   "brand": "takban",
+   "category": "wall-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "روی لوله آب گرم با تسمه فنری بسته می‌شه؛ مناسب پمپ سیرکولاتور موتورخونه.",
+   "specs": [
+    [
+     "نوع",
+     "جداری (تماسی) با تنظیم خارجی"
+    ],
+    [
+     "نصب",
+     "روی لوله با تسمه فنری"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tlv-93-g",
+   "name": "ترموستات جداری (تماسی) تکبان TLV 93 G",
+   "model": "TLV 93 G",
+   "brand": "takban",
+   "category": "wall-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "روی لوله آب گرم با تسمه فنری بسته می‌شه.",
+   "specs": [
+    [
+     "نوع",
+     "جداری (تماسی) با تنظیم خارجی"
+    ],
+    [
+     "نصب",
+     "روی لوله با تسمه فنری"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tlv-93-f",
+   "name": "ترموستات محیطی صنعتی تکبان TLV 93 F",
+   "model": "TLV 93 F",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "برای گلخانه، مرغداری و اتاق پست برق.",
+   "specs": [
+    [
+     "نوع",
+     "محیطی صنعتی"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tlv-93-r",
+   "name": "ترموستات دنباله‌دار (سنسور فاصله‌دار) تکبان TLV 93 R",
+   "model": "TLV 93 R",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "سنسور با لوله مویین بیرون از بدنه؛ برای سردخونه و گرمخونه.",
+   "specs": [
+    [
+     "نوع",
+     "دنباله‌دار با تنظیم خارجی"
+    ],
+    [
+     "رنج دما",
+     "‎-30 تا +30، 30 تا 90، 30 تا 120 درجه سانتی‌گراد"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-200",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 200",
+   "model": "TCR 200",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات اتاقی بایمتال برای فن‌کوئل و تهویه مرکزی.",
+   "specs": [
+    [
+     "سنسور",
+     "بایمتال"
+    ],
+    [
+     "مدل‌ها",
+     "TCR 201 (کلید خاموش/روشن)، TCR 202 (تابستان/زمستان)"
+    ],
+    [
+     "رنج دما",
+     "0 تا 35 یا 0 تا 60 درجه سانتی‌گراد"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-300",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 300",
+   "model": "TCR 300",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات اتاقی با سنسور دیسکی گازی برای فن‌کوئل.",
+   "specs": [
+    [
+     "سنسور",
+     "دیسکی گازی"
+    ],
+    [
+     "مدل‌ها",
+     "TCR 301 (خاموش/روشن)، TCR 302 (تابستان/زمستان)"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-400",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 400",
+   "model": "TCR 400",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات اتاقی فن‌کوئل با سنسور دیسکی گازی، ۱۶ آمپر.",
+   "specs": [
+    [
+     "سنسور",
+     "دیسکی گازی"
+    ],
+    [
+     "جریان",
+     "16 آمپر"
+    ],
+    [
+     "مدل‌ها",
+     "TCR 401 (خاموش/روشن)، TCR 402 (تابستان/زمستان)"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-500",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 500",
+   "model": "TCR 500",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات اتاقی فن‌کوئل با سنسور دیسکی، ۱۶ آمپر.",
+   "specs": [
+    [
+     "سنسور",
+     "دیسکی"
+    ],
+    [
+     "جریان",
+     "16 آمپر"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-505",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 505",
+   "model": "TCR 505",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات کولر آبی با سنسور دیسکی گازی؛ صرفه‌جویی آب و برق.",
+   "specs": [
+    [
+     "سنسور",
+     "دیسکی گازی"
+    ],
+    [
+     "جریان",
+     "16 آمپر"
+    ],
+    [
+     "کاربرد",
+     "کولر آبی"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-tcr-600",
+   "name": "ترموستات اتاقی (فن‌کوئل) تکبان TCR 600",
+   "model": "TCR 600",
+   "brand": "takban",
+   "category": "hvac-control",
+   "image": "/images/products/parts/hvac.svg",
+   "short": "ترموستات اتاقی الکترونیکی و بایمتال برای فن‌کوئل.",
+   "specs": [
+    [
+     "نوع",
+     "الکترونیکی و بایمتال"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-80",
+   "name": "ترموستات لوله مویین تکبان VA 80",
+   "model": "VA 80",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات لوله مویین قطع‌ووصل فنری برای بویلر و دستگاه تهویه.",
+   "specs": [
+    [
+     "رنج دما",
+     "30 تا 90، 30 تا 120، 50 تا 300 درجه سانتی‌گراد"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90",
+   "name": "ترموستات لوله مویین تکبان VA 90",
+   "model": "VA 90",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات لوله مویین برای لوازم خانگی، بویلر و تهویه.",
+   "specs": [
+    [
+     "کنتاکت",
+     "SPST یا SPDT"
+    ],
+    [
+     "رنج دما",
+     "‎-30 تا +30، 30 تا 90، 30 تا 120، 50 تا 300 درجه سانتی‌گراد"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-w",
+   "name": "ترموستات لوله مویین تکبان VA 90 W",
+   "model": "VA 90 W",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات لوله مویین برای لباسشویی و بویلر آب، چهار سایز بالب.",
+   "specs": [
+    [
+     "کنتاکت",
+     "SPST یا SPDT"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-s",
+   "name": "ترموستات لوله مویین تکبان VA 90 S",
+   "model": "VA 90 S",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات لوله مویین برای سماور و بویلر صنعتی.",
+   "specs": [
+    [
+     "کنتاکت",
+     "SPDT یا SPST"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-rf",
+   "name": "ترموستات لوله مویین تکبان VA 90 RF",
+   "model": "VA 90 RF",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات یخچال و فریزر.",
+   "specs": [
+    [
+     "کاربرد",
+     "کنترل سرمایش یخچال و فریزر"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-m",
+   "name": "ترموستات لوله مویین تکبان VA 90 M",
+   "model": "VA 90 M",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "ترموستات ایمنی تک‌قطبی نقطه‌ثابت با ریست دستی.",
+   "specs": [
+    [
+     "نوع",
+     "محدودکننده ایمنی تک‌قطبی"
+    ],
+    [
+     "ریست",
+     "دستی"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-sm",
+   "name": "ترموستات لوله مویین تکبان VA 90 SM",
+   "model": "VA 90 SM",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "محدودکننده دمای آب سماور و بویلر صنعتی با ریست دستی.",
+   "specs": [
+    [
+     "نوع",
+     "محدودکننده ایمنی"
+    ],
+    [
+     "ریست",
+     "دستی"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-va-90-g22",
+   "name": "ترموستات لوله مویین تکبان VA 90 G22",
+   "model": "VA 90 G22",
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "محدودکننده دوقطبی برای بویلر، سرخ‌کن و تهویه؛ هر دو قطب رو با هم قطع می‌کنه.",
+   "specs": [
+    [
+     "نوع",
+     "محدودکننده ایمنی دوقطبی"
+    ],
+    [
+     "ریست",
+     "دستی"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-trv",
+   "name": "شیر ترموستاتیک رادیاتور تکبان TRV",
+   "model": "TRV",
+   "brand": "takban",
+   "category": "valves",
+   "image": "/images/products/parts/valve.svg",
+   "short": "دمای اتاق رو از روی رادیاتور کنترل می‌کنه؛ مدل مستقیم و زاویه‌دار.",
+   "specs": [
+    [
+     "مدل‌ها",
+     "مستقیم، زاویه‌دار"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ]
+  },
+  {
+   "slug": "takban-thermowell",
+   "name": "غلاف ترموستات تکبان",
+   "model": null,
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "غلاف برای نصب ترموستات مستغرق، در سایزهای مختلف.",
+   "specs": [
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ],
+   "unit": "عدد"
+  },
+  {
+   "slug": "takban-knob",
+   "name": "ولوم ترموستات تکبان",
+   "model": null,
+   "brand": "takban",
+   "category": "immersion-thermostat",
+   "image": "/images/products/parts/immersion.svg",
+   "short": "ولوم یدکی ترموستات.",
+   "specs": [
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ],
+   "unit": "عدد"
+  },
+  {
+   "slug": "takban-sensing-element",
+   "name": "سنسینگ المنت ترموستات تکبان",
+   "model": null,
+   "brand": "takban",
+   "category": "capillary-thermostat",
+   "image": "/images/products/parts/thermostat.svg",
+   "short": "المنت حسگر ترموستات.",
+   "specs": [
+    [
+     "رنج دما",
+     "‎-30 تا +30، 30 تا 90، 30 تا 120، 50 تا 300 درجه سانتی‌گراد"
+    ],
+    [
+     "گارانتی",
+     "۲ سال تعویض"
+    ]
+   ],
+   "unit": "عدد"
+  }
+ ]
+}
