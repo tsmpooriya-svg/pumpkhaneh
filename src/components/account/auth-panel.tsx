@@ -6,7 +6,7 @@ import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
  * به خواست صاحب سایت، شیدرش همان پس‌زمینهٔ زندهٔ هیروست (MeshGradient مسی)،
  * با حالت «forge»: کمی گرم‌تر، با چرخش بیشتر و زاویهٔ دیگر تا تکرار عین هیرو نباشد.
  */
-const POINTS = ["وضعیت هر استعلام و سفارش", "قیمتی که کارشناس اعلام کرده", "آدرس‌های ارسال"];
+const POINTS = ["پیگیری وضعیت سفارش", "قیمتی که استعلام می‌گیرین", "ثبت و ویرایش آدرس"];
 
 export function AuthPanel() {
   return (
@@ -20,10 +20,12 @@ export function AuthPanel() {
       />
 
       <div className="relative flex h-full flex-col items-center justify-center p-10 text-center xl:p-12">
-        <h2 className="font-display text-3xl font-bold text-[var(--fg-primary)] xl:text-4xl">حساب پمپ خانه</h2>
-        <p className="mt-4 max-w-sm text-base leading-8 text-[var(--fg-secondary)]">
-          هر چی با شمارهٔ موبایلتون ثبت کردید این‌جا می‌بینید:
-        </p>
+        <h2 className="flex items-center gap-3 font-display text-3xl font-bold text-[var(--fg-primary)] xl:text-4xl">
+          <span dir="ltr" className="tracking-[0.12em]">PUMPKHANEH</span>
+          <span className="h-8 w-px bg-[var(--border-brand)]" aria-hidden />
+          <span>پمپ خانه</span>
+        </h2>
+        <p className="mt-4 text-lg font-medium text-[var(--brand)]">ورود به حساب</p>
 
         <ul className="mt-6 flex w-full max-w-[18rem] flex-col gap-2.5">
           {POINTS.map((line) => (
