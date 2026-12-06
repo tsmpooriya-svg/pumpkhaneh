@@ -1,30 +1,77 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import * as React from "react";
 
+import { LoginClient } from "@/app/(site)/account/login/login-client";
+import { Modal } from "@/components/ui/modal";
 import { initials } from "@/lib/utils";
 
-import { useAccount } from "./use-account";
+import { useAccountState } from "./use-account";
 
-/** آیکون «حساب من» کنار سبد؛ هم‌اندازه و هم‌شکل دکمهٔ سبد */
+/**
+ * آیکون «حساب من» کنار سبد؛ هم‌اندازه و هم‌شکل دکمهٔ سبد.
+ * مهمان با کلیک، فرم ورود را همان‌جا در یک پنجره می‌بیند و از صفحه بیرون
+ * نمی‌رود؛ واردشده به پنل حساب می‌رود.
+ */
 export function AccountButton() {
-  const account = useAccount();
+  const state = useAccountState();
+  const account = state?.customer ?? null;
+  const [open, setOpen] = React.useState(false);
+  const pathname = usePathname();
+
+  /* بعد از ورود، سرور به /account می‌برد؛ با عوض شدن مسیر پنجره بسته می‌شود */
+  const [openedAt, setOpenedAt] = React.useState(pathname);
+  if (open && openedAt !== pathname) setOpen(false);
+
   const label = account ? `حساب من${account.fullName ? ` — ${account.fullName}` : ""}` : "ورود / حساب من";
+  const canOpenInPlace = Boolean(state && !account && state.login && pathname !== "/account/login");
+
   return (
-    <Link
-      href="/account"
-      aria-label={label}
-      title={label}
-      className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
-    >
-      {account?.fullName ? (
-        <span className="font-display text-meta font-bold text-[var(--brand)]">{initials(account.fullName)}</span>
-      ) : (
-        <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-          <circle cx="10" cy="7" r="3.2" />
-          <path d="M3.8 17c1-3 3.3-4.6 6.2-4.6s5.2 1.6 6.2 4.6" strokeLinecap="round" />
-        </svg>
+    <>
+      <Link
+        href="/account"
+        aria-label={label}
+        title={label}
+        aria-haspopup={canOpenInPlace ? "dialog" : undefined}
+        onClick={(e) => {
+          if (!canOpenInPlace || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          setOpenedAt(pathname);
+          setOpen(true);
+        }}
+        className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+      >
+        {account?.fullName ? (
+          <span className="font-display text-meta font-bold text-[var(--brand)]">{initials(account.fullName)}</span>
+        ) : (
+          <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+            <circle cx="10" cy="7" r="3.2" />
+            <path d="M3.8 17c1-3 3.3-4.6 6.2-4.6s5.2 1.6 6.2 4.6" strokeLinecap="round" />
+          </svg>
+        )}
+      </Link>
+
+      {state?.login && (
+        <Modal open={open} onClose={() => setOpen(false)} size="sm">
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="بستن"
+            className="absolute left-4 top-4 z-10 grid size-9 place-items-center rounded-md text-[var(--fg-muted)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--fg-primary)]"
+          >
+            <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+              <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+            </svg>
+          </button>
+          <div className="px-1 py-3 sm:px-3">
+            {open && (
+              <LoginClient next="/account" otpEnabled={state.login.otp} googleEnabled={state.login.google} googleEmail={null} inDialog />
+            )}
+          </div>
+        </Modal>
       )}
-    </Link>
+    </>
   );
 }

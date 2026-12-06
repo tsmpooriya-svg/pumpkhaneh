@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { googleConfigured } from "@/modules/account/google";
+import { otpAvailable } from "@/modules/account/otp";
 import { getCurrentCustomer } from "@/modules/account/session";
 import { listAddresses } from "@/modules/account/queries";
 
@@ -12,7 +14,10 @@ import { listAddresses } from "@/modules/account/queries";
 export async function GET() {
   const customer = await getCurrentCustomer();
   if (!customer) {
-    return NextResponse.json({ customer: null }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(
+      { customer: null, login: { otp: otpAvailable(), google: googleConfigured() } },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   }
   const addresses = await listAddresses(customer.id);
   const main = addresses[0];

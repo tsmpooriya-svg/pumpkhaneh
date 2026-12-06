@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import * as React from "react";
 
 export type AccountSummary = {
@@ -10,35 +11,58 @@ export type AccountSummary = {
   city: string | null;
 };
 
-/*
-  یک درخواست برای کل صفحه: هدر و فرم استعلام هر دو از همین قول می‌خوانند.
-  بعد از ورود یا خروج صفحه کامل عوض می‌شود (redirect)، پس کش ماندگار مشکلی
-  نمی‌سازد؛ با این حال هر ناوبری کلاینتی به /account آن را تازه می‌کند.
-*/
-let pending: Promise<AccountSummary | null> | null = null;
+export type LoginOptions = { otp: boolean; google: boolean };
 
-function load(): Promise<AccountSummary | null> {
+type AccountData = { customer: AccountSummary | null; login?: LoginOptions };
+
+/*
+  یک درخواست برای کل صفحه: هدر، پنجرهٔ ورود و فرم استعلام همه از همین قول
+  می‌خوانند. ورود و خروج همیشه به/از مسیرهای /account می‌روند، پس هر بار که
+  مسیر به /account وارد یا از آن خارج شود، کش تازه می‌شود و هدر عقب نمی‌ماند.
+*/
+let pending: Promise<AccountData> | null = null;
+let lastPath: string | null = null;
+
+function load(): Promise<AccountData> {
   pending ??= fetch("/api/account/me", { cache: "no-store", credentials: "same-origin" })
     .then((r) => (r.ok ? r.json() : { customer: null }))
-    .then((data: { customer: AccountSummary | null }) => data.customer)
-    .catch(() => null);
+    .then((data: AccountData) => data)
+    .catch(() => ({ customer: null }));
   return pending;
+}
+
+function syncPath(pathname: string) {
+  if (lastPath !== null && lastPath !== pathname) {
+    if (lastPath.startsWith("/account") || pathname.startsWith("/account")) pending = null;
+  }
+  lastPath = pathname;
 }
 
 export function resetAccountCache() {
   pending = null;
 }
 
-export function useAccount(): AccountSummary | null {
-  const [account, setAccount] = React.useState<AccountSummary | null>(null);
+function useAccountData(): AccountData | null {
+  const pathname = usePathname();
+  const [data, setData] = React.useState<AccountData | null>(null);
   React.useEffect(() => {
+    syncPath(pathname);
     let alive = true;
-    load().then((value) => alive && setAccount(value));
+    load().then((value) => alive && setData(value));
     return () => {
       alive = false;
     };
-  }, []);
-  return account;
+  }, [pathname]);
+  return data;
+}
+
+export function useAccount(): AccountSummary | null {
+  return useAccountData()?.customer ?? null;
+}
+
+/** وضعیت حساب برای دکمهٔ هدر: هنوز نمی‌دانیم (null)، مهمان با گزینه‌های ورود، یا واردشده */
+export function useAccountState() {
+  return useAccountData();
 }
 
 /**
