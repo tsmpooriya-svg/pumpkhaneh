@@ -11,7 +11,7 @@ import { ProductPhoto } from "./product-photo";
 
 /**
  * =============================================================================
- *  ویترین اشاره‌ای محصولات مشابه — فقط دسکتاپ
+ *  ویترین اشاره‌ای محصولات — فقط دسکتاپ (محصولات مشابه، صفحهٔ برند)
  * =============================================================================
  *  از «Product Hover Showcase» در 21st.dev
  *  (https://21st.dev/@wrapcoders/components/product-hover-showcase): بالای
@@ -24,7 +24,16 @@ import { ProductPhoto } from "./product-photo";
  *  با «حرکت کمتر» شناور شدن و محو شدن خاموش است.
  * =============================================================================
  */
-export function ProductHoverShowcase({ products, className }: { products: ProductCardData[]; className?: string }) {
+export function ProductHoverShowcase({
+  products,
+  label = "محصولات مشابه",
+  className,
+}: {
+  products: ProductCardData[];
+  /** برچسب صفحه‌خوان برای ویترین و ردیف بندانگشتی‌ها */
+  label?: string;
+  className?: string;
+}) {
   const [active, setActive] = React.useState(0);
   const thumbs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const product = products[active] ?? products[0];
@@ -46,7 +55,7 @@ export function ProductHoverShowcase({ products, className }: { products: Produc
   return (
     <div
       role="region"
-      aria-label="ویترین محصولات مشابه"
+      aria-label={`ویترین ${label}`}
       className={cn(
         "relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] shadow-[var(--shadow-lg)]",
         className,
@@ -108,7 +117,7 @@ export function ProductHoverShowcase({ products, className }: { products: Produc
       </div>
 
       {/* بندانگشتی‌ها */}
-      <div role="tablist" aria-label="محصولات مشابه" className="relative z-10 grid grid-cols-6 gap-3 px-6 pb-6 pt-2">
+      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-6 pb-6 pt-2">
         {products.map((item, index) => {
           const selected = index === active;
           return (

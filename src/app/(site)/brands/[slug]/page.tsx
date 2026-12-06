@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/site/breadcrumb";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductHoverShowcase } from "@/components/site/product-hover-showcase";
 import { pageMetadata } from "@/lib/seo";
 import { decodeRouteParam, toFaDigits } from "@/lib/utils";
 import { getBrandBySlug, getBrands, listProducts } from "@/modules/catalog/queries";
@@ -43,6 +44,8 @@ export default async function BrandPage({ params }: { params: Params }) {
   if (!brand || !brand.isActive) notFound();
 
   const { items, total } = await listProducts({ brand: brand.slug, pageSize: 24 });
+  // ویترین بالای فهرست: اول کالاهای ویژه، بعد بقیه، تا شش تا
+  const showcase = [...items.filter((p) => p.isFeatured), ...items.filter((p) => !p.isFeatured)].slice(0, 6);
 
   return (
     <>
@@ -75,6 +78,13 @@ export default async function BrandPage({ params }: { params: Params }) {
       </PageHeader>
 
       <div className="shell py-12">
+        {/* فقط کامپیوتر: ویترین اشاره‌ای پرفروش‌های همین برند */}
+        {showcase.length >= 3 && (
+          <section className="mb-12 hidden lg:block">
+            <h2 className="mb-5 font-display text-xl font-bold">پرفروش‌های {brand.name}</h2>
+            <ProductHoverShowcase products={showcase} label={`پرفروش‌های ${brand.name}`} />
+          </section>
+        )}
         {items.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[var(--border-default)] p-12 text-center text-sm text-[var(--fg-muted)]">
             فعلاً محصولی از این برند توی کاتالوگ نیست. برای استعلام باهامون تماس بگیرید.
