@@ -6,12 +6,15 @@
 set -e
 cd /home/user/pumpkhaneh
 P="psql -h 127.0.0.1 -p 5544 -U postgres -q -v ON_ERROR_STOP=0"
-$P -c "drop schema public cascade; create schema public;" >/dev/null 2>&1
-$P -f netlify-db/0001_schema.sql >/dev/null 2>&1
-$P -f netlify-db/0002_catalog_data.sql >/dev/null 2>&1
+$P -c "drop schema public cascade; create schema public;" >/dev/null 2>&1 || true
+$P -f netlify-db/0001_schema.sql >/dev/null 2>&1 || true
+$P -f netlify-db/0002_catalog_data.sql >/dev/null 2>&1 || true
 psql -h 127.0.0.1 -p 5544 -U postgres -q -v ON_ERROR_STOP=1 -f netlify-db/0003_hide_brands.sql
 n=4
-rm -f netlify-db/00[0-9][0-9]_catalog_*.sql
+# remove previously generated batch files only (0004 and up; 0002_catalog_data.sql is the base dump)
+for f in netlify-db/0*_catalog_*.sql; do
+  case "$f" in netlify-db/000[0-3]_*) ;; *) rm -f "$f" ;; esac
+done
 while read -r name; do
   [ -z "$name" ] && continue
   out=$(printf "netlify-db/%04d_catalog_%s.sql" "$n" "$name")
