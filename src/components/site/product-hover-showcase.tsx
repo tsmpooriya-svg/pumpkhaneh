@@ -98,12 +98,12 @@ export function ProductHoverShowcase({
       <ShowcaseHeader product={product} />
 
       {/* صحنهٔ وسط: برچسب‌های دیتاشیت، عکس درشت، شمارنده */}
-      <div className="relative z-10 grid grid-cols-[1fr_minmax(0,30rem)_1fr] items-center gap-6 px-8">
+      <div className="relative z-10 grid grid-cols-[1fr_minmax(0,24rem)_1fr] items-center gap-6 px-6">
         <SpecCallouts key={`${product.id}-specs`} product={product} />
 
-        <div className="relative h-[340px] xl:h-[380px]">
+        <div className="relative h-[230px] xl:h-[260px]">
           <span aria-hidden className="absolute bottom-3 left-1/2 h-8 w-2/3 -translate-x-1/2 rounded-full bg-black/55 blur-xl" />
-          <div key={product.id} className="showcase-stage absolute inset-0 pb-8">
+          <div key={product.id} className="showcase-stage absolute inset-0 pb-5">
             <div className="relative h-full overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75)]">
               {product.imageUrl && (
                 <ProductPhoto src={product.imageUrl} alt={product.name} backdrop={product.imageBackdrop} sizes="480px" />
@@ -111,7 +111,7 @@ export function ProductHoverShowcase({
                           </div>
           </div>
           {product.imageUrl && (
-            <div aria-hidden className="showcase-reflection pointer-events-none absolute inset-x-8 -bottom-10 h-16 overflow-hidden rounded-2xl opacity-30 blur-[1.5px]">
+            <div aria-hidden className="showcase-reflection pointer-events-none absolute inset-x-8 -bottom-6 h-10 overflow-hidden rounded-2xl opacity-30 blur-[1.5px]">
               <div key={`${product.id}-ref`} className="showcase-stage relative h-[340px] -scale-y-100 xl:h-[380px]">
                 <ProductPhoto src={product.imageUrl} alt="" backdrop={product.imageBackdrop} sizes="480px" />
               </div>
@@ -121,7 +121,7 @@ export function ProductHoverShowcase({
 
         <div key={`${product.id}-side`} className="showcase-swap flex flex-col items-end gap-5 text-end">
           <div className="font-display leading-none">
-            <span className="showcase-index text-7xl font-black xl:text-8xl">{toFaDigits(String(active + 1).padStart(2, "0"))}</span>
+            <span className="showcase-index text-5xl font-black xl:text-6xl">{toFaDigits(String(active + 1).padStart(2, "0"))}</span>
             <span className="ms-2 text-sm font-medium text-[var(--fg-subtle)]">از {toFaDigits(String(products.length).padStart(2, "0"))}</span>
           </div>
           {product.sku && (
@@ -142,7 +142,7 @@ export function ProductHoverShowcase({
       </div>
 
       {/* بندانگشتی‌ها */}
-      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-6 pb-6 pt-10">
+      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-5 pb-5 pt-6">
         {products.map((item, index) => {
           const selected = index === active;
           const inStock = item.stockStatus === "IN_STOCK" || item.stockStatus === "LOW_STOCK";
@@ -180,7 +180,7 @@ export function ProductHoverShowcase({
                 onKeyDown={(e) => onKeyDown(e, index)}
                 className="flex flex-1 flex-col items-stretch rounded-t-xl p-2 pb-0 text-start outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]"
               >
-                <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[var(--bg-inset)]">
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-md bg-[var(--bg-inset)]">
                   {item.imageUrl && <ProductPhoto src={item.imageUrl} alt="" backdrop={item.imageBackdrop} sizes="160px" />}
                 </span>
                 {/* خط برند همیشه جا دارد تا دکمه‌های «مشاهده» هم‌تراز بمانند */}
@@ -249,7 +249,7 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
   }
 
   return (
-    <div className="relative z-10 flex items-start justify-between gap-10 p-8 pb-4">
+    <div className="relative z-10 flex items-start justify-between gap-8 px-6 pb-3 pt-6">
       <div key={`${product.id}-text`} className="showcase-swap min-w-0 max-w-2xl">
         <div className="flex flex-wrap items-center gap-2 text-micro">
           <span className="font-medium tracking-wide text-[var(--fg-subtle)]">{product.categoryName}</span>
@@ -266,9 +266,9 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
           )}
         </div>
         <h3 className="mt-3 font-display leading-[1.2]">
-          <span className="block text-4xl font-black xl:text-5xl">{title}</span>
+          <span className="block text-2xl font-black xl:text-3xl">{title}</span>
           {product.model && (
-            <span className="mt-1 block font-mono text-2xl font-medium tracking-wide text-[var(--brand-text)] xl:text-3xl">
+            <span className="mt-1 block font-mono text-lg font-medium tracking-wide text-[var(--brand-text)] xl:text-xl">
               <span dir="ltr">{product.model}</span>
             </span>
           )}
@@ -281,7 +281,7 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
       <div className="flex shrink-0 flex-col items-end gap-4 pt-1">
         <div key={`${product.id}-price`} className="showcase-swap text-end">
           <p className="text-micro text-[var(--fg-subtle)]">{hasPrice ? "قیمت" : "قیمت روز"}</p>
-          <p className="mt-1 font-display text-3xl font-light tabular-nums xl:text-4xl">
+          <p className="mt-1 font-display text-2xl font-light tabular-nums xl:text-3xl">
             {hasPrice ? formatPrice(product.price) : "استعلامی"}
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 text-micro text-[var(--fg-secondary)]">
@@ -324,14 +324,14 @@ function SpecCallouts({ product }: { product: ProductCardData }) {
     ? product.keySpecs
     : [{ label: "دسته", value: product.categoryName, unit: null }];
   return (
-    <dl className="flex flex-col gap-4">
+    <dl className="flex flex-col gap-2.5">
       {rows.map((spec, index) => (
         <div
           key={spec.label}
           className="showcase-callout relative flex items-center gap-3"
           style={{ animationDelay: `${80 + index * 70}ms` }}
         >
-          <div className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3.5 py-2.5 backdrop-blur-sm">
+          <div className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
             <dt className="text-micro text-[var(--fg-subtle)]">{spec.label}</dt>
             <dd className="mt-0.5 truncate font-display text-base font-bold text-[var(--fg-primary)]">
               {spec.value}

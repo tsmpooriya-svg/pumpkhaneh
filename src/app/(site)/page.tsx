@@ -67,8 +67,8 @@ export default async function HomePage() {
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
         <Section className="pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
           {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات؛ پهن‌تر از ستون معمول صفحه */}
-          <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[116rem] sm:w-[calc(100%-3rem)]">
-            <div className="bs-glass relative isolate overflow-hidden rounded-3xl px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-9">
+          <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[92rem] sm:w-[calc(100%-3rem)]">
+            <div className="bs-glass relative isolate overflow-hidden rounded-3xl px-5 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
               <AmbientBackdrop contained intensity={0.7} />
               <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
               <BestSellersCarousel
@@ -78,8 +78,9 @@ export default async function HomePage() {
                   <SectionHeading
                     align="stack"
                     eyebrow="پرفروش‌ترین‌ها"
-                    title="قطعه‌هایی که بیشتر از همه می‌برن"
-                    description="از هر دسته، همونی که بیشتر سراغش رو می‌گیرن."
+                    title="پرفروش‌ترین محصولات"
+                    description="قطعه‌هایی که بیشتر از همه می‌برن."
+                    className="[&_.eyebrow]:text-sm [&_.eyebrow]:font-bold sm:[&_.eyebrow]:text-base"
                   />
                 }
               />

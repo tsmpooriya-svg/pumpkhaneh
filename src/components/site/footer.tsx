@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { DrawOnView } from "@/components/motion/draw-on-view";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { DomainIcon, Logomark } from "@/components/ui/icons";
 import { PartArt } from "@/components/ui/part-art";
 import { footerNav, siteConfig } from "@/config/site";
@@ -48,6 +49,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           aria-labelledby="newsletter-title"
           className="liquid-glass relative -mt-16 grid gap-4 overflow-hidden rounded-2xl p-4 grid-cols-1 sm:gap-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center"
         >
+          {/* همان پس‌زمینهٔ زندهٔ مسیِ هیرو، با پرده‌ای تیره تا متن خوانا بماند */}
+          <AmbientBackdrop contained intensity={0.75} />
+          <div aria-hidden className="newsletter-veil pointer-events-none absolute inset-0 -z-[5]" />
           <DrawOnView className="pointer-events-none absolute -bottom-24 -start-16 size-72 text-[var(--brand)] opacity-20 max-sm:hidden">
             <PartArt art="impeller" className="size-full" strokeWidth={0.8} />
           </DrawOnView>

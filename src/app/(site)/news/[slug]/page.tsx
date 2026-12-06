@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 
 import { Breadcrumb } from "@/components/site/breadcrumb";
+import { NotchedCard } from "@/components/site/notched-card";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { JsonLd, articleJsonLd, pageMetadata } from "@/lib/seo";
 import { decodeRouteParam, formatDate, toFaDigits } from "@/lib/utils";
 import {
@@ -53,6 +55,7 @@ export default async function PostPage({ params }: { params: Params }) {
 
   const { post, authorName } = data;
   const related = await getRelatedPosts(post.id, post.category);
+  const toc = tableOfContents(post.content);
 
   after(() => incrementPostView(post.id));
 
@@ -69,8 +72,10 @@ export default async function PostPage({ params }: { params: Params }) {
         })}
       />
 
-      <div className="border-b border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
-        <div className="shell">
+      {/* سربرگ با پس‌زمینهٔ زندهٔ هیرو، مثل بقیهٔ صفحه‌های داخلی */}
+      <header className="relative isolate overflow-hidden border-b border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
+        <AmbientBackdrop contained className="[mask-image:linear-gradient(to_bottom,#000_50%,transparent)]" />
+        <div className="shell pb-12 pt-2 sm:pb-16">
           <Breadcrumb
             items={[
               { name: "اخبار و مقالات", href: "/news" },
@@ -78,86 +83,124 @@ export default async function PostPage({ params }: { params: Params }) {
               { name: post.title, href: `/news/${post.slug}` },
             ]}
           />
-        </div>
-      </div>
-
-      <article className="shell py-10">
-        <header className="mx-auto max-w-3xl">
-          <div className="mb-5 flex flex-wrap items-center gap-2.5 text-xs text-[var(--fg-subtle)]">
-            <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1.5 font-medium text-[var(--brand)]">
+          <div className="mx-auto mt-6 max-w-3xl text-center sm:mt-10">
+            <Link
+              href={`/news?category=${encodeURIComponent(post.category)}`}
+              className="inline-flex rounded-full border border-[var(--border-brand)] bg-[var(--brand-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--brand-text)] transition-colors hover:bg-[var(--brand)] hover:text-[var(--fg-on-brand)]"
+            >
               {post.category}
-            </span>
-            <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
-            <span aria-hidden>·</span>
-            <span>{toFaDigits(post.readingMinutes)} دقیقه مطالعه</span>
-            {authorName && (
-              <>
-                <span aria-hidden>·</span>
-                <span>{authorName}</span>
-              </>
+            </Link>
+            <h1 className="mt-5 text-balance font-display text-[1.9rem] font-black leading-[1.4] tracking-tight sm:text-[2.6rem]">
+              {post.title}
+            </h1>
+            {post.excerpt && (
+              <p className="mx-auto mt-5 max-w-2xl text-pretty text-[0.95rem] leading-9 text-[var(--fg-muted)]">{post.excerpt}</p>
             )}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-[var(--fg-secondary)]">
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
+                <time dateTime={post.publishedAt?.toISOString()}>{formatDate(post.publishedAt)}</time>
+              </span>
+              <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
+                {toFaDigits(post.readingMinutes)} دقیقه مطالعه
+              </span>
+              {authorName && (
+                <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
+                  {authorName}
+                </span>
+              )}
+            </div>
           </div>
+        </div>
+      </header>
 
-          <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.35] tracking-tight sm:text-[2.25rem]">
-            {post.title}
-          </h1>
-
-          {post.excerpt && (
-            <p className="mt-5 border-s-2 border-[var(--brand)] ps-5 text-sm leading-9 text-[var(--fg-muted)]">
-              {post.excerpt}
-            </p>
-          )}
-        </header>
-
+      <article className="shell pb-16">
         {post.coverUrl && (
-          <div className="relative mx-auto mt-9 aspect-16/9 max-w-4xl overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-inset)]">
+          <div className="relative mx-auto -mt-6 aspect-[21/9] max-w-5xl overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-inset)] shadow-[var(--shadow-lg)] sm:-mt-8">
             <Image
               src={post.coverUrl}
               alt={post.title}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 60rem"
+              sizes="(max-width: 1024px) 100vw, 64rem"
               className="object-cover"
             />
           </div>
         )}
 
-        <div className="mx-auto mt-10 max-w-3xl">
-          <PostBody content={post.content} />
+        <div className="mx-auto mt-10 grid max-w-5xl gap-10 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
+          <div className="min-w-0">
+            <PostBody content={post.content} />
 
-          {post.tags.length > 0 && (
-            <div className="mt-10 flex flex-wrap gap-2 border-t border-[var(--border-hairline)] pt-6">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-[var(--border-hairline)] px-3 py-1.5 text-xs text-[var(--fg-muted)]"
-                >
-                  {tag}
-                </span>
-              ))}
+            {post.tags.length > 0 && (
+              <div className="mt-10 flex flex-wrap gap-2 border-t border-[var(--border-hairline)] pt-6">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-[var(--border-hairline)] px-3 py-1.5 text-xs text-[var(--fg-muted)]"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* کنار متن: فهرست بخش‌ها و راه کوتاه به استعلام */}
+          <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+            {toc.length > 0 && (
+              <nav aria-label="در این مقاله" className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-5">
+                <p className="mb-3 text-micro font-semibold text-[var(--fg-subtle)]">در این مقاله</p>
+                <ol className="space-y-2.5">
+                  {toc.map((item, i) => (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        className="flex gap-2.5 text-meta leading-6 text-[var(--fg-secondary)] transition-colors hover:text-[var(--brand)]"
+                      >
+                        <span className="font-mono text-micro text-[var(--brand-text)]">{toFaDigits(String(i + 1).padStart(2, "0"))}</span>
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <div className="mt-4 rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] p-5">
+              <p className="font-display text-sm font-bold">قطعه‌ش رو لازم دارید؟</p>
+              <p className="mt-1.5 text-micro leading-6 text-[var(--fg-muted)]">
+                مدل دستگاه یا عکس پلاک رو بفرستید، قیمت و موجودی رو می‌گیم.
+              </p>
+              <Link
+                href="/quote"
+                className="press mt-4 flex h-10 items-center justify-center rounded-md bg-[var(--brand)] text-meta font-semibold text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
+              >
+                ثبت درخواست استعلام
+              </Link>
             </div>
-          )}
+          </aside>
         </div>
       </article>
 
       {related.length > 0 && (
         <section className="border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)] py-14">
-          <div className="shell mx-auto max-w-4xl">
-            <h2 className="mb-6 font-display text-lg font-bold">مطالب مرتبط</h2>
-            <ul className="grid gap-4 sm:grid-cols-3">
+          <div className="shell mx-auto max-w-5xl">
+            <h2 className="mb-6 font-display text-xl font-bold">مطالب مرتبط</h2>
+            <ul className="grid gap-6 sm:grid-cols-3">
               {related.map((item) => (
                 <li key={item.id}>
-                  <Link
+                  <NotchedCard
                     href={`/news/${item.slug}`}
-                    className="group block h-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] p-5 transition-all duration-400 hover:-translate-y-1 hover:border-[var(--border-brand)]"
-                  >
-                    <p className="mb-2 font-mono text-micro text-[var(--fg-subtle)]">
-                      {formatDate(item.publishedAt)}
-                    </p>
-                    <h3 className="clamp-3 text-sm font-semibold leading-7 transition-colors group-hover:text-[var(--brand)]">
-                      {item.title}
-                    </h3>
-                  </Link>
+                    title={item.title}
+                    image={item.coverUrl}
+                    badge={item.category}
+                    meta={
+                      <>
+                        <span>{formatDate(item.publishedAt)}</span>
+                        <span aria-hidden>·</span>
+                        <span>{toFaDigits(item.readingMinutes)} دقیقه</span>
+                      </>
+                    }
+                  />
                 </li>
               ))}
             </ul>
@@ -168,6 +211,15 @@ export default async function PostPage({ params }: { params: Params }) {
   );
 }
 
+/** سرتیترهای ### متن، برای فهرست کنار مقاله؛ شناسه‌ها با PostBody یکی‌اند */
+function tableOfContents(content: string) {
+  return content
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith("### "))
+    .map((line, i) => ({ id: `section-${i + 1}`, title: line.replace("### ", "") }));
+}
+
 /**
  * رندر متن مطلب.
  *
@@ -176,16 +228,27 @@ export default async function PostPage({ params }: { params: Params }) {
  * (تیتر، نقل‌قول، فهرست، پاراگراف) را پشتیبانی می‌کند.
  */
 function PostBody({ content }: { content: string }) {
-  const blocks = content.split("\n\n");
+  // سرتیتری که بی خط خالی به فهرست زیرش چسبیده، بلوک جدا می‌شود؛ وگرنه کل فهرست
+  // داخل سرتیتر می‌افتاد
+  const blocks = content
+    .split("\n\n")
+    .flatMap((block) => block.split(/\n(?=### )|(?<=^### [^\n]*)\n/));
+  // شمارهٔ هر سرتیتر از پیش، تا شناسه‌ها با فهرست کنار مقاله یکی باشند
+  const headingNo = blocks.map((_, i) => blocks.slice(0, i + 1).filter((b) => b.trim().startsWith("### ")).length);
 
   return (
-    <div className="space-y-5">
+    <div className="article-body space-y-5">
       {blocks.map((block, index) => {
         const trimmed = block.trim();
 
         if (trimmed.startsWith("### ")) {
           return (
-            <h2 key={index} className="!mt-10 font-display text-xl font-bold">
+            <h2
+              key={index}
+              id={`section-${headingNo[index]}`}
+              className="!mt-12 flex scroll-mt-28 items-center gap-3 font-display text-xl font-bold sm:text-2xl"
+            >
+              <span className="h-6 w-1 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden />
               {trimmed.replace("### ", "")}
             </h2>
           );
@@ -233,7 +296,7 @@ function PostBody({ content }: { content: string }) {
         }
 
         return (
-          <p key={index} className="text-sm leading-9 text-[var(--fg-secondary)]">
+          <p key={index} className="text-[0.95rem] leading-9 text-[var(--fg-secondary)]">
             {renderInline(trimmed)}
           </p>
         );

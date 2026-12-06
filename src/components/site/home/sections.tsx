@@ -340,58 +340,42 @@ export function ProcessSection() {
 /* -------------------------------------------------------------------------- */
 
 /** بیش از این تعداد، نوار را طولانی‌تر نمی‌کند — فقط پاسخ را سنگین‌تر */
-const MARQUEE_LIMIT = 24;
-/** عرض کارت (w-52) به‌علاوهٔ فاصله (gap-3) */
-const MARQUEE_CARD_PX = 208 + 12;
-/**
- * سرعت نوار (پیکسل بر ثانیه). قبلاً ۳۲۰ برای همه بود و تند به نظر می‌رسید؛
- * روی صفحهٔ بزرگ که مسیر بیشتری جلوی چشم است، کندتر از موبایل می‌رود.
- */
-const MARQUEE_SPEED_MOBILE = 250;
-const MARQUEE_SPEED_DESKTOP = 205;
+const MARQUEE_LIMIT = 32;
+/** هر ردیف دست‌کم این‌قدر کارت دارد تا روی صفحهٔ پهن هم درز نیفتد */
+const MARQUEE_ROW_MIN = 12;
+/** عرض کارت (w-44) به‌علاوهٔ فاصله (gap-3) */
+const MARQUEE_CARD_PX = 176 + 12;
+/** سرعت نوار (پیکسل بر ثانیه) — به خواست صاحب سایت کمی کندتر از قبل */
+const MARQUEE_SPEED_MOBILE = 190;
+const MARQUEE_SPEED_DESKTOP = 150;
 
-export function BrandsSection({
-  brands,
-}: {
-  brands: {
-    id: string;
-    name: string;
-    latinName: string | null;
-    slug: string;
-    country: string | null;
-    productCount: number;
-  }[];
-}) {
+type MarqueeBrand = {
+  id: string;
+  name: string;
+  latinName: string | null;
+  slug: string;
+  country: string | null;
+  productCount: number;
+};
+
+export function BrandsSection({ brands }: { brands: MarqueeBrand[] }) {
   /*
-    نوار برندها همهٔ ۶۱ برند را دوبار رندر می‌کرد — یک‌بار برای دیده‌شدن و
-    یک‌بار برای حلقه‌شدنِ بی‌درز. ۱۲۲ کارت، که در پاسخِ تولید ۶۹ کیلوبایت فقط
-    className بود و بخش بزرگی از ۲۰۵ کیلوبایت RSC صفحهٔ اصلی.
-
-    برندِ بی‌محصول هم در نوار بود و لینکش به صفحه‌ای خالی می‌رفت؛ ۴ تا از ۶۱.
-    نوار یک نشانهٔ اعتماد است نه فهرست — فهرست کامل در `‎/brands` است و دکمه‌اش
-    همین بالا هست.
+    برندِ بی‌محصول در نوار نیست چون لینکش به صفحه‌ای خالی می‌رفت. فهرست کامل
+    در `‎/brands` است و دکمه‌اش همین بالا هست.
   */
   const shown = brands.filter((brand) => brand.productCount > 0).slice(0, MARQUEE_LIMIT);
   if (shown.length === 0) return null;
-  const loop = [...shown, ...shown];
 
-  /*
-    مدت حرکت با تعداد کارت‌ها می‌آید، نه عددی ثابت: keyframe نصف مسیر را
-    می‌پیماید، پس مسیرِ کوتاه‌تر با همان ۴۲ ثانیه کندتر می‌شد. این‌طور سرعت
-    دیداری ثابت می‌ماند هر چند تا برند باشد.
-  */
-  const trackPx = shown.length * MARQUEE_CARD_PX;
-  const durationMobile = Math.round(trackPx / MARQUEE_SPEED_MOBILE);
-  const durationDesktop = Math.round(trackPx / MARQUEE_SPEED_DESKTOP);
+  // دو ردیف: بالایی راست‌به‌چپ، پایینی چپ‌به‌راست
+  const half = Math.ceil(shown.length / 2);
+  const rows = shown.length > 6 ? [shown.slice(0, half), shown.slice(half)] : [shown, [...shown].reverse()];
 
   return (
     <Section className="border-y border-[var(--border-hairline)] bg-[var(--bg-elev-1)] py-14">
       <div className="shell mb-8">
         {/*
-          عنوان قبلی «نمایندگی‌ها / برندهایی که به آن‌ها اعتماد می‌کنیم» بود که
-          به‌طور ضمنی ادعای نمایندگی رسمی این برندها را می‌رساند. تا زمانی که
-          قرارداد نمایندگی واقعی وجود نداشته باشد، عنوان صرفاً واقعیت کاتالوگ را
-          بیان می‌کند.
+          عنوان صرفاً واقعیت کاتالوگ را بیان می‌کند و ادعای نمایندگی رسمی
+          نمی‌کند، تا وقتی قرارداد نمایندگی واقعی نباشد.
         */}
         <SectionHeading
           eyebrow="برندها"
@@ -403,44 +387,64 @@ export function BrandsSection({
 
       {/* نوار متحرک — با هاور متوقف می‌شود و در حالت reduced-motion ساکن است */}
       <div
-        className="group relative overflow-hidden"
+        className="group relative flex flex-col gap-3 overflow-hidden"
         style={{
           maskImage: "linear-gradient(to left, transparent, #000 8%, #000 92%, transparent)",
           WebkitMaskImage: "linear-gradient(to left, transparent, #000 8%, #000 92%, transparent)",
         }}
       >
-        <div
-          className="flex w-max gap-3 [animation-duration:var(--marquee-m)] group-hover:[animation-play-state:paused] motion-reduce:animate-none sm:[animation-duration:var(--marquee-d)]"
-          style={
-            {
-              animationName: "aria-marquee",
-              animationTimingFunction: "linear",
-              animationIterationCount: "infinite",
-              "--marquee-m": `${durationMobile}s`,
-              "--marquee-d": `${durationDesktop}s`,
-            } as React.CSSProperties
-          }
-        >
-          {loop.map((brand, index) => (
-            <Link
-              key={`${brand.id}-${index}`}
-              href={`/brands/${brand.slug}`}
-              className="flex h-24 w-52 shrink-0 flex-col items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] transition-all duration-300 hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)]"
-            >
-              <span className="font-display text-base font-bold text-[var(--fg-primary)]">{brand.name}</span>
-              {brand.latinName && (
-                <span className="font-mono text-micro tracking-[0.18em] text-[var(--fg-subtle)]">
-                  {brand.latinName.toUpperCase()}
-                </span>
-              )}
-              {brand.country && (
-                <span className="text-micro text-[var(--fg-muted)]">{brand.country}</span>
-              )}
-            </Link>
-          ))}
-        </div>
+        {rows.map((row, rowIndex) => (
+          <BrandMarqueeRow key={rowIndex} brands={row} reverse={rowIndex === 0} />
+        ))}
       </div>
     </Section>
+  );
+}
+
+function BrandMarqueeRow({ brands, reverse }: { brands: MarqueeBrand[]; reverse: boolean }) {
+  const filled: MarqueeBrand[] = [];
+  while (filled.length < MARQUEE_ROW_MIN) filled.push(...brands);
+  const loop = [...filled, ...filled];
+
+  /*
+    مدت حرکت با طول مسیر می‌آید، نه عددی ثابت؛ این‌طور سرعت دیداری ثابت
+    می‌ماند هر چند تا برند باشد. keyframe نصف مسیر را می‌پیماید.
+  */
+  const trackPx = filled.length * MARQUEE_CARD_PX;
+  const durationMobile = Math.round(trackPx / MARQUEE_SPEED_MOBILE);
+  const durationDesktop = Math.round(trackPx / MARQUEE_SPEED_DESKTOP);
+
+  return (
+    <div
+      className="flex w-max gap-3 [animation-duration:var(--marquee-m)] group-hover:[animation-play-state:paused] motion-reduce:animate-none sm:[animation-duration:var(--marquee-d)]"
+      style={
+        {
+          animationName: "aria-marquee",
+          animationTimingFunction: "linear",
+          animationIterationCount: "infinite",
+          // در RTL حرکتِ عادی keyframe به سمت راست است؛ ردیف بالا برعکس می‌رود
+          animationDirection: reverse ? "reverse" : "normal",
+          "--marquee-m": `${durationMobile}s`,
+          "--marquee-d": `${durationDesktop}s`,
+        } as React.CSSProperties
+      }
+    >
+      {loop.map((brand, index) => (
+        <Link
+          key={`${brand.id}-${index}`}
+          href={`/brands/${brand.slug}`}
+          tabIndex={index < brands.length ? undefined : -1}
+          className="brand-glass flex h-16 w-44 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl transition-colors duration-300 hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)]"
+        >
+          <span className="font-display text-[0.95rem] font-bold text-[var(--fg-primary)]">{brand.name}</span>
+          {brand.latinName && (
+            <span className="font-mono text-[0.7rem] tracking-[0.16em] text-[var(--fg-subtle)]">
+              {brand.latinName.toUpperCase()}
+            </span>
+          )}
+        </Link>
+      ))}
+    </div>
   );
 }
 
@@ -594,7 +598,7 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
     <Section className="pb-0">
       <div className="shell">
         <Reveal variant="scale">
-          <div className="blueprint blueprint-dense grain relative overflow-hidden rounded-2xl border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-6 py-14 text-center sm:px-12 sm:py-16">
+          <div className="relative isolate overflow-hidden rounded-2xl border border-[var(--border-brand)] bg-[var(--bg-elev-1)] px-6 py-14 text-center sm:px-12 sm:py-16">
             {/* پس‌زمینهٔ زندهٔ مسی هیرو، کم‌رنگ‌تر */}
             <AmbientBackdrop contained intensity={0.75} />
 

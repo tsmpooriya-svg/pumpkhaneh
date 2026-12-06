@@ -165,7 +165,7 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] transition-[border-color,box-shadow,translate] duration-300 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1 hover:border-[var(--border-brand)] hover:shadow-[var(--shadow-lg)] has-[:focus-visible]:border-[var(--border-brand)]">
-      <div className="relative aspect-4/3 overflow-hidden bg-[var(--bg-inset)] lg:aspect-[16/11]">
+      <div className="relative aspect-4/3 overflow-hidden bg-[var(--bg-inset)]">
         {product.imageUrl && (
           <ProductPhoto
             src={product.imageUrl}
@@ -205,47 +205,33 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
         )}
       </div>
 
-      <div className="flex flex-1 flex-col gap-0 p-3.5">
+      {/* مینیمال: اسم درشت، یک خط برند/دسته، و پایین «موجود» سبز + دکمهٔ استعلام */}
+      <div className="flex flex-1 flex-col p-3.5">
         <h3>
           <Link
             href={`/products/${product.slug}`}
-            className="clamp-2 text-sm font-semibold leading-7 text-[var(--fg-primary)] transition-colors after:absolute after:inset-0 after:z-[1] group-hover:text-[var(--brand)]"
+            className="clamp-2 text-[0.95rem] font-bold leading-7 text-[var(--fg-primary)] transition-colors after:absolute after:inset-0 after:z-[1] group-hover:text-[var(--brand)]"
           >
             {product.name}
           </Link>
         </h3>
-        {subtitle && <p className="mt-0.5 truncate text-micro text-[var(--fg-subtle)]">{subtitle}</p>}
-        {product.model && (
-          <p className="mt-0.5 truncate font-mono text-micro tracking-wider text-[var(--fg-muted)]">
-            <span dir="ltr">{product.model}</span>
-          </p>
-        )}
+        {subtitle && <p className="mt-1 truncate text-meta text-[var(--fg-subtle)]">{subtitle}</p>}
 
-        {product.keySpecs.length > 0 && (
-          <dl className="mt-2.5 space-y-1">
-            {product.keySpecs.slice(0, 2).map((spec) => (
-              <div key={spec.label} className="flex items-baseline gap-2 text-micro">
-                <dt className="shrink-0 text-[var(--fg-subtle)]">{spec.label}</dt>
-                <span className="mb-1 min-w-3 flex-1 border-b border-dotted border-[var(--border-default)]" aria-hidden />
-                <dd className="truncate font-medium text-[var(--fg-secondary)]">
-                  {spec.value}
-                  {spec.unit && <span className="font-normal text-[var(--fg-subtle)]"> {spec.unit}</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        )}
-
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 text-micro">
-          <span className="inline-flex items-center gap-1.5 text-[var(--fg-secondary)]">
-            <span className={cn("size-1.5 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
-            {STOCK_STATUS[product.stockStatus].label}
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className={cn("text-meta font-semibold", inStock ? "text-[var(--ok-text)]" : "text-[var(--fg-subtle)]")}>
+            {inStock ? "موجود" : STOCK_STATUS[product.stockStatus].label}
           </span>
-          {hasPrice ? (
-            <span className="font-display text-sm font-bold text-[var(--fg-primary)]">{formatPrice(product.price)}</span>
-          ) : (
-            <span className="font-medium text-[var(--brand-text)]">استعلام قیمت</span>
-          )}
+          <span
+            className={cn(
+              "relative z-[2] inline-flex h-9 items-center rounded-md px-3.5 text-meta font-semibold transition-colors",
+              hasPrice
+                ? "border border-[var(--border-default)] text-[var(--fg-primary)]"
+                : "bg-[var(--brand)] text-[var(--fg-on-brand)] group-hover:bg-[var(--brand-hover)]",
+            )}
+            aria-hidden
+          >
+            {hasPrice ? formatPrice(product.price) : "استعلام قیمت"}
+          </span>
         </div>
       </div>
     </article>
