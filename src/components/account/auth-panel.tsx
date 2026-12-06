@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FooterWordmark } from "@/components/site/footer-wordmark";
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 
@@ -23,7 +24,7 @@ export function AuthPanel() {
       <div className="relative flex h-full flex-col items-center justify-center p-10 text-center xl:p-12">
         {/* همان نام‌نشان خط‌دور فوتر، با اندازهٔ پنل */}
         <div className="w-full [&_.wordmark]:!text-[clamp(2rem,4.4vw,4.25rem)]">
-          <FooterWordmark text="PUMPKHANEH" />
+          <FooterWordmark text="PUMPKHANEH" breathe />
         </div>
         <p className="mt-4 text-lg font-medium text-[var(--brand)]">ورود به حساب</p>
 
@@ -40,6 +41,9 @@ export function AuthPanel() {
             </li>
           ))}
         </ul>
+            <p className="mt-5 text-micro leading-6 text-[var(--fg-subtle)]">
+              با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
+            </p>
       </div>
     </div>
   );

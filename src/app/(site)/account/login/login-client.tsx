@@ -183,7 +183,7 @@ export function LoginClient({
           )}
 
 
-          <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)]">
+          <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)] lg:hidden">
             با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
           </p>
         </>

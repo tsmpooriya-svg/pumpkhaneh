@@ -1581,8 +1581,28 @@ html:has(.ember-scope),
     from { --mx: -20%; }
     to { --mx: 120%; }
   }
+  /* login panel: the copper light drifts by itself, very slowly, and fades in/out */
+  .wordmark.wordmark-breathe:not([data-live]) {
+    animation: wordmark-drift 14s ease-in-out infinite alternate;
+  }
+  .wordmark.wordmark-breathe:not([data-live]) .wordmark-fill {
+    animation: wordmark-glow 7s ease-in-out infinite;
+  }
+  .wordmark.wordmark-breathe .wordmark-fill {
+    transition: opacity 0.8s ease;
+  }
+  @keyframes wordmark-drift {
+    from { --mx: 10%; }
+    to { --mx: 90%; }
+  }
+  @keyframes wordmark-glow {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 1; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .wordmark[data-seen]:not([data-live]) {
+    .wordmark[data-seen]:not([data-live]),
+    .wordmark.wordmark-breathe:not([data-live]),
+    .wordmark.wordmark-breathe:not([data-live]) .wordmark-fill {
       animation: none;
       --mx: 50%;
     }
