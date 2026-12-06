@@ -54,11 +54,11 @@ export function LoginClient({
   const inCodeStep = mode === "code" && codeStepFor?.step === "code";
 
   return (
-    <div className="glass relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] p-6 shadow-[var(--shadow-lg)] sm:p-8">
-      <div className="mb-7 text-center">
-        <span className="mx-auto mb-4 grid size-12 place-items-center rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)]">
+    <div className="relative">
+      <div className="mb-7">
+        <span className="mb-4 grid size-12 place-items-center rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] text-[var(--brand)]">
           <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-            {inCodeStep ? (
+      {inCodeStep ? (
               <path d="M4 6.5h16v11H4zM4 7l8 6 8-6" strokeLinejoin="round" />
             ) : (
               <>
@@ -68,7 +68,7 @@ export function LoginClient({
             )}
           </svg>
         </span>
-        <h1 className="font-display text-xl font-bold">
+        <h1 className="font-display text-2xl font-bold">
           {inCodeStep ? "کد تأیید رو وارد کنید" : "ورود یا ساخت حساب"}
         </h1>
         <p className="mt-2 text-meta leading-7 text-[var(--fg-muted)]">
@@ -84,6 +84,23 @@ export function LoginClient({
         <p className="mb-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] px-4 py-3 text-meta leading-7 text-[var(--fg-secondary)]" role="status">
           {notice}
         </p>
+      )}
+
+      {!inCodeStep && googleEnabled && googleEmail === null && (
+        <>
+          <a
+            href={`/api/account/google?next=${encodeURIComponent(next)}`}
+            className="press flex h-12 w-full items-center justify-center gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-elev-2)] text-sm font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--border-brand)]"
+          >
+            <GoogleMark />
+            ورود با گوگل
+          </a>
+          <div className="my-6 flex items-center gap-3 text-micro text-[var(--fg-subtle)]">
+            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+            یا با شماره موبایل
+            <span className="h-px flex-1 bg-[var(--border-hairline)]" />
+          </div>
+        </>
       )}
 
       {inCodeStep ? (
@@ -165,22 +182,6 @@ export function LoginClient({
             </button>
           )}
 
-          {googleEnabled && googleEmail === null && (
-            <>
-              <div className="my-6 flex items-center gap-3 text-micro text-[var(--fg-subtle)]">
-                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-                یا
-                <span className="h-px flex-1 bg-[var(--border-hairline)]" />
-              </div>
-              <a
-                href={`/api/account/google?next=${encodeURIComponent(next)}`}
-                className="press flex h-12 w-full items-center justify-center gap-3 rounded-md border border-[var(--border-default)] bg-[var(--bg-elev-2)] text-sm font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--border-brand)]"
-              >
-                <GoogleMark />
-                ورود با گوگل
-              </a>
-            </>
-          )}
 
           <p className="mt-6 text-center text-micro leading-6 text-[var(--fg-subtle)]">
             با ورود، <Link href="/terms" className="underline underline-offset-4 hover:text-[var(--brand)]">قوانین سایت</Link> رو قبول می‌کنید.
