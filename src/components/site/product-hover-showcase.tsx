@@ -18,8 +18,8 @@ import { ProductPhoto } from "./product-photo";
  * =============================================================================
  *  از «Product Hover Showcase» در 21st.dev
  *  (https://21st.dev/@wrapcoders/components/product-hover-showcase): بالای
- *  پنل عنوان درشت دوخطی، توضیح و قیمت درشت با دکمهٔ خرید؛ وسط عکس درشت کالا که
- *  آرام شناور است و بازتابش روی زمین پیداست، با نور هم‌رنگ پشتش؛ پایین ردیف
+ *  پنل عنوان درشت دوخطی، توضیح و قیمت درشت با دکمهٔ خرید؛ وسط عکس درشت کالا
+ *  (ثابت، به خواست صاحب سایت) که بازتابش روی زمین پیداست، با نور هم‌رنگ پشتش؛ پایین ردیف
  *  بندانگشتی‌ها که با بردن ماوس کالای وسط را عوض می‌کنند، و پخش خودکار.
  *
  *  تفاوت‌ها: بی framer-motion (جابه‌جایی‌ها با کلید React و انیمیشن CSS)،
@@ -88,7 +88,7 @@ export function ProductHoverShowcase({
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       className={cn(
-        "blueprint relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] shadow-[var(--shadow-lg)]",
+        "relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] shadow-[var(--shadow-lg)]",
         className,
       )}
     >
@@ -104,12 +104,11 @@ export function ProductHoverShowcase({
         <div className="relative h-[340px] xl:h-[380px]">
           <span aria-hidden className="absolute bottom-3 left-1/2 h-8 w-2/3 -translate-x-1/2 rounded-full bg-black/55 blur-xl" />
           <div key={product.id} className="showcase-stage absolute inset-0 pb-8">
-            <div className="showcase-float relative h-full overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75)]">
+            <div className="relative h-full overflow-hidden rounded-2xl shadow-[0_30px_60px_-20px_rgb(0_0_0/0.75)]">
               {product.imageUrl && (
                 <ProductPhoto src={product.imageUrl} alt={product.name} backdrop={product.imageBackdrop} sizes="480px" />
               )}
-              <span className="showcase-sheen pointer-events-none absolute inset-0" aria-hidden />
-            </div>
+                          </div>
           </div>
           {product.imageUrl && (
             <div aria-hidden className="showcase-reflection pointer-events-none absolute inset-x-8 -bottom-10 h-16 overflow-hidden rounded-2xl opacity-30 blur-[1.5px]">
@@ -148,28 +147,18 @@ export function ProductHoverShowcase({
           const selected = index === active;
           const inStock = item.stockStatus === "IN_STOCK" || item.stockStatus === "LOW_STOCK";
           return (
-            <button
+            <div
               key={item.id}
-              ref={(el) => {
-                thumbs.current[index] = el;
-              }}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
-              onMouseEnter={() => setActive(index)}
-              onFocus={() => setActive(index)}
-              onClick={() => setActive(index)}
-              onKeyDown={(e) => onKeyDown(e, index)}
               className={cn(
-                "relative flex flex-col items-stretch overflow-hidden rounded-xl border p-2 text-start outline-none transition-[background-color,border-color,translate,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-[var(--brand)]",
+                "relative flex flex-col overflow-hidden rounded-xl border transition-[background-color,border-color,translate,box-shadow] duration-200",
                 selected
                   ? "z-20 -translate-y-3 border-[var(--border-brand)] bg-[var(--bg-elev-3)] shadow-[var(--shadow-lg)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-elev-1)] hover:bg-[var(--bg-elev-3)]",
               )}
+              onMouseEnter={() => setActive(index)}
             >
               {selected && (
-                <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 bg-[var(--border-subtle)]">
+                <span aria-hidden className="absolute inset-x-0 top-0 z-[1] h-0.5 bg-[var(--border-subtle)]">
                   <span
                     key={`${active}-${autoRunning}`}
                     className="showcase-progress block h-full bg-[var(--brand)]"
@@ -178,20 +167,57 @@ export function ProductHoverShowcase({
                   />
                 </span>
               )}
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[var(--bg-inset)]">
-                {item.imageUrl && <ProductPhoto src={item.imageUrl} alt="" backdrop={item.imageBackdrop} sizes="160px" />}
-              </span>
-              {item.brandName && <span className="mt-2 truncate text-micro text-[var(--fg-subtle)]">{item.brandName}</span>}
-              <span className={cn("truncate text-micro font-semibold", !item.brandName && "mt-2", selected ? "text-[var(--fg-primary)]" : "text-[var(--fg-secondary)]")}>
-                {item.name}
-              </span>
-              <span className="mt-1 flex items-center justify-between gap-2 text-micro">
-                <span className={cn("size-1.5 shrink-0 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
-                <span className={cn("truncate", selected ? "text-[var(--brand-text)]" : "text-[var(--fg-subtle)]")}>
-                  {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "استعلامی"}
+              <button
+                ref={(el) => {
+                  thumbs.current[index] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                onFocus={() => setActive(index)}
+                onClick={() => setActive(index)}
+                onKeyDown={(e) => onKeyDown(e, index)}
+                className="flex flex-1 flex-col items-stretch rounded-t-xl p-2 pb-0 text-start outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--brand)]"
+              >
+                <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-[var(--bg-inset)]">
+                  {item.imageUrl && <ProductPhoto src={item.imageUrl} alt="" backdrop={item.imageBackdrop} sizes="160px" />}
                 </span>
-              </span>
-            </button>
+                {/* خط برند همیشه جا دارد تا دکمه‌های «مشاهده» هم‌تراز بمانند */}
+                <span className="mt-2 min-h-[1lh] truncate text-micro text-[var(--fg-subtle)]">{item.brandName}</span>
+                <span className={cn("truncate text-micro font-semibold", selected ? "text-[var(--fg-primary)]" : "text-[var(--fg-secondary)]")}>
+                  {item.name}
+                </span>
+                {/* قیمت سمت راست کارت، نقطهٔ موجودی سمت چپ */}
+                <span className="mt-1 flex items-center justify-between gap-2 text-micro">
+                  <span className={cn("truncate font-semibold", selected ? "text-[var(--brand-text)]" : "text-[var(--fg-secondary)]")}>
+                    {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "استعلامی"}
+                  </span>
+                  <span
+                    className={cn("size-1.5 shrink-0 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")}
+                    title={STOCK_STATUS[item.stockStatus].label}
+                    aria-hidden
+                  />
+                </span>
+              </button>
+              <div className="p-2 pt-2.5">
+                <Link
+                  href={`/products/${item.slug}`}
+                  aria-label={`مشاهدهٔ ${item.name}`}
+                  className={cn(
+                    "press flex h-8 w-full items-center justify-center gap-1.5 rounded-md border text-micro font-semibold transition-colors",
+                    selected
+                      ? "border-[var(--brand)] bg-[var(--brand)] text-[var(--fg-on-brand)] hover:bg-[var(--brand-hover)]"
+                      : "border-[var(--border-default)] text-[var(--fg-secondary)] hover:border-[var(--brand)] hover:text-[var(--brand-text)]",
+                  )}
+                >
+                  مشاهده
+                  <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                    <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
           );
         })}
       </div>

@@ -19,7 +19,7 @@ import { ProductPhoto } from "../product-photo";
  *  از «Carousel Cards» در 21st.dev (Kokonut UI،
  *  https://21st.dev/@kokonutd/components/carousel-cards): ردیف افقی کارت با
  *  عکس، نشان بالای عکس، دکمهٔ گرد گوشه و ردیف پایینی وضعیت/قیمت، با دو دکمهٔ
- *  قبلی/بعدی بالای ردیف.
+ *  قبلی/بعدی بالای ردیف (درشت، کنار «همه محصولات»).
  *
  *  تفاوت‌ها: راست‌به‌چپ؛ به‌جای قلب، دکمهٔ «افزودن به سبد استعلام»؛ به‌جای
  *  امتیاز ستاره‌ای، وضعیت موجودی؛ نشان بالای عکس رتبهٔ پرفروشی است. اسکرول با
@@ -69,26 +69,24 @@ export function BestSellersCarousel({
 
   return (
     <div className="relative">
-      <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between">
-        {heading}
-        <div className="flex shrink-0 items-center gap-2">
-          {action && (
-            <Link
-              href={action.href}
-              className="group me-1 inline-flex h-9 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-4 text-meta font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
-            >
-              {action.label}
-              <svg viewBox="0 0 16 16" className="size-3 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
-          )}
-          <RailButton label="قبلی" disabled={edge.start} onClick={() => step(-1)} flip />
-          <RailButton label="بعدی" disabled={edge.end} onClick={() => step(1)} />
-        </div>
-      </div>
+      {heading && <div className="mb-5 sm:mb-6">{heading}</div>}
 
-      <RailStats products={products} />
+      {/* همه محصولات و قبلی/بعدی، درشت، درست بالای ردیف کارت‌ها */}
+      <div className="mb-5 flex items-center gap-3 sm:mb-6">
+        {action && (
+          <Link
+            href={action.href}
+            className="press group inline-flex h-12 items-center gap-2.5 rounded-full border border-[var(--border-brand)] bg-[var(--bg-glass-strong)] px-6 text-sm font-semibold text-[var(--fg-primary)] transition-colors hover:bg-[var(--brand)] hover:text-[var(--fg-on-brand)]"
+          >
+            {action.label}
+            <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+              <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Link>
+        )}
+        <RailButton label="قبلی" disabled={edge.start} onClick={() => step(-1)} flip />
+        <RailButton label="بعدی" disabled={edge.end} onClick={() => step(1)} />
+      </div>
 
       <ol
         ref={railRef}
@@ -109,33 +107,6 @@ export function BestSellersCarousel({
   );
 }
 
-/** یک ردیف آمار کوتاه از همین داده‌ها، تا بالای کارت‌ها خالی و خشک نباشد */
-function RailStats({ products }: { products: ProductCardData[] }) {
-  const categories = new Set(products.map((p) => p.categorySlug)).size;
-  const brands = new Set(products.map((p) => p.brandSlug).filter(Boolean)).size;
-  const inStock = products.filter((p) => p.stockStatus === "IN_STOCK" || p.stockStatus === "LOW_STOCK").length;
-  const stats = [
-    { value: products.length, label: "قطعه‌ی پرفروش" },
-    { value: categories, label: "دسته" },
-    ...(brands > 0 ? [{ value: brands, label: "برند" }] : []),
-    { value: inStock, label: "تا آماده‌ی ارسال", dot: true },
-  ];
-  return (
-    <ul className="carousel-rail -mx-5 mb-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:mb-6 sm:flex-wrap sm:px-0">
-      {stats.map((stat) => (
-        <li
-          key={stat.label}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1 text-micro text-[var(--fg-muted)]"
-        >
-          {stat.dot && <span className="size-1.5 rounded-full bg-[var(--ok)]" aria-hidden />}
-          <span className="font-display text-sm font-bold text-[var(--fg-primary)]">{toFaDigits(stat.value)}</span>
-          {stat.label}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function RailButton({
   label,
   disabled,
@@ -153,9 +124,9 @@ function RailButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="press grid size-9 place-items-center rounded-full border border-[var(--border-default)] bg-[var(--bg-elev-1)] text-[var(--fg-secondary)] transition-[color,border-color,opacity] duration-200 hover:border-[var(--brand)] hover:text-[var(--brand-text)] disabled:pointer-events-none disabled:opacity-35"
+      className="press grid size-12 place-items-center rounded-full border border-[var(--border-default)] bg-[var(--bg-glass-strong)] text-[var(--fg-secondary)] transition-[color,border-color,opacity] duration-200 hover:border-[var(--brand)] hover:text-[var(--brand-text)] disabled:pointer-events-none disabled:opacity-35"
     >
-      <svg viewBox="0 0 16 16" className={cn("size-3.5", flip && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+      <svg viewBox="0 0 16 16" className={cn("size-4", flip && "rotate-180")} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
         <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </button>
@@ -194,7 +165,7 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] transition-[border-color,box-shadow,translate] duration-300 [transition-timing-function:var(--ease-out-expo)] hover:-translate-y-1 hover:border-[var(--border-brand)] hover:shadow-[var(--shadow-lg)] has-[:focus-visible]:border-[var(--border-brand)]">
-      <div className="relative aspect-4/3 overflow-hidden bg-[var(--bg-inset)]">
+      <div className="relative aspect-4/3 overflow-hidden bg-[var(--bg-inset)] lg:aspect-[16/11]">
         {product.imageUrl && (
           <ProductPhoto
             src={product.imageUrl}

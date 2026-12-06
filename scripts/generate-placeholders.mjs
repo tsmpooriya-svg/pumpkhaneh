@@ -190,7 +190,6 @@ function build(key, paths, index) {
     </pattern>
   </defs>
   <rect width="480" height="360" fill="url(#bg-${id})"/>
-  <rect width="480" height="360" fill="url(#grid-${id})"/>
   <rect width="480" height="360" fill="url(#glow-${id})"/>
   <g fill="none" stroke="#4fd3e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
     ${paths.trim()}

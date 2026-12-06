@@ -66,9 +66,9 @@ export default async function HomePage() {
         // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
         <Section className="pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
-          <div className="shell">
-            {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات */}
-            <div className="bs-glass relative isolate overflow-hidden rounded-3xl p-5 sm:p-8 lg:p-10">
+          {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات؛ پهن‌تر از ستون معمول صفحه */}
+          <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[116rem] sm:w-[calc(100%-3rem)]">
+            <div className="bs-glass relative isolate overflow-hidden rounded-3xl px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-9">
               <AmbientBackdrop contained intensity={0.7} />
               <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
               <BestSellersCarousel

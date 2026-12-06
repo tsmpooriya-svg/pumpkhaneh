@@ -1234,16 +1234,6 @@ html:has(.ember-scope),
   overflow: hidden;
   background:
     radial-gradient(58% 58% at 50% 42%, var(--plate-glow), transparent 70%),
-    repeating-linear-gradient(
-      to right,
-      var(--plate-grid) 0 1px,
-      transparent 1px var(--plate-grid-size)
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      var(--plate-grid) 0 1px,
-      transparent 1px var(--plate-grid-size)
-    ),
     linear-gradient(135deg, var(--plate-from), var(--plate-to));
 }
 
@@ -2700,11 +2690,6 @@ html.lenis.lenis-stopped {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--border-brand);
 }
-.showcase-sheen {
-  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.07) 50%, transparent 65%);
-  background-size: 250% 100%;
-  animation: aria-shimmer 6s ease-in-out infinite;
-}
 .showcase-swap {
   animation: aria-fade-up 320ms var(--ease-out-expo) both;
 }
@@ -2713,9 +2698,6 @@ html.lenis.lenis-stopped {
 }
 .showcase-stage {
   animation: showcase-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.showcase-float {
-  animation: showcase-float 4s ease-in-out infinite;
 }
 .showcase-reflection {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent);
@@ -2736,12 +2718,8 @@ html.lenis.lenis-stopped {
   from { opacity: 0; transform: translate3d(12px, 0, 0); }
   to { opacity: 1; transform: none; }
 }
-@keyframes showcase-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -6px, 0); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .showcase-swap, .showcase-stage, .showcase-float, .showcase-callout, .showcase-sheen { animation: none; }
+  .showcase-swap, .showcase-stage, .showcase-callout { animation: none; }
 }
 
 /* BEST-SELLERS GLASS BOX — باکس شیشه‌ای پرفروش‌ها روی پس‌زمینهٔ زندهٔ هیرو، تیره‌تر */
