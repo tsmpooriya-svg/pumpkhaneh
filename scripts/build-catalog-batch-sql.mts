@@ -30,7 +30,7 @@ import { fileURLToPath } from "node:url";
 
 import { Client } from "pg";
 
-import { parseBooleanValue, parseNumericValue } from "../src/lib/spec-value.ts";
+import { parseBooleanValue, parseNumericValue } from "../src/lib/spec-value";
 
 type BrandIn = {
   slug: string;
