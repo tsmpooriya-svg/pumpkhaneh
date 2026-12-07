@@ -99,16 +99,24 @@ for (const f of files) {
       if (w.ratio < 0.02) notes.push([f, "پس‌زمینه روشن نبود؛ سفیدسازی اثری نداشت"]);
     }
 
-    // برش حاشیهٔ سفید، بعد جا دادن در بوم مربع با حاشیهٔ یکسان
-    const out = await sharp(buf)
+    // برش حاشیهٔ سفید، بعد جا دادن در بوم مربع با حاشیهٔ یکسان.
+    // دو زنجیرهٔ جدا لازم است: sharp در هر زنجیره فقط آخرین resize را نگه
+    // می‌دارد، پس resize دوم حاشیه را از بین می‌برد و محصول تا لبه می‌رسید.
+    const fitted = await sharp(buf)
       .trim({ background: "#ffffff", threshold: 12 })
+      .flatten({ background: "#ffffff" })
       .resize(inner, inner, { fit: "inside", withoutEnlargement: false })
+      .toBuffer({ resolveWithObject: true });
+    const left = Math.floor((SIZE - fitted.info.width) / 2);
+    const top = Math.floor((SIZE - fitted.info.height) / 2);
+    const out = await sharp(fitted.data)
       .extend({
-        top: 0, bottom: 0, left: 0, right: 0,
+        top,
+        bottom: SIZE - fitted.info.height - top,
+        left,
+        right: SIZE - fitted.info.width - left,
         background: "#ffffff",
       })
-      .flatten({ background: "#ffffff" })
-      .resize(SIZE, SIZE, { fit: "contain", background: "#ffffff" })
       .webp({ quality: QUALITY })
       .toBuffer();
 
