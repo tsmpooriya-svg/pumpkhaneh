@@ -265,7 +265,32 @@
 | `evmg-d43721` | ابارا · پمپ طبقاتی و بوستر · EVMG | 1 | 🔄 | صفحهٔ evmg در ebaraeurope.com نیست؛ ایدهٔ بعد: ebara.com/global و کاتالوگ EVM | 2026-12-07 |
 | `perla-883738` | ابارا · پمپ کف‌کش و شناور · PERLA | 1 | 🔄 | در ebaraeurope.com نیست (۴۰۴) | 2026-12-07 |
 | `drainmaster-32093a` | اسپرونی · پمپ کف‌کش و شناور · DRAINMASTER | 1 | 🔄 | در نقشهٔ سایت speroni.it نیست (فقط DRAINBOX) | 2026-12-07 |
-| `sp-b9f03c` و ۲۶ خانوادهٔ دیگر تایفو | تایفو · (همهٔ دسته‌ها) | 49 | 🔄 | سایت رسمی Zhejiang Taifu Pump (taifupump.com و زیردامنه‌ها) از اینجا جواب نمی‌دهد؛ tfpumps.com برند دیگری است. ایدهٔ بعد: کاتالوگ PDF تایفو، صفحهٔ نمایشگاهی intersolar، نمایندهٔ رسمی خارج از ایران | 2026-12-07 |
+| `sp-b9f03c` | تایفو · پمپ کف‌کش و شناور · SP (6SP استیل) | 4 | ✅ | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/6SP/6SP-1.jpg؛ از دو پمپ عکس، پمپ بزرگ بریده شد | 2026-12-07 |
+| `tnf-e3365e` | تایفو · پمپ بشقابی · TNF | 3 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TNF/TNF-1.jpg | 2026-12-07 |
+| `wq-548cec` | تایفو · پمپ کف‌کش و شناور · WQ (لجن‌کش سه‌فاز) | 3 | ✅ | https://www.chinataifu.com/fodder/product/Submersible-Pump/WQD/WQD-1.jpg؛ مدل‌های WQ15-25-3، WQ50-18-5.5 و WQ45-22-7.5 در جدول همین صفحه‌اند | 2026-12-07 |
+| `se-b2410a` | تایفو · پمپ کف‌کش و شناور · SE (6SE) | 2 | ✅ | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/6SE/6SE-1.jpg؛ از دو پمپ عکس، یکی بریده شد | 2026-12-07 |
+| `st-9a0b2e` | تایفو · پمپ کف‌کش و شناور · ST (4ST) | 2 | ✅ | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/4STM/4STM-1.jpg؛ صفحهٔ 4STM منحنی‌های 4ST(M) را دارد | 2026-12-07 |
+| `tcp-4d5d08` | تایفو · پمپ بشقابی · TCP | 2 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TCP/TCP-1.jpg | 2026-12-07 |
+| `qd-ae3637` | تایفو · پمپ کف‌کش و شناور · QD | 2 | ✅ | https://www.chinataifu.com/fodder/product/Submersible-Pump/QD/QD-1.jpg | 2026-12-07 |
+| `tcp-a-e2249f` | تایفو · پمپ دو پروانه · 2TCP25/160A | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/2TCP25(160A)/2TCP25(160A)-1.jpg | 2026-12-07 |
+| `tw-eeb718` | تایفو · پمپ بشقابی · TW370 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TW(TWE)/TW(TWE)-1.jpg | 2026-12-07 |
+| `sgj-2d9f4c` | تایفو · پمپ جتی · SGJ800 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/SGJ600(SGJ800)/SGJ600(SGJ800)-1.jpg | 2026-12-07 |
+| `thf-b-b7aa52` | تایفو · پمپ دو پروانه · THF6B-4 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-4/THF6B-4-1.jpg | 2026-12-07 |
+| `qb-a5cd0c` | تایفو · پمپ محیطی · QB60 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/QB60/QB60-1.jpg | 2026-12-07 |
+| `jet-ad5155` | تایفو · پمپ جتی · JET100 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/JET/JET-1.jpg | 2026-12-07 |
+| `tcp-m-9305dc` | تایفو · پمپ دو پروانه · 2TCP25/140M | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/2TCP25(140M)/2TCP25(140M)-1.jpg | 2026-12-07 |
+| `thf-b-bfd54c` | تایفو · THF B (THF6B-4 و THF6B-3) | 2 | 🔄 | در chinataifu.com THF6B-4 دو پروانه و THF6B-3 تک‌پروانه است — دو بدنهٔ متفاوت؛ نیاز به عکس تک‌محصول | 2026-12-07 |
+| `stm-5fd0f0` | تایفو · STM (3STM و 4STM) | 3 | 🔄 | دو صفحهٔ جدا در chinataifu.com (2STM/2.5STM/3STM و 4STM)؛ عکس 3STM دو پمپ کنار هم است و خانواده هر دو قطر را دارد | 2026-12-07 |
+| `qdx-a-e08de2` | تایفو · QDX A | 2 | 🔄 | QDX1.5-17-0.37A در جدول QDX هست ولی QDX50-7-1.5A (۴ اینچ) در هیچ جدولی نیست | 2026-12-07 |
+| `qdx-la-20f5b2` | تایفو · QDX LA | 3 | 🔄 | QDX1.5-32-0.75L(A) در صفحهٔ QDX-L است ولی QDX10-16-0.75 فقط در صفحهٔ QDX (بدنهٔ دیگر)؛ نام‌گذاری فروشنده با سازنده نمی‌خواند | 2026-12-07 |
+| `qdx-92cddb` | تایفو · QDX | 2 | 🔄 | QDX1.5-12-0.25 در سایت فقط با L هست و QDX40 در جدول‌ها نیست | 2026-12-07 |
+| `tw-t-860f3f` | تایفو · TW T | 2 | 🔄 | سایت TW-35T/TW-50T دارد نه TW370T/TW750T؛ تطبیق نام قطعی نیست | 2026-12-07 |
+| `qb-e-322257` | تایفو · QB E | 2 | 🔄 | سایت QB60-ECO/QB80-ECO دارد؛ معلوم نیست E همان ECO باشد | 2026-12-07 |
+| `tcp-b-5af793` | تایفو · 2TCP25/160B | 1 | 🔄 | در جدول هست ولی عکس جدا ندارد (فقط 160A و 140M) | 2026-12-07 |
+| `wqd-a-720351` | تایفو · WQD A | 2 | 🔄 | WQD5-15-0.75A در جدول‌های سایت نیست | 2026-12-07 |
+| `wsd-a-5e0ca2` | تایفو · WSD A | 1 | 🔄 | جدول 50WSD فقط 11-10-1.1 و 15-14-1.5 دارد، نه WSD6-16-0.75A | 2026-12-07 |
+| `tga-c-c46c5b` | تایفو · TGA1C | 1 | 🔄 | TGA1C در جدول صفحهٔ THF6B هست ولی عکس خودش را ندارد | 2026-12-07 |
+| `master-18b4a3 / mr-893607` | تایفو · MASTER و MR80 | 3 | 🔄 | در فهرست ۱۱۹ محصول chinataifu.com و سامانهٔ taifu.xpump.net نیستند | 2026-12-07 |
 | `pfc-40b048` و بقیهٔ پارس فانال | پارس فانال | 149 | 🔄 | تکرار اجرای سوم: pars-fanal.com، parsfanal.ir، famcocorp.com از shell در دسترس نیستند (اتصال برقرار نمی‌شود). سایت‌های ایرانی از این محیط بسته‌اند؛ باید روی دستگاه صاحب سایت با `scripts/fetch-product-photos.mjs` گرفته شوند | 2026-12-07 |
 | `rs-20b98a` | اس‌کا‌اف · بلبرینگ · RS | 2 | ✅ | عکس رسمی 6203-2RSH از skf.com (صفحه با Playwright رندر شد؛ عکس از cdn.skfmediahub.skf.com) | 2026-12-07 |
 | `zz-28043e` | اس‌کا‌اف · بلبرینگ · ZZ | 1 | ✅ | عکس رسمی 6204-2Z از skf.com | 2026-12-07 |

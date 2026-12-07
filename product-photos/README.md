@@ -336,6 +336,27 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `wts-730972.webp` | پمپ طبقاتی و بوستر · WTS | ۴ | model.leopump.com (سامانهٔ انتخاب پمپ لئو، سری WTS) |
 | `lvs-b-d6483c.webp` | پمپ طبقاتی و بوستر · LVS B (ست LVS+LVSD) | ۹ | model.leopump.com (سری LVS+LVSD — عکس رسمی ست دو پمپ) |
 
+### تایفو — ۱۴ عکس، ۲۵ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+منبع: سایت رسمی Zhejiang Taifu Pump، `chinataifu.com` (فهرست محصول در `libs/all-product.xml` و `libs/AC-DC-product.xml`). کد مدل هر محصول در جدول فنی همان صفحه پیدا و تطبیق داده شد.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `sp-b9f03c.webp` | پمپ کف‌کش و شناور · SP (6SP استیل) | ۴ | chinataifu.com (`Deep-Well-Pump/6SP/6SP-1.jpg`) |
+| `tnf-e3365e.webp` | پمپ بشقابی · TNF | ۳ | chinataifu.com (`Domestic-Pump/TNF/TNF-1.jpg`) |
+| `wq-548cec.webp` | پمپ کف‌کش و شناور · WQ (لجن‌کش سه‌فاز) | ۳ | chinataifu.com (`Submersible-Pump/WQD/WQD-1.jpg`) |
+| `se-b2410a.webp` | پمپ کف‌کش و شناور · SE (6SE) | ۲ | chinataifu.com (`Deep-Well-Pump/6SE/6SE-1.jpg`) |
+| `st-9a0b2e.webp` | پمپ کف‌کش و شناور · ST (4ST) | ۲ | chinataifu.com (`Deep-Well-Pump/4STM/4STM-1.jpg`) |
+| `tcp-4d5d08.webp` | پمپ بشقابی · TCP | ۲ | chinataifu.com (`Domestic-Pump/TCP/TCP-1.jpg`) |
+| `qd-ae3637.webp` | پمپ کف‌کش و شناور · QD | ۲ | chinataifu.com (`Submersible-Pump/QD/QD-1.jpg`) |
+| `tcp-a-e2249f.webp` | پمپ دو پروانه · 2TCP25/160A | ۱ | chinataifu.com (`Domestic-Pump/2TCP25(160A)/2TCP25(160A)-1.jpg`) |
+| `tw-eeb718.webp` | پمپ بشقابی · TW370 | ۱ | chinataifu.com (`Domestic-Pump/TW(TWE)/TW(TWE)-1.jpg`) |
+| `sgj-2d9f4c.webp` | پمپ جتی · SGJ800 | ۱ | chinataifu.com (`Domestic-Pump/SGJ600(SGJ800)/SGJ600(SGJ800)-1.jpg`) |
+| `thf-b-b7aa52.webp` | پمپ دو پروانه · THF6B-4 | ۱ | chinataifu.com (`Domestic-Pump/THF6B-4/THF6B-4-1.jpg`) |
+| `qb-a5cd0c.webp` | پمپ محیطی · QB60 | ۱ | chinataifu.com (`Domestic-Pump/QB60/QB60-1.jpg`) |
+| `jet-ad5155.webp` | پمپ جتی · JET100 | ۱ | chinataifu.com (`Domestic-Pump/JET/JET-1.jpg`) |
+| `tcp-m-9305dc.webp` | پمپ دو پروانه · 2TCP25/140M | ۱ | chinataifu.com (`Domestic-Pump/2TCP25(140M)/2TCP25(140M)-1.jpg`) |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
