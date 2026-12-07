@@ -988,12 +988,8 @@ html[data-loader="seen"] .loader-root {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background-color: var(--bg-base);
-  background-image:
-    radial-gradient(40% 35% at 50% 45%, var(--glow-brand), transparent 70%),
-    linear-gradient(to left, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: auto, 72px 72px, 72px 72px;
+  /* همان رنگی که بوم شیشه‌ای می‌کشد تا درزی دیده نشود؛ در تم روشن هم تیره می‌ماند */
+  background-color: #0b0b0c;
   animation: loader-failsafe 0s linear 8s forwards;
 }
 /* لبهٔ مسی پایین پرده، فقط هنگام بالا رفتن دیده می‌شود */
@@ -1026,6 +1022,11 @@ html[data-loader="seen"] .loader-root {
   to { opacity: 1; transform: none; }
 }
 
+.loader-glass {
+  width: min(78vw, 380px);
+  aspect-ratio: 1;
+  margin-bottom: 0.5rem;
+}
 .loader-spinner {
   position: relative;
   width: 112px;
@@ -1066,7 +1067,7 @@ html[data-loader="seen"] .loader-root {
 .loader-label {
   margin-top: 1.25rem;
   font-size: 0.875rem;
-  color: var(--fg-muted);
+  color: #a39d96;
 }
 .loader-dots span {
   display: inline-block;
@@ -1792,7 +1793,15 @@ html:has(.ember-scope),
   .login-iris-ring {
     background: radial-gradient(circle at var(--ix) var(--iy), var(--brand) 0, color-mix(in oklab, var(--brand) 30%, transparent) 18%, transparent 46%);
     opacity: 0.9;
+    /* درخشش مسی محو می‌شود تا لبهٔ بوم شیشه‌ای روی آن دیده نشود */
+    animation: login-ring-out 520ms 260ms var(--ease-out-expo) forwards;
   }
+  @keyframes login-ring-out { to { opacity: 0; } }
+  .login-glass {
+    opacity: 0;
+    animation: login-glass-in 360ms 420ms var(--ease-out-expo) forwards;
+  }
+  @keyframes login-glass-in { to { opacity: 1; } }
   .login-iris-mark {
     opacity: 0;
     animation: login-iris-mark 600ms 280ms var(--ease-out-expo) forwards;

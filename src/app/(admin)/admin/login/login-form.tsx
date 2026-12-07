@@ -1,6 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/ui/brand-mark";
+import { PK_REVEAL_RELEASE_MS, PumpkhanehGlassReveal } from "@/components/ui/liquid-glass-logo-reveal";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { createPortal } from "react-dom";
@@ -17,7 +18,9 @@ import { login, type LoginState } from "@/modules/auth/actions";
  *   pending → دکمه به نوار پیشرفت تبدیل می‌شود و نشان برند می‌چرخد
  *   error   → کارت می‌لرزد، فیلدها قرمز می‌شوند و پیام از بالا می‌لغزد
  *   success → تیک کشیده می‌شود، «خوش آمدید» می‌آید، بعد یک دایرهٔ مسی از دکمه
- *             بزرگ می‌شود و کل صفحه را می‌پوشاند (iris) و پنل باز می‌شود
+ *             بزرگ می‌شود و کل صفحه را می‌پوشاند (iris)؛ روی آن همان لودینگ
+ *             شیشه‌ای سایت («Liquid Glass Logo Reveal» از 21st.dev) پخش می‌شود و
+ *             پنل باز می‌شود
  *
  * پس از ورود، علامت «pk-just-in» در sessionStorage گذاشته می‌شود تا پوستهٔ
  * پنل انیمیشن ورودش را فقط همین یک‌بار اجرا کند.
@@ -75,7 +78,8 @@ export function LoginForm() {
       () => setIris({ x: r ? r.left + r.width / 2 : innerWidth / 2, y: r ? r.top + r.height / 2 : innerHeight / 2 }),
       reduce ? 0 : 900,
     );
-    const t2 = window.setTimeout(() => router.replace("/admin"), reduce ? 50 : 1650);
+    // پنل وقتی باز می‌شود که شیشه لوگو را رها کرده باشد
+    const t2 = window.setTimeout(() => router.replace("/admin"), reduce ? 50 : 900 + PK_REVEAL_RELEASE_MS + 450);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -232,11 +236,11 @@ export function LoginForm() {
       {iris && createPortal(
         <div
           aria-hidden
-          className="login-iris fixed inset-0 z-[300] bg-[var(--bg-base)]"
+          className="login-iris fixed inset-0 z-[300] bg-[#0b0b0c]"
           style={{ "--ix": `${iris.x}px`, "--iy": `${iris.y}px` } as React.CSSProperties}
         >
           <div className="login-iris-ring absolute inset-0" />
-          <BrandMark className="login-iris-mark absolute left-1/2 top-1/2 size-16" />
+          <PumpkhanehGlassReveal className="login-glass absolute left-1/2 top-1/2 size-[min(80vw,420px)] -translate-x-1/2 -translate-y-1/2" />
         </div>,
         document.body,
       )}
