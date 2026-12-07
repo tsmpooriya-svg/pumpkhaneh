@@ -243,3 +243,4 @@
 | `multigo-793438` | ابارا · پمپ طبقاتی و بوستر · MULTIGO | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/cf8e0f45883044d535ce1cd84ece2026100dfa4d.jpg/MULTIGO.jpg | 2026-12-07 |
 | `best-672458` | ابارا · پمپ کف‌کش و شناور · Best | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/8a476550059058d15f64129befae56fd9b06ba40.jpg/BEST%20ONE%20-%20BEST%20ONE%20VOX.jpg | 2026-12-07 |
 | `ds-79b29b` | ابارا · پمپ کف‌کش و شناور · DS | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/124bad1a88414407a175e9e963f574ad5fe3a991.jpg/DS%20-%20DSF.jpg | 2026-12-07 |
+| `evmsg-22f0ab` | ابارا · پمپ طبقاتی و بوستر · EVMSG | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/0ed54f996f4b928391355ef6b55baaf48788dc30.jpg/EVMS%28L%29%28G%29.jpg | 2026-12-07 |

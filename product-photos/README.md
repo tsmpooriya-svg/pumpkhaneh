@@ -274,7 +274,7 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `pro-dg-33ef40.webp` | ست کنترل و هوشمند پمپ · PRO DG | ۱ | www.pedrollo.com |
 | `pq-mf-2c16b3.webp` | پمپ محیطی · PQ MF | ۱ | www.pedrollo.com |
 
-### ابارا — ۳۰ عکس، ۵۷ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+### ابارا — ۳۱ عکس، ۵۸ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
 
 همه عکس اصلی صفحهٔ سری در سایت رسمی `ebaraeurope.com`. ابارا برای سری‌های هم‌ساخت
 یک صفحه و یک عکس دارد (مثلاً «CMA - B - C - D» برای CMA، CMB، CMC و CMD)؛ همان
@@ -312,6 +312,7 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `multigo-793438.webp` | پمپ طبقاتی و بوستر · MULTIGO | ۱ | www.ebaraeurope.com |
 | `best-672458.webp` | پمپ کف‌کش و شناور · Best | ۱ | www.ebaraeurope.com |
 | `ds-79b29b.webp` | پمپ کف‌کش و شناور · DS | ۱ | www.ebaraeurope.com |
+| `evmsg-22f0ab.webp` | پمپ طبقاتی و بوستر · EVMSG | ۱ | www.ebaraeurope.com |
 
 ## چرا webp و نه فایل اصلی
 
