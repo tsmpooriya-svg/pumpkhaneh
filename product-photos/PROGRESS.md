@@ -245,12 +245,12 @@
 | `best-672458` | ابارا · پمپ کف‌کش و شناور · Best | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/8a476550059058d15f64129befae56fd9b06ba40.jpg/BEST%20ONE%20-%20BEST%20ONE%20VOX.jpg | 2026-12-07 |
 | `ds-79b29b` | ابارا · پمپ کف‌کش و شناور · DS | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/124bad1a88414407a175e9e963f574ad5fe3a991.jpg/DS%20-%20DSF.jpg | 2026-12-07 |
 | `evmsg-22f0ab` | ابارا · پمپ طبقاتی و بوستر · EVMSG | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/0ed54f996f4b928391355ef6b55baaf48788dc30.jpg/EVMS%28L%29%28G%29.jpg | 2026-12-07 |
-| `ca-9d91cd` | شیمجه · پمپ طبقاتی و بوستر · CA | 3 | 🔄 | سه مدل با سه بدنهٔ متفاوت (CA200، CA600، CA1000) طبق کاتالوگ رسمی شیمجه؛ یک عکس برای هر سه غلط است. نیاز به عکس تک‌محصول | 2026-12-07 |
+| `ca-9d91cd` | شیمجه · پمپ طبقاتی و بوستر · CA | 3 | ✅ | سه مدل با سه بدنهٔ متفاوت (CA200، CA600، CA1000) طبق کاتالوگ رسمی شیمجه؛ یک عکس برای هر سه غلط است. نیاز به عکس تک‌محصول؛ اجرای هفتم: صفحهٔ ۶۶ کاتالوگ سطحی شیمجه (dn.ru) هر سه مدل را با برچسب جدا نشان می‌دهد؛ هر کدام بریده و به‌صورت عکس تک‌محصول گذاشته شد (۳ محصول) | 2026-12-07 |
 | `shf-a-1bae93` | شیمجه · پمپ بشقابی (گریز از مرکز) · SHF A | 2 | 🔄 | SHF6A (کوچک) و SHF20A (بزرگ) در کاتالوگ رسمی دو بدنهٔ متفاوت‌اند | 2026-12-07 |
-| `top-multi-59084d` | پدرولو · پمپ کف‌کش و شناور · TOP MULTI | 5 | 🔄 | TOP MULTI-AD بدنهٔ سیاه دارد و بقیه استیل؛ عکس رسمی هر کدام در pedrollo.com هست ولی خانواده یکی است | 2026-12-07 |
-| `future-jet-c155e2` | پدرولو · پمپ جتی (خودمکش) · FUTURE JET | 2 | 🔄 | FUTURE JET چدنی و FUTURE JET-ST استیل | 2026-12-07 |
-| `plurijet-363260` | پدرولو · پمپ جتی (خودمکش) · PLURIJET | 3 | 🔄 | PLURIJET 80-100 استیل، 90-120 و 90-130-200 بدنهٔ دیگر | 2026-12-07 |
-| `steadypres-8b31b0` | پدرولو · ست کنترل و هوشمند پمپ · STEADYPRES | 2 | 🔄 | STEADYPRES و STEADYPRES 4.0 بدنهٔ متفاوت | 2026-12-07 |
+| `top-multi-59084d` | پدرولو · پمپ کف‌کش و شناور · TOP MULTI | 5 | ✅ | TOP MULTI-AD بدنهٔ سیاه دارد و بقیه استیل؛ عکس رسمی هر کدام در pedrollo.com هست ولی خانواده یکی است؛ اجرای هفتم: با پشتیبانی تازهٔ عکس تک‌محصول (`product-photos/products/<نامک>`) هر پنج مدل عکس رسمی خودشان را از pedrollo.com گرفتند (۵ محصول) | 2026-12-07 |
+| `future-jet-c155e2` | پدرولو · پمپ جتی (خودمکش) · FUTURE JET | 2 | ✅ | FUTURE JET چدنی و FUTURE JET-ST استیل؛ اجرای هفتم: عکس تک‌محصول برای FUTURE JET و FUTURE JET-ST از pedrollo.com (۲ محصول) | 2026-12-07 |
+| `plurijet-363260` | پدرولو · پمپ جتی (خودمکش) · PLURIJET | 3 | ✅ | PLURIJET 80-100 استیل، 90-120 و 90-130-200 بدنهٔ دیگر؛ اجرای هفتم: عکس تک‌محصول برای هر سه مدل از pedrollo.com (۳ محصول) | 2026-12-07 |
+| `steadypres-8b31b0` | پدرولو · ست کنترل و هوشمند پمپ · STEADYPRES | 2 | 🔄 | STEADYPRES و STEADYPRES 4.0 بدنهٔ متفاوت؛ اجرای هفتم: STEADYPRES 4.0 عکس تک‌محصول گرفت (✅)؛ STEADYPRES بی‌شماره در pedrollo.com/en/steadypres/ فقط عکس تبلیغاتی با پس‌زمینهٔ خانه/جاده دارد (پس‌زمینه تمیز نمی‌شود) و فایل STEADYPRES.webp سایت، STEADYPRES 2.0 (مدل قدیمی، شکل دیگر) است؛ ایدهٔ بعد: کاتالوگ PDF پدرولو برای عکس استودیویی | 2026-12-07 |
 | `dhl-798ddd` | پدرولو · سیرکولاتور و پشت آبگرمکنی · DHL | 1 | 🔄 | عکس رسمی pedrollo.com دو سیرکولاتور کنار هم است | 2026-12-07 |
 | `sam-56ccac` | اسپرونی · پمپ کف‌کش و شناور · SAM | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
 | `scmx-l-ca034f` | اسپرونی · پمپ کف‌کش و شناور · SCMX L | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
@@ -279,8 +279,8 @@
 | `qb-a5cd0c` | تایفو · پمپ محیطی · QB60 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/QB60/QB60-1.jpg | 2026-12-07 |
 | `jet-ad5155` | تایفو · پمپ جتی · JET100 | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/JET/JET-1.jpg | 2026-12-07 |
 | `tcp-m-9305dc` | تایفو · پمپ دو پروانه · 2TCP25/140M | 1 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/2TCP25(140M)/2TCP25(140M)-1.jpg | 2026-12-07 |
-| `thf-b-bfd54c` | تایفو · THF B (THF6B-4 و THF6B-3) | 2 | 🔄 | در chinataifu.com THF6B-4 دو پروانه و THF6B-3 تک‌پروانه است — دو بدنهٔ متفاوت؛ نیاز به عکس تک‌محصول | 2026-12-07 |
-| `stm-5fd0f0` | تایفو · STM (3STM و 4STM) | 3 | 🔄 | دو صفحهٔ جدا در chinataifu.com (2STM/2.5STM/3STM و 4STM)؛ عکس 3STM دو پمپ کنار هم است و خانواده هر دو قطر را دارد | 2026-12-07 |
+| `thf-b-bfd54c` | تایفو · THF B (THF6B-4 و THF6B-3) | 2 | ✅ | در chinataifu.com THF6B-4 دو پروانه و THF6B-3 تک‌پروانه است — دو بدنهٔ متفاوت؛ نیاز به عکس تک‌محصول؛ اجرای هفتم: عکس تک‌محصول: THF6B-4 (دو پروانه، ۲ محصول) و THF6B-3 (تک پروانه) از chinataifu.com (۳ محصول) | 2026-12-07 |
+| `stm-5fd0f0` | تایفو · STM (3STM و 4STM) | 3 | ✅ | دو صفحهٔ جدا در chinataifu.com (2STM/2.5STM/3STM و 4STM)؛ عکس 3STM دو پمپ کنار هم است و خانواده هر دو قطر را دارد؛ اجرای هفتم: عکس تک‌محصول: 3STM از عکس تکی سری 2STM/2.5STM/3STM و 4STM از صفحهٔ 4STM در chinataifu.com (۳ محصول) | 2026-12-07 |
 | `qdx-a-e08de2` | تایفو · QDX A | 2 | 🔄 | QDX1.5-17-0.37A در جدول QDX هست ولی QDX50-7-1.5A (۴ اینچ) در هیچ جدولی نیست | 2026-12-07 |
 | `qdx-la-20f5b2` | تایفو · QDX LA | 3 | 🔄 | QDX1.5-32-0.75L(A) در صفحهٔ QDX-L است ولی QDX10-16-0.75 فقط در صفحهٔ QDX (بدنهٔ دیگر)؛ نام‌گذاری فروشنده با سازنده نمی‌خواند | 2026-12-07 |
 | `qdx-92cddb` | تایفو · QDX | 2 | 🔄 | QDX1.5-12-0.25 در سایت فقط با L هست و QDX40 در جدول‌ها نیست | 2026-12-07 |

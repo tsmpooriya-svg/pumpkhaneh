@@ -367,6 +367,39 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `jet-ad5155.webp` | پمپ جتی · JET100 | ۱ | chinataifu.com (`Domestic-Pump/JET/JET-1.jpg`) |
 | `tcp-m-9305dc.webp` | پمپ دو پروانه · 2TCP25/140M | ۱ | chinataifu.com (`Domestic-Pump/2TCP25(140M)/2TCP25(140M)-1.jpg`) |
 
+### عکس تک‌محصول — ۲۰ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+خانواده‌هایی که یک عکس برایشان غلط بود و تا حالا عمداً بی‌عکس مانده بودند:
+پدرولو TOP MULTI (پنج نسخه، AD بدنهٔ سیاه دارد)، FUTURE JET (چدنی/استیل)،
+PLURIJET (سه بدنه)، STEADYPRES 4.0؛ شیمجه CA200/CA600/CA1000 (سه بدنهٔ متفاوت)؛
+تایفو THF6B-4 (دو پروانه) در برابر THF6B-3 (تک پروانه) و 3STM در برابر 4STM.
+هر عکس از صفحهٔ همان مدل در سایت/کاتالوگ رسمی سازنده است و با چشم تطبیق داده شد.
+STEADYPRES (بی‌شماره) و DHL هنوز عکس تمیز رسمی ندارند (فقط عکس تبلیغاتی با
+پس‌زمینهٔ شلوغ / دو پمپ کنار هم).
+
+| فایل در `products/` | مدل | منبع |
+|---|---|---|
+| `pedrollo-top-multi.webp` | TOP MULTI | https://www.pedrollo.com/wp-content/uploads/products/TOP-MULTI.webp |
+| `pedrollo-top-multi-evo.webp` | TOP MULTI-EVO | https://www.pedrollo.com/wp-content/uploads/products/TOP-MULTI-EVO.webp |
+| `pedrollo-top-multi-tech.webp` | TOP MULTI-TECH | https://www.pedrollo.com/wp-content/uploads/products/TOP-MULTI-TECH.webp |
+| `pedrollo-top-multi-evotech.webp` | TOP MULTI-EVOTECH | https://www.pedrollo.com/wp-content/uploads/products/TOP-MULTI-EVOTECH.webp |
+| `pedrollo-top-multi-ad.webp` | TOP MULTI-AD | https://www.pedrollo.com/wp-content/uploads/products/TOP-MULTI-AD.webp |
+| `pedrollo-future-jet.webp` | FUTURE JET | https://www.pedrollo.com/wp-content/uploads/products/FUTURE-JET.webp |
+| `pedrollo-future-jet-st.webp` | FUTURE JET-ST | https://www.pedrollo.com/wp-content/uploads/products/FUTURE-JET-ST.webp |
+| `pedrollo-plurijet-80-100.webp` | PLURIJET 80-100 | https://www.pedrollo.com/wp-content/uploads/products/PLURIJET-80-100.webp |
+| `pedrollo-plurijet-90-120.webp` | PLURIJET 90-120 | https://www.pedrollo.com/wp-content/uploads/products/PLURIJET-90-100.webp (عکس اصلی صفحهٔ /en/plurijet-90-120/) |
+| `pedrollo-plurijet-90-130-200.webp` | PLURIJET 90-130-200 | https://www.pedrollo.com/wp-content/uploads/products/PLURIJET-90-130-200.webp |
+| `pedrollo-steadypres-4-0.webp` | STEADYPRES 4.0 | https://www.pedrollo.com/wp-content/uploads/products/STEADYPRES-4.webp |
+| `shimge-ca200.webp` | CA200 | کاتالوگ Shimge Surface pumps 50Hz (dn.ru)، صفحهٔ ۶۶ |
+| `shimge-ca600.webp` | CA600 | همان، صفحهٔ ۶۶ |
+| `shimge-ca1000.webp` | CA1000 | همان، صفحهٔ ۶۶ |
+| `taifu-thf6b-4.webp` | THF6B-4 | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-4/THF6B-4-1.jpg |
+| `taifu-thf6b-4-51566.webp` | THF6B-4 (دو پروانه) | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-4/THF6B-4-1.jpg |
+| `taifu-thf6b-3-3ph.webp` | THF6B-3 سه‌فاز | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-3/THF6B-3-1.jpg |
+| `taifu-3stm4-15-1ph.webp` | 3STM4-15 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/2STM(2.5STM-3STM)/2STM(2.5STM-3STM).jpg |
+| `taifu-3stm4-20-1ph.webp` | 3STM4-20 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/2STM(2.5STM-3STM)/2STM(2.5STM-3STM).jpg |
+| `taifu-4stm4-24-1ph.webp` | 4STM4-24 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/4STM/4STM-1.jpg |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
