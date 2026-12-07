@@ -274,6 +274,45 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `pro-dg-33ef40.webp` | ست کنترل و هوشمند پمپ · PRO DG | ۱ | www.pedrollo.com |
 | `pq-mf-2c16b3.webp` | پمپ محیطی · PQ MF | ۱ | www.pedrollo.com |
 
+### ابارا — ۳۰ عکس، ۵۷ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+همه عکس اصلی صفحهٔ سری در سایت رسمی `ebaraeurope.com`. ابارا برای سری‌های هم‌ساخت
+یک صفحه و یک عکس دارد (مثلاً «CMA - B - C - D» برای CMA، CMB، CMC و CMD)؛ همان
+عکس به همهٔ زیرمدل‌های تک‌فاز/سه‌فاز آن سری رسید. «Best» با عکس سری BEST ONE.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `cda-tl-2d0862.webp` | پمپ بشقابی (گریز از مرکز) · CDA TL | ۷ | www.ebaraeurope.com |
+| `cda-t-f867a2.webp` | پمپ بشقابی (گریز از مرکز) · CDA T | ۴ | www.ebaraeurope.com |
+| `cda-m-45b5ed.webp` | پمپ بشقابی (گریز از مرکز) · CDA M | ۳ | www.ebaraeurope.com |
+| `cda-ml-f91cab.webp` | پمپ بشقابی (گریز از مرکز) · CDA ML | ۳ | www.ebaraeurope.com |
+| `cda-493d4f.webp` | پمپ دو پروانه · CDA | ۱ | www.ebaraeurope.com |
+| `cmb-t-bc2d07.webp` | پمپ بشقابی (گریز از مرکز) · CMB T | ۴ | www.ebaraeurope.com |
+| `cmb-tl-477a40.webp` | پمپ بشقابی (گریز از مرکز) · CMB TL | ۴ | www.ebaraeurope.com |
+| `cmb-m-68e18e.webp` | پمپ بشقابی (گریز از مرکز) · CMB M | ۲ | www.ebaraeurope.com |
+| `cmb-ml-7cd437.webp` | پمپ بشقابی (گریز از مرکز) · CMB ML | ۲ | www.ebaraeurope.com |
+| `cmc-ml-6b9b83.webp` | پمپ بشقابی (گریز از مرکز) · CMC ML | ۳ | www.ebaraeurope.com |
+| `cmc-m-a3be32.webp` | پمپ بشقابی (گریز از مرکز) · CMC M | ۱ | www.ebaraeurope.com |
+| `cmc-tl-c2d6ab.webp` | پمپ بشقابی (گریز از مرکز) · CMC TL | ۱ | www.ebaraeurope.com |
+| `cmd-t-ad574a.webp` | پمپ بشقابی (گریز از مرکز) · CMD T | ۲ | www.ebaraeurope.com |
+| `cmd-tl-1391bb.webp` | پمپ بشقابی (گریز از مرکز) · CMD TL | ۲ | www.ebaraeurope.com |
+| `cmd-m-544ba7.webp` | پمپ بشقابی (گریز از مرکز) · CMD M | ۱ | www.ebaraeurope.com |
+| `cmd-ml-c75751.webp` | پمپ بشقابی (گریز از مرکز) · CMD ML | ۱ | www.ebaraeurope.com |
+| `cma-ml-56858d.webp` | پمپ بشقابی (گریز از مرکز) · CMA ML | ۲ | www.ebaraeurope.com |
+| `cma-m-0f5c8c.webp` | پمپ بشقابی (گریز از مرکز) · CMA M | ۱ | www.ebaraeurope.com |
+| `cma-b-2a1ca1.webp` | پمپ بشقابی (گریز از مرکز) · CMA B | ۱ | www.ebaraeurope.com |
+| `aga-ml-d6a36d.webp` | پمپ جتی (خودمکش) · AGA ML | ۲ | www.ebaraeurope.com |
+| `aga-m-0f5f7a.webp` | پمپ جتی (خودمکش) · AGA M | ۱ | www.ebaraeurope.com |
+| `pra-ml-893f10.webp` | پمپ بشقابی (گریز از مرکز) · PRA ML | ۱ | www.ebaraeurope.com |
+| `pra-m-242f45.webp` | پمپ محیطی · PRA M | ۱ | www.ebaraeurope.com |
+| `cmr-m-68e326.webp` | پمپ بشقابی (گریز از مرکز) · CMR M | ۱ | www.ebaraeurope.com |
+| `cmr-ml-2bd123.webp` | پمپ بشقابی (گریز از مرکز) · CMR ML | ۱ | www.ebaraeurope.com |
+| `compact-adf292.webp` | پمپ طبقاتی و بوستر · COMPACT | ۱ | www.ebaraeurope.com |
+| `matrix-2ce7ea.webp` | پمپ طبقاتی و بوستر · MATRIX | ۱ | www.ebaraeurope.com |
+| `multigo-793438.webp` | پمپ طبقاتی و بوستر · MULTIGO | ۱ | www.ebaraeurope.com |
+| `best-672458.webp` | پمپ کف‌کش و شناور · Best | ۱ | www.ebaraeurope.com |
+| `ds-79b29b.webp` | پمپ کف‌کش و شناور · DS | ۱ | www.ebaraeurope.com |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
