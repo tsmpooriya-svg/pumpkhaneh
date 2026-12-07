@@ -49,6 +49,9 @@ const LINE = (process.env.SMS_LINE ?? "").trim();
 /** فقط برای آزمایش با یک سرویس ساختگی؛ در production خالی می‌ماند */
 const API_BASE = (process.env.SMS_API_BASE ?? "https://api.sms.ir").replace(/\/$/, "");
 
+/** قالب کد ورود مشتری؛ یک پارامتر به نام CODE */
+const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
+
 const TEMPLATES = {
   order: (process.env.SMSIR_TEMPLATE_ORDER ?? "").trim(),
   contact: (process.env.SMSIR_TEMPLATE_CONTACT ?? "").trim(),
@@ -332,4 +335,29 @@ export function testMessage(): Notification {
     contactPhone: "09000000000",
     itemCount: 1,
   });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  کد ورود مشتری                                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * آیا ارسال کد ورود ممکن است؟
+ *
+ * فقط با قالب Verify: مسیر انبوه شب‌ها نمی‌فرستد و به شماره‌هایی که تبلیغات را
+ * بسته‌اند نمی‌رسد، و کدی که نرسد یعنی مشتری پشت در مانده.
+ */
+export function otpSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(OTP_TEMPLATE);
+}
+
+/** ارسال کد ورود. هرگز پرتاب نمی‌کند. */
+export async function sendOtpSms(mobile: string, code: string): Promise<boolean> {
+  if (!otpSmsConfigured()) return false;
+  const send = await post(
+    "/v1/send/verify",
+    { mobile, templateId: OTP_TEMPLATE, parameters: [{ name: "CODE", value: code }] },
+    mobile,
+  );
+  return send.ok;
 }

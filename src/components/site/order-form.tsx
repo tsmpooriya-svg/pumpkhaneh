@@ -4,6 +4,7 @@ import Link from "next/link";
 import * as React from "react";
 import { useActionState } from "react";
 
+import { useAccountPrefill } from "@/components/account/use-account";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { PROVINCES } from "@/lib/constants";
 import { cn, formatDateTime, formatPrice, toFaDigits } from "@/lib/utils";
@@ -43,6 +44,9 @@ export function OrderForm({
   compact?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(createOrder, initialState);
+  // مشتری واردشده دوباره اسم و شماره تایپ نمی‌کند
+  const formRef = React.useRef<HTMLFormElement>(null);
+  useAccountPrefill(formRef);
 
   React.useEffect(() => {
     if (state.status === "success") onSuccess?.();
@@ -68,7 +72,7 @@ export function OrderForm({
   }
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form ref={formRef} action={formAction} className="space-y-5" noValidate>
       <input type="hidden" name="type" value={type} />
       <input type="hidden" name="source" value={source} />
       <input type="hidden" name="items" value={JSON.stringify(lines)} />

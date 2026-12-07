@@ -649,13 +649,89 @@ export const customers = pgTable(
       .notNull()
       .default(sql`ARRAY[]::text[]`),
     isBlocked: boolean("is_blocked").notNull().default(false),
+    /*
+     * حساب کاربری مشتری روی همین ردیف می‌نشیند، نه جدول جدا.
+     *
+     * هر استعلامی که تا امروز از سایت آمده با شماره به همین ردیف وصل شده؛ پس
+     * مشتری با اولین ورود همهٔ سابقه‌اش را می‌بیند. به همین دلیل مالکیت ردیف
+     * فقط با کد پیامکی ثابت می‌شود (phone_verified_at). فرم عمومی ناشناس است و
+     * هر کسی می‌تواند شمارهٔ دیگری را در آن بنویسد.
+     */
+    passwordHash: text("password_hash"),
+    phoneVerifiedAt: timestamp("phone_verified_at", { withTimezone: true }),
+    /** شناسهٔ پایدار حساب گوگل (sub)، نه ایمیل؛ ایمیل گوگل ممکن است عوض شود */
+    googleSub: varchar("google_sub", { length: 64 }),
+    googleEmail: varchar("google_email", { length: 190 }),
+    lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
+    failedLoginCount: integer("failed_login_count").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
     uniqueIndex("customers_phone_key").on(t.phone),
+    uniqueIndex("customers_google_sub_key").on(t.googleSub),
     index("customers_created_idx").on(t.createdAt),
   ],
+);
+
+/** نشست‌های حساب مشتری — جدا از نشست پنل، با کوکی جدا */
+export const customerSessions = pgTable(
+  "customer_sessions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    tokenHash: varchar("token_hash", { length: 128 }).notNull(),
+    userAgent: text("user_agent"),
+    ip: varchar("ip", { length: 64 }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("customer_sessions_token_key").on(t.tokenHash),
+    index("customer_sessions_customer_idx").on(t.customerId),
+    index("customer_sessions_expiry_idx").on(t.expiresAt),
+  ],
+);
+
+/** کدهای یک‌بارمصرف پیامکی. فقط هش کد نگه داشته می‌شود. */
+export const customerOtps = pgTable(
+  "customer_otps",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    phone: varchar("phone", { length: 24 }).notNull(),
+    codeHash: varchar("code_hash", { length: 128 }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    ip: varchar("ip", { length: 64 }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("customer_otps_phone_idx").on(t.phone, t.createdAt)],
+);
+
+/** آدرس‌های ارسال مشتری */
+export const customerAddresses = pgTable(
+  "customer_addresses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    label: varchar("label", { length: 60 }).notNull(),
+    recipientName: varchar("recipient_name", { length: 160 }).notNull(),
+    recipientPhone: varchar("recipient_phone", { length: 24 }).notNull(),
+    province: varchar("province", { length: 80 }).notNull(),
+    city: varchar("city", { length: 80 }).notNull(),
+    address: text("address").notNull(),
+    postalCode: varchar("postal_code", { length: 16 }),
+    isDefault: boolean("is_default").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("customer_addresses_customer_idx").on(t.customerId)],
 );
 
 export const customerNotes = pgTable(
@@ -1177,6 +1253,7 @@ export type ActivityLog = typeof activityLogs.$inferSelect;
 export type SearchQuery = typeof searchQueries.$inferSelect;
 export type Setting = typeof settings.$inferSelect;
 export type Media = typeof media.$inferSelect;
+export type CustomerAddress = typeof customerAddresses.$inferSelect;
 
 export type UserRole = (typeof userRoleEnum.enumValues)[number];
 export type ProductStatus = (typeof productStatusEnum.enumValues)[number];

@@ -115,6 +115,11 @@ export const RATE_LIMITS = {
    * با چند هزار ردیف جعلی بی‌معنا کند.
    */
   view: { limit: 60, windowMs: 60_000 },
+  /** کد ورود پیامکی: هر شماره ۳ بار در ۱۰ دقیقه، هر IP ۱۰ بار */
+  otpPhone: { limit: 3, windowMs: 10 * 60_000 },
+  otpIp: { limit: 10, windowMs: 10 * 60_000 },
+  /** وارد کردن کد یا رمز در حساب مشتری */
+  accountLogin: { limit: 12, windowMs: 15 * 60_000 },
 } as const;
 
 /** فقط برای بررسی و تست — اندازهٔ فعلی جدول سطل‌ها */

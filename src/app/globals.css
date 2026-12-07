@@ -862,6 +862,15 @@
   .anim-pop { animation: aria-pop var(--dur-base) var(--ease-spring) both; }
   .anim-drift { animation: aria-drift 22s var(--ease-in-out-soft) infinite; }
   .anim-spin { animation: aria-spin 900ms linear infinite; }
+  /* لرزش کوتاه برای کد اشتباه در ورود مشتری */
+  .anim-shake { animation: aria-shake 360ms var(--ease-out-expo) both; }
+  @keyframes aria-shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
 
   .skeleton {
     background: linear-gradient(
@@ -1572,8 +1581,28 @@ html:has(.ember-scope),
     from { --mx: -20%; }
     to { --mx: 120%; }
   }
+  /* login panel: the copper light drifts by itself, very slowly, and fades in/out */
+  .wordmark.wordmark-breathe:not([data-live]) {
+    animation: wordmark-drift 14s ease-in-out infinite alternate;
+  }
+  .wordmark.wordmark-breathe:not([data-live]) .wordmark-fill {
+    animation: wordmark-glow 7s ease-in-out infinite;
+  }
+  .wordmark.wordmark-breathe .wordmark-fill {
+    transition: opacity 0.8s ease;
+  }
+  @keyframes wordmark-drift {
+    from { --mx: 10%; }
+    to { --mx: 90%; }
+  }
+  @keyframes wordmark-glow {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 1; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .wordmark[data-seen]:not([data-live]) {
+    .wordmark[data-seen]:not([data-live]),
+    .wordmark.wordmark-breathe:not([data-live]),
+    .wordmark.wordmark-breathe:not([data-live]) .wordmark-fill {
       animation: none;
       --mx: 50%;
     }

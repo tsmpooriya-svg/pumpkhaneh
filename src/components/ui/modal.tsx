@@ -9,17 +9,20 @@ export type ModalProps = {
   onClose: () => void;
   title?: React.ReactNode;
   description?: React.ReactNode;
-  size?: "sm" | "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "auth" | "xl";
   children: React.ReactNode;
   footer?: React.ReactNode;
   /** بستن با کلیک روی پس‌زمینه */
   dismissible?: boolean;
+  /** بدون فاصلهٔ داخلی و مرز سربرگ؛ محتوا خودش کل پنجره را می‌چیند */
+  bare?: boolean;
 };
 
 const sizes = {
   sm: "max-w-md",
   md: "max-w-xl",
   lg: "max-w-3xl",
+  auth: "max-w-[54rem]",
   xl: "max-w-5xl",
 } as const;
 
@@ -36,6 +39,7 @@ export function Modal({
   children,
   footer,
   dismissible = true,
+  bare = false,
 }: ModalProps) {
   const ref = React.useRef<HTMLDialogElement>(null);
   const titleId = React.useId();
@@ -82,7 +86,7 @@ export function Modal({
         sizes[size],
       )}
     >
-      <div className="flex max-h-[85vh] flex-col">
+      <div className={cn("flex flex-col", bare ? "max-h-[92vh]" : "max-h-[85vh]")}>
         {(title || description) && (
           <header className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-6 py-5">
             <div>
@@ -108,7 +112,7 @@ export function Modal({
           </header>
         )}
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className={cn("min-h-0 flex-1 overflow-y-auto", !bare && "px-6 py-5")}>{children}</div>
 
         {footer && (
           <footer className="flex items-center justify-end gap-3 border-t border-[var(--border-hairline)] px-6 py-4">
