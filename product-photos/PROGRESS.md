@@ -63,4 +63,15 @@
 | `wq-l-855d87` | شیمجه · پمپ کف‌کش و شناور · WQ L | 6 | ✅ | https://www.shimge.com/out/upload/2024/01/24/17060774080912b29p5.jpg | 2026-12-07 |
 | `wqd-l-34581b` | شیمجه · پمپ کف‌کش و شناور · WQD L | 1 | ✅ | https://www.shimge.com/out/upload/2024/01/24/17060774080912b29p5.jpg | 2026-12-07 |
 | `wqd-qg-e89f3a` | شیمجه · پمپ کف‌کش و شناور · WQD QG | 4 | ✅ | https://www.shimge.com/out/upload/2024/01/24/1706077539687ahhyv.jpg | 2026-12-07 |
-| `qd-af71f0` | شیمجه · پمپ کف‌کش و شناور · QD | 1 | ✅ | https://www.shimge.com/out/upload/2024/01/24/17060619795973dmx18.jpg | 2026-12-07 |
+| `qd-af71f0` | شیمجه · پمپ کف‌کش و شناور · QD | 1 | ✅ | https://www.shimgepump.com/upload/179/multistage-submersible-pumps-qd-1339166.jpg | 2026-12-07 |
+| `spm-cc61a9` | شیمجه · پمپ کف‌کش و شناور · SPM | 4 | ✅ | https://www.shimgepump.com/upload/179/4-deep-well-pumps-4spm-191719.jpg | 2026-12-07 |
+| `se-t-96c1b1` | شیمجه · پمپ کف‌کش و شناور · SE T | 3 | ✅ | https://www.shimgepump.com/upload/179/20181211162409515945.jpg | 2026-12-07 |
+| `qd-j-c7fd18` | شیمجه · پمپ کف‌کش و شناور · QD J | 1 | ✅ | https://www.shimgepump.com/upload/179/multistage-submersible-pumps-qd-1339166.jpg | 2026-12-07 |
+| `qy-l-9b7ecf` | شیمجه · پمپ کف‌کش و شناور · QY L | 1 | ✅ | https://www.shimgepump.com/upload/179/multistage-submersible-pumps-qy-1804218.jpg | 2026-12-07 |
+| `wqk-9c27b7` | شیمجه · پمپ کف‌کش و شناور · WQK | 2 | ✅ | https://www.shimgepump.com/upload/179/submersible-pumps-for-dirty-water-wqk-1705104.jpg | 2026-12-07 |
+| `wvsd-f-80034d` | شیمجه · پمپ کف‌کش و شناور · WVSD F | 2 | ✅ | https://www.shimgepump.com/upload/179/stainless-steel-submersible--sewage-pumps-wvsd-166816.jpg | 2026-12-07 |
+| `cphb-f-8f2cc4` | شیمجه · سیرکولاتور و پشت آبگرمکنی · CPHB F | 1 | ✅ | https://www.shimgepump.com/upload/179/cphb-422433.jpg | 2026-12-07 |
+| `sgjw-e64f0d` | شیمجه · پمپ بشقابی (گریز از مرکز) · SGJW | 1 | ✅ | https://www.shimgepump.com/upload/179/20181212133946265645.jpg | 2026-12-07 |
+| `jet-g-e30fa5` | شیمجه · پمپ بشقابی (گریز از مرکز) · JET G | 2 | ✅ | https://www.shimgepump.com/upload/179/self-priming-jet-pumps-jet-g1_1953630.jpg | 2026-12-07 |
+| `jet-7ea496` | شیمجه · پمپ جتی (خودمکش) · JET | 1 | ✅ | https://www.shimgepump.com/upload/179/self-priming-jet-pumps-jet-1575858.jpg | 2026-12-07 |
+| `qb-177bb5` | شیمجه · پمپ بشقابی (گریز از مرکز) · QB | 1 | ✅ | https://www.shimgepump.com/upload/179/20181212085636161242.jpg | 2026-12-07 |

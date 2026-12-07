@@ -66,12 +66,12 @@
 | `echm-s-24ee49.webp` | پمپ طبقاتی و بوستر · ECHm S | ۳ | www.leopump.com |
 | `evpm-h-5f5bc2.webp` | پمپ طبقاتی و بوستر · EVPm H | ۱ | www.leopump.com |
 
-### شیمجه، دستهٔ دوم — ۲۵ عکس، ۶۰ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+### شیمجه، دستهٔ دوم — ۳۶ عکس، ۷۹ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
 
 بیشترشان از کاتالوگ‌های رسمی صادراتی شیمجه (General Catalogue سری پمپ‌های
 سطحی و کاتالوگ سیرکولاتورها، نسخه‌ای که نمایندگی روسی DN.ru منتشر کرده) بریده
-شدند: صفحهٔ معرفی هر سری رندر شد و فقط عکس محصول برداشته شد. چهار پمپ لجن‌کش
-و کف‌کش از عکس صفحهٔ محصول `shimge.com` آمده‌اند. هر کد با جدول مدل‌های همان
+شدند: صفحهٔ معرفی هر سری رندر شد و فقط عکس محصول برداشته شد. سه پمپ لجن‌کش از عکس صفحهٔ محصول `shimge.com` و
+بقیه از سایت صادراتی خود شیمجه، `shimgepump.com` (Shimge Pump Industry (Zhejiang)) آمده‌اند. هر کد با جدول مدل‌های همان
 صفحه تطبیق داده شد (مثلاً PZ125/250/370، CPm170/190/200، XPS در برابر XPS-F).
 جاهایی که کاتالوگ برای زیرمدل‌ها عکس جدا دارد (SHF بزرگ در برابر SHFm5AM، QB60L1/K1،
 JET-L1) عکس همان زیرمدل گذاشته شد. شماره صفحه‌ها در `PROGRESS.md` است.
@@ -102,7 +102,18 @@ JET-L1) عکس همان زیرمدل گذاشته شد. شماره صفحه‌ه
 | `wq-l-855d87.webp` | پمپ کف‌کش و شناور · WQ L | ۶ | www.shimge.com |
 | `wqd-l-34581b.webp` | پمپ کف‌کش و شناور · WQD L | ۱ | www.shimge.com |
 | `wqd-qg-e89f3a.webp` | پمپ کف‌کش و شناور · WQD QG | ۴ | www.shimge.com |
-| `qd-af71f0.webp` | پمپ کف‌کش و شناور · QD | ۱ | www.shimge.com |
+| `qd-af71f0.webp` | پمپ کف‌کش و شناور · QD | ۱ | www.shimgepump.com |
+| `spm-cc61a9.webp` | پمپ کف‌کش و شناور · SPM | ۴ | www.shimgepump.com |
+| `se-t-96c1b1.webp` | پمپ کف‌کش و شناور · SE T | ۳ | www.shimgepump.com |
+| `qd-j-c7fd18.webp` | پمپ کف‌کش و شناور · QD J | ۱ | www.shimgepump.com |
+| `qy-l-9b7ecf.webp` | پمپ کف‌کش و شناور · QY L | ۱ | www.shimgepump.com |
+| `wqk-9c27b7.webp` | پمپ کف‌کش و شناور · WQK | ۲ | www.shimgepump.com |
+| `wvsd-f-80034d.webp` | پمپ کف‌کش و شناور · WVSD F | ۲ | www.shimgepump.com |
+| `cphb-f-8f2cc4.webp` | سیرکولاتور و پشت آبگرمکنی · CPHB F | ۱ | www.shimgepump.com |
+| `sgjw-e64f0d.webp` | پمپ بشقابی (گریز از مرکز) · SGJW | ۱ | www.shimgepump.com |
+| `jet-g-e30fa5.webp` | پمپ بشقابی (گریز از مرکز) · JET G | ۲ | www.shimgepump.com |
+| `jet-7ea496.webp` | پمپ جتی (خودمکش) · JET | ۱ | www.shimgepump.com |
+| `qb-177bb5.webp` | پمپ بشقابی (گریز از مرکز) · QB | ۱ | www.shimgepump.com |
 
 ## چرا webp و نه فایل اصلی
 
