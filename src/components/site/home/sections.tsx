@@ -345,9 +345,9 @@ const MARQUEE_LIMIT = 32;
 const MARQUEE_ROW_MIN = 12;
 /** عرض کارت (w-44) به‌علاوهٔ فاصله (gap-3) */
 const MARQUEE_CARD_PX = 176 + 12;
-/** سرعت نوار (پیکسل بر ثانیه) — به خواست صاحب سایت کمی کندتر از قبل */
-const MARQUEE_SPEED_MOBILE = 190;
-const MARQUEE_SPEED_DESKTOP = 150;
+/** سرعت نوار (پیکسل بر ثانیه) — به خواست صاحب سایت نصف سرعت قبلی */
+const MARQUEE_SPEED_MOBILE = 95;
+const MARQUEE_SPEED_DESKTOP = 75;
 
 type MarqueeBrand = {
   id: string;

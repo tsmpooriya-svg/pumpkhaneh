@@ -1,11 +1,11 @@
 import Link from "next/link";
 
-import { Logomark } from "@/components/ui/icons";
+import { BrandMark } from "@/components/ui/brand-mark";
 
 export default function NotFound() {
   return (
     <div className="blueprint grain flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-      <Logomark className="mb-8 size-16 text-[var(--brand)] opacity-70" />
+      <BrandMark className="mb-8 size-20" />
 
       <p className="font-mono text-[4rem] font-bold leading-none text-[var(--brand)] opacity-25">404</p>
 

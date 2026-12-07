@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/ui/brand-mark";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { ThemeToggle } from "@/components/theme-provider";
-import { DomainIcon, Logomark } from "@/components/ui/icons";
+import { DomainIcon } from "@/components/ui/icons";
 import { mainNav, siteConfig } from "@/config/site";
 import type { CategoryNode } from "@/modules/catalog/queries";
 import type { SiteSettings } from "@/modules/settings/queries";
@@ -223,7 +224,7 @@ export function SiteHeader({
         <div className="shell flex h-[var(--header-h)] items-center gap-4">
           {/* لوگو */}
           <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={settings.name}>
-            <Logomark className="size-9 text-[var(--brand)] transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:rotate-[15deg] sm:size-10" />
+            <BrandMark priority className="size-10 transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:scale-105 sm:size-11" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-[var(--fg-primary)] sm:text-lg">
                 {settings.name}
