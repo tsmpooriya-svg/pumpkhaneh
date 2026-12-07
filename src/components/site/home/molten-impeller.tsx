@@ -81,6 +81,7 @@ function loadShaderBits() {
 export function MoltenImpeller({ className = "" }: { className?: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const mounted = useMounted();
+  const lowPerf = mounted && document.documentElement.dataset.perf === "low";
   const live =
     mounted && canUseWebGL() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const [visible, setVisible] = React.useState(true);
@@ -146,6 +147,8 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
           mipmaps={["u_image"]}
           speed={visible ? 0.6 : 0}
           frame={0}
+          // سیستم ضعیف: ۱x به‌جای ۲x (لبه‌ها روی صفحهٔ معمولی همان دیده می‌شوند)
+          minPixelRatio={lowPerf ? 1 : 2}
         />
       )}
     </div>

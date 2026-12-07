@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { heroIntroGateScript } from "@/components/site/home/hero-intro";
 import { loaderGateScript } from "@/components/site/loading-screen";
 import { ThemeProvider, themeScript } from "@/components/theme-provider";
-import { LiquidGlassFilters, liquidGlassScript } from "@/components/ui/liquid-glass";
+import { LiquidGlassFilters, liquidGlassScript, perfTierScript } from "@/components/ui/liquid-glass";
 import { ToastProvider } from "@/components/ui/toast";
 import { buildBaseMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/modules/settings/queries";
@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم بدون پرش اعمال شود */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* شیشهٔ مایع: در Chromium فیلتر شکست نور روشن می‌شود */}
+        <script dangerouslySetInnerHTML={{ __html: perfTierScript }} />
         <script dangerouslySetInnerHTML={{ __html: liquidGlassScript }} />
         {/*
           دروازهٔ لایهٔ بارگذاری و انیمیشن ورود هیرو. باید این‌جا باشند نه داخل

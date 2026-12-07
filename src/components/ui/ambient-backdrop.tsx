@@ -68,6 +68,7 @@ export function AmbientBackdrop({
   contained?: boolean;
 }) {
   const mounted = useMounted();
+  const lowPerf = mounted && document.documentElement.dataset.perf === "low";
   const { theme } = useTheme();
   const ref = React.useRef<HTMLDivElement>(null);
   /*
@@ -116,6 +117,13 @@ export function AmbientBackdrop({
           rotation={v.rotation}
           grainMixer={0.06}
           grainOverlay={0.04}
+          /*
+            پیش‌فرض Paper دست‌کم ۲ برابر می‌کشد (حتی روی صفحهٔ ۱x) تا ۸ میلیون پیکسل.
+            این گرادیان نرم است و با رزولوشن کمتر همان دیده می‌شود، ولی GPU را
+            چند برابر کمتر درگیر می‌کند؛ سیستم ضعیف بودجهٔ کمتری می‌گیرد.
+          */
+          minPixelRatio={1}
+          maxPixelCount={lowPerf ? 640_000 : 1_400_000}
           speed={visible ? v.speed : 0}
         />
       )}
