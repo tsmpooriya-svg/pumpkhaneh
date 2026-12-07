@@ -253,7 +253,10 @@
 | `dhl-798ddd` | پدرولو · سیرکولاتور و پشت آبگرمکنی · DHL | 1 | 🔄 | عکس رسمی pedrollo.com دو سیرکولاتور کنار هم است | 2026-12-07 |
 | `sam-56ccac` | اسپرونی · پمپ کف‌کش و شناور · SAM | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
 | `scmx-l-ca034f` | اسپرونی · پمپ کف‌کش و شناور · SCMX L | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
-| `sg-b214e9` | شیمجه · پمپ کف‌کش و شناور · SG | 3 | 🔄 | در shimgepump.com سری 4SG(m) پمپ اسکرو کم‌دبی است؛ کد 4SG8/30 با آن قطعی جور نیست | 2026-12-07 |
+| `sg-b214e9` | شیمجه · پمپ کف‌کش و شناور · SG | 3 | ✅ | سامانهٔ رسمی انتخاب پمپ شیمجه (shimge.xpump.net، API عمومی `PumpSeries/GetDetailFullInfo`): عکس سری 4SG(m) در گروه «Well Pump» — پمپ شناور چاه ۴ اینچ طبقاتی (نه اسکرو؛ برداشت اجرای قبل از shimgepump.com درست نبود). https://shimge.xpump.net/file/Data/Series268/49ac4716f0f24e698449f51421930eba.png | 2026-12-07 |
+| `sgm-62fe1a` | شیمجه · پمپ کف‌کش و شناور · SGM | 3 | ✅ | همان عکس سری 4SG(m) (m = تک‌فاز) — سامانهٔ رسمی انتخاب پمپ شیمجه (shimge.xpump.net، API عمومی `PumpSeries/GetDetailFullInfo`) | 2026-12-07 |
+| `nkm-s-ba9862` | شیمجه · پمپ کف‌کش و شناور · NKM S | 3 | ✅ | سامانهٔ رسمی انتخاب پمپ شیمجه (shimge.xpump.net، API عمومی `PumpSeries/GetDetailFullInfo`): سری NK(m) با مدل‌های NKm3/4، 3/6، 3/8 — دقیقاً همان سه مدل ما. https://shimge.xpump.net/file/Data/Series381/bd409e7a293645bab3ddfbfd9e83a46f.png | 2026-12-07 |
+| `sem-7e2cbd` | شیمجه · پمپ کف‌کش و شناور · SEM | 3 | ✅ | سامانهٔ رسمی انتخاب پمپ شیمجه (shimge.xpump.net، API عمومی `PumpSeries/GetDetailFullInfo`): سری 3SE(m)-T (پمپ چاه ۳ اینچ؛ 3SEM = 3SE تک‌فاز، نه 3.5SE). https://shimge.xpump.net/file/Data/Series256/5845a8a6f3f24a6eb71656cb0372d8a5.png | 2026-12-07 |
 | `qdx-k-bb7d69` | شیمجه · پمپ کف‌کش و شناور · QDX K | 4 | 🔄 | سایت شیمجه فقط QDX-K3 و L3 دارد؛ تطبیق K با K3 قطعی نیست | 2026-12-07 |
 | `edh-138b08` | لئو · پمپ طبقاتی و بوستر · EDH | 3 | ✅ | عکس رسمی از برگهٔ «Product Information EDH15-10» لئو (PDF با سربرگ LEO 利欧، image.stoking.ru). دفترچهٔ EDH فقط نقاشی خطی داشت | 2026-12-07 |
 | `lc-786a7a` | اسپرونی · پمپ جتی (خودمکش) · LC | 1 | ✅ | صفحهٔ رسمی «LC 50» در speroni.it (موتورپمپ بنزینی؛ همان مدل) | 2026-12-07 |

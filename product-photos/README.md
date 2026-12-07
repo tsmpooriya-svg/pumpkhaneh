@@ -324,6 +324,10 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `lc-786a7a.webp` | پمپ جتی (خودمکش) · LC | ۱ | www.speroni.it |
 | `rs-20b98a.webp` | بلبرینگ · RS (اس‌کا‌اف، دو طرف لاستیک) | ۲ | www.skf.com (6203-2RSH) |
 | `zz-28043e.webp` | بلبرینگ · ZZ (اس‌کا‌اف، دو طرف فلزی) | ۱ | www.skf.com (6204-2Z) |
+| `nkm-s-ba9862.webp` | پمپ کف‌کش و شناور · NKM S (شیمجه، تمام استیل) | ۳ | shimge.xpump.net (سری NK(m)) |
+| `sg-b214e9.webp` | پمپ کف‌کش و شناور · SG (شیمجه ۴ اینچ) | ۳ | shimge.xpump.net (سری 4SG(m)) |
+| `sgm-62fe1a.webp` | پمپ کف‌کش و شناور · SGM (شیمجه ۴ اینچ تک‌فاز) | ۳ | shimge.xpump.net (سری 4SG(m)) |
+| `sem-7e2cbd.webp` | پمپ کف‌کش و شناور · SEM (شیمجه ۳ اینچ) | ۳ | shimge.xpump.net (سری 3SE(m)-T) |
 
 ## چرا webp و نه فایل اصلی
 
