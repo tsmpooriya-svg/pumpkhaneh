@@ -150,6 +150,12 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
             >
               تماس با کارشناس
             </a>
+            <Link
+              href={`/account/tickets/new?order=${encodeURIComponent(order.number)}`}
+              className="press mt-2 flex h-11 items-center justify-center rounded-md border border-[var(--border-default)] text-sm font-medium text-[var(--fg-primary)] hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+            >
+              تیکت بدید
+            </Link>
           </section>
         </aside>
       </div>

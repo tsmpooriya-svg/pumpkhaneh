@@ -120,6 +120,9 @@ export const RATE_LIMITS = {
   otpIp: { limit: 10, windowMs: 10 * 60_000 },
   /** وارد کردن کد یا رمز در حساب مشتری */
   accountLogin: { limit: 12, windowMs: 15 * 60_000 },
+  /** تیکت پشتیبانی: ۵ تیکت تازه و ۳۰ پیام در ۱۰ دقیقه برای هر مشتری */
+  ticket: { limit: 5, windowMs: 10 * 60_000 },
+  ticketReply: { limit: 30, windowMs: 10 * 60_000 },
 } as const;
 
 /** فقط برای بررسی و تست — اندازهٔ فعلی جدول سطل‌ها */

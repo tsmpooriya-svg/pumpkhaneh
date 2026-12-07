@@ -19,7 +19,7 @@ type NavItem = {
   title: string;
   permission: PermissionKey;
   icon: React.ReactNode;
-  badgeKey?: "orders" | "messages";
+  badgeKey?: "orders" | "messages" | "tickets";
 };
 
 const icon = (d: string) => (
@@ -50,6 +50,13 @@ const navGroups: { label: string; items: NavItem[] }[] = [
         title: "مشتریان",
         permission: "customers",
         icon: icon("M7 9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM2.5 16.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M13.5 8.5a2 2 0 1 0 0-4M14 12.2c2 .4 3.5 2.1 3.5 4.3"),
+      },
+      {
+        href: "/admin/tickets",
+        title: "تیکت‌های پشتیبانی",
+        permission: "messages",
+        badgeKey: "tickets",
+        icon: icon("M3 4.5h14v9H9.5L6 16.5v-3H3zM6.5 8h7M6.5 10.5h4"),
       },
       {
         href: "/admin/messages",
@@ -194,7 +201,7 @@ export function AdminShell({
   children,
 }: {
   user: SessionUser;
-  counts: { orders: number; messages: number };
+  counts: { orders: number; messages: number; tickets: number };
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -363,7 +370,7 @@ function SidebarBody({
   rail,
 }: {
   user: SessionUser;
-  counts: { orders: number; messages: number };
+  counts: { orders: number; messages: number; tickets: number };
   groups: { label: string; items: NavItem[] }[];
   pathname: string;
   rail: boolean;
@@ -491,7 +498,7 @@ function AdminPalette({
   onClose,
 }: {
   items: NavItem[];
-  counts: { orders: number; messages: number };
+  counts: { orders: number; messages: number; tickets: number };
   onClose: () => void;
 }) {
   const router = useRouter();
