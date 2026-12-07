@@ -48,6 +48,12 @@ try {
   await client.query(
     "CREATE TABLE IF NOT EXISTS public._pk_setup (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())",
   );
+  // فایل‌های pg_dump مسیر جست‌وجو را برای کل نشست خالی می‌کنند
+  // (set_config('search_path', '', false)). روی پایگاه دادهٔ تازه همهٔ فایل‌ها در
+  // یک نشست اجرا می‌شوند، پس فایل بعدی که نام جدول را بدون «public.» می‌نویسد
+  // (مثلاً 0020) جدول را پیدا نمی‌کرد. بعد از هر فایل مقدار اولیه برگردانده می‌شود.
+  const { search_path: initialSearchPath } = (await client.query("SHOW search_path")).rows[0];
+
   const done = new Set((await client.query("SELECT name FROM public._pk_setup")).rows.map((r) => r.name));
 
   for (const file of files) {
@@ -63,6 +69,7 @@ try {
       await client.query("ROLLBACK");
       throw new Error(`[netlify-db] ${file} failed: ${error.message}`);
     }
+    await client.query("SELECT pg_catalog.set_config('search_path', $1, false)", [initialSearchPath]);
     console.log(`[netlify-db] applied ${file} in ${Date.now() - started}ms`);
   }
   console.log(`[netlify-db] ready (${files.length} file(s), ${files.length - done.size} new)`);
