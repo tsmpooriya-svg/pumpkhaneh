@@ -982,14 +982,19 @@ html[data-loader="seen"] .loader-root {
 }
 
 .loader-root {
+  isolation: isolate;
   position: fixed;
   inset: 0;
   z-index: 300;
   display: grid;
   place-items: center;
   overflow: hidden;
-  /* همان رنگی که بوم شیشه‌ای می‌کشد تا درزی دیده نشود؛ در تم روشن هم تیره می‌ماند */
-  background-color: #0b0b0c;
+  /* رنگ‌های پس‌زمینهٔ هیرو تا شیدر زنده بارگذاری شود؛ در تم روشن هم تیره می‌ماند */
+  background:
+    radial-gradient(55% 50% at 28% 30%, rgb(164 82 42 / 0.42), transparent 70%),
+    radial-gradient(45% 45% at 78% 72%, rgb(224 145 94 / 0.22), transparent 70%),
+    radial-gradient(40% 40% at 70% 20%, rgb(58 26 12 / 0.6), transparent 70%),
+    #0b0b0c;
   animation: loader-failsafe 0s linear 8s forwards;
 }
 /* لبهٔ مسی پایین پرده، فقط هنگام بالا رفتن دیده می‌شود */
@@ -1080,22 +1085,29 @@ html[data-loader="seen"] .loader-root {
   30% { opacity: 1; transform: translateY(-3px); }
 }
 
-/* خروج: محتوا کوچک و محو می‌شود، پرده بالا می‌رود */
+/* خروج: لایه آرام بزرگ و محو می‌شود و صفحه از زیرش پیدا می‌شود (بدون پرده) */
 .loader-root[data-exit="true"] {
-  animation: loader-curtain 760ms var(--ease-in-out-soft) forwards;
-}
-.loader-root[data-exit="true"]::after {
-  opacity: 1;
+  animation: loader-dissolve 700ms var(--ease-in-out-soft) forwards;
 }
 .loader-root[data-exit="true"] .loader-content {
-  animation: loader-content-out 320ms var(--ease-out-quint) forwards;
+  animation: loader-content-out 600ms var(--ease-out-quint) forwards;
 }
-@keyframes loader-curtain {
-  0%, 25% { transform: translateY(0); }
-  100% { transform: translateY(-100%); }
+@keyframes loader-dissolve {
+  to { opacity: 0; visibility: hidden; }
 }
 @keyframes loader-content-out {
-  to { opacity: 0; transform: translateY(-16px) scale(0.96); }
+  to { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+}
+/* پرده‌ای تیره روی پس‌زمینهٔ زنده تا لوگو جلوه کند */
+.loader-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* گرمای مسی هیرو از همان لحظهٔ اول، پیش از آماده‌شدن شیدر زنده */
+  background:
+    radial-gradient(55% 50% at 26% 28%, rgb(164 82 42 / 0.3), transparent 70%),
+    radial-gradient(45% 45% at 80% 75%, rgb(224 145 94 / 0.14), transparent 70%),
+    radial-gradient(70% 65% at 50% 45%, transparent, rgb(8 8 9 / 0.4));
 }
 
 /* حرکت کاهش‌یافته: بدون چرخش و بالا رفتن، فقط محو */

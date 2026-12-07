@@ -240,7 +240,7 @@ export function LoginForm() {
           style={{ "--ix": `${iris.x}px`, "--iy": `${iris.y}px` } as React.CSSProperties}
         >
           <div className="login-iris-ring absolute inset-0" />
-          <PumpkhanehGlassReveal className="login-glass absolute left-1/2 top-1/2 size-[min(80vw,420px)] -translate-x-1/2 -translate-y-1/2" />
+          <PumpkhanehGlassReveal clear className="login-glass absolute left-1/2 top-1/2 size-[min(80vw,420px)] -translate-x-1/2 -translate-y-1/2" />
         </div>,
         document.body,
       )}

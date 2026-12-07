@@ -72,6 +72,8 @@ interface Settings extends GlassTuning {
   plateColor: string
   logoColor: string
   hold: number
+  /** پمپ خانه: پس‌زمینهٔ بوم شفاف شود تا چیزی که پشتش است (پس‌زمینهٔ مسی هیرو) دیده شود */
+  clear: boolean
 }
 
 const LIGHT: Settings = {
@@ -81,7 +83,7 @@ const LIGHT: Settings = {
   specular: 1, halo: 0, shadow: 1, ripple: 1,
   bounce: 0, response: 0.42, startSize: 0.2, startZoom: 2.6, glide: 2.3, present: 2.4, drift: 0.12, swell: 0.5, focus: 1,
   sheen: 1, lightTurn: 0.9,
-  hold: 1, background: "#e9e9eb", plateColor: "#ffffff", logoColor: "#0e1428",
+  hold: 1, background: "#e9e9eb", plateColor: "#ffffff", logoColor: "#0e1428", clear: false,
 }
 
 const LOOKS: Record<Look, Settings> = {
@@ -328,6 +330,7 @@ uniform float uKeep;       // 1 = the glass settles into a flat plate instead of
 uniform float uSheen;      // strength of the light band crossing the face
 uniform float uSweep;      // where that band is, plate sizes along its diagonal
 uniform float uLightAng;   // how far the rim light has turned, radians
+uniform float uClear;      // pumpkhaneh: 1 = backdrop becomes transparent
 
 uniform vec3 uBg;
 uniform vec3 uPlateCol;
@@ -550,7 +553,15 @@ void main() {
 
   vec3 outc = mix(plain, col, uPlateAlpha);
   outc += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
-  outColor = vec4(outc, 1.0);
+  if (uClear > 0.5) {
+    // pumpkhaneh: whatever is close to the backdrop colour becomes see-through, so the page behind
+    // shows through the clear glass; logo and rim light stay opaque.
+    vec3 dlt = outc - uBg;
+    float a = clamp(max(max(abs(dlt.r), abs(dlt.g)), abs(dlt.b)) * 5.0, 0.0, 1.0);
+    outColor = vec4(clamp(uBg + dlt / max(a, 1e-3), 0.0, 1.0), a);
+  } else {
+    outColor = vec4(outc, 1.0);
+  }
 }`
 
 /* ------------------------------------------------------------------ *
@@ -774,6 +785,7 @@ function frameAt(T: number, P: Settings, outro = 0) {
     uBg: bg,
     uPlateCol: hexToRgb(P.plateColor),
     uLogoCol: hexToRgb(P.logoColor),
+    uClear: P.clear ? 1 : 0,
   }
 }
 
@@ -815,6 +827,8 @@ interface GlassIconRevealProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   tuning?: Partial<GlassTuning>
   /** Accessible name of the logo */
   label?: string
+  /** پمپ خانه: بوم شفاف (پس‌زمینه از والد) */
+  clear?: boolean
   /** پمپ خانه: وقتی لوگو آماده شد و پخش شروع شد (برای زمان‌بندی لودینگ) */
   onStart?: () => void
 }
@@ -834,6 +848,7 @@ export function GlassIconReveal({
   logoOffset,
   loop = true,
   hold,
+  clear,
   speed = 1,
   time,
   tuning,
@@ -852,11 +867,11 @@ export function GlassIconReveal({
   const tuningKey = JSON.stringify(tuning ?? {})
   const offsetKey = logoOffset ? logoOffset.join(",") : ""
   const settings = React.useMemo<Settings>(() => {
-    const own = { background, logoColor, plateColor, iconPlate, keepPlate, originalColors, tileSize, logoScale, finalScale, hold }
+    const own = { background, logoColor, plateColor, iconPlate, keepPlate, originalColors, tileSize, logoScale, finalScale, hold, clear }
     const set: Partial<Settings> = Object.fromEntries(Object.entries(own).filter(([, v]) => v !== undefined))
     if (offsetKey) set.logoOffset = offsetKey.split(",").map(Number) as [number, number]
     return { ...LOOKS[look], ...set, ...(JSON.parse(tuningKey) as Partial<GlassTuning>) }
-  }, [look, background, logoColor, plateColor, iconPlate, keepPlate, originalColors, tileSize, logoScale, finalScale, hold, offsetKey, tuningKey])
+  }, [look, background, logoColor, plateColor, iconPlate, keepPlate, originalColors, tileSize, logoScale, finalScale, hold, clear, offsetKey, tuningKey])
 
   const onStartRef = React.useRef(onStart)
   onStartRef.current = onStart
@@ -906,7 +921,7 @@ export function GlassIconReveal({
       role="img"
       aria-label={label}
       className={cn("relative isolate overflow-hidden select-none", className)}
-      style={{ backgroundColor: settings.background, ...style }}
+      style={{ backgroundColor: settings.clear ? "transparent" : settings.background, ...style }}
       onClick={(e) => {
         engineRef.current?.replay()
         onClick?.(e)

@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { Scramble } from "@/components/motion/scramble";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 import { PK_REVEAL_RELEASE_MS, PumpkhanehGlassReveal } from "@/components/ui/liquid-glass-logo-reveal";
 import { siteConfig } from "@/config/site";
 
@@ -12,13 +13,14 @@ import { siteConfig } from "@/config/site";
  * =============================================================================
  *  «Liquid Glass Logo Reveal» از 21st.dev: قطره‌ای شیشه‌ای فرود می‌آید، پهن
  *  می‌شود و حرف P لوله‌ای پمپ خانه را در لبه‌اش می‌شکند، بعد رهایش می‌کند.
- *  زیرش نام سایت و «در حال بارگذاری…». بعد کل لایه مثل پرده بالا می‌رود.
+ *  پشتش پس‌زمینهٔ زندهٔ مسی هیرو (تیره‌تر) دیده می‌شود و زیرش نام سایت. بعد
+ *  لایه با بزرگ‌شدن آرام و محوشدن، در صفحهٔ اصلی حل می‌شود.
  *
  *  چرخه عمر:
  *    ۱. سرور لایه را رندر می‌کند (بدون پرش، بدون اجرای JS دیده می‌شود)
  *    ۲. کلاینت منتظر load و document.fonts.ready می‌ماند
  *    ۳. صبر تا شیشه لوگو را رها کند (PK_REVEAL_RELEASE_MS) و کف MIN_VISIBLE_MS
- *    ۴. data-exit گذاشته می‌شود، پرده بالا می‌رود و کامپوننت حذف می‌شود
+ *    ۴. data-exit گذاشته می‌شود، لایه محو می‌شود و کامپوننت حذف می‌شود
  *
  *  هر نشست مرورگر فقط یک‌بار. بدون JS، انیمیشن failsafe بعد از ۸ ثانیه لایه را
  *  کنار می‌برد.
@@ -31,8 +33,8 @@ import { siteConfig } from "@/config/site";
  * که برای بارگذاری از کش فلش زشت دیده نشود.
  */
 const MIN_VISIBLE_MS = 800;
-/** باید با طول انیمیشن خروج `loader-curtain` در globals.css یکی باشد */
-const EXIT_MS = 760;
+/** باید با طول انیمیشن خروج `loader-dissolve` در globals.css یکی باشد */
+const EXIT_MS = 700;
 
 const SEEN_KEY = "pumpkhaneh-loader-seen";
 
@@ -170,23 +172,19 @@ export function LoadingScreen() {
        */
       aria-hidden="true"
     >
+      {/* همان پس‌زمینهٔ زندهٔ مسی هیرو، تیره‌تر */}
+      <AmbientBackdrop contained intensity={0.85} />
+      <div aria-hidden className="loader-veil" />
+
       <div className="loader-content">
         {/* قطرهٔ شیشه‌ای که لوگو را نشان می‌دهد (21st: Liquid Glass Logo Reveal) */}
-        <PumpkhanehGlassReveal className="loader-glass" onStart={() => revealDone.current()} />
+        <PumpkhanehGlassReveal clear className="loader-glass" onStart={() => revealDone.current()} />
 
         <p className="font-display text-2xl font-extrabold text-[#f4f1ec]">{siteConfig.name}</p>
         <p className="mt-1.5 font-mono text-label tracking-[0.34em] text-[#8f8a84]">
           <Scramble text={siteConfig.latinName.toUpperCase()} trigger={1} />
         </p>
 
-        <p className="loader-label">
-          در حال بارگذاری
-          <span className="loader-dots" aria-hidden>
-            <span>.</span>
-            <span>.</span>
-            <span>.</span>
-          </span>
-        </p>
       </div>
     </div>
   );
