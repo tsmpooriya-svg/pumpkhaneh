@@ -36,6 +36,36 @@
 منبع تحت فشار، منبع دیافراگمی، منبع درجه‌دار، مخزن کتابی، مکعبی، زیرپله و
 کروی.
 
+### پمپ‌های لئو و شیمجه — ۱۸ عکس، ۳۲۵ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+همه از سایت رسمی سازنده: رندرهای محصول `leopump.com` (صفحهٔ هر سری) و عکس
+سری BL(T) از `shimge.com`. پیش از اضافه شدن، هر عکس با چشم با نوع و سری محصول
+تطبیق داده شد. خانواده‌هایی که فقط در تک‌فاز (`m`) یا جنس پوسته (`S`) فرق
+دارند همان عکس سری را گرفته‌اند — سازنده هم برای کل سری یک تصویر دارد و کد
+شناسایی‌اش (مثلاً `ECH m 2 20 S`) همین را می‌گوید. نشانی دقیق هر فایل در
+`PROGRESS.md` است.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `lvr-435fcd.webp` | پمپ طبقاتی و بوستر · LVR | ۷۶ | www.leopump.com |
+| `lvs-340feb.webp` | پمپ طبقاتی و بوستر · LVS | ۵۷ | www.leopump.com |
+| `bl-90acf5.webp` | پمپ طبقاتی و بوستر · BL | ۴۹ | www.shimge.com |
+| `emh-a011b3.webp` | پمپ طبقاتی و بوستر · EMH | ۳۰ | www.leopump.com |
+| `amsm-3a0eee.webp` | پمپ بشقابی (گریز از مرکز) · AMSm | ۱۸ | www.leopump.com |
+| `xzs-75df04.webp` | پمپ بشقابی (گریز از مرکز) · XZS | ۱۵ | www.leopump.com |
+| `emhm-18d24c.webp` | پمپ طبقاتی و بوستر · EMHm | ۱۳ | www.leopump.com |
+| `abk-30dd8b.webp` | پمپ بشقابی (گریز از مرکز) · ABK | ۱۱ | www.leopump.com |
+| `evp-ec2806.webp` | پمپ طبقاتی و بوستر · EVP | ۱۰ | www.leopump.com |
+| `evp-h-c1aec1.webp` | پمپ طبقاتی و بوستر · EVP H | ۹ | www.leopump.com |
+| `ams-a2285d.webp` | پمپ بشقابی (گریز از مرکز) · AMS | ۸ | www.leopump.com |
+| `echm-e40f5c.webp` | پمپ طبقاتی و بوستر · ECHm | ۸ | www.leopump.com |
+| `ech-607dbb.webp` | پمپ طبقاتی و بوستر · ECH | ۷ | www.leopump.com |
+| `abk-d-793b2e.webp` | پمپ بشقابی (گریز از مرکز) · ABK D | ۴ | www.leopump.com |
+| `evpm-fa4647.webp` | پمپ طبقاتی و بوستر · EVPm | ۳ | www.leopump.com |
+| `ech-s-cd877c.webp` | پمپ طبقاتی و بوستر · ECH S | ۳ | www.leopump.com |
+| `echm-s-24ee49.webp` | پمپ طبقاتی و بوستر · ECHm S | ۳ | www.leopump.com |
+| `evpm-h-5f5bc2.webp` | پمپ طبقاتی و بوستر · EVPm H | ۱ | www.leopump.com |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
