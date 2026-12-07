@@ -164,6 +164,13 @@ export const orderEventTypeEnum = pgEnum("order_event_type", [
 
 export const postStatusEnum = pgEnum("post_status", ["DRAFT", "PUBLISHED", "ARCHIVED"]);
 
+/** OPEN: منتظر جواب ما · ANSWERED: جواب دادیم، منتظر مشتری · CLOSED: بسته */
+export const ticketStatusEnum = pgEnum("ticket_status", ["OPEN", "ANSWERED", "CLOSED"]);
+
+export const ticketCategoryEnum = pgEnum("ticket_category", ["ORDER", "TECHNICAL", "SHIPPING", "OTHER"]);
+
+export const ticketAuthorEnum = pgEnum("ticket_author", ["CUSTOMER", "STAFF"]);
+
 export const messageStatusEnum = pgEnum("message_status", [
   "NEW",
   "READ",
@@ -734,6 +741,55 @@ export const customerAddresses = pgTable(
   (t) => [index("customer_addresses_customer_idx").on(t.customerId)],
 );
 
+/* -------------------------------------------------------------------------- */
+/*  تیکت پشتیبانی                                                               */
+/* -------------------------------------------------------------------------- */
+
+export const supportTickets = pgTable(
+  "support_tickets",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** شمارهٔ خوانا: TK-1405-0007 */
+    number: varchar("number", { length: 32 }).notNull(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    /** اگر تیکت دربارهٔ یکی از سفارش‌های همین مشتری است */
+    orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
+    subject: varchar("subject", { length: 160 }).notNull(),
+    category: ticketCategoryEnum("category").notNull().default("OTHER"),
+    status: ticketStatusEnum("status").notNull().default("OPEN"),
+    lastMessageAt: timestamp("last_message_at", { withTimezone: true }).notNull().defaultNow(),
+    /** برای «خوانده‌نشده»: آخرین باری که هر طرف گفت‌وگو را باز کرد */
+    customerReadAt: timestamp("customer_read_at", { withTimezone: true }),
+    staffReadAt: timestamp("staff_read_at", { withTimezone: true }),
+    closedAt: timestamp("closed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("support_tickets_number_key").on(t.number),
+    index("support_tickets_customer_idx").on(t.customerId, t.lastMessageAt),
+    index("support_tickets_status_idx").on(t.status, t.lastMessageAt),
+  ],
+);
+
+export const supportTicketMessages = pgTable(
+  "support_ticket_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    ticketId: uuid("ticket_id")
+      .notNull()
+      .references(() => supportTickets.id, { onDelete: "cascade" }),
+    author: ticketAuthorEnum("author").notNull(),
+    /** کارشناسی که جواب داده؛ نامش به مشتری نشان داده نمی‌شود */
+    userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("support_ticket_messages_ticket_idx").on(t.ticketId, t.createdAt)],
+);
+
 export const customerNotes = pgTable(
   "customer_notes",
   {
@@ -1266,6 +1322,9 @@ export type OrderSource = (typeof orderSourceEnum.enumValues)[number];
 export type PaymentStatus = (typeof paymentStatusEnum.enumValues)[number];
 export type PostStatus = (typeof postStatusEnum.enumValues)[number];
 export type MessageStatus = (typeof messageStatusEnum.enumValues)[number];
+export type TicketStatus = (typeof ticketStatusEnum.enumValues)[number];
+export type TicketCategory = (typeof ticketCategoryEnum.enumValues)[number];
+export type SupportTicket = typeof supportTickets.$inferSelect;
 export type SpecDataType = (typeof specDataTypeEnum.enumValues)[number];
 export type SpecFilterUi = (typeof specFilterUiEnum.enumValues)[number];
 export type UnitDimension = (typeof unitDimensionEnum.enumValues)[number];

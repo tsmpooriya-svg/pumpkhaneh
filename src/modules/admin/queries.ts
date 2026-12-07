@@ -14,6 +14,7 @@ import {
   categories,
   categorySpecs,
   contactMessages,
+  supportTickets,
   customers,
   orderEvents,
   orderItems,
@@ -41,14 +42,16 @@ import { ORDER_ACTIONABLE_STATUSES, ORDER_CLOSED_STATUSES, PAGE_SIZE } from "@/l
 /* -------------------------------------------------------------------------- */
 
 export async function getBadgeCounts() {
-  const [openOrders, newMessages] = await Promise.all([
+  const [openOrders, newMessages, openTickets] = await Promise.all([
     db.select({ total: count() }).from(orders).where(inArray(orders.status, ORDER_ACTIONABLE_STATUSES)),
     db.select({ total: count() }).from(contactMessages).where(eq(contactMessages.status, "NEW")),
+    db.select({ total: count() }).from(supportTickets).where(eq(supportTickets.status, "OPEN")),
   ]);
 
   return {
     orders: openOrders[0]?.total ?? 0,
     messages: newMessages[0]?.total ?? 0,
+    tickets: openTickets[0]?.total ?? 0,
   };
 }
 
