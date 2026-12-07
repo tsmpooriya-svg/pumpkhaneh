@@ -24,7 +24,7 @@
 | `ech-s-cd877c` | لئو · پمپ طبقاتی و بوستر · ECH S | 3 | ✅ | https://www.leopump.com/en/bocupload/2026/11/17/echs-product-detail.png | 2026-12-07 |
 | `echm-s-24ee49` | لئو · پمپ طبقاتی و بوستر · ECHm S | 3 | ✅ | https://www.leopump.com/en/bocupload/2026/11/17/echs-product-detail.png | 2026-12-07 |
 | `evpm-h-5f5bc2` | لئو · پمپ طبقاتی و بوستر · EVPm H | 1 | ✅ | https://www.leopump.com/en/bocupload/2026/11/17/evp-product-detail.png | 2026-12-07 |
-| `lvb-bc06a9` | لئو · پمپ طبقاتی و بوستر · LVB | 39 | 🔄 | LVB در فهرست محصولات leopump.com نیست؛ جست‌وجوی «LEO LVB» بی‌نتیجه. ایدهٔ بعد: کاتالوگ PDF لئو (flbook)، سایت روسی/ترکی لئو، نمایندگی‌ها | 2026-12-07 |
+| `lvb-bc06a9` | لئو · پمپ طبقاتی و بوستر · LVB | 39 | 🔄 | LVB در فهرست محصولات leopump.com نیست؛ جست‌وجوی «LEO LVB» بی‌نتیجه. ایدهٔ بعد: کاتالوگ PDF لئو (flbook)، سایت روسی/ترکی لئو، نمایندگی‌ها؛ اجرای دوم: جست‌وجوی انگلیسی «LEO LVB 316» فقط فروشنده‌های ایرانی (flowpars، kalasanati، shopboiler) را آورد — احتمالاً سری مخصوص بازار ایران؛ ایدهٔ بعد: پرسیدن از نمایندگی یا کاتالوگ فارسی لئو | 2026-12-07 |
 | `ech-f-713b67` | لئو · پمپ طبقاتی و بوستر · ECH F | 23 | 🔄 | سری ECH در leopump.com هست ولی پسوند F در کد شناسایی سازنده تعریف نشده (فقط m و S). تا معلوم نشود F چه فرقی دارد عکس گذاشته نمی‌شود | 2026-12-07 |
 | `echm-f-32d513` | لئو · پمپ طبقاتی و بوستر · ECHm F | 19 | 🔄 | مثل ECH F | 2026-12-07 |
 | `xzb-e0b2e5` | لئو · پمپ بشقابی (گریز از مرکز) · XZB | 17 | 🔄 | XZB (استیل ۳۱۶) در فهرست leopump.com نیست؛ فقط XZS. شبیه XZS است ولی بدون منبع رسمی نه | 2026-12-07 |
@@ -244,3 +244,14 @@
 | `best-672458` | ابارا · پمپ کف‌کش و شناور · Best | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/8a476550059058d15f64129befae56fd9b06ba40.jpg/BEST%20ONE%20-%20BEST%20ONE%20VOX.jpg | 2026-12-07 |
 | `ds-79b29b` | ابارا · پمپ کف‌کش و شناور · DS | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/124bad1a88414407a175e9e963f574ad5fe3a991.jpg/DS%20-%20DSF.jpg | 2026-12-07 |
 | `evmsg-22f0ab` | ابارا · پمپ طبقاتی و بوستر · EVMSG | 1 | ✅ | https://www.ebaraeurope.com/wp-content/plugins/woocommerce-onpage/storage/cache/0ed54f996f4b928391355ef6b55baaf48788dc30.jpg/EVMS%28L%29%28G%29.jpg | 2026-12-07 |
+| `ca-9d91cd` | شیمجه · پمپ طبقاتی و بوستر · CA | 3 | 🔄 | سه مدل با سه بدنهٔ متفاوت (CA200، CA600، CA1000) طبق کاتالوگ رسمی شیمجه؛ یک عکس برای هر سه غلط است. نیاز به عکس تک‌محصول | 2026-12-07 |
+| `shf-a-1bae93` | شیمجه · پمپ بشقابی (گریز از مرکز) · SHF A | 2 | 🔄 | SHF6A (کوچک) و SHF20A (بزرگ) در کاتالوگ رسمی دو بدنهٔ متفاوت‌اند | 2026-12-07 |
+| `top-multi-59084d` | پدرولو · پمپ کف‌کش و شناور · TOP MULTI | 5 | 🔄 | TOP MULTI-AD بدنهٔ سیاه دارد و بقیه استیل؛ عکس رسمی هر کدام در pedrollo.com هست ولی خانواده یکی است | 2026-12-07 |
+| `future-jet-c155e2` | پدرولو · پمپ جتی (خودمکش) · FUTURE JET | 2 | 🔄 | FUTURE JET چدنی و FUTURE JET-ST استیل | 2026-12-07 |
+| `plurijet-363260` | پدرولو · پمپ جتی (خودمکش) · PLURIJET | 3 | 🔄 | PLURIJET 80-100 استیل، 90-120 و 90-130-200 بدنهٔ دیگر | 2026-12-07 |
+| `steadypres-8b31b0` | پدرولو · ست کنترل و هوشمند پمپ · STEADYPRES | 2 | 🔄 | STEADYPRES و STEADYPRES 4.0 بدنهٔ متفاوت | 2026-12-07 |
+| `dhl-798ddd` | پدرولو · سیرکولاتور و پشت آبگرمکنی · DHL | 1 | 🔄 | عکس رسمی pedrollo.com دو سیرکولاتور کنار هم است | 2026-12-07 |
+| `sam-56ccac` | اسپرونی · پمپ کف‌کش و شناور · SAM | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
+| `scmx-l-ca034f` | اسپرونی · پمپ کف‌کش و شناور · SCMX L | 1 | 🔄 | عکس رسمی speroni.it دو پمپ کنار هم است | 2026-12-07 |
+| `sg-b214e9` | شیمجه · پمپ کف‌کش و شناور · SG | 3 | 🔄 | در shimgepump.com سری 4SG(m) پمپ اسکرو کم‌دبی است؛ کد 4SG8/30 با آن قطعی جور نیست | 2026-12-07 |
+| `qdx-k-bb7d69` | شیمجه · پمپ کف‌کش و شناور · QDX K | 4 | 🔄 | سایت شیمجه فقط QDX-K3 و L3 دارد؛ تطبیق K با K3 قطعی نیست | 2026-12-07 |
