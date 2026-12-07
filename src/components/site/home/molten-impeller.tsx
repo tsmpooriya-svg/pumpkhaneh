@@ -114,6 +114,15 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
     return () => io.disconnect();
   }, [live]);
 
+  // تا پایان ورود هیرو روی همان فریم روشن می‌ماند تا مس با چهرهٔ تمیزش پر شود
+  const [introDone, setIntroDone] = React.useState(false);
+  React.useEffect(() => {
+    const done = () => setIntroDone(true);
+    if ((window as unknown as { __pkHeroDone?: boolean }).__pkHeroDone) done();
+    window.addEventListener("pk:hero-intro-done", done);
+    return () => window.removeEventListener("pk:hero-intro-done", done);
+  }, []);
+
   const ready = Boolean(assets);
   // یک شیء پایدار تا ShaderMount با هر رندر تصویر را دوباره بارگذاری نکند
   const uniforms = React.useMemo(
@@ -122,7 +131,7 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
   );
 
   return (
-    <div ref={ref} className={className || "relative"} aria-hidden>
+    <div ref={ref} className={className || "relative"} data-hero-pump aria-hidden>
       {/* ثابت: هم fallback و هم لایهٔ زیر شیدر تا آماده‌شدن */}
       <div
         className={`absolute inset-[9%] transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-90"}`}
@@ -145,8 +154,9 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
           fragmentShader={assets.bits.fragmentShader}
           uniforms={uniforms}
           mipmaps={["u_image"]}
-          speed={visible ? 0.6 : 0}
-          frame={0}
+          speed={visible && introDone ? 0.6 : 0}
+          // از لحظهٔ روشن و تمیز چرخه شروع کن؛ فریم صفر مسِ تیرهٔ لکه‌دار است
+          frame={2600}
           // سیستم ضعیف: ۱x به‌جای ۲x (لبه‌ها روی صفحهٔ معمولی همان دیده می‌شوند)
           minPixelRatio={lowPerf ? 1 : 2}
         />

@@ -15,7 +15,7 @@ import * as React from "react";
  *    ۲. پرسش دوم («پمپ خوابیده؟») جایش می‌آید، مکث می‌کند و بعد به جای
  *       خودش در ستون متن می‌لغزد و کوچک می‌شود
  *    ۳. پاسخ («قطعه‌اش همین‌جاست») از بالا به پایین زیرش باز می‌شود
- *    ۴. پروانهٔ مسی از وسط صفحه، چرخان، به جای خودش پرواز می‌کند
+ *    ۴. الکتروپمپ سر جایش بالا می‌آید و مس از پایین پر می‌شود؛ بعد قطعه‌های دورش
  *    ۵. بقیه (توضیح، جستجو، ریل گروه‌ها) پله‌پله بالا می‌آیند
  *
  *  همه‌چیز با Web Animations روی عناصری که سرور رندر کرده انجام می‌شود (روش
@@ -131,10 +131,6 @@ export function HeroIntro() {
         void g.finished.then(() => ghost.remove()).catch(() => ghost.remove());
       }
 
-      const vr = visual.getBoundingClientRect();
-      const vdx = cx - (vr.left + vr.width / 2);
-      const vdy = cy - (vr.top + vr.height / 2) + qr.height * 1.4;
-
       // حالا که اندازه‌ها گرفته شد، پنهان‌سازی CSS برداشته و حالت شروع با
       // fill: "backwards" هر انیمیشن نگه داشته می‌شود
       const run = (el: Element, frames: Keyframe[], opts: KeyframeAnimationOptions) => {
@@ -163,14 +159,46 @@ export function HeroIntro() {
         { duration: 900, delay: OFFSET + 1900, easing: EXPO },
       );
 
+      /*
+       * الکتروپمپ: دیگر از وسط صفحه چرخان و تار پرواز نمی‌کند (روی شیدر مس
+       * لکه‌لکه دیده می‌شد). سر جای خودش آرام بالا می‌آید، مس از پایین به
+       * بالا با لبهٔ نرم «پر» می‌شود و بعد قطعه‌های دورش یکی‌یکی می‌نشینند.
+       */
       run(
         visual,
         [
-          { opacity: 0, transform: `translate(${vdx}px, ${vdy}px) scale(0.22) rotate(-240deg)`, filter: "blur(12px)" },
-          { opacity: 1, offset: 0.25, filter: "blur(0px)" },
-          { opacity: 1, transform: "none", filter: "blur(0px)" },
+          { opacity: 0, transform: "translateY(22px)" },
+          { opacity: 1, transform: "none" },
         ],
-        { duration: 1500, delay: OFFSET + 1500, easing: EXPO },
+        { duration: 900, delay: OFFSET + 1500, easing: EXPO },
+      );
+
+      const pump = visual.querySelector<HTMLElement>("[data-hero-pump]");
+      if (pump) {
+        // ماسک در globals.css با متغیر ثبت‌شدهٔ --pump-fill؛ mask-position در کروم پله‌ای جابه‌جا می‌شد
+        pump.setAttribute("data-filling", "");
+        const fill = run(
+          pump,
+          [
+            { "--pump-fill": "0%", scale: "0.96" },
+            { "--pump-fill": "112%", scale: "1" },
+          ],
+          { duration: 1500, delay: OFFSET + 1600, easing: SOFT },
+        );
+        const clear = () => pump.removeAttribute("data-filling");
+        void fill.finished.then(clear, clear);
+      }
+
+      // روی scale (نه transform) تا چرخش CSS خود قطعه‌ها به هم نخورد
+      visual.querySelectorAll<HTMLElement>(".orbit-chip").forEach((chip, i) =>
+        run(
+          chip,
+          [
+            { opacity: 0, scale: "0.5" },
+            { opacity: 1, scale: "1" },
+          ],
+          { duration: 650, delay: OFFSET + 2300 + i * 90, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" },
+        ),
       );
 
       rest.forEach((el, i) =>

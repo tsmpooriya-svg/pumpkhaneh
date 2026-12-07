@@ -2809,3 +2809,14 @@ html.lenis.lenis-stopped {
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .profile-fade { animation: none; } }
+
+/* پرشدن مس الکتروپمپ در ورود هیرو (hero-intro.tsx) */
+@property --pump-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 112%;
+}
+[data-hero-pump][data-filling] {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
+  mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
+}
