@@ -18,6 +18,12 @@
  *      npm run photos:apply:repo           همان، روی عکس‌های داخل مخزن کد
  *      ... --replace                       عکس واقعیِ موجود را هم عوض کن
  *      ... --family=<key>                  فقط یک خانواده
+ *
+ *  عکس تک‌محصول: بعضی خانواده‌ها محصول‌هایی با بدنهٔ متفاوت دارند (مثلاً
+ *  CA200 و CA1000 شیمجه) و یک عکس برای همه‌شان غلط است. برای این‌ها فایل را
+ *  با نامک (slug) محصول در زیرپوشهٔ products/ بگذارید:
+ *      product-photos/products/shimge-ca200.webp
+ *  عکس تک‌محصول بر عکس خانواده مقدم است و همان مسیر پردازش را طی می‌کند.
  * =============================================================================
  */
 import "dotenv/config";
@@ -78,6 +84,21 @@ function findPhoto(key: string, override?: string): string | null {
   return null;
 }
 
+/**
+ * عکس‌های تک‌محصول: نام فایل (بدون پسوند) نامک محصول است.
+ * پوشه نبود یعنی عکس تک‌محصولی در کار نیست، نه خطا.
+ */
+function findProductPhotos(): Map<string, string> {
+  const dir = path.join(PHOTOS_DIR, "products");
+  const bySlug = new Map<string, string>();
+  if (!existsSync(dir)) return bySlug;
+  for (const file of readdirSync(dir)) {
+    const match = /^(.+)\.(jpe?g|png|webp)$/i.exec(file);
+    if (match) bySlug.set(match[1], path.join(dir, file));
+  }
+  return bySlug;
+}
+
 /*
   کلید ذخیره‌سازی عمداً اینجا دوباره ساخته می‌شود و از lib/storage وارد
   نمی‌شود: آن ماژول "server-only" است و در اسکریپت اجرا نمی‌شود. شکلش باید
@@ -113,22 +134,136 @@ async function main() {
     نه کلید خانواده، وگرنه همان عکس برای هر خانواده یک بار دوباره پردازش
     می‌شد — و برداشتن پس‌زمینه گران‌ترین قدم این اسکریپت است.
   */
-  const processed = new Map<
-    string,
-    { source: Buffer; display: Buffer; backdrop: string; width: number; height: number }
-  >();
+  type Ready = { source: Buffer; display: Buffer; backdrop: string; width: number; height: number };
+  const processed = new Map<string, Ready>();
+
+  async function prepare(photo: string): Promise<Ready> {
+    const cached = processed.get(photo);
+    if (cached) return cached;
+    const source = readFileSync(photo);
+    const rendered = await sharp(source)
+      .rotate()
+      .resize({ width: DISPLAY_WIDTH, withoutEnlargement: true })
+      .webp({ quality: DISPLAY_QUALITY })
+      .toBuffer({ resolveWithObject: true });
+
+    const cut = await removeBackdrop(rendered.data, DISPLAY_QUALITY);
+    const display = cut.removed ? cut.data : rendered.data;
+    const ready = {
+      source,
+      display,
+      backdrop: cut.removed ? "cut" : await detectBackdrop(display),
+      width: rendered.info.width,
+      height: rendered.info.height,
+    };
+    processed.set(photo, ready);
+    return ready;
+  }
+
+  /* کدام از این محصولات هنوز عکس واقعی ندارند */
+  async function pendingAmong(productIds: string[]): Promise<string[]> {
+    const { rows } = await client.query<{ id: string }>(
+      `select p.id from products p
+        where p.id = any($1::uuid[])
+          ${REPLACE ? "" : `and not exists (
+              select 1 from product_images i
+               where i.product_id = p.id and i.url not like '%.svg')`}`,
+      [productIds],
+    );
+    return rows.map((r) => r.id);
+  }
+
+  async function attach(productId: string, photo: string, ready: Ready, storageRoot: string) {
+    const assetId = randomUUID();
+    const prefix = assetPrefix(productId, assetId);
+    const dir = path.join(storageRoot, prefix);
+    await mkdir(dir, { recursive: true });
+
+    /*
+      نوشتن اتمیک: اول فایل موقت، بعد جابه‌جایی. اگر اسکریپت وسط نوشتن قطع
+      شود، فایل نیم‌کاره‌ای نمی‌ماند که بعداً سالم به نظر برسد.
+    */
+    for (const [name, data] of [
+      ["detail.webp", ready.display],
+      ["original" + path.extname(photo), ready.source],
+    ] as const) {
+      const target = path.join(dir, name);
+      const temp = `${target}.tmp`;
+      await writeFile(temp, data);
+      await rename(temp, target);
+    }
+
+    await client.query("BEGIN");
+    try {
+      // طرح پیش‌فرض کنار می‌رود؛ عکس واقعی جایش را می‌گیرد
+      await client.query(
+        "delete from product_images where product_id = $1 and url like '%.svg'",
+        [productId],
+      );
+      await client.query(
+        `insert into product_images
+           (product_id, url, storage_key, width, height, alt, position, is_primary, backdrop)
+         values ($1, $2, $3, $4, $5, null, 0, true, $6)`,
+        [productId, `/media/${prefix}/detail.webp`, prefix, ready.width, ready.height, ready.backdrop],
+      );
+      // تصویر تازه اصلی است؛ بقیه باید جایگاهشان را پس بدهند
+      await client.query(
+        `update product_images set is_primary = false, position = position + 1
+          where product_id = $1 and storage_key is distinct from $2`,
+        [productId, prefix],
+      );
+      await client.query("COMMIT");
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    }
+  }
+
+  const backdropLabel = (b: string) => (b === "cut" ? "بریده" : b === "light" ? "روشن " : "تیره ");
 
   let attached = 0;
   let skipped = 0;
   let missing = 0;
   const touched: string[] = [];
 
+  /*
+    اول عکس‌های تک‌محصول. محصولی که عکس خودش را دارد از عکس خانواده کنار
+    گذاشته می‌شود — هم در اجرای واقعی و هم در پیش‌نمایش، تا شمارش‌ها یکی باشند.
+  */
+  const productPhotos = findProductPhotos();
+  const ownPhoto = new Set<string>();
+  if (productPhotos.size > 0 && !ONLY) {
+    const { rows } = await client.query<{ id: string; slug: string }>(
+      "select id, slug from products where slug = any($1::text[])",
+      [[...productPhotos.keys()]],
+    );
+    const found = new Set(rows.map((r) => r.slug));
+    for (const slug of productPhotos.keys()) {
+      if (!found.has(slug)) console.log(`  ⚠ محصولی با نامک «${slug}» نیست — عکسش کنار ماند`);
+    }
+    for (const { id, slug } of rows) {
+      const photo = productPhotos.get(slug);
+      if (!photo) continue;
+      ownPhoto.add(id);
+      const [pending] = await pendingAmong([id]);
+      if (!pending) {
+        skipped += 1;
+        continue;
+      }
+      const ready = await prepare(photo);
+      touched.push(`${String(1).padStart(4)}  ${backdropLabel(ready.backdrop)}  تک‌محصول · ${slug}`);
+      attached += 1;
+      if (APPLY) await attach(id, photo, ready, root);
+    }
+  }
+
   for (const family of plan.families) {
     if (ONLY && family.key !== ONLY) continue;
 
     const photo = findPhoto(family.key, family.photo);
+    const productIds = family.productIds.filter((id) => !ownPhoto.has(id));
     if (!photo) {
-      missing += family.productCount;
+      missing += productIds.length;
       continue;
     }
 
@@ -137,100 +272,18 @@ async function main() {
       می‌رود. برداشتن پس‌زمینه گران‌ترین قدم است و انجامش به ازای هر محصول،
       همان کار را بیست بار تکرار می‌کرد.
     */
-    let ready = processed.get(photo);
-    if (!ready) {
-      const source = readFileSync(photo);
-      const rendered = await sharp(source)
-        .rotate()
-        .resize({ width: DISPLAY_WIDTH, withoutEnlargement: true })
-        .webp({ quality: DISPLAY_QUALITY })
-        .toBuffer({ resolveWithObject: true });
+    const ready = await prepare(photo);
+    const pending = await pendingAmong(productIds);
 
-      const cut = await removeBackdrop(rendered.data, DISPLAY_QUALITY);
-      const display = cut.removed ? cut.data : rendered.data;
-      ready = {
-        source,
-        display,
-        backdrop: cut.removed ? "cut" : await detectBackdrop(display),
-        width: rendered.info.width,
-        height: rendered.info.height,
-      };
-      processed.set(photo, ready);
-    }
-    const { source, display, backdrop } = ready;
-
-    /* کدام محصولات این خانواده هنوز عکس واقعی ندارند */
-    const { rows: pending } = await client.query<{ id: string }>(
-      `select p.id from products p
-        where p.id = any($1::uuid[])
-          ${REPLACE ? "" : `and not exists (
-              select 1 from product_images i
-               where i.product_id = p.id and i.url not like '%.svg')`}`,
-      [family.productIds],
-    );
-
-    skipped += family.productCount - pending.length;
+    skipped += productIds.length - pending.length;
     if (pending.length === 0) continue;
 
-    touched.push(
-      `${String(pending.length).padStart(4)}  ${backdrop === "cut" ? "بریده" : backdrop === "light" ? "روشن " : "تیره "}  ${family.label}`,
-    );
+    touched.push(`${String(pending.length).padStart(4)}  ${backdropLabel(ready.backdrop)}  ${family.label}`);
     attached += pending.length;
 
     if (!APPLY) continue;
 
-    for (const product of pending) {
-      const assetId = randomUUID();
-      const prefix = assetPrefix(product.id, assetId);
-      const dir = path.join(root, prefix);
-      await mkdir(dir, { recursive: true });
-
-      /*
-        نوشتن اتمیک: اول فایل موقت، بعد جابه‌جایی. اگر اسکریپت وسط نوشتن قطع
-        شود، فایل نیم‌کاره‌ای نمی‌ماند که بعداً سالم به نظر برسد.
-      */
-      for (const [name, data] of [
-        ["detail.webp", display],
-        ["original" + path.extname(photo), source],
-      ] as const) {
-        const target = path.join(dir, name);
-        const temp = `${target}.tmp`;
-        await writeFile(temp, data);
-        await rename(temp, target);
-      }
-
-      await client.query("BEGIN");
-      try {
-        // طرح پیش‌فرض کنار می‌رود؛ عکس واقعی جایش را می‌گیرد
-        await client.query(
-          "delete from product_images where product_id = $1 and url like '%.svg'",
-          [product.id],
-        );
-        await client.query(
-          `insert into product_images
-             (product_id, url, storage_key, width, height, alt, position, is_primary, backdrop)
-           values ($1, $2, $3, $4, $5, null, 0, true, $6)`,
-          [
-            product.id,
-            `/media/${prefix}/detail.webp`,
-            prefix,
-            ready.width,
-            ready.height,
-            backdrop,
-          ],
-        );
-        // تصویر تازه اصلی است؛ بقیه باید جایگاهشان را پس بدهند
-        await client.query(
-          `update product_images set is_primary = false, position = position + 1
-            where product_id = $1 and storage_key is distinct from $2`,
-          [product.id, prefix],
-        );
-        await client.query("COMMIT");
-      } catch (error) {
-        await client.query("ROLLBACK");
-        throw error;
-      }
-    }
+    for (const productId of pending) await attach(productId, photo, ready, root);
   }
 
   if (touched.length > 0) {
