@@ -374,8 +374,8 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 PLURIJET (سه بدنه)، STEADYPRES 4.0؛ شیمجه CA200/CA600/CA1000 (سه بدنهٔ متفاوت)؛
 تایفو THF6B-4 (دو پروانه) در برابر THF6B-3 (تک پروانه) و 3STM در برابر 4STM.
 هر عکس از صفحهٔ همان مدل در سایت/کاتالوگ رسمی سازنده است و با چشم تطبیق داده شد.
-STEADYPRES (بی‌شماره) و DHL هنوز عکس تمیز رسمی ندارند (فقط عکس تبلیغاتی با
-پس‌زمینهٔ شلوغ / دو پمپ کنار هم).
+STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (فقط عکس تبلیغاتی با
+پس‌زمینهٔ شلوغ).
 
 | فایل در `products/` | مدل | منبع |
 |---|---|---|
@@ -399,6 +399,15 @@ STEADYPRES (بی‌شماره) و DHL هنوز عکس تمیز رسمی ندار
 | `taifu-3stm4-15-1ph.webp` | 3STM4-15 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/2STM(2.5STM-3STM)/2STM(2.5STM-3STM).jpg |
 | `taifu-3stm4-20-1ph.webp` | 3STM4-20 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/2STM(2.5STM-3STM)/2STM(2.5STM-3STM).jpg |
 | `taifu-4stm4-24-1ph.webp` | 4STM4-24 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/4STM/4STM-1.jpg |
+
+
+سه خانواده که عکس رسمی‌شان دو پمپ کنار هم بود، با بریدن یک پمپ از همان عکس رسمی:
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `sam-56ccac.webp` | اسپرونی · SAM 316 | ۱ | https://www.speroni.it/wp-content/uploads/2023/10/sam-316.jpg (پمپ چپ، نسخهٔ فلوتر دار) |
+| `scmx-l-ca034f.webp` | اسپرونی · SCMX-L | ۱ | https://www.speroni.it/wp-content/uploads/2023/10/scmx-l.jpg (پمپ راست، با فلوتر) |
+| `dhl-798ddd.webp` | پدرولو · DHL | ۱ | https://www.pedrollo.com/wp-content/uploads/2024/04/066_DHL-Circolatore-v21_1.webp (عکس اصلی صفحهٔ /en/dhl/، تک سیرکولاتور) |
 
 ## چرا webp و نه فایل اصلی
 
