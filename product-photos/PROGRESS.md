@@ -139,3 +139,18 @@
 | `subtron-fdfb0a` | اسپرونی · پمپ کف‌کش و شناور · SUBTRON | 1 | ✅ | https://www.speroni.it/wp-content/uploads/SUBTRON-1.jpg | 2026-12-07 |
 | `sxs-da-8e3e8d` | اسپرونی · پمپ کف‌کش و شناور · SXS DA | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sxs-da.jpg | 2026-12-07 |
 | `ts-858c19` | اسپرونی · پمپ کف‌کش و شناور · TS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/tsn300-s.jpg | 2026-12-07 |
+| `ram-6f8446` | اسپرونی · پمپ طبقاتی و بوستر · RAM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/unnamed-file.ram.jpg | 2026-12-07 |
+| `rem-a633d0` | اسپرونی · پمپ طبقاتی و بوستر · REM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rem.jpg | 2026-12-07 |
+| `rgxm-86637c` | اسپرونی · پمپ طبقاتی و بوستر · RGXM | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rgxm1.jpg | 2026-12-07 |
+| `rsm-f45e7b` | اسپرونی · پمپ طبقاتی و بوستر · RSM | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rsm.jpg | 2026-12-07 |
+| `rsxm-3b9241` | اسپرونی · پمپ طبقاتی و بوستر · RSXM | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rsxm2.jpg | 2026-12-07 |
+| `rvm-5dbb96` | اسپرونی · پمپ طبقاتی و بوستر · RVM | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rvm3.jpg | 2026-12-07 |
+| `rvxm-598ba7` | اسپرونی · پمپ طبقاتی و بوستر · RVXM | 3 | ✅ | https://www.speroni.it/wp-content/uploads/rvxm-2.webp | 2026-12-07 |
+| `rxm-dc6804` | اسپرونی · پمپ طبقاتی و بوستر · RXM | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rxm2.jpg | 2026-12-07 |
+| `scm-xf-d3d14a` | اسپرونی · پمپ کف‌کش و شناور · SCM XF | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/scm-f.jpg | 2026-12-07 |
+| `scmx-609c77` | اسپرونی · پمپ کف‌کش و شناور · SCMX | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/scmx.jpg | 2026-12-07 |
+| `sm-0493d8` | اسپرونی · پمپ جتی (خودمکش) · SM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sm85.jpg | 2026-12-07 |
+| `vr-14eb4f` | اسپرونی · پمپ طبقاتی و بوستر · VR | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/vr-2.jpg | 2026-12-07 |
+| `vs-b92a8e` | اسپرونی · پمپ طبقاتی و بوستر · VS | 9 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/vs-16.jpg | 2026-12-07 |
+| `wxm-a-5cd69c` | اسپرونی · پمپ بشقابی (گریز از مرکز) · WXM A | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/wxm-a.jpg | 2026-12-07 |
+| `wxm-c-b22f81` | اسپرونی · پمپ بشقابی (گریز از مرکز) · WXM C | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/wxm-c.jpg | 2026-12-07 |

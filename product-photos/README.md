@@ -115,12 +115,12 @@ JET-L1) عکس همان زیرمدل گذاشته شد. شماره صفحه‌ه
 | `jet-7ea496.webp` | پمپ جتی (خودمکش) · JET | ۱ | www.shimgepump.com |
 | `qb-177bb5.webp` | پمپ بشقابی (گریز از مرکز) · QB | ۱ | www.shimgepump.com |
 
-### اسپرونی — ۶۴ عکس، ۱۰۸ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+### اسپرونی — ۷۹ عکس، ۱۴۲ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
 
 همه از صفحهٔ محصول همان مدل در سایت رسمی سازنده، `speroni.it` (عکس اصلی هر
 صفحه). نام صفحه با مدل نمونهٔ خانواده جور شد (مثلاً CS 32 برای CS 32/40/50).
-SAM 316 عمداً گذاشته نشد: عکس رسمی‌اش دو پمپ کنار هم است و برای یک قلم
-گمراه‌کننده است.
+SAM 316 و SCMX-L عمداً گذاشته نشدند: عکس رسمی‌شان دو پمپ کنار هم است و
+برای یک قلم گمراه‌کننده است.
 
 | فایل | خانواده | محصول | منبع |
 |---|---|---|---|
@@ -188,6 +188,21 @@ SAM 316 عمداً گذاشته نشد: عکس رسمی‌اش دو پمپ کن�
 | `subtron-fdfb0a.webp` | پمپ کف‌کش و شناور · SUBTRON | ۱ | www.speroni.it |
 | `sxs-da-8e3e8d.webp` | پمپ کف‌کش و شناور · SXS DA | ۱ | www.speroni.it |
 | `ts-858c19.webp` | پمپ کف‌کش و شناور · TS | ۱ | www.speroni.it |
+| `ram-6f8446.webp` | پمپ طبقاتی و بوستر · RAM | ۱ | www.speroni.it |
+| `rem-a633d0.webp` | پمپ طبقاتی و بوستر · REM | ۱ | www.speroni.it |
+| `rgxm-86637c.webp` | پمپ طبقاتی و بوستر · RGXM | ۳ | www.speroni.it |
+| `rsm-f45e7b.webp` | پمپ طبقاتی و بوستر · RSM | ۲ | www.speroni.it |
+| `rsxm-3b9241.webp` | پمپ طبقاتی و بوستر · RSXM | ۳ | www.speroni.it |
+| `rvm-5dbb96.webp` | پمپ طبقاتی و بوستر · RVM | ۲ | www.speroni.it |
+| `rvxm-598ba7.webp` | پمپ طبقاتی و بوستر · RVXM | ۳ | www.speroni.it |
+| `rxm-dc6804.webp` | پمپ طبقاتی و بوستر · RXM | ۳ | www.speroni.it |
+| `scm-xf-d3d14a.webp` | پمپ کف‌کش و شناور · SCM XF | ۱ | www.speroni.it |
+| `scmx-609c77.webp` | پمپ کف‌کش و شناور · SCMX | ۱ | www.speroni.it |
+| `sm-0493d8.webp` | پمپ جتی (خودمکش) · SM | ۱ | www.speroni.it |
+| `vr-14eb4f.webp` | پمپ طبقاتی و بوستر · VR | ۲ | www.speroni.it |
+| `vs-b92a8e.webp` | پمپ طبقاتی و بوستر · VS | ۹ | www.speroni.it |
+| `wxm-a-5cd69c.webp` | پمپ بشقابی (گریز از مرکز) · WXM A | ۱ | www.speroni.it |
+| `wxm-c-b22f81.webp` | پمپ بشقابی (گریز از مرکز) · WXM C | ۱ | www.speroni.it |
 
 ## چرا webp و نه فایل اصلی
 
