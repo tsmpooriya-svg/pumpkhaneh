@@ -30,7 +30,8 @@ export function buildBaseMetadata(settings?: {
 }
 
 /** تصویر پیش‌فرض — همان طرح عمومی کاتالوگ، رستر شده */
-const OG_FALLBACK = "/images/og/products/generic.png";
+/** لوگوی کامل پمپ خانه، برش ۱۲۰۰×۶۳۰ */
+const OG_FALLBACK = "/brand/og.jpg";
 
 /** متادیتای پایه — مقادیر پیش‌فرض؛ `buildBaseMetadata` آن را با تنظیمات ترکیب می‌کند */
 export const baseMetadata: Metadata = {

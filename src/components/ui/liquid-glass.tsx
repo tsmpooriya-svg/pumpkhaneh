@@ -16,7 +16,14 @@
  * =============================================================================
  */
 
-export const liquidGlassScript = `(function(){try{var b=navigator.userAgentData&&navigator.userAgentData.brands;var c=b?b.some(function(x){return /Chromium/.test(x.brand)}):/Chrome\\//.test(navigator.userAgent)&&!/Edg\\/|OPR\\//.test(navigator.userAgent)||/Edg\\//.test(navigator.userAgent);if(c&&!matchMedia("(prefers-reduced-transparency: reduce)").matches){document.documentElement.setAttribute("data-lg","refract")}}catch(e){}})();`;
+/**
+ * سیستم ضعیف (۴ هسته یا کمتر، یا ۴ گیگ رم یا کمتر): data-perf="low" روی <html>.
+ * شیدرها و صحنهٔ سه‌بعدی با رزولوشن کمتر می‌کشند و شکست نور SVG شیشه‌ها (که
+ * روی GPU ضعیف هر فریم گران است) خاموش می‌ماند؛ شیشهٔ مات همان می‌ماند.
+ */
+export const perfTierScript = `(function(){try{var n=navigator,c=n.hardwareConcurrency||8,m=n.deviceMemory||8;if(c<=4||m<=4){document.documentElement.setAttribute("data-perf","low")}}catch(e){}})();`;
+
+export const liquidGlassScript = `(function(){try{if(document.documentElement.getAttribute("data-perf")==="low")return;var b=navigator.userAgentData&&navigator.userAgentData.brands;var c=b?b.some(function(x){return /Chromium/.test(x.brand)}):/Chrome\\//.test(navigator.userAgent)&&!/Edg\\/|OPR\\//.test(navigator.userAgent)||/Edg\\//.test(navigator.userAgent);if(c&&!matchMedia("(prefers-reduced-transparency: reduce)").matches){document.documentElement.setAttribute("data-lg","refract")}}catch(e){}})();`;
 
 export function LiquidGlassFilters() {
   return (

@@ -3,31 +3,24 @@
 import * as React from "react";
 
 import { Scramble } from "@/components/motion/scramble";
-import { Logomark } from "@/components/ui/icons";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
+import { PK_REVEAL_RELEASE_MS, PumpkhanehGlassReveal } from "@/components/ui/liquid-glass-logo-reveal";
 import { siteConfig } from "@/config/site";
 
 /**
  * =============================================================================
  *  صفحهٔ بارگذاری اول سایت
  * =============================================================================
- *  الهام از «Preloader» (slide-up) و «Scramble Text» در 21st.dev.
- *
- *  چیزی که کاربر می‌بیند باید بی‌درنگ «در حال بارگذاری» خوانده شود:
- *    • پروانهٔ برند وسط صفحه می‌چرخد
- *    • حلقهٔ مسی دورش با پیشرفت واقعیِ آماده‌شدن صفحه پر می‌شود
- *    • زیرش نام سایت و «در حال بارگذاری…»
- *  بعد کل لایه مثل پرده بالا می‌رود و سایت پیدا می‌شود.
- *
- *  حلقه از سیگنال‌های واقعی جلوتر نمی‌رود (۵۰٪ آماده‌شدن جاوااسکریپت · ۸۰٪
- *  فونت‌ها · ۱۰۰٪ رویداد load) و در عین حال در طول کف زمانی آرام پر می‌شود.
- *  عدد درصد نمایش داده نمی‌شود، چون این‌ها مرحله‌اند نه بایت دانلودشده.
+ *  «Liquid Glass Logo Reveal» از 21st.dev: قطره‌ای شیشه‌ای فرود می‌آید، پهن
+ *  می‌شود و حرف P لوله‌ای پمپ خانه را در لبه‌اش می‌شکند، بعد رهایش می‌کند.
+ *  پشتش پس‌زمینهٔ زندهٔ مسی هیرو (تیره‌تر) دیده می‌شود و زیرش نام سایت. بعد
+ *  لایه با بزرگ‌شدن آرام و محوشدن، در صفحهٔ اصلی حل می‌شود.
  *
  *  چرخه عمر:
  *    ۱. سرور لایه را رندر می‌کند (بدون پرش، بدون اجرای JS دیده می‌شود)
  *    ۲. کلاینت منتظر load و document.fonts.ready می‌ماند
- *    ۳. کف زمانی MIN_VISIBLE_MS رعایت می‌شود تا برای بارگذاری از کش یک فلش
- *       زشت دیده نشود
- *    ۴. data-exit گذاشته می‌شود، پرده بالا می‌رود و کامپوننت حذف می‌شود
+ *    ۳. صبر تا شیشه لوگو را رها کند (PK_REVEAL_RELEASE_MS) و کف MIN_VISIBLE_MS
+ *    ۴. data-exit گذاشته می‌شود، لایه محو می‌شود و کامپوننت حذف می‌شود
  *
  *  هر نشست مرورگر فقط یک‌بار. بدون JS، انیمیشن failsafe بعد از ۸ ثانیه لایه را
  *  کنار می‌برد.
@@ -40,8 +33,8 @@ import { siteConfig } from "@/config/site";
  * که برای بارگذاری از کش فلش زشت دیده نشود.
  */
 const MIN_VISIBLE_MS = 800;
-/** باید با طول انیمیشن خروج `loader-curtain` در globals.css یکی باشد */
-const EXIT_MS = 760;
+/** باید با طول انیمیشن خروج `loader-dissolve` در globals.css یکی باشد */
+const EXIT_MS = 700;
 
 const SEEN_KEY = "pumpkhaneh-loader-seen";
 
@@ -74,6 +67,7 @@ const noopSubscribe = () => () => {};
 export function LoadingScreen() {
   const [phase, setPhase] = React.useState<"visible" | "exiting" | "done">("visible");
   const rootRef = React.useRef<HTMLDivElement>(null);
+  const revealDone = React.useRef<() => void>(() => {});
 
   /*
    * آیا لایه در همین نشست قبلاً دیده شده؟ با useSyncExternalStore خوانده
@@ -119,10 +113,16 @@ export function LoadingScreen() {
         ? Promise.resolve()
         : new Promise<void>((r) => window.addEventListener("load", () => r(), { once: true }));
 
-    void Promise.all([fonts, loaded]).then(() => {
+    // شیشه تا وقتی لوگو را رها نکرده پرده بالا نمی‌رود؛ اگر WebGL نبود، سقف ۲ ثانیه
+    const revealed = new Promise<void>((resolve) => {
+      revealDone.current = () => window.setTimeout(resolve, PK_REVEAL_RELEASE_MS + 300);
+      window.setTimeout(resolve, 2000 + PK_REVEAL_RELEASE_MS);
+    });
+
+    void Promise.all([fonts, loaded, revealed]).then(() => {
       if (cancelled) return;
       real = 1;
-      const remaining = Math.max(300, MIN_VISIBLE_MS - (performance.now() - startedAt));
+      const remaining = Math.max(0, MIN_VISIBLE_MS - (performance.now() - startedAt));
       exitTimer = window.setTimeout(() => {
         if (cancelled) return;
         setPhase("exiting");
@@ -172,29 +172,19 @@ export function LoadingScreen() {
        */
       aria-hidden="true"
     >
-      <div className="loader-content">
-        {/* پروانهٔ چرخان + حلقهٔ پیشرفت */}
-        <div className="loader-spinner">
-          <svg viewBox="0 0 120 120" className="loader-ring">
-            <circle cx="60" cy="60" r="54" className="loader-ring-track" />
-            <circle cx="60" cy="60" r="54" className="loader-ring-fill" pathLength={100} />
-          </svg>
-          <Logomark className="loader-impeller" />
-        </div>
+      {/* همان پس‌زمینهٔ زندهٔ مسی هیرو، تیره‌تر */}
+      <AmbientBackdrop contained intensity={0.85} />
+      <div aria-hidden className="loader-veil" />
 
-        <p className="font-display text-2xl font-extrabold text-[var(--fg-primary)]">{siteConfig.name}</p>
-        <p className="mt-1.5 font-mono text-label tracking-[0.34em] text-[var(--fg-subtle)]">
+      <div className="loader-content">
+        {/* قطرهٔ شیشه‌ای که لوگو را نشان می‌دهد (21st: Liquid Glass Logo Reveal) */}
+        <PumpkhanehGlassReveal clear className="loader-glass" onStart={() => revealDone.current()} />
+
+        <p className="font-display text-2xl font-extrabold text-[#f4f1ec]">{siteConfig.name}</p>
+        <p className="mt-1.5 font-mono text-label tracking-[0.34em] text-[#8f8a84]">
           <Scramble text={siteConfig.latinName.toUpperCase()} trigger={1} />
         </p>
 
-        <p className="loader-label">
-          در حال بارگذاری
-          <span className="loader-dots" aria-hidden>
-            <span>.</span>
-            <span>.</span>
-            <span>.</span>
-          </span>
-        </p>
       </div>
     </div>
   );

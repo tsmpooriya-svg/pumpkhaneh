@@ -165,7 +165,10 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
 
       /* ---------------- renderer, scene, camera ---------------- */
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // ۱.۵ به‌جای ۲ (تفاوتی دیده نمی‌شود و ~۴۴٪ پیکسل کمتر)؛ سیستم ضعیف ۱
+      const lowPerf = document.documentElement.dataset.perf === "low";
+      let pixelRatio = Math.min(window.devicePixelRatio, lowPerf ? 1 : 1.5);
+      renderer.setPixelRatio(pixelRatio);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.05;
@@ -542,8 +545,28 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
       ro.observe(host);
 
       let last = performance.now();
+      /*
+        اگر سیستم کم آورد (میانگین فریم بیش از ~۲۸ میلی‌ثانیه در ۴۵ فریم)، رزولوشن
+        صحنه یک پله پایین می‌آید تا حداقل ۱؛ شکل و حرکت همان می‌ماند.
+      */
+      let slowSum = 0;
+      let slowCount = 0;
+      const adapt = (ms: number) => {
+        if (pixelRatio <= 1 || ms > 200) return;
+        slowSum += ms;
+        if (++slowCount < 45) return;
+        if (slowSum / slowCount > 28) {
+          pixelRatio = Math.max(1, pixelRatio - 0.25);
+          renderer.setPixelRatio(pixelRatio);
+          resize();
+        }
+        slowSum = 0;
+        slowCount = 0;
+      };
+
       const frame = (now: number) => {
         raf = 0;
+        adapt(now - last);
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         if (!reduce) {

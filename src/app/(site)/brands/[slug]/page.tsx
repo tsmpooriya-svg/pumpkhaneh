@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/motion/reveal";
 import { PageHeader } from "@/components/site/breadcrumb";
 import { ProductCard } from "@/components/site/product-card";
-import { ProductHoverShowcase } from "@/components/site/product-hover-showcase";
+import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
+import { ProductProfileCarousel } from "@/components/site/product-profile-carousel";
 import { pageMetadata } from "@/lib/seo";
 import { decodeRouteParam, toFaDigits } from "@/lib/utils";
 import { getBrandBySlug, getBrands, listProducts } from "@/modules/catalog/queries";
@@ -44,7 +45,7 @@ export default async function BrandPage({ params }: { params: Params }) {
   if (!brand || !brand.isActive) notFound();
 
   const { items, total } = await listProducts({ brand: brand.slug, pageSize: 24 });
-  // ویترین بالای فهرست: اول کالاهای ویژه، بعد بقیه، تا شش تا
+  // ویترین کارتی بالای فهرست: اول کالاهای ویژه، بعد بقیه، تا شش تا
   const showcase = [...items.filter((p) => p.isFeatured), ...items.filter((p) => !p.isFeatured)].slice(0, 6);
 
   return (
@@ -78,11 +79,13 @@ export default async function BrandPage({ params }: { params: Params }) {
       </PageHeader>
 
       <div className="shell py-12">
-        {/* فقط کامپیوتر: ویترین اشاره‌ای پرفروش‌های همین برند */}
+        {/* ویترین کارتی پرفروش‌های همین برند */}
         {showcase.length >= 3 && (
-          <section className="mb-12 hidden lg:block">
-            <h2 className="mb-5 font-display text-xl font-bold">پرفروش‌های {brand.name}</h2>
-            <ProductHoverShowcase products={showcase} label={`پرفروش‌های ${brand.name}`} />
+          <section className="relative isolate mb-14 overflow-hidden rounded-3xl border border-[var(--border-subtle)] px-4 py-8 sm:px-8 sm:py-10">
+            <AmbientBackdrop contained intensity={0.6} />
+            <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
+            <h2 className="mb-7 text-center font-display text-xl font-bold sm:text-2xl">پرفروش‌های {brand.name}</h2>
+            <ProductProfileCarousel products={showcase} label={`پرفروش‌های ${brand.name}`} />
           </section>
         )}
         {items.length === 0 ? (
