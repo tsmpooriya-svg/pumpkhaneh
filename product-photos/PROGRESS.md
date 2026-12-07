@@ -250,7 +250,7 @@
 | `top-multi-59084d` | پدرولو · پمپ کف‌کش و شناور · TOP MULTI | 5 | ✅ | TOP MULTI-AD بدنهٔ سیاه دارد و بقیه استیل؛ عکس رسمی هر کدام در pedrollo.com هست ولی خانواده یکی است؛ اجرای هفتم: با پشتیبانی تازهٔ عکس تک‌محصول (`product-photos/products/<نامک>`) هر پنج مدل عکس رسمی خودشان را از pedrollo.com گرفتند (۵ محصول) | 2026-12-07 |
 | `future-jet-c155e2` | پدرولو · پمپ جتی (خودمکش) · FUTURE JET | 2 | ✅ | FUTURE JET چدنی و FUTURE JET-ST استیل؛ اجرای هفتم: عکس تک‌محصول برای FUTURE JET و FUTURE JET-ST از pedrollo.com (۲ محصول) | 2026-12-07 |
 | `plurijet-363260` | پدرولو · پمپ جتی (خودمکش) · PLURIJET | 3 | ✅ | PLURIJET 80-100 استیل، 90-120 و 90-130-200 بدنهٔ دیگر؛ اجرای هفتم: عکس تک‌محصول برای هر سه مدل از pedrollo.com (۳ محصول) | 2026-12-07 |
-| `steadypres-8b31b0` | پدرولو · ست کنترل و هوشمند پمپ · STEADYPRES | 2 | 🔄 | STEADYPRES و STEADYPRES 4.0 بدنهٔ متفاوت؛ اجرای هفتم: STEADYPRES 4.0 عکس تک‌محصول گرفت (✅)؛ STEADYPRES بی‌شماره در pedrollo.com/en/steadypres/ فقط عکس تبلیغاتی با پس‌زمینهٔ خانه/جاده دارد (پس‌زمینه تمیز نمی‌شود) و فایل STEADYPRES.webp سایت، STEADYPRES 2.0 (مدل قدیمی، شکل دیگر) است؛ ایدهٔ بعد: کاتالوگ PDF پدرولو برای عکس استودیویی | 2026-12-07 |
+| `steadypres-8b31b0` | پدرولو · ست کنترل و هوشمند پمپ · STEADYPRES | 2 | ✅ | اجرای هفتم: STEADYPRES 4.0 عکس تک‌محصول گرفت؛ اجرای هشتم: STEADYPRES بی‌شماره از دیتاشیت رسمی pedrollo.com/public/allegati/STEADYPRES_EN_50Hz.pdf (عکس استودیویی با پس‌زمینهٔ سفید) | 2026-12-08 |
 | `dhl-798ddd` | پدرولو · سیرکولاتور و پشت آبگرمکنی · DHL | 1 | ✅ | عکس رسمی pedrollo.com دو سیرکولاتور کنار هم است؛ اجرای هفتم: عکس اصلی فعلی صفحهٔ pedrollo.com/en/dhl/ (066_DHL-Circolatore-v21_1.webp) تک سیرکولاتور است — گذاشته شد | 2026-12-07 |
 | `sam-56ccac` | اسپرونی · پمپ کف‌کش و شناور · SAM | 1 | ✅ | عکس رسمی speroni.it دو پمپ کنار هم است؛ اجرای هفتم: پمپ چپ (نسخهٔ فلوتر دار) از همان عکس رسمی speroni.it/en/articolo/sam-316/ بریده شد | 2026-12-07 |
 | `scmx-l-ca034f` | اسپرونی · پمپ کف‌کش و شناور · SCMX L | 1 | ✅ | عکس رسمی speroni.it دو پمپ کنار هم است؛ اجرای هفتم: پمپ راست (با فلوتر، یعنی L) از عکس رسمی speroni.it/en/articolo/scmx-l/ بریده شد | 2026-12-07 |
@@ -261,10 +261,10 @@
 | `qdx-k-bb7d69` | شیمجه · پمپ کف‌کش و شناور · QDX K | 4 | 🔄 | سایت شیمجه فقط QDX-K3 و L3 دارد؛ تطبیق K با K3 قطعی نیست | 2026-12-07 |
 | `edh-138b08` | لئو · پمپ طبقاتی و بوستر · EDH | 3 | ✅ | عکس رسمی از برگهٔ «Product Information EDH15-10» لئو (PDF با سربرگ LEO 利欧، image.stoking.ru). دفترچهٔ EDH فقط نقاشی خطی داشت | 2026-12-07 |
 | `lc-786a7a` | اسپرونی · پمپ جتی (خودمکش) · LC | 1 | ✅ | صفحهٔ رسمی «LC 50» در speroni.it (موتورپمپ بنزینی؛ همان مدل) | 2026-12-07 |
-| `winner-4056b2` | ابارا · پمپ کف‌کش و شناور · WINNER | 1 | 🔄 | در سایت فعلی ebaraeurope.com صفحه ندارد (۴۰۴)؛ دفترچهٔ رسمی WINNER 4N-4WN فقط نقشهٔ خطی دارد. ایدهٔ بعد: کاتالوگ PDF ابارا روی pdf.directindustry | 2026-12-07 |
+| `winner-4056b2` | ابارا · پمپ کف‌کش و شناور · WINNER | 1 | 🔄 | WINNER پمپ شناور ۴ اینچ چاه است (WINNER 4N). اجرای هشتم: دیتاشیت Motralec عکس ۵۳×۳۴۲ دارد و کاتالوگ رسمی «Pompe Sommerse FR» ابارا (ebaraeurope.com، صفحهٔ ۱۳) فقط عکس گروهی سه پمپ ۲۱۷×۴۲۲ — هر دو برای عکس محصول کم‌وضوح‌اند. ایدهٔ بعد: کاتالوگ ابارا به زبان‌های دیگر (IT/EN) با وضوح بالاتر، teploradost.com.ua/files/booklet_winner.pdf | 2026-12-08 |
 | `evmg-d43721` | ابارا · پمپ طبقاتی و بوستر · EVMG | 1 | ✅ | صفحهٔ evmg در ebaraeurope.com نیست؛ ایدهٔ بعد: ebara.com/global و کاتالوگ EVM؛ اجرای هفتم: دیتاشیت رسمی EVMG 3~18 (https://www.motralec.com/public/fichiers/docs/Ebara-EVMG-.pdf، صفحهٔ ۱) — عکس اصلی (پمپ بزرگ‌تر) برداشته شد | 2026-12-07 |
-| `perla-883738` | ابارا · پمپ کف‌کش و شناور · PERLA | 1 | 🔄 | در ebaraeurope.com نیست (۴۰۴) | 2026-12-07 |
-| `drainmaster-32093a` | اسپرونی · پمپ کف‌کش و شناور · DRAINMASTER | 1 | 🔄 | در نقشهٔ سایت speroni.it نیست (فقط DRAINBOX) | 2026-12-07 |
+| `perla-883738` | ابارا · پمپ کف‌کش و شناور · PERLA | 1 | ✅ | اجرای هشتم: دیتاشیت رسمی ابارا PERLA روی motralec.com (عکس جاسازی‌شدهٔ ۴۷۰×۶۲۷) | 2026-12-08 |
+| `drainmaster-32093a` | اسپرونی · پمپ کف‌کش و شناور · DRAINMASTER | 1 | ✅ | اجرای هشتم: دیتاشیت رسمی اسپرونی روی motralec.com؛ عکس ۶ تکه در PDF با PyMuPDF از روی جای تکه‌ها سرهم شد (بدون واترمارک صفحه) | 2026-12-08 |
 | `sp-b9f03c` | تایفو · پمپ کف‌کش و شناور · SP (6SP استیل) | 4 | ✅ | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/6SP/6SP-1.jpg؛ از دو پمپ عکس، پمپ بزرگ بریده شد | 2026-12-07 |
 | `tnf-e3365e` | تایفو · پمپ بشقابی · TNF | 3 | ✅ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TNF/TNF-1.jpg | 2026-12-07 |
 | `wq-548cec` | تایفو · پمپ کف‌کش و شناور · WQ (لجن‌کش سه‌فاز) | 3 | ✅ | https://www.chinataifu.com/fodder/product/Submersible-Pump/WQD/WQD-1.jpg؛ مدل‌های WQ15-25-3، WQ50-18-5.5 و WQ45-22-7.5 در جدول همین صفحه‌اند | 2026-12-07 |
@@ -296,4 +296,4 @@
 | `rs-20b98a` | اس‌کا‌اف · بلبرینگ · RS | 2 | ✅ | عکس رسمی 6203-2RSH از skf.com (صفحه با Playwright رندر شد؛ عکس از cdn.skfmediahub.skf.com) | 2026-12-07 |
 | `zz-28043e` | اس‌کا‌اف · بلبرینگ · ZZ | 1 | ✅ | عکس رسمی 6204-2Z از skf.com | 2026-12-07 |
 
-| `cam-860433` | پنتاکس · پمپ جتی (خودمکش) · CAM | 1 | 🔄 | اجرای هفتم: pentax-pumps.it و .com از اینجا 403 می‌دهند و directindustry پشت چالش Cloudflare است (دور زده نمی‌شود). ایدهٔ بعد: کاتالوگ PDF پنتاکس روی دامنهٔ نمایندگی‌ها (مثل adendorff.co.za، hidraulicart.com) | 2026-12-07 |
+| `cam-860433` | پنتاکس · پمپ جتی (خودمکش) · CAM | 1 | ✅ | اجرای هشتم: کاتالوگ رسمی پنتاکس (صفحهٔ CAM، عکس CAM 50R÷140 که CAM100 را می‌پوشاند) روی cdn.autosolar.pe؛ عکس جاسازی‌شده + ماسک شفافیت بیرون کشیده شد. پیش‌تر: pentax-pumps.it ‏403، directindustry پشت Cloudflare | 2026-12-08 |

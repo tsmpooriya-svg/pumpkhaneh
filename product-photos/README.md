@@ -417,3 +417,12 @@ STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (ف�
 ۳۳۰ کیلوبایت شدند. اختلاف خروجی نهایی با مسیر PNG اندازه‌گیری شد: به‌طور
 میانگین ۱ واحد از ۲۵۵ — یعنی دیده نمی‌شود. فایل اصلی PNG دست صاحب سایت است و
 اگر روزی لازم شد، همین‌جا جایگزین می‌شود.
+
+اجرای هشتم — چهار خانوادهٔ تک‌محصولی از دیتاشیت/کاتالوگ رسمی سازنده (عکس جاسازی‌شده داخل PDF بیرون کشیده شد، نه رندر صفحه؛ پس واترمارک نمایندگی روی صفحه به عکس نمی‌رسد):
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `cam-860433.webp` | پنتاکس · CAM (CAM100/01) | ۱ | کاتالوگ رسمی پنتاکس، صفحهٔ «CAM — Self-priming»، عکس «CAM 50R÷140» (نسخهٔ نمایندگی: https://cdn.autosolar.pe/pdf/ficha-tecnica-bomba-de-agua-autocebante-cam-pentax.pdf) |
+| `drainmaster-32093a.webp` | اسپرونی · DRAINMASTER | ۱ | دیتاشیت رسمی اسپرونی DRAINMASTER (نسخهٔ نمایندگی Motralec: https://www.motralec.com/public/fichiers/docs/Speroni-DRAINMASTER.pdf)، صفحهٔ ۱ — عکس در PDF به ۶ تکه بریده شده بود و از روی جای هر تکه دوباره سرهم شد |
+| `perla-883738.webp` | ابارا · PERLA | ۱ | دیتاشیت رسمی ابارا PERLA (نسخهٔ Motralec: https://www.motralec.com/public/fichiers/docs/Ebara_PERLA.pdf)، صفحهٔ ۱ — عکس منبع تک‌رنگ است |
+| `steadypres-8b31b0.webp` | پدرولو · STEADYPRES (بی‌شماره) | ۱ | دیتاشیت رسمی پدرولو https://www.pedrollo.com/public/allegati/STEADYPRES_EN_50Hz.pdf، صفحهٔ ۱ (STEADYPRES 4.0 عکس تک‌محصول خودش را دارد و دست نمی‌خورد) |
