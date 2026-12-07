@@ -154,3 +154,62 @@
 | `vs-b92a8e` | اسپرونی · پمپ طبقاتی و بوستر · VS | 9 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/vs-16.jpg | 2026-12-07 |
 | `wxm-a-5cd69c` | اسپرونی · پمپ بشقابی (گریز از مرکز) · WXM A | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/wxm-a.jpg | 2026-12-07 |
 | `wxm-c-b22f81` | اسپرونی · پمپ بشقابی (گریز از مرکز) · WXM C | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/wxm-c.jpg | 2026-12-07 |
+| `sr-e52de2` | پدرولو · پمپ کف‌کش و شناور · SR | 3 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/4SR.webp | 2026-12-07 |
+| `fcr-00751c` | پدرولو · پمپ طبقاتی و بوستر · FCR | 3 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/FCR.webp | 2026-12-07 |
+| `jsw-28cc28` | پدرولو · پمپ جتی (خودمکش) · JSW | 2 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/JSW-1-2.webp | 2026-12-07 |
+| `cp-06dc14` | پدرولو · پمپ دو پروانه · CP | 2 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/2CP.webp | 2026-12-07 |
+| `hr-801112` | پدرولو · پمپ کف‌کش و شناور · HR | 2 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/4HR.webp | 2026-12-07 |
+| `pq-c9e92a` | پدرولو · پمپ محیطی · PQ | 2 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQ.webp | 2026-12-07 |
+| `zxm-4442aa` | پدرولو · پمپ کف‌کش و شناور · ZXm | 2 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/ZXm-1.webp | 2026-12-07 |
+| `cb-919a89` | پدرولو · پمپ طبقاتی و بوستر · CB | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CB2.webp | 2026-12-07 |
+| `cp-515e3c` | پدرولو · پمپ بشقابی (گریز از مرکز) · CP | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CP.webp | 2026-12-07 |
+| `cp-up-208411` | پدرولو · پمپ بشقابی (گریز از مرکز) · CP up | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CP-1.webp | 2026-12-07 |
+| `cp-st-e447ea` | پدرولو · پمپ بشقابی (گریز از مرکز) · CP ST | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CP-ST.webp | 2026-12-07 |
+| `hf-high-9e6512` | پدرولو · پمپ بشقابی (گریز از مرکز) · HF High | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/HF-AP.webp | 2026-12-07 |
+| `hf-medium-f2f838` | پدرولو · پمپ بشقابی (گریز از مرکز) · HF Medium | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/HF-MP.webp | 2026-12-07 |
+| `nga-1e838b` | پدرولو · پمپ بشقابی (گریز از مرکز) · NGA | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/NGA.webp | 2026-12-07 |
+| `nga-pro-96872a` | پدرولو · پمپ بشقابی (گریز از مرکز) · NGA PRO | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/NGA-PRO.webp | 2026-12-07 |
+| `turbo-909dd6` | پدرولو · پمپ بشقابی (گریز از مرکز) · TURBO | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/TURBO.webp | 2026-12-07 |
+| `ck-7e3d10` | پدرولو · پمپ جتی (خودمکش) · CK | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CK.webp | 2026-12-07 |
+| `ckr-e0af7b` | پدرولو · پمپ جتی (خودمکش) · CKR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/CKR.webp | 2026-12-07 |
+| `jcr-7db501` | پدرولو · پمپ جتی (خودمکش) · JCR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/JCR.webp | 2026-12-07 |
+| `pks-9f0f43` | پدرولو · پمپ جتی (خودمکش) · PKS | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PKS.webp | 2026-12-07 |
+| `sprinkler-34afe0` | پدرولو · پمپ جتی (خودمکش) · SPRINKLER | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/SPRINKLER.webp | 2026-12-07 |
+| `wr-0b0197` | پدرولو · سیرکولاتور و پشت آبگرمکنی · WR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/WR.webp | 2026-12-07 |
+| `block-a75bfe` | پدرولو · پمپ کف‌کش و شناور · BLOCK | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/4-BLOCK.webp | 2026-12-07 |
+| `st-4a2539` | پدرولو · پمپ کف‌کش و شناور · ST | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/6ST.webp | 2026-12-07 |
+| `davis-bdb69b` | پدرولو · پمپ کف‌کش و شناور · DAVIS | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/DAVIS.webp | 2026-12-07 |
+| `fluid-solar-64862b` | پدرولو · پمپ کف‌کش و شناور · FLUID SOLAR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/FLUID-SOLAR.webp | 2026-12-07 |
+| `nk-e06c52` | پدرولو · پمپ کف‌کش و شناور · NK | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/NK.webp | 2026-12-07 |
+| `up-355cc8` | پدرولو · پمپ کف‌کش و شناور · UP | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/UP.webp | 2026-12-07 |
+| `cp-i-becf60` | پدرولو · پمپ طبقاتی و بوستر · CP I | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/2-5CP-I.webp | 2026-12-07 |
+| `cr-72502a` | پدرولو · پمپ طبقاتی و بوستر · CR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/2-5CR.webp | 2026-12-07 |
+| `ht-391a9b` | پدرولو · پمپ طبقاتی و بوستر · HT | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/HT.webp | 2026-12-07 |
+| `ht-pro-6d641d` | پدرولو · پمپ طبقاتی و بوستر · HT PRO | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/HT-PRO.webp | 2026-12-07 |
+| `mk-a580ca` | پدرولو · پمپ طبقاتی و بوستر · MK | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/MK.webp | 2026-12-07 |
+| `vsp-34f7bb` | پدرولو · پمپ طبقاتی و بوستر · VSP | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/VSP.webp | 2026-12-07 |
+| `pk-edd609` | پدرولو · پمپ محیطی · PK | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PK.webp | 2026-12-07 |
+| `pkm-6d8421` | پدرولو · پمپ محیطی · PKm | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PKm-60.webp | 2026-12-07 |
+| `pq-pps-b24508` | پدرولو · پمپ محیطی · PQ PPS | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQ-81-PPS.webp | 2026-12-07 |
+| `pq-bs-c5356a` | پدرولو · پمپ محیطی · PQ Bs | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQ-Bs.webp | 2026-12-07 |
+| `pq-ind-aa93ee` | پدرولو · پمپ محیطی · PQ IND | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQ-IND.webp | 2026-12-07 |
+| `pqa-dc4944` | پدرولو · پمپ محیطی · PQA | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQA.webp | 2026-12-07 |
+| `pv-3a289b` | پدرولو · پمپ محیطی · PV | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PV.webp | 2026-12-07 |
+| `bc-58834d` | پدرولو · پمپ کف‌کش و شناور · BC | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/BC.webp | 2026-12-07 |
+| `family-7b3419` | پدرولو · پمپ کف‌کش و شناور · FAMILY | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/FAMILY.webp | 2026-12-07 |
+| `rx-2e0610` | پدرولو · پمپ کف‌کش و شناور · RX | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/RX.webp | 2026-12-07 |
+| `rx-vortex-180a1a` | پدرولو · پمپ کف‌کش و شناور · RX VORTEX | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/RX-VORTEX.webp | 2026-12-07 |
+| `tex-accc90` | پدرولو · پمپ کف‌کش و شناور · TEX | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/TEX.webp | 2026-12-07 |
+| `top-cf88da` | پدرولو · پمپ کف‌کش و شناور · TOP | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/TOP.webp | 2026-12-07 |
+| `top-floor-3c3e80` | پدرولو · پمپ کف‌کش و شناور · TOP FLOOR | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/TOP-FLOOR.webp | 2026-12-07 |
+| `top-vortex-2d4aa9` | پدرولو · پمپ کف‌کش و شناور · TOP VORTEX | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/TOP-VORTEX.webp | 2026-12-07 |
+| `vx-692bfe` | پدرولو · پمپ کف‌کش و شناور · VX | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/VX.webp | 2026-12-07 |
+| `zxm-gm-f00a6a` | پدرولو · پمپ کف‌کش و شناور · ZXm GM | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/ZXm-2-GM.webp | 2026-12-07 |
+| `dg-fit-40e1e3` | پدرولو · ست کنترل و هوشمند پمپ · DG FIT | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/DG-FIT.webp | 2026-12-07 |
+| `easypress-10635c` | پدرولو · ست کنترل و هوشمند پمپ · EASYPRESS | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/EASYPRESS.webp | 2026-12-07 |
+| `easysmall-03e59a` | پدرولو · ست کنترل و هوشمند پمپ · EASYSMALL | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/EASYSMALL.webp | 2026-12-07 |
+| `preset-e02ef8` | پدرولو · ست کنترل و هوشمند پمپ · PRESET | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PRESET.webp | 2026-12-07 |
+| `presflo-multi-cbbd4f` | پدرولو · ست کنترل و هوشمند پمپ · PRESFLO MULTI | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PRESFLO-MULTI.webp | 2026-12-07 |
+| `presflo-vario-0bcb52` | پدرولو · ست کنترل و هوشمند پمپ · PRESFLO VARIO | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PRESFLO-VARIO.webp | 2026-12-07 |
+| `pro-dg-33ef40` | پدرولو · ست کنترل و هوشمند پمپ · PRO DG | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PRO-DG.webp | 2026-12-07 |
+| `pq-mf-2c16b3` | پدرولو · پمپ محیطی · PQ MF | 1 | ✅ | https://www.pedrollo.com/wp-content/uploads/products/PQ-MF.webp | 2026-12-07 |

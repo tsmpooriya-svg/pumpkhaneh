@@ -204,6 +204,76 @@ SAM 316 و SCMX-L عمداً گذاشته نشدند: عکس رسمی‌شان �
 | `wxm-a-5cd69c.webp` | پمپ بشقابی (گریز از مرکز) · WXM A | ۱ | www.speroni.it |
 | `wxm-c-b22f81.webp` | پمپ بشقابی (گریز از مرکز) · WXM C | ۱ | www.speroni.it |
 
+### پدرولو — ۵۹ عکس، ۶۸ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+همه عکس اصلی صفحهٔ همان سری در سایت رسمی `pedrollo.com`. خانواده‌هایی که چند
+سری با ظاهر متفاوت را با هم دارند فعلاً عکس نگرفتند: TOP MULTI (نسخهٔ AD سیاه
+است)، FUTURE JET (نسخهٔ ST استیل است)، STEADYPRES (نسخهٔ 4.0 بدنهٔ دیگری دارد) و
+PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌اش دو پمپ است. جایی که سری‌ها
+هم‌شکل‌اند (3SR/4SR/6SR، FCR، JSW، 2CP، 4HR/6HR، PQ، ZXm 1/2) عکس سری اول آمده.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `sr-e52de2.webp` | پمپ کف‌کش و شناور · SR | ۳ | www.pedrollo.com |
+| `fcr-00751c.webp` | پمپ طبقاتی و بوستر · FCR | ۳ | www.pedrollo.com |
+| `jsw-28cc28.webp` | پمپ جتی (خودمکش) · JSW | ۲ | www.pedrollo.com |
+| `cp-06dc14.webp` | پمپ دو پروانه · CP | ۲ | www.pedrollo.com |
+| `hr-801112.webp` | پمپ کف‌کش و شناور · HR | ۲ | www.pedrollo.com |
+| `pq-c9e92a.webp` | پمپ محیطی · PQ | ۲ | www.pedrollo.com |
+| `zxm-4442aa.webp` | پمپ کف‌کش و شناور · ZXm | ۲ | www.pedrollo.com |
+| `cb-919a89.webp` | پمپ طبقاتی و بوستر · CB | ۱ | www.pedrollo.com |
+| `cp-515e3c.webp` | پمپ بشقابی (گریز از مرکز) · CP | ۱ | www.pedrollo.com |
+| `cp-up-208411.webp` | پمپ بشقابی (گریز از مرکز) · CP up | ۱ | www.pedrollo.com |
+| `cp-st-e447ea.webp` | پمپ بشقابی (گریز از مرکز) · CP ST | ۱ | www.pedrollo.com |
+| `hf-high-9e6512.webp` | پمپ بشقابی (گریز از مرکز) · HF High | ۱ | www.pedrollo.com |
+| `hf-medium-f2f838.webp` | پمپ بشقابی (گریز از مرکز) · HF Medium | ۱ | www.pedrollo.com |
+| `nga-1e838b.webp` | پمپ بشقابی (گریز از مرکز) · NGA | ۱ | www.pedrollo.com |
+| `nga-pro-96872a.webp` | پمپ بشقابی (گریز از مرکز) · NGA PRO | ۱ | www.pedrollo.com |
+| `turbo-909dd6.webp` | پمپ بشقابی (گریز از مرکز) · TURBO | ۱ | www.pedrollo.com |
+| `ck-7e3d10.webp` | پمپ جتی (خودمکش) · CK | ۱ | www.pedrollo.com |
+| `ckr-e0af7b.webp` | پمپ جتی (خودمکش) · CKR | ۱ | www.pedrollo.com |
+| `jcr-7db501.webp` | پمپ جتی (خودمکش) · JCR | ۱ | www.pedrollo.com |
+| `pks-9f0f43.webp` | پمپ جتی (خودمکش) · PKS | ۱ | www.pedrollo.com |
+| `sprinkler-34afe0.webp` | پمپ جتی (خودمکش) · SPRINKLER | ۱ | www.pedrollo.com |
+| `wr-0b0197.webp` | سیرکولاتور و پشت آبگرمکنی · WR | ۱ | www.pedrollo.com |
+| `block-a75bfe.webp` | پمپ کف‌کش و شناور · BLOCK | ۱ | www.pedrollo.com |
+| `st-4a2539.webp` | پمپ کف‌کش و شناور · ST | ۱ | www.pedrollo.com |
+| `davis-bdb69b.webp` | پمپ کف‌کش و شناور · DAVIS | ۱ | www.pedrollo.com |
+| `fluid-solar-64862b.webp` | پمپ کف‌کش و شناور · FLUID SOLAR | ۱ | www.pedrollo.com |
+| `nk-e06c52.webp` | پمپ کف‌کش و شناور · NK | ۱ | www.pedrollo.com |
+| `up-355cc8.webp` | پمپ کف‌کش و شناور · UP | ۱ | www.pedrollo.com |
+| `cp-i-becf60.webp` | پمپ طبقاتی و بوستر · CP I | ۱ | www.pedrollo.com |
+| `cr-72502a.webp` | پمپ طبقاتی و بوستر · CR | ۱ | www.pedrollo.com |
+| `ht-391a9b.webp` | پمپ طبقاتی و بوستر · HT | ۱ | www.pedrollo.com |
+| `ht-pro-6d641d.webp` | پمپ طبقاتی و بوستر · HT PRO | ۱ | www.pedrollo.com |
+| `mk-a580ca.webp` | پمپ طبقاتی و بوستر · MK | ۱ | www.pedrollo.com |
+| `vsp-34f7bb.webp` | پمپ طبقاتی و بوستر · VSP | ۱ | www.pedrollo.com |
+| `pk-edd609.webp` | پمپ محیطی · PK | ۱ | www.pedrollo.com |
+| `pkm-6d8421.webp` | پمپ محیطی · PKm | ۱ | www.pedrollo.com |
+| `pq-pps-b24508.webp` | پمپ محیطی · PQ PPS | ۱ | www.pedrollo.com |
+| `pq-bs-c5356a.webp` | پمپ محیطی · PQ Bs | ۱ | www.pedrollo.com |
+| `pq-ind-aa93ee.webp` | پمپ محیطی · PQ IND | ۱ | www.pedrollo.com |
+| `pqa-dc4944.webp` | پمپ محیطی · PQA | ۱ | www.pedrollo.com |
+| `pv-3a289b.webp` | پمپ محیطی · PV | ۱ | www.pedrollo.com |
+| `bc-58834d.webp` | پمپ کف‌کش و شناور · BC | ۱ | www.pedrollo.com |
+| `family-7b3419.webp` | پمپ کف‌کش و شناور · FAMILY | ۱ | www.pedrollo.com |
+| `rx-2e0610.webp` | پمپ کف‌کش و شناور · RX | ۱ | www.pedrollo.com |
+| `rx-vortex-180a1a.webp` | پمپ کف‌کش و شناور · RX VORTEX | ۱ | www.pedrollo.com |
+| `tex-accc90.webp` | پمپ کف‌کش و شناور · TEX | ۱ | www.pedrollo.com |
+| `top-cf88da.webp` | پمپ کف‌کش و شناور · TOP | ۱ | www.pedrollo.com |
+| `top-floor-3c3e80.webp` | پمپ کف‌کش و شناور · TOP FLOOR | ۱ | www.pedrollo.com |
+| `top-vortex-2d4aa9.webp` | پمپ کف‌کش و شناور · TOP VORTEX | ۱ | www.pedrollo.com |
+| `vx-692bfe.webp` | پمپ کف‌کش و شناور · VX | ۱ | www.pedrollo.com |
+| `zxm-gm-f00a6a.webp` | پمپ کف‌کش و شناور · ZXm GM | ۱ | www.pedrollo.com |
+| `dg-fit-40e1e3.webp` | ست کنترل و هوشمند پمپ · DG FIT | ۱ | www.pedrollo.com |
+| `easypress-10635c.webp` | ست کنترل و هوشمند پمپ · EASYPRESS | ۱ | www.pedrollo.com |
+| `easysmall-03e59a.webp` | ست کنترل و هوشمند پمپ · EASYSMALL | ۱ | www.pedrollo.com |
+| `preset-e02ef8.webp` | ست کنترل و هوشمند پمپ · PRESET | ۱ | www.pedrollo.com |
+| `presflo-multi-cbbd4f.webp` | ست کنترل و هوشمند پمپ · PRESFLO MULTI | ۱ | www.pedrollo.com |
+| `presflo-vario-0bcb52.webp` | ست کنترل و هوشمند پمپ · PRESFLO VARIO | ۱ | www.pedrollo.com |
+| `pro-dg-33ef40.webp` | ست کنترل و هوشمند پمپ · PRO DG | ۱ | www.pedrollo.com |
+| `pq-mf-2c16b3.webp` | پمپ محیطی · PQ MF | ۱ | www.pedrollo.com |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
