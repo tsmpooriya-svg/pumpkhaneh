@@ -75,3 +75,67 @@
 | `jet-g-e30fa5` | شیمجه · پمپ بشقابی (گریز از مرکز) · JET G | 2 | ✅ | https://www.shimgepump.com/upload/179/self-priming-jet-pumps-jet-g1_1953630.jpg | 2026-12-07 |
 | `jet-7ea496` | شیمجه · پمپ جتی (خودمکش) · JET | 1 | ✅ | https://www.shimgepump.com/upload/179/self-priming-jet-pumps-jet-1575858.jpg | 2026-12-07 |
 | `qb-177bb5` | شیمجه · پمپ بشقابی (گریز از مرکز) · QB | 1 | ✅ | https://www.shimgepump.com/upload/179/20181212085636161242.jpg | 2026-12-07 |
+| `cs-1c03af` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CS | 5 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cs32.jpg | 2026-12-07 |
+| `cx-f447dd` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CX | 5 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cx32.jpg | 2026-12-07 |
+| `cbm-038b44` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CBM | 4 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cbm100_2.jpg | 2026-12-07 |
+| `cam-7314a3` | اسپرونی · پمپ جتی (خودمکش) · CAM | 4 | ✅ | https://www.speroni.it/wp-content/uploads/cam100.jpg | 2026-12-07 |
+| `cm-dfade6` | اسپرونی · پمپ دو پروانه · CM | 4 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/2cm25.jpg | 2026-12-07 |
+| `sxt-1d8ee3` | اسپرونی · پمپ کف‌کش و شناور · SXT | 4 | ✅ | https://www.speroni.it/wp-content/uploads/SX-6-619-Immagine.jpg | 2026-12-07 |
+| `sk-732bbc` | اسپرونی · پمپ کف‌کش و شناور · SK | 4 | ✅ | https://www.speroni.it/wp-content/uploads/SK-Immagine.jpg | 2026-12-07 |
+| `hw-20f203` | اسپرونی · پمپ طبقاتی و بوستر · HW | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/hw22_2.jpg | 2026-12-07 |
+| `rx-rsx-b6377b` | اسپرونی · پمپ طبقاتی و بوستر · RX RSX | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rsx1.jpg | 2026-12-07 |
+| `vs-inv-32094e` | اسپرونی · پمپ طبقاتی و بوستر · VS INV | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/vsgr1.jpg | 2026-12-07 |
+| `cm-db96a0` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CM | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cm_35_1.jpg | 2026-12-07 |
+| `cmx-6de9e0` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CMX | 3 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cmx160.jpg | 2026-12-07 |
+| `sx-236b13` | اسپرونی · پمپ کف‌کش و شناور · SX | 3 | ✅ | https://www.speroni.it/wp-content/uploads/SX-4-25-70-Immagine.jpg | 2026-12-07 |
+| `domotech-dda7bb` | اسپرونی · پمپ طبقاتی و بوستر · DOMOTECH | 2 | ✅ | https://www.speroni.it/wp-content/uploads/DOMOTECH-e1725438234539.jpg | 2026-12-07 |
+| `hw-inox-801290` | اسپرونی · پمپ طبقاتی و بوستر · HW INOX | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/hw80.jpg | 2026-12-07 |
+| `vs-pompe-72177a` | اسپرونی · پمپ طبقاتی و بوستر · VS POMPE | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/vs-8-10-a.jpg | 2026-12-07 |
+| `apm-d5b4dc` | اسپرونی · پمپ جتی (خودمکش) · APM | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/apm-100.jpg | 2026-12-07 |
+| `cam-inox-9c8276` | اسپرونی · پمپ جتی (خودمکش) · CAM INOX | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cam80.jpg | 2026-12-07 |
+| `cma-33882b` | اسپرونی · پمپ جتی (خودمکش) · CMA | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/msa50_1.jpg | 2026-12-07 |
+| `sp-f8fc1e` | اسپرونی · پمپ کف‌کش و شناور · SP | 2 | ✅ | https://www.speroni.it/wp-content/uploads/SP-4-25-120-Immagine.jpg | 2026-12-07 |
+| `sq-a60d72` | اسپرونی · پمپ کف‌کش و شناور · SQ | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sq-65-5_5.jpg | 2026-12-07 |
+| `sxg-b62275` | اسپرونی · پمپ کف‌کش و شناور · SXG | 2 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sxg1100-1400-new.jpg | 2026-12-07 |
+| `cm-pumps-193215` | اسپرونی · پمپ طبقاتی و بوستر · CM PUMPS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/2c-32-190bx2a.jpg | 2026-12-07 |
+| `hw-ps-290e37` | اسپرونی · پمپ طبقاتی و بوستر · HW PS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/hw-cam_40.jpg | 2026-12-07 |
+| `rsxm-pumps-f16b09` | اسپرونی · پمپ طبقاتی و بوستر · RSXM PUMPS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rsxm-10-5f.jpg | 2026-12-07 |
+| `rv-inv-90c3d2` | اسپرونی · پمپ طبقاتی و بوستر · RV INV | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rv.jpg | 2026-12-07 |
+| `rvm-pumps-dedc3e` | اسپرونی · پمپ طبقاتی و بوستر · RVM PUMPS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rv-60x2a.jpg | 2026-12-07 |
+| `rxm-pumps-c7b924` | اسپرونی · پمپ طبقاتی و بوستر · RXM PUMPS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rxmgr.jpg | 2026-12-07 |
+| `swimm-48a222` | اسپرونی · پمپ جتی (خودمکش) · SWIMM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/SWIMM-3004-7504-Immagine.jpg | 2026-12-07 |
+| `swimm-n-9421c4` | اسپرونی · پمپ جتی (خودمکش) · SWIMM N | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/swimm-1500.jpg | 2026-12-07 |
+| `cfm-103e04` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CFM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cfm.jpg | 2026-12-07 |
+| `cfm-br-37d118` | اسپرونی · پمپ بشقابی (گریز از مرکز) · CFM BR | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cfm_br.jpg | 2026-12-07 |
+| `gam-ee3f70` | اسپرونی · پمپ بشقابی (گریز از مرکز) · GAM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/gam.jpg | 2026-12-07 |
+| `mem-c3cb28` | اسپرونی · پمپ بشقابی (گریز از مرکز) · MEM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/mem40.jpg | 2026-12-07 |
+| `hg-cd8098` | اسپرونی · پمپ جتی (خودمکش) · HG | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/hg80-3_.jpg | 2026-12-07 |
+| `hgm-cde05c` | اسپرونی · پمپ جتی (خودمکش) · HGM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/hgm2.jpg | 2026-12-07 |
+| `nbm-b5a726` | اسپرونی · پمپ دو پروانه · NBM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/nbm.jpg | 2026-12-07 |
+| `nbm-br-5e103a` | اسپرونی · پمپ دو پروانه · NBM BR | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/nbm_1.jpg | 2026-12-07 |
+| `rgm-81e3ee` | اسپرونی · پمپ طبقاتی و بوستر · RGM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/rgm.jpg | 2026-12-07 |
+| `ecm-v-e7dee2` | اسپرونی · پمپ کف‌کش و شناور · ECM V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/ecm100vs.jpg | 2026-12-07 |
+| `prf-m-b95b5e` | اسپرونی · پمپ کف‌کش و شناور · PRF M | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/prf_1.jpg | 2026-12-07 |
+| `prf-v-4651c5` | اسپرونی · پمپ کف‌کش و شناور · PRF V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/prf.jpg | 2026-12-07 |
+| `prm-m-8b20aa` | اسپرونی · پمپ کف‌کش و شناور · PRM M | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/prm_1.jpg | 2026-12-07 |
+| `prm-v-1d55f3` | اسپرونی · پمپ کف‌کش و شناور · PRM V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/prm.jpg | 2026-12-07 |
+| `sem-m-bf9caf` | اسپرونی · پمپ کف‌کش و شناور · SEM M | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sem_1.jpg | 2026-12-07 |
+| `sem-v-db1a6d` | اسپرونی · پمپ کف‌کش و شناور · SEM V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sem.jpg | 2026-12-07 |
+| `sq-v-3865db` | اسپرونی · پمپ کف‌کش و شناور · SQ V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/sq-vortex.webp | 2026-12-07 |
+| `cutty-8f7a82` | اسپرونی · پمپ کف‌کش و شناور · CUTTY | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/cutty.jpg | 2026-12-07 |
+| `ecotri-96436a` | اسپرونی · پمپ کف‌کش و شناور · ECOTRI | 1 | ✅ | https://www.speroni.it/wp-content/uploads/ecotri.webp | 2026-12-07 |
+| `sng-v-bd4773` | اسپرونی · پمپ کف‌کش و شناور · SNG V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/sng-v-1.webp | 2026-12-07 |
+| `snx-v-e94106` | اسپرونی · پمپ کف‌کش و شناور · SNX V | 1 | ✅ | https://www.speroni.it/wp-content/uploads/snx-v.webp | 2026-12-07 |
+| `sxs-va-f08709` | اسپرونی · پمپ کف‌کش و شناور · SXS VA | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sxs-v.jpg | 2026-12-07 |
+| `tf-67494c` | اسپرونی · پمپ کف‌کش و شناور · TF | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/tf1000-s.jpg | 2026-12-07 |
+| `as-d82da3` | اسپرونی · پمپ کف‌کش و شناور · AS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/asgr.jpg | 2026-12-07 |
+| `asm-5b4f68` | اسپرونی · پمپ کف‌کش و شناور · ASM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/asm-520.jpg | 2026-12-07 |
+| `ecm-d-19e048` | اسپرونی · پمپ کف‌کش و شناور · ECM D | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/ecm100ds.jpg | 2026-12-07 |
+| `sbm-484b89` | اسپرونی · پمپ کف‌کش و شناور · SBM | 1 | ✅ | https://www.speroni.it/wp-content/uploads/SBM-Immagine.jpg | 2026-12-07 |
+| `sdh-07d383` | اسپرونی · پمپ کف‌کش و شناور · SDH | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sdh1000.jpg | 2026-12-07 |
+| `sfc-898616` | اسپرونی · پمپ کف‌کش و شناور · SFC | 1 | ✅ | https://www.speroni.it/wp-content/uploads/SFC-Immagine.jpg | 2026-12-07 |
+| `smx-7bdbe0` | اسپرونی · پمپ کف‌کش و شناور · SMX | 1 | ✅ | https://www.speroni.it/wp-content/uploads/smx-1103.webp | 2026-12-07 |
+| `sng-d-ec3b67` | اسپرونی · پمپ کف‌کش و شناور · SNG D | 1 | ✅ | https://www.speroni.it/wp-content/uploads/sng-d-1.webp | 2026-12-07 |
+| `subtron-fdfb0a` | اسپرونی · پمپ کف‌کش و شناور · SUBTRON | 1 | ✅ | https://www.speroni.it/wp-content/uploads/SUBTRON-1.jpg | 2026-12-07 |
+| `sxs-da-8e3e8d` | اسپرونی · پمپ کف‌کش و شناور · SXS DA | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/sxs-da.jpg | 2026-12-07 |
+| `ts-858c19` | اسپرونی · پمپ کف‌کش و شناور · TS | 1 | ✅ | https://www.speroni.it/wp-content/uploads/2023/10/tsn300-s.jpg | 2026-12-07 |

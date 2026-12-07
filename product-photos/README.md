@@ -115,6 +115,80 @@ JET-L1) عکس همان زیرمدل گذاشته شد. شماره صفحه‌ه
 | `jet-7ea496.webp` | پمپ جتی (خودمکش) · JET | ۱ | www.shimgepump.com |
 | `qb-177bb5.webp` | پمپ بشقابی (گریز از مرکز) · QB | ۱ | www.shimgepump.com |
 
+### اسپرونی — ۶۴ عکس، ۱۰۸ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+
+همه از صفحهٔ محصول همان مدل در سایت رسمی سازنده، `speroni.it` (عکس اصلی هر
+صفحه). نام صفحه با مدل نمونهٔ خانواده جور شد (مثلاً CS 32 برای CS 32/40/50).
+SAM 316 عمداً گذاشته نشد: عکس رسمی‌اش دو پمپ کنار هم است و برای یک قلم
+گمراه‌کننده است.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `cs-1c03af.webp` | پمپ بشقابی (گریز از مرکز) · CS | ۵ | www.speroni.it |
+| `cx-f447dd.webp` | پمپ بشقابی (گریز از مرکز) · CX | ۵ | www.speroni.it |
+| `cbm-038b44.webp` | پمپ بشقابی (گریز از مرکز) · CBM | ۴ | www.speroni.it |
+| `cam-7314a3.webp` | پمپ جتی (خودمکش) · CAM | ۴ | www.speroni.it |
+| `cm-dfade6.webp` | پمپ دو پروانه · CM | ۴ | www.speroni.it |
+| `sxt-1d8ee3.webp` | پمپ کف‌کش و شناور · SXT | ۴ | www.speroni.it |
+| `sk-732bbc.webp` | پمپ کف‌کش و شناور · SK | ۴ | www.speroni.it |
+| `hw-20f203.webp` | پمپ طبقاتی و بوستر · HW | ۳ | www.speroni.it |
+| `rx-rsx-b6377b.webp` | پمپ طبقاتی و بوستر · RX RSX | ۳ | www.speroni.it |
+| `vs-inv-32094e.webp` | پمپ طبقاتی و بوستر · VS INV | ۳ | www.speroni.it |
+| `cm-db96a0.webp` | پمپ بشقابی (گریز از مرکز) · CM | ۳ | www.speroni.it |
+| `cmx-6de9e0.webp` | پمپ بشقابی (گریز از مرکز) · CMX | ۳ | www.speroni.it |
+| `sx-236b13.webp` | پمپ کف‌کش و شناور · SX | ۳ | www.speroni.it |
+| `domotech-dda7bb.webp` | پمپ طبقاتی و بوستر · DOMOTECH | ۲ | www.speroni.it |
+| `hw-inox-801290.webp` | پمپ طبقاتی و بوستر · HW INOX | ۲ | www.speroni.it |
+| `vs-pompe-72177a.webp` | پمپ طبقاتی و بوستر · VS POMPE | ۲ | www.speroni.it |
+| `apm-d5b4dc.webp` | پمپ جتی (خودمکش) · APM | ۲ | www.speroni.it |
+| `cam-inox-9c8276.webp` | پمپ جتی (خودمکش) · CAM INOX | ۲ | www.speroni.it |
+| `cma-33882b.webp` | پمپ جتی (خودمکش) · CMA | ۲ | www.speroni.it |
+| `sp-f8fc1e.webp` | پمپ کف‌کش و شناور · SP | ۲ | www.speroni.it |
+| `sq-a60d72.webp` | پمپ کف‌کش و شناور · SQ | ۲ | www.speroni.it |
+| `sxg-b62275.webp` | پمپ کف‌کش و شناور · SXG | ۲ | www.speroni.it |
+| `cm-pumps-193215.webp` | پمپ طبقاتی و بوستر · CM PUMPS | ۱ | www.speroni.it |
+| `hw-ps-290e37.webp` | پمپ طبقاتی و بوستر · HW PS | ۱ | www.speroni.it |
+| `rsxm-pumps-f16b09.webp` | پمپ طبقاتی و بوستر · RSXM PUMPS | ۱ | www.speroni.it |
+| `rv-inv-90c3d2.webp` | پمپ طبقاتی و بوستر · RV INV | ۱ | www.speroni.it |
+| `rvm-pumps-dedc3e.webp` | پمپ طبقاتی و بوستر · RVM PUMPS | ۱ | www.speroni.it |
+| `rxm-pumps-c7b924.webp` | پمپ طبقاتی و بوستر · RXM PUMPS | ۱ | www.speroni.it |
+| `swimm-48a222.webp` | پمپ جتی (خودمکش) · SWIMM | ۱ | www.speroni.it |
+| `swimm-n-9421c4.webp` | پمپ جتی (خودمکش) · SWIMM N | ۱ | www.speroni.it |
+| `cfm-103e04.webp` | پمپ بشقابی (گریز از مرکز) · CFM | ۱ | www.speroni.it |
+| `cfm-br-37d118.webp` | پمپ بشقابی (گریز از مرکز) · CFM BR | ۱ | www.speroni.it |
+| `gam-ee3f70.webp` | پمپ بشقابی (گریز از مرکز) · GAM | ۱ | www.speroni.it |
+| `mem-c3cb28.webp` | پمپ بشقابی (گریز از مرکز) · MEM | ۱ | www.speroni.it |
+| `hg-cd8098.webp` | پمپ جتی (خودمکش) · HG | ۱ | www.speroni.it |
+| `hgm-cde05c.webp` | پمپ جتی (خودمکش) · HGM | ۱ | www.speroni.it |
+| `nbm-b5a726.webp` | پمپ دو پروانه · NBM | ۱ | www.speroni.it |
+| `nbm-br-5e103a.webp` | پمپ دو پروانه · NBM BR | ۱ | www.speroni.it |
+| `rgm-81e3ee.webp` | پمپ طبقاتی و بوستر · RGM | ۱ | www.speroni.it |
+| `ecm-v-e7dee2.webp` | پمپ کف‌کش و شناور · ECM V | ۱ | www.speroni.it |
+| `prf-m-b95b5e.webp` | پمپ کف‌کش و شناور · PRF M | ۱ | www.speroni.it |
+| `prf-v-4651c5.webp` | پمپ کف‌کش و شناور · PRF V | ۱ | www.speroni.it |
+| `prm-m-8b20aa.webp` | پمپ کف‌کش و شناور · PRM M | ۱ | www.speroni.it |
+| `prm-v-1d55f3.webp` | پمپ کف‌کش و شناور · PRM V | ۱ | www.speroni.it |
+| `sem-m-bf9caf.webp` | پمپ کف‌کش و شناور · SEM M | ۱ | www.speroni.it |
+| `sem-v-db1a6d.webp` | پمپ کف‌کش و شناور · SEM V | ۱ | www.speroni.it |
+| `sq-v-3865db.webp` | پمپ کف‌کش و شناور · SQ V | ۱ | www.speroni.it |
+| `cutty-8f7a82.webp` | پمپ کف‌کش و شناور · CUTTY | ۱ | www.speroni.it |
+| `ecotri-96436a.webp` | پمپ کف‌کش و شناور · ECOTRI | ۱ | www.speroni.it |
+| `sng-v-bd4773.webp` | پمپ کف‌کش و شناور · SNG V | ۱ | www.speroni.it |
+| `snx-v-e94106.webp` | پمپ کف‌کش و شناور · SNX V | ۱ | www.speroni.it |
+| `sxs-va-f08709.webp` | پمپ کف‌کش و شناور · SXS VA | ۱ | www.speroni.it |
+| `tf-67494c.webp` | پمپ کف‌کش و شناور · TF | ۱ | www.speroni.it |
+| `as-d82da3.webp` | پمپ کف‌کش و شناور · AS | ۱ | www.speroni.it |
+| `asm-5b4f68.webp` | پمپ کف‌کش و شناور · ASM | ۱ | www.speroni.it |
+| `ecm-d-19e048.webp` | پمپ کف‌کش و شناور · ECM D | ۱ | www.speroni.it |
+| `sbm-484b89.webp` | پمپ کف‌کش و شناور · SBM | ۱ | www.speroni.it |
+| `sdh-07d383.webp` | پمپ کف‌کش و شناور · SDH | ۱ | www.speroni.it |
+| `sfc-898616.webp` | پمپ کف‌کش و شناور · SFC | ۱ | www.speroni.it |
+| `smx-7bdbe0.webp` | پمپ کف‌کش و شناور · SMX | ۱ | www.speroni.it |
+| `sng-d-ec3b67.webp` | پمپ کف‌کش و شناور · SNG D | ۱ | www.speroni.it |
+| `subtron-fdfb0a.webp` | پمپ کف‌کش و شناور · SUBTRON | ۱ | www.speroni.it |
+| `sxs-da-8e3e8d.webp` | پمپ کف‌کش و شناور · SXS DA | ۱ | www.speroni.it |
+| `ts-858c19.webp` | پمپ کف‌کش و شناور · TS | ۱ | www.speroni.it |
+
 ## چرا webp و نه فایل اصلی
 
 سه عکس اول PNG بودند و مجموعاً ۴ مگابایت؛ به webp با کیفیت ۹۵ که تبدیل شدند
