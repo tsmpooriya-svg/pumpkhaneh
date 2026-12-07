@@ -66,3 +66,6 @@ next-env.d.ts
 
 # local embedded database
 .pglite/
+
+# عکس‌های پیش‌نمایش Netlify؛ در هر build از product-photos/ ساخته می‌شوند
+/public/images/products/repo/

@@ -24,11 +24,17 @@
  *  با نامک (slug) محصول در زیرپوشهٔ products/ بگذارید:
  *      product-photos/products/shimge-ca200.webp
  *  عکس تک‌محصول بر عکس خانواده مقدم است و همان مسیر پردازش را طی می‌کند.
+ *
+ *  حالت ایستا (فقط برای پیش‌نمایش Netlify، از راه scripts/netlify-photos.mjs):
+ *  با PHOTOS_STATIC_DIR=public/... عکس پردازش‌شده به‌جای MEDIA_STORAGE_ROOT در
+ *  همان پوشهٔ public نوشته می‌شود و نشانی ایستای آن در پایگاه داده می‌نشیند.
+ *  Netlify دیسک ماندگار ندارد؛ این پوشه در هر build از روی عکس‌های مخزن
+ *  دوباره ساخته می‌شود، پس نام فایل باید از روی خود عکس ثابت بماند.
  * =============================================================================
  */
 import "dotenv/config";
 
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -53,6 +59,7 @@ const PHOTOS_DIR = process.env.PHOTOS_DIR ?? "photos";
    دیگر. راهنمای پایانی باید همان دستوری را بگوید که کاربر زده، نه دستور
    پیش‌فرض را، وگرنه اجرای واقعی سراغ پوشهٔ اشتباه می‌رود. */
 const RUN = PHOTOS_DIR === "product-photos" ? "photos:apply:repo" : "photos:apply";
+const STATIC_DIR = process.env.PHOTOS_STATIC_DIR?.trim();
 
 type Plan = {
   families: {
@@ -113,8 +120,16 @@ async function main() {
   }
   const plan = JSON.parse(readFileSync("photo-plan.json", "utf8")) as Plan;
 
-  const root = process.env.MEDIA_STORAGE_ROOT?.trim();
-  if (!root) {
+  const root = process.env.MEDIA_STORAGE_ROOT?.trim() ?? "";
+  let staticUrl = "";
+  if (STATIC_DIR) {
+    const relative = path.relative("public", STATIC_DIR);
+    if (relative.startsWith("..") || path.isAbsolute(relative) || relative === "") {
+      console.error("\n✖ PHOTOS_STATIC_DIR باید زیرپوشه‌ای از public/ باشد.\n");
+      process.exit(1);
+    }
+    staticUrl = "/" + relative.split(path.sep).join("/");
+  } else if (!root) {
     console.error("\n✖ MEDIA_STORAGE_ROOT تعریف نشده است.\n");
     process.exit(1);
   }
@@ -160,6 +175,26 @@ async function main() {
     return ready;
   }
 
+  /*
+    حالت ایستا: هر عکس یک فایل مشترک برای همهٔ محصولاتش. نام از روی محتوای
+    فایل منبع ساخته می‌شود تا build بعدی دقیقاً همان نشانی را دوباره بسازد —
+    ردیف‌های پایگاه داده از build قبلی می‌مانند، ولی پوشهٔ public از نو ساخته
+    می‌شود. برای همین هر عکس موجود نوشته می‌شود، نه فقط عکس محصولات تازه.
+  */
+  const written = new Map<string, string>();
+  async function ensureStatic(photo: string, ready: Ready): Promise<string> {
+    const done = written.get(photo);
+    if (done) return done;
+    const name = `${createHash("sha1").update(ready.source).digest("hex").slice(0, 16)}.webp`;
+    if (APPLY && STATIC_DIR) {
+      await mkdir(STATIC_DIR, { recursive: true });
+      await writeFile(path.join(STATIC_DIR, name), ready.display);
+    }
+    const url = `${staticUrl}/${name}`;
+    written.set(photo, url);
+    return url;
+  }
+
   /* کدام از این محصولات هنوز عکس واقعی ندارند */
   async function pendingAmong(productIds: string[]): Promise<string[]> {
     const { rows } = await client.query<{ id: string }>(
@@ -174,6 +209,10 @@ async function main() {
   }
 
   async function attach(productId: string, photo: string, ready: Ready, storageRoot: string) {
+    if (STATIC_DIR) {
+      await insertRow(productId, await ensureStatic(photo, ready), null, ready);
+      return;
+    }
     const assetId = randomUUID();
     const prefix = assetPrefix(productId, assetId);
     const dir = path.join(storageRoot, prefix);
@@ -193,6 +232,10 @@ async function main() {
       await rename(temp, target);
     }
 
+    await insertRow(productId, `/media/${prefix}/detail.webp`, prefix, ready);
+  }
+
+  async function insertRow(productId: string, url: string, storageKey: string | null, ready: Ready) {
     await client.query("BEGIN");
     try {
       // طرح پیش‌فرض کنار می‌رود؛ عکس واقعی جایش را می‌گیرد
@@ -200,23 +243,34 @@ async function main() {
         "delete from product_images where product_id = $1 and url like '%.svg'",
         [productId],
       );
-      await client.query(
+      const inserted = await client.query<{ id: string }>(
         `insert into product_images
            (product_id, url, storage_key, width, height, alt, position, is_primary, backdrop)
-         values ($1, $2, $3, $4, $5, null, 0, true, $6)`,
-        [productId, `/media/${prefix}/detail.webp`, prefix, ready.width, ready.height, ready.backdrop],
+         values ($1, $2, $3, $4, $5, null, 0, true, $6)
+         returning id`,
+        [productId, url, storageKey, ready.width, ready.height, ready.backdrop],
       );
       // تصویر تازه اصلی است؛ بقیه باید جایگاهشان را پس بدهند
       await client.query(
         `update product_images set is_primary = false, position = position + 1
-          where product_id = $1 and storage_key is distinct from $2`,
-        [productId, prefix],
+          where product_id = $1 and id <> $2`,
+        [productId, inserted.rows[0].id],
       );
       await client.query("COMMIT");
     } catch (error) {
       await client.query("ROLLBACK");
       throw error;
     }
+  }
+
+  /*
+    حالت ایستا: ردیف‌های ایستای build قبلی پاک و از نو ساخته می‌شوند. اگر عکسی
+    در مخزن عوض شده باشد نام فایلش (از روی محتوا) عوض می‌شود و ردیف قدیمی به
+    فایلی اشاره می‌کرد که دیگر ساخته نمی‌شود.
+  */
+  if (STATIC_DIR && APPLY) {
+    const removed = await client.query("delete from product_images where url like $1", [`${staticUrl}/%`]);
+    if (removed.rowCount) console.log(`  ${removed.rowCount} ردیف ایستای build قبلی از نو ساخته می‌شود\n`);
   }
 
   const backdropLabel = (b: string) => (b === "cut" ? "بریده" : b === "light" ? "روشن " : "تیره ");
@@ -245,6 +299,7 @@ async function main() {
       const photo = productPhotos.get(slug);
       if (!photo) continue;
       ownPhoto.add(id);
+      if (STATIC_DIR) await ensureStatic(photo, await prepare(photo));
       const [pending] = await pendingAmong([id]);
       if (!pending) {
         skipped += 1;
@@ -273,6 +328,7 @@ async function main() {
       همان کار را بیست بار تکرار می‌کرد.
     */
     const ready = await prepare(photo);
+    if (STATIC_DIR) await ensureStatic(photo, ready);
     const pending = await pendingAmong(productIds);
 
     skipped += productIds.length - pending.length;
@@ -300,6 +356,8 @@ async function main() {
 
   if (!APPLY) {
     console.log(`\n  برای اجرای واقعی:  npm run ${RUN} -- --apply\n`);
+  } else if (STATIC_DIR) {
+    console.log(`\n  ✓ انجام شد. ${written.size} فایل در ${STATIC_DIR}/\n`);
   } else {
     console.log(`\n  ✓ انجام شد. برای دیده شدن: npm run build && sudo systemctl restart nirooxen\n`);
   }
