@@ -2426,6 +2426,11 @@ html:has(.ember-scope),
   opacity: 1;
   scale: 1;
 }
+/* وقتی ذره‌بین روشن است نشانگر ماوس وسط دایره جلوی دید را نگیرد */
+.lens[data-lens="on"],
+.lens[data-lens="on"] * {
+  cursor: none;
+}
 /* روی لمسی ذره‌بین نیست؛ لایهٔ دوم را هم نکش */
 @media (hover: none) {
   .lens-layer,
