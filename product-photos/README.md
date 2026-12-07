@@ -402,12 +402,13 @@ STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (ف�
 | `taifu-4stm4-24-1ph.webp` | 4STM4-24 | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/4STM/4STM-1.jpg |
 
 
-سه خانواده که عکس رسمی‌شان دو پمپ کنار هم بود، با بریدن یک پمپ از همان عکس رسمی:
+سه خانواده که عکس رسمی‌شان دو پمپ کنار هم بود (با بریدن یک پمپ از همان عکس رسمی) و ابارا EVMG از دیتاشیت رسمی:
 
 | فایل | خانواده | محصول | منبع |
 |---|---|---|---|
 | `sam-56ccac.webp` | اسپرونی · SAM 316 | ۱ | https://www.speroni.it/wp-content/uploads/2023/10/sam-316.jpg (پمپ چپ، نسخهٔ فلوتر دار) |
 | `scmx-l-ca034f.webp` | اسپرونی · SCMX-L | ۱ | https://www.speroni.it/wp-content/uploads/2023/10/scmx-l.jpg (پمپ راست، با فلوتر) |
+| `evmg-d43721.webp` | ابارا · EVMG | ۱ | دیتاشیت رسمی Ebara «Vertical Multistage Pumps Model EVMG 3~18» (نسخهٔ نمایندگی Motralec: https://www.motralec.com/public/fichiers/docs/Ebara-EVMG-.pdf)، صفحهٔ ۱ — عکس منبع سیاه‌وسفید است، مثل خود پمپ (موتور مشکی، بدنهٔ استیل) |
 | `dhl-798ddd.webp` | پدرولو · DHL | ۱ | https://www.pedrollo.com/wp-content/uploads/2024/04/066_DHL-Circolatore-v21_1.webp (عکس اصلی صفحهٔ /en/dhl/، تک سیرکولاتور) |
 
 ## چرا webp و نه فایل اصلی

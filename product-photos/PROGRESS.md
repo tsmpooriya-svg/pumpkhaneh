@@ -262,7 +262,7 @@
 | `edh-138b08` | لئو · پمپ طبقاتی و بوستر · EDH | 3 | ✅ | عکس رسمی از برگهٔ «Product Information EDH15-10» لئو (PDF با سربرگ LEO 利欧، image.stoking.ru). دفترچهٔ EDH فقط نقاشی خطی داشت | 2026-12-07 |
 | `lc-786a7a` | اسپرونی · پمپ جتی (خودمکش) · LC | 1 | ✅ | صفحهٔ رسمی «LC 50» در speroni.it (موتورپمپ بنزینی؛ همان مدل) | 2026-12-07 |
 | `winner-4056b2` | ابارا · پمپ کف‌کش و شناور · WINNER | 1 | 🔄 | در سایت فعلی ebaraeurope.com صفحه ندارد (۴۰۴)؛ دفترچهٔ رسمی WINNER 4N-4WN فقط نقشهٔ خطی دارد. ایدهٔ بعد: کاتالوگ PDF ابارا روی pdf.directindustry | 2026-12-07 |
-| `evmg-d43721` | ابارا · پمپ طبقاتی و بوستر · EVMG | 1 | 🔄 | صفحهٔ evmg در ebaraeurope.com نیست؛ ایدهٔ بعد: ebara.com/global و کاتالوگ EVM | 2026-12-07 |
+| `evmg-d43721` | ابارا · پمپ طبقاتی و بوستر · EVMG | 1 | ✅ | صفحهٔ evmg در ebaraeurope.com نیست؛ ایدهٔ بعد: ebara.com/global و کاتالوگ EVM؛ اجرای هفتم: دیتاشیت رسمی EVMG 3~18 (https://www.motralec.com/public/fichiers/docs/Ebara-EVMG-.pdf، صفحهٔ ۱) — عکس اصلی (پمپ بزرگ‌تر) برداشته شد | 2026-12-07 |
 | `perla-883738` | ابارا · پمپ کف‌کش و شناور · PERLA | 1 | 🔄 | در ebaraeurope.com نیست (۴۰۴) | 2026-12-07 |
 | `drainmaster-32093a` | اسپرونی · پمپ کف‌کش و شناور · DRAINMASTER | 1 | 🔄 | در نقشهٔ سایت speroni.it نیست (فقط DRAINBOX) | 2026-12-07 |
 | `sp-b9f03c` | تایفو · پمپ کف‌کش و شناور · SP (6SP استیل) | 4 | ✅ | https://www.chinataifu.com/fodder/product/Deep-Well-Pump/6SP/6SP-1.jpg؛ از دو پمپ عکس، پمپ بزرگ بریده شد | 2026-12-07 |
@@ -295,3 +295,5 @@
 | `pfc-40b048` و بقیهٔ پارس فانال | پارس فانال | 149 | 🔄 | تکرار اجرای سوم: pars-fanal.com، parsfanal.ir، famcocorp.com از shell در دسترس نیستند (اتصال برقرار نمی‌شود). سایت‌های ایرانی از این محیط بسته‌اند؛ باید روی دستگاه صاحب سایت با `scripts/fetch-product-photos.mjs` گرفته شوند | 2026-12-07 |
 | `rs-20b98a` | اس‌کا‌اف · بلبرینگ · RS | 2 | ✅ | عکس رسمی 6203-2RSH از skf.com (صفحه با Playwright رندر شد؛ عکس از cdn.skfmediahub.skf.com) | 2026-12-07 |
 | `zz-28043e` | اس‌کا‌اف · بلبرینگ · ZZ | 1 | ✅ | عکس رسمی 6204-2Z از skf.com | 2026-12-07 |
+
+| `cam-860433` | پنتاکس · پمپ جتی (خودمکش) · CAM | 1 | 🔄 | اجرای هفتم: pentax-pumps.it و .com از اینجا 403 می‌دهند و directindustry پشت چالش Cloudflare است (دور زده نمی‌شود). ایدهٔ بعد: کاتالوگ PDF پنتاکس روی دامنهٔ نمایندگی‌ها (مثل adendorff.co.za، hidraulicart.com) | 2026-12-07 |
