@@ -2820,3 +2820,33 @@ html.lenis.lenis-stopped {
   -webkit-mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
   mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
 }
+.pump-intro-glow {
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(255 150 80 / 0.42), rgb(200 90 40 / 0.18) 55%, transparent 100%);
+}
+.pump-intro-hot {
+  position: absolute;
+  inset: 9%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgb(255 190 120 / 0.95)) drop-shadow(0 0 16px rgb(255 120 40 / 0.7));
+}
+.pump-intro-hot > i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #ff9a4a, #ffe2c2 60%, #fff8ee);
+  -webkit-mask-image: url(/images/hero/electropump-mask.svg),
+    linear-gradient(to top, transparent calc(var(--pump-fill) - 16%), #000 calc(var(--pump-fill) - 7%), transparent var(--pump-fill));
+  mask-image: url(/images/hero/electropump-mask.svg),
+    linear-gradient(to top, transparent calc(var(--pump-fill) - 16%), #000 calc(var(--pump-fill) - 7%), transparent var(--pump-fill));
+  -webkit-mask-size: contain, 100% 100%;
+  mask-size: contain, 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
