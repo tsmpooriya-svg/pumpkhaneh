@@ -367,7 +367,7 @@ PLURIJET (80-100 استیل، بقیه چدنی). DHL هم عکس رسمی‌ا�
 | `jet-ad5155.webp` | پمپ جتی · JET100 | ۱ | chinataifu.com (`Domestic-Pump/JET/JET-1.jpg`) |
 | `tcp-m-9305dc.webp` | پمپ دو پروانه · 2TCP25/140M | ۱ | chinataifu.com (`Domestic-Pump/2TCP25(140M)/2TCP25(140M)-1.jpg`) |
 
-### عکس تک‌محصول — ۲۰ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
+### عکس تک‌محصول — ۲۱ محصول (اتوپایلوت، ۱۶ آذر ۱۴۰۵)
 
 خانواده‌هایی که یک عکس برایشان غلط بود و تا حالا عمداً بی‌عکس مانده بودند:
 پدرولو TOP MULTI (پنج نسخه، AD بدنهٔ سیاه دارد)، FUTURE JET (چدنی/استیل)،
@@ -393,6 +393,7 @@ STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (ف�
 | `shimge-ca200.webp` | CA200 | کاتالوگ Shimge Surface pumps 50Hz (dn.ru)، صفحهٔ ۶۶ |
 | `shimge-ca600.webp` | CA600 | همان، صفحهٔ ۶۶ |
 | `shimge-ca1000.webp` | CA1000 | همان، صفحهٔ ۶۶ |
+| `shimge-shf20a.webp` | SHF20A | همان کاتالوگ شیمجه، صفحهٔ ۲۸ (عکس «SHF20A/SHF30A»؛ عکس منبع کم‌وضوح است) |
 | `taifu-thf6b-4.webp` | THF6B-4 | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-4/THF6B-4-1.jpg |
 | `taifu-thf6b-4-51566.webp` | THF6B-4 (دو پروانه) | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-4/THF6B-4-1.jpg |
 | `taifu-thf6b-3-3ph.webp` | THF6B-3 سه‌فاز | https://www.chinataifu.com/fodder/product/Domestic-Pump/THF6B-3/THF6B-3-1.jpg |
