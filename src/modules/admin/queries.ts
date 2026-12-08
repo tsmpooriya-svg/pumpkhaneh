@@ -1062,10 +1062,25 @@ export async function getFunnelInsights(days = 30) {
   };
 }
 
-export async function listActivityLogs(filters: { entity?: string; page?: number } = {}) {
-  const { entity, page = 1 } = filters;
+export type ActivityLogFilters = {
+  entity?: string;
+  action?: string;
+  userId?: string;
+  days?: number;
+  page?: number;
+};
+
+export async function listActivityLogs(filters: ActivityLogFilters = {}) {
+  const { entity, action, userId, days, page = 1 } = filters;
   const pageSize = 40;
-  const where = entity ? eq(activityLogs.entity, entity) : undefined;
+  const conditions = [];
+  if (entity) conditions.push(eq(activityLogs.entity, entity));
+  if (action) conditions.push(eq(activityLogs.action, action));
+  // «system» یعنی رویدادهای بی‌کاربر، مثل ورود ناموفق با ایمیل ناشناخته
+  if (userId === "system") conditions.push(isNull(activityLogs.userId));
+  else if (userId) conditions.push(eq(activityLogs.userId, userId));
+  if (days) conditions.push(gte(activityLogs.createdAt, new Date(Date.now() - days * 24 * 60 * 60 * 1000)));
+  const where = conditions.length ? and(...conditions) : undefined;
 
   const [totalRow] = await db.select({ total: count() }).from(activityLogs).where(where);
 
@@ -1089,6 +1104,11 @@ export async function listActivityLogs(filters: { entity?: string; page?: number
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/** کاربرهای پنل برای فیلتر «چه کسی» در لاگ فعالیت */
+export async function getActivityUserOptions() {
+  return db.select({ id: users.id, name: users.name }).from(users).orderBy(asc(users.name));
 }
 
 export { ORDER_CLOSED_STATUSES };
