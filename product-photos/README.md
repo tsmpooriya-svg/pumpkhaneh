@@ -463,3 +463,23 @@ STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (ف�
 | `lvb-bc06a9.webp` | پمپ طبقاتی و بوستر · LVB | ۳۹ | www.leopump.ir |
 | `ech-f-713b67.webp` | پمپ طبقاتی و بوستر · ECH F | ۲۳ | www.leopump.ir |
 | `echm-f-32d513.webp` | پمپ طبقاتی و بوستر · ECHm F | ۱۹ | www.leopump.ir |
+
+### شیمجه QDX K از کاتالوگ رسمی ۲۰۲۶ — ۱ عکس، ۴ محصول (اتوپایلوت، ۱۸ آذر ۱۴۰۵)
+
+کاتالوگ رسمی «SHIMGE-SUBMERSIBLE SEWAGE PUMP 50HZ-20260124» پیوست سری
+Q(D)X-L/K در سامانهٔ انتخاب پمپ شیمجه است
+(`https://shimge.xpump.net/file/Data/ProductDocument/55eac57f36f445bc94251c9ccbe11afc.pdf`).
+صفحهٔ ۶ آن (QDX-K3) با ۳۰۰ dpi رندر و فقط بدنهٔ پمپ بریده شد. چرا K همان K3
+است: در فهرست کاتالوگ ۲۰۲۳ شیمجه (نسخهٔ نمایندگی dn.ru) این سری «Q(D)X-K» نام
+دارد و فقط مدل‌های K3 دارد، و هر چهار مدل ما (QDX1.5-17-0.37، 1.5-25-0.55،
+1.5-32-0.75 و QDX10-16-0.75) با همان توان و ارتفاع در جدول K3 هستند؛ «3» کد
+نسل است و «F» نسخهٔ فلوتردار همان بدنه. روی سایت اصلی
+`netlify-db/0025_qdxk_photos.sql` این‌ها را در deploy بعدی اعمال می‌کند (فقط محصول بی‌عکس).
+
+نشانی دانلود پیوست‌های PDF سامانه‌های انتخاب پمپ (برای اجراهای بعد): لئو
+`https://spump.oss-cn-shanghai.aliyuncs.com/LEOA/Series<ID>/<DsFileName>`، شیمجه
+(SourceType 3) `https://shimge.xpump.net/file/Data/ProductDocument/<DsFileName>`.
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `qdx-k-bb7d69.webp` | پمپ کف‌کش و شناور · QDX K | ۴ | کاتالوگ رسمی شیمجه (بالا)، صفحهٔ ۶ |
