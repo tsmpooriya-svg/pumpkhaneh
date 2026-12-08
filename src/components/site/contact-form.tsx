@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { sendContactMessage, type ContactActionState } from "@/modules/orders/contact-action";
@@ -16,10 +16,30 @@ const initialState: ContactActionState = { status: "idle" };
  */
 export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }) {
   const [state, formAction, pending] = useActionState(sendContactMessage, initialState);
+  const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+
+  /*
+    ثبت ناموفق: مکان‌نما به اولین خانهٔ غلط می‌رود. روی موبایل پیام خطا ممکن
+    است بالاتر از دکمه باشد و بدون این، مشتری فقط می‌بیند «هیچ اتفاقی نیفتاد».
+    ثبت موفق: فرم بلند جایش را به کارت کوتاه می‌دهد و صفحه پایین می‌ماند؛ کارت
+    به دید آورده می‌شود (همان رفتار فرم سفارش).
+  */
+  useEffect(() => {
+    if (state.status === "success") {
+      const card = successRef.current;
+      if (!card) return;
+      const { top, bottom } = card.getBoundingClientRect();
+      if (top < 0 || bottom > window.innerHeight) card.scrollIntoView({ block: "center" });
+      return;
+    }
+    if (!state.errors) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
 
   if (state.status === "success") {
     return (
-      <div className="anim-pop flex flex-col items-center rounded-xl border border-[color-mix(in_oklab,var(--ok)_40%,transparent)] bg-[var(--ok-soft)] p-10 text-center">
+      <div ref={successRef} className="anim-pop flex flex-col items-center rounded-xl border border-[color-mix(in_oklab,var(--ok)_40%,transparent)] bg-[var(--ok-soft)] p-10 text-center">
         <span className="mb-5 grid size-14 place-items-center rounded-full border border-[color-mix(in_oklab,var(--ok)_45%,transparent)] bg-[var(--bg-elev-1)]">
           <svg viewBox="0 0 24 24" className="size-7 text-[var(--ok-text)]" fill="none" stroke="currentColor" strokeWidth="1.6">
             <path d="m5 12.5 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -32,7 +52,7 @@ export function ContactForm({ defaultSubject = "" }: { defaultSubject?: string }
   }
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <form ref={formRef} action={formAction} className="space-y-5" noValidate>
       <div className="sr-only" aria-hidden>
         <label htmlFor="contact-hp">وب‌سایت</label>
         <input id="contact-hp" type="text" name="website" tabIndex={-1} autoComplete="off" />

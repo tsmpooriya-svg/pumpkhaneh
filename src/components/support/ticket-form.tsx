@@ -40,9 +40,26 @@ export function NewTicketForm({
     idle,
   );
   const e = state.errors ?? {};
+  const formRef = React.useRef<HTMLFormElement>(null);
+
+  /*
+    ثبت ناموفق: مکان‌نما به اولین بخش غلط می‌رود (دکمه‌های موضوع کلی، یا اولین
+    خانهٔ قرمز). روی موبایل خطای «موضوع کلی» بالای صفحه است و بدون این، مشتری
+    پس از زدن «ارسال تیکت» فقط می‌بیند هیچ اتفاقی نیفتاد.
+  */
+  React.useEffect(() => {
+    if (!state.errors) return;
+    const form = formRef.current;
+    if (!form) return;
+    const target = state.errors.category
+      ? form.querySelector<HTMLElement>('input[name="category"]')
+      : form.querySelector<HTMLElement>('[aria-invalid="true"]');
+    target?.focus();
+    if (state.errors.category) target?.closest("fieldset")?.scrollIntoView({ block: "center" });
+  }, [state]);
 
   return (
-    <form key={state.version} action={action} className="space-y-5" noValidate>
+    <form ref={formRef} key={state.version} action={action} className="space-y-5" noValidate>
       {state.status === "error" && state.message && (
         <p className="text-meta text-[var(--danger-text)]" role="alert">{state.message}</p>
       )}
