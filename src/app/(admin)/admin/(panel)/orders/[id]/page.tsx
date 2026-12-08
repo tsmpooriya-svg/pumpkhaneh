@@ -49,6 +49,12 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
               تماس با مشتری
             </a>
             <Link
+              href={`/admin/orders/${order.id}/proforma`}
+              className="flex h-10 items-center rounded-md border border-[var(--border-subtle)] px-4 text-sm transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+            >
+              پیش‌فاکتور چاپی
+            </Link>
+            <Link
               href="/admin/orders"
               className="flex h-10 items-center rounded-md border border-[var(--border-subtle)] px-4 text-sm transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
             >
