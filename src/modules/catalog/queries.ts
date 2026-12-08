@@ -39,6 +39,7 @@ import {
   type StockStatus,
 } from "@/db/schema";
 import { correctBrandTypos } from "@/modules/catalog/search-correction";
+import { tokenVariants } from "@/modules/catalog/search-synonyms";
 import { PAGE_SIZE, type SortOption } from "@/lib/constants";
 
 /* -------------------------------------------------------------------------- */
@@ -307,8 +308,13 @@ async function listProductsMatching(filters: ProductFilters) {
     می‌شود در حالی که کاربر آن را با فاصله می‌نویسد.
   */
   for (const token of searchTokens(q ?? "")) {
+    // هر واژه با خودش یا یکی از هم‌معنی‌هایش (search-synonyms.ts) جور می‌شود
+    conditions.push(or(...tokenVariants(token).map(tokenMatches))!);
+  }
+
+  function tokenMatches(token: string) {
     const pattern = `%${escapeLikePattern(token)}%`;
-    conditions.push(
+    return (
       or(
         matchesPattern(products.name, pattern),
         matchesPattern(products.model, pattern),
@@ -322,7 +328,7 @@ async function listProductsMatching(filters: ProductFilters) {
         */
         sql`exists (select 1 from ${brands} where ${brands.id} = ${products.brandId} and (${matchesPattern(brands.name, pattern)} or ${matchesPattern(brands.latinName, pattern)}))`,
         sql`exists (select 1 from ${categories} where ${categories.id} = ${products.categoryId} and ${matchesPattern(categories.name, pattern)})`,
-      )!,
+      )!
     );
   }
 

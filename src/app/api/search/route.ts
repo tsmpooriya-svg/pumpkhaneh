@@ -15,6 +15,7 @@ import {
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
 import { correctBrandTypos } from "@/modules/catalog/search-correction";
+import { tokenVariants } from "@/modules/catalog/search-synonyms";
 
 export const dynamic = "force-dynamic";
 
@@ -55,8 +56,15 @@ async function findProducts(tokens: string[]) {
 
   const tokenPatterns = tokens.map((token) => `%${escapeLikePattern(token)}%`);
 
-  const tokenConditions = tokenPatterns.map(
-    (pattern) => or(...searchableColumns.map((column) => matchesPattern(column, pattern))) as SQL,
+  // هر واژه با خودش یا یکی از هم‌معنی‌هایش (search-synonyms.ts) جور می‌شود؛ رتبه با واژهٔ خود کاربر
+  const tokenConditions = tokens.map(
+    (token) =>
+      or(
+        ...tokenVariants(token).flatMap((variant) => {
+          const pattern = `%${escapeLikePattern(variant)}%`;
+          return searchableColumns.map((column) => matchesPattern(column, pattern));
+        }),
+      ) as SQL,
   );
 
   // عبارت کامل پس از یکسان‌سازی: ZWNJ حذف، ارقام فارسی به لاتین، فاصله‌ها یکی
