@@ -1,3 +1,4 @@
+import { OffscreenPause } from "@/components/motion/offscreen-pause";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { CartPanel } from "@/components/site/cart-panel";
 import { LoadingScreen } from "@/components/site/loading-screen";
@@ -34,6 +35,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <ViewTracker />
       {/* اسکرول نرم برای کل سایت عمومی (نه پنل مدیریت) */}
       <SmoothScroll />
+      {/* انیمیشن‌های بی‌پایان بیرون از دید متوقف می‌شوند (کارایی، بی‌تغییر ظاهر) */}
+      <OffscreenPause />
 
       <SiteSettingsProvider settings={settings}>
         <SiteHeader categories={categories} settings={settings} />

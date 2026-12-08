@@ -75,7 +75,7 @@ export function DiagnosisBeams({ symptoms, parts }: { symptoms: Symptom[]; parts
   return (
     <div ref={boxRef} className="relative">
       {/* پرتوها */}
-      <svg className="pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block" fill="none" aria-hidden>
+      <svg data-pause-offscreen className="pointer-events-none absolute inset-0 hidden size-full overflow-visible lg:block" fill="none" aria-hidden>
         <defs>
           <linearGradient id="beam-cu" x1="1" y1="0" x2="0" y2="0">
             <stop offset="0" stopColor="var(--brand)" stopOpacity="0" />

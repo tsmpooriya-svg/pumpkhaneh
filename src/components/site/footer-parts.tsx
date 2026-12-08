@@ -71,7 +71,7 @@ export function OpenStatus() {
       className="liquid-glass-sm inline-flex h-8 items-center gap-2 rounded-full ps-3 pe-3.5 text-micro font-medium"
       role="status"
     >
-      <span className="relative flex size-2">
+      <span data-pause-offscreen className="relative flex size-2">
         {status.open && (
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--ok)] opacity-60 motion-reduce:hidden" />
         )}

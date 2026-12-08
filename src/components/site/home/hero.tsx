@@ -97,7 +97,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
 
             {/* قطعه‌هایی که دور پروانه می‌گردند — «Orbiting Circles» از 21st.dev.
                 با رفتن نشانگر روی شکل می‌ایستند تا بشود رویشان زد. */}
-            <ul className="orbit absolute inset-0" aria-label="دسته‌های پرمراجعه">
+            <ul data-pause-offscreen className="orbit absolute inset-0" aria-label="دسته‌های پرمراجعه">
               {orbit.map((c, i) => (
                 <li
                   key={c.id}

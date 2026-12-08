@@ -387,6 +387,7 @@ export function BrandsSection({ brands }: { brands: MarqueeBrand[] }) {
 
       {/* نوار متحرک — با هاور متوقف می‌شود و در حالت reduced-motion ساکن است */}
       <div
+        data-pause-offscreen
         className="group relative flex flex-col gap-3 overflow-hidden"
         style={{
           maskImage: "linear-gradient(to left, transparent, #000 8%, #000 92%, transparent)",
