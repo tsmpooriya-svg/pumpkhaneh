@@ -494,7 +494,7 @@ GOOGLE_CLIENT_SECRET="…"
 SMS_PROVIDER="smsir"
 SMSIR_API_KEY="…"                   # پنل sms.ir ← توسعه‌دهندگان ← کلید API
 SMSIR_TEMPLATE_ORDER="…"            # شناسهٔ قالب استعلام/سفارش
-SMSIR_TEMPLATE_CONTACT="…"          # شناسهٔ قالب پیام تماس
+SMSIR_TEMPLATE_CONTACT="…"          # شناسهٔ قالب پیام تماس (برای تیکت پشتیبانی تازه هم همین قالب فرستاده می‌شود)
 SMSIR_TEMPLATE_ORDER_CUSTOMER="…"   # اختیاری: پیامک تأیید ثبت برای خود مشتری
 SMS_RECIPIENTS="09120000000,09130000000"
 ```
