@@ -328,6 +328,22 @@ export function newMessageMessage(input: { name: string; phone: string }): Notif
   };
 }
 
+/**
+ * اعلان تیکت پشتیبانی تازه.
+ *
+ * قالب جدایی ندارد و از قالب «پیام تماس» (NAME و PHONE) استفاده می‌کند: برای
+ * کارشناس همان معنی را دارد — مشتری‌ای پیام گذاشته و منتظر جواب است — و صاحب
+ * سایت لازم نیست قالب تازه‌ای در sms.ir ثبت کند. متن انبوه شمارهٔ تیکت را دارد.
+ */
+export function newTicketMessage(input: { number: string; name: string; phone: string }): Notification {
+  const phone = toEn(input.phone);
+  return {
+    kind: "contact",
+    text: `پمپ خانه | تیکت پشتیبانی تازه ${input.number} از ${input.name} · ${phone}`,
+    parameters: { NAME: slot(input.name), PHONE: slot(phone) },
+  };
+}
+
 /** اعلان آزمایشی — همان مسیر سفارش، با داده‌ای که آشکارا آزمایشی است */
 export function testMessage(): Notification {
   const stamp = new Date().toLocaleTimeString("fa-IR", { timeZone: "Asia/Tehran" });
