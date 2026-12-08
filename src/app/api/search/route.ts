@@ -15,6 +15,7 @@ import {
   matchesPattern,
   normalizedColumn,
   searchTokens,
+  wantsCompactMatch,
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
 import { correctSearchTypos } from "@/modules/catalog/search-correction";
@@ -77,8 +78,8 @@ async function findProducts(tokens: string[]) {
           const pattern = `%${escapeLikePattern(variant)}%`;
           return searchableColumns.map((column) => matchesPattern(column, pattern));
         }),
-        // «BL20-4» باید «BL 20-4» را پیدا کند (توضیح در search-text.ts)
-        ...(looksLikeModelCode(token) ? compactModelMatches(token) : []),
+        // «BL20-4» باید «BL 20-4» و «پرشرسوئیچ» «پرشر سوئیچ» را پیدا کند (توضیح در search-text.ts)
+        ...(wantsCompactMatch(token) ? compactModelMatches(token) : []),
       ) as SQL,
   );
 
@@ -91,7 +92,14 @@ async function findProducts(tokens: string[]) {
   const scoreParts: SQL[] = [
     scoreWhen(sql`lower(${normalizedColumn(products.name)}) = ${phraseExact}`, WEIGHT.nameExact),
     scoreWhen(matchesPattern(products.name, phrasePrefix), WEIGHT.namePrefix),
-    scoreWhen(matchesPattern(products.name, phraseContains), WEIGHT.nameContains),
+    scoreWhen(
+      or(
+        matchesPattern(products.name, phraseContains),
+        // «لجن‌کش» با نیم‌فاصله حالا دو واژه است؛ نام «لجن‌کش» کاتالوگ چسبیده می‌ماند
+        matchesCompactPattern(products.name, `%${escapeLikePattern(compactModelText(phrase))}%`),
+      ) as SQL,
+      WEIGHT.nameContains,
+    ),
     ...tokenPatterns.map((pattern) => scoreWhen(matchesPattern(products.name, pattern), WEIGHT.nameToken)),
     scoreWhen(
       sql`lower(${normalizedColumn(brands.name)}) = ${phraseExact} or lower(${normalizedColumn(brands.latinName)}) = ${phraseExact}`,

@@ -81,7 +81,16 @@ export function escapeLikePattern(value: string): string {
  * تطبیقِ واژه‌به‌واژه همین شکاف را پر می‌کند.
  */
 export function searchTokens(value: string, max = 6): string[] {
-  return normalizeSearchText(value).split(/\s+/).filter(Boolean).slice(0, max);
+  /*
+    نیم‌فاصلهٔ خود کاربر مرز واژه است. «منبع تحت‌فشار» (با نیم‌فاصله، همان که
+    کیبورد فارسی می‌نویسد) یکپارچه «تحتفشار» می‌شد و در «منبع تحت فشار»
+    کاتالوگ پیدا نمی‌شد: ۰ نتیجه برای ۸۶ منبع. با شکستن، «تحت» و «فشار» هم
+    در «تحت فشار» پیدا می‌شوند و هم در «تحت‌فشار» چسبیده.
+  */
+  return normalizeSearchText(value.replace(/[\u200B\u200C]/g, " "))
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, max);
 }
 
 /** ستون، پس از همان یکسان‌سازی */
@@ -119,6 +128,16 @@ export function looksLikeModelCode(token: string): boolean {
 /** همان یکسان‌سازی جستجو، به‌علاوهٔ حذف جداکننده‌های کد مدل */
 export function compactModelText(value: string): string {
   return normalizeSearchText(value).toLowerCase().replace(MODEL_SEPARATORS_JS, "");
+}
+
+/**
+ * واژه‌ای که باید بی‌جداکننده هم مقایسه شود: کد مدل، یا واژهٔ فارسیِ بلندی که
+ * شاید کاربر دو واژه را چسبیده نوشته باشد («پرشرسوئیچ»، «مکانیکالسیل» در برابر
+ * «پرشر سوئیچ» و «مکانیکال سیل» کاتالوگ). واژهٔ کوتاه‌تر از پنج حرف کنار
+ * می‌ماند تا تکه‌های کوچک از وسط دو واژهٔ بی‌ربط جور نشوند.
+ */
+export function wantsCompactMatch(token: string): boolean {
+  return looksLikeModelCode(token) || (token.length >= 5 && /[\u0600-\u06FF]/.test(token));
 }
 
 /** ستونِ یکسان‌شده و بی‌جداکننده در برابر الگوی از پیش escape‌شده */

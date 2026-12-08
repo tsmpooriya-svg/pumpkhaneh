@@ -16,10 +16,10 @@ import {
   FOLD_TO,
   compactModelText,
   escapeLikePattern,
-  looksLikeModelCode,
   matchesCompactPattern,
   matchesPattern,
   searchTokens,
+  wantsCompactMatch,
 } from "@/lib/search-text";
 import { cache } from "react";
 
@@ -318,7 +318,8 @@ async function listProductsMatching(filters: ProductFilters) {
   function tokenMatches(token: string) {
     const pattern = `%${escapeLikePattern(token)}%`;
     // «BL20-4» باید «BL 20-4» را پیدا کند (توضیح در search-text.ts)
-    const compactPattern = looksLikeModelCode(token) ? `%${escapeLikePattern(compactModelText(token))}%` : null;
+    // «پرشرسوئیچ» چسبیده هم باید «پرشر سوئیچ» را پیدا کند (wantsCompactMatch)
+    const compactPattern = wantsCompactMatch(token) ? `%${escapeLikePattern(compactModelText(token))}%` : null;
     return (
       or(
         ...(compactPattern
