@@ -3,8 +3,8 @@
 -- فقط محصولی عکس می‌گیرد که هنوز جز طرح SVG عکسی ندارد؛ عکسی که از پنل آپلود شده دست نمی‌خورد.
 CREATE TEMP TABLE _tw_winner_photos (slug text PRIMARY KEY, url text NOT NULL, width int, height int, backdrop varchar(8)) ON COMMIT DROP;
 INSERT INTO _tw_winner_photos (slug, url, width, height, backdrop) VALUES
-('taifu-tw370t-1ph', '/images/products/maker/be475d31c235.webp', 1200, 1200, 'cut'),
-('taifu-tw750t', '/images/products/maker/be475d31c235.webp', 1200, 1200, 'cut'),
+('taifu-tw370t-1ph', '/images/products/maker/b06c3dd891ca.webp', 1200, 1200, 'cut'),
+('taifu-tw750t', '/images/products/maker/b06c3dd891ca.webp', 1200, 1200, 'cut'),
 ('ebara-winner', '/images/products/maker/119ed16f8e84.webp', 1200, 1200, 'light');
 
 WITH target AS (

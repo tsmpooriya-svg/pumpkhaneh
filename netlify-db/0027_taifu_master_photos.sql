@@ -4,8 +4,8 @@
 -- فقط محصولی عکس می‌گیرد که هنوز جز طرح SVG عکسی ندارد؛ عکسی که از پنل آپلود شده دست نمی‌خورد.
 CREATE TEMP TABLE _taifu_master_photos (slug text PRIMARY KEY, url text NOT NULL, width int, height int, backdrop varchar(8)) ON COMMIT DROP;
 INSERT INTO _taifu_master_photos (slug, url, width, height, backdrop) VALUES
-('taifu-master400', '/images/products/maker/dad3469d2294.webp', 1200, 1200, 'cut'),
-('taifu-master600', '/images/products/maker/dad3469d2294.webp', 1200, 1200, 'cut');
+('taifu-master400', '/images/products/maker/3f1384748bd0.webp', 1200, 1200, 'cut'),
+('taifu-master600', '/images/products/maker/3f1384748bd0.webp', 1200, 1200, 'cut');
 
 WITH target AS (
   SELECT p.id, m.url, m.width, m.height, m.backdrop
