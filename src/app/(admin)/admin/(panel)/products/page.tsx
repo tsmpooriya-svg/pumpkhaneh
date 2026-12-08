@@ -36,7 +36,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
     `/admin/products${buildQuery({ ...productFilterQuery(filters), ...overrides })}`;
 
   const exportHref = `/admin/products/export${buildQuery(productFilterQuery(filters))}`;
-  const filtered = Object.values(productFilterQuery(filters)).some(Boolean);
+  // ترتیب فیلتر نیست: «۲۳۳۸ محصول با این فیلترها» برای فهرست کامل مرتب‌شده گمراه‌کننده است
+  const filtered = Object.entries(productFilterQuery(filters)).some(([key, value]) => key !== "sort" && Boolean(value));
 
   return (
     <>

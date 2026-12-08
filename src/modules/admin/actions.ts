@@ -36,6 +36,7 @@ import {
   type MessageStatus,
   type OrderPriority,
   type OrderStatus,
+  stockStatusEnum,
   type UserRole,
 } from "@/db/schema";
 import { buildSpecRows } from "@/modules/catalog/spec-writer";
@@ -43,8 +44,8 @@ import { logActivity } from "@/lib/activity";
 import { deleteAssetByPrefix } from "@/lib/media/assets";
 import { isOwnProductAssetPrefix } from "@/lib/storage/keys";
 import { AuthError, destroyAllSessions, hashPassword, requireWritePermission } from "@/lib/auth";
-import { ORDER_PRIORITY, ORDER_STATUS } from "@/lib/constants";
-import { readingTime, slugify, stripHtml, truncate } from "@/lib/utils";
+import { ORDER_PRIORITY, ORDER_STATUS, STOCK_STATUS } from "@/lib/constants";
+import { readingTime, slugify, stripHtml, toFaDigits, truncate } from "@/lib/utils";
 import {
   brandFormSchema,
   categoryFormSchema,
@@ -737,10 +738,45 @@ export async function bulkUpdateProductStatus(
       meta: { ids, status },
     });
 
-    revalidatePath("/admin/products");
-    revalidatePath("/products");
-    return { status: "success", message: `${ids.length} محصول به‌روزرسانی شد.` };
+    revalidateProductPages();
+    return { status: "success", message: `${toFaDigits(ids.length)} محصول به‌روزرسانی شد.` };
   });
+}
+
+/**
+ * تغییر گروهی وضعیت موجودی — مثلاً وقتی بار یک برند رسید یا تولید مدلی متوقف شد.
+ * مقدار از کلاینت می‌آید، پس پیش از رسیدن به enum پایگاه داده بررسی می‌شود.
+ */
+export async function bulkUpdateProductStock(ids: string[], stockStatus: string): Promise<ActionState> {
+  return guard(async () => {
+    const user = await requireWritePermission("products");
+    if (ids.length === 0) return { status: "error", message: "محصولی انتخاب نشده است." };
+    const value = stockStatusEnum.enumValues.find((v) => v === stockStatus);
+    if (!value) return { status: "error", message: "وضعیت موجودی نامعتبر است." };
+
+    await db.update(products).set({ stockStatus: value, updatedAt: new Date() }).where(inArray(products.id, ids));
+
+    await logActivity({
+      userId: user.id,
+      action: "update",
+      entity: "product",
+      summary: `تغییر موجودی گروهی ${ids.length} محصول به «${STOCK_STATUS[value].label}»`,
+      meta: { ids, stockStatus: value },
+    });
+
+    revalidateProductPages();
+    return { status: "success", message: `موجودی ${toFaDigits(ids.length)} محصول به «${STOCK_STATUS[value].label}» تغییر کرد.` };
+  });
+}
+
+/**
+ * تغییر گروهی روی همهٔ صفحه‌های محصول اثر دارد؛ صفحهٔ هر محصول ISR نیم‌ساعته است،
+ * پس بدون این، محصولی که بایگانی یا ناموجود شده تا نیم ساعت با وضعیت قبلی دیده می‌شد.
+ */
+function revalidateProductPages() {
+  revalidatePath("/admin/products");
+  revalidatePath("/products");
+  revalidatePath("/products/[slug]", "page");
 }
 
 /* ========================================================================== */
