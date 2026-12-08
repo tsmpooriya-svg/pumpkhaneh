@@ -24,7 +24,7 @@ import { useMounted } from "@/lib/use-mounted";
  * تا آماده‌شدن تصویر و WebGL (و برای «کاهش حرکت» یا مرورگر بدون WebGL)،
  * همان سیلوئت با گرادیان مسی ثابت نمایش داده می‌شود.
  */
-const ShaderMount = dynamic(() => import("@paper-design/shaders-react").then((m) => m.ShaderMount), {
+const ShaderMount = dynamic(() => import("@/lib/shaders/liquid-metal").then((m) => m.ShaderMount), {
   ssr: false,
 });
 
@@ -50,7 +50,7 @@ type ShaderBits = {
 };
 let shaderBits: Promise<ShaderBits> | null = null;
 function loadShaderBits() {
-  shaderBits ??= import("@paper-design/shaders").then((m) => ({
+  shaderBits ??= import("@/lib/shaders/liquid-metal").then((m) => ({
     fragmentShader: m.liquidMetalFragmentShader,
     uniforms: {
       u_colorBack: m.getShaderColorFromString("#00000000"),

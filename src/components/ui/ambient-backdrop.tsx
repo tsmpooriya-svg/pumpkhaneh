@@ -15,7 +15,7 @@ import { useMounted } from "@/lib/use-mounted";
  * تا آماده‌شدن WebGL، و برای «کاهش حرکت»، یک گرادیان CSS ثابت با همان رنگ‌ها
  * نمایش داده می‌شود.
  */
-const MeshGradient = dynamic(() => import("@paper-design/shaders-react").then((m) => m.MeshGradient), {
+const MeshGradient = dynamic(() => import("@/lib/shaders/mesh-gradient").then((m) => m.MeshGradient), {
   ssr: false,
 });
 
