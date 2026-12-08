@@ -159,7 +159,8 @@ export async function changePassword(
       summary: "تغییر رمز عبور و ابطال نشست‌های دیگر",
     });
 
-    revalidatePath("/admin/profile");
+    // کل پنل، نه فقط این صفحه: اگر رمز پیش‌فرض بود، layout باید قفل را بردارد
+    revalidatePath("/admin", "layout");
     return { status: "success", message: "رمز عبور عوض شد و نشست‌های دیگر بسته شدند." };
   });
 }

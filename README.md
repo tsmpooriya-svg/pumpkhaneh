@@ -27,6 +27,11 @@ npm run dev                 # http://localhost:3000
 **ورود به پنل (فقط محیط توسعه):** `/admin/login` — ایمیل `admin@example.com` / رمز `Admin@12345`
 این حساب را `db:seed` می‌سازد و رمزش عمومی است، پس فقط برای توسعه است.
 روی production از `npm run bootstrap:admin` استفاده کنید (بخش «استقرار»).
+`netlify-db/0002_catalog_data.sql` هم همین سه حساب نمونه (admin@ / sales@ / editor@example.com)
+را با همین رمز می‌سازد؛ برای همین در production (`next build && next start` یا Netlify)
+تا رمز این حساب‌ها عوض نشود، پنل فقط صفحهٔ «حساب من» را با فرم تغییر رمز نشان می‌دهد
+(`hasPublicSeedPassword` در `src/lib/auth.ts`). آزمون دودِ «رمز درست به پنل می‌رساند» روی
+سرور production فقط بعد از عوض کردن این رمز (و `E2E_ADMIN_PASSWORD`) سبز می‌شود؛ روی `next dev` محافظ خاموش است.
 
 > ⚠️ `npm run db:seed` تمام جدول‌ها را TRUNCATE می‌کند و فقط برای توسعه/تست است.
 > اجرای آن با `NODE_ENV=production` رد می‌شود و هیچ نوشتنی انجام نمی‌دهد.

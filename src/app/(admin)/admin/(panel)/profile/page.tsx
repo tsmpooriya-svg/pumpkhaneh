@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 import { AdminPageHeader, Panel } from "@/components/admin/ui";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -6,7 +8,7 @@ import {
   RevokeOthersButton,
   RevokeSessionButton,
 } from "@/components/admin/profile-forms";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { USER_ROLE } from "@/lib/constants";
 import { formatDate, formatRelative, initials, toFaDigits } from "@/lib/utils";
 import { countOtherSessions, getMyProfile, getMySessions } from "@/modules/auth/profile";
@@ -21,7 +23,12 @@ export const dynamic = "force-dynamic";
  * تنها راه، صفحهٔ «کاربران پنل» بود که فقط OWNER می‌بیند.
  */
 export default async function AdminProfilePage() {
-  await requireUser();
+  /*
+    redirect، نه requireUser: layout و صفحه هم‌زمان رندر می‌شوند، پس اگر نشست
+    نباشد، خطای AuthError صفحه پیش از redirect لایه در لاگ سرور ثبت می‌شد.
+  */
+  const me = await getCurrentUser();
+  if (!me) redirect("/admin/login");
 
   const [profile, sessions, others] = await Promise.all([
     getMyProfile(),
@@ -49,6 +56,21 @@ export default async function AdminProfilePage() {
         title="حساب کاربری"
         description="اطلاعات شخصی، رمز عبور و دستگاه‌هایی که با آن‌ها وارد شده‌اید."
       />
+
+      {/*
+        رمز پیش‌فرض عمومی (دادهٔ نمونه) — تا عوض نشود بقیهٔ پنل به همین صفحه
+        برمی‌گردد؛ پیام باید بگوید چرا، وگرنه شبیه خرابی به نظر می‌رسد.
+      */}
+      {me.mustChangePassword && (
+        <p
+          role="alert"
+          className="mb-6 rounded-md border border-[color-mix(in_oklab,var(--danger)_40%,transparent)] bg-[var(--danger-soft)] p-4 text-meta leading-7 text-[var(--danger-text)]"
+        >
+          رمز این حساب هنوز رمز پیش‌فرض دادهٔ نمونه است که در مستندات پروژه آمده و هر کسی
+          می‌تواند با آن وارد پنل شود. تا رمز را از فرم «تغییر رمز عبور» همین صفحه عوض نکنید،
+          بخش‌های دیگر پنل باز نمی‌شوند.
+        </p>
+      )}
 
       {/* ── کارت هویت ─────────────────────────────────────────────────────
           شبکهٔ نقشه‌کشی و درخشش برند، همان زبان بصری بقیهٔ سایت. تزئین محض
