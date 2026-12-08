@@ -93,3 +93,35 @@ export function normalizedColumn(column: AnyColumn): SQL {
 export function matchesPattern(column: AnyColumn, pattern: string): SQL {
   return sql`${normalizedColumn(column)} ilike ${pattern}`;
 }
+
+/*
+  کد مدل بی‌جداکننده.
+
+  کاتالوگ کد مدل را همان‌طور که سازنده نوشته نگه می‌دارد: «BL 20-4»،
+  «CPJN-T1»، «WQ20-75/3». ولی کسی که کد را از روی پلاک پمپ یا فاکتور قبلی
+  تایپ می‌کند فاصله و خط تیره را جا می‌اندازد یا جابه‌جا می‌گذارد: «BL20-4»،
+  «cpjnt1». واژهٔ «BL20-4» در هیچ ستونی نیست، پس جستجو «نتیجه‌ای پیدا نشد»
+  می‌داد — درست برای خریداری که دقیق‌ترین اطلاعات را دارد.
+
+  هر دو طرف (ستون و واژهٔ کاربر) بی فاصله، خط تیره، اسلش و زیرخط مقایسه
+  می‌شوند. نقطه نگه داشته می‌شود چون بخشی از عدد است (QDX1.5) و برداشتنش
+  1.5 را با 15 یکی می‌کرد.
+*/
+const MODEL_SEPARATORS_JS = /[\s\-/_]+/g;
+const MODEL_SEPARATORS_SQL = "[[:space:]/_-]+";
+
+/** واژه‌ای که شبیه کد مدل است: هم حرف لاتین دارد هم رقم، و دست‌کم سه نویسه */
+export function looksLikeModelCode(token: string): boolean {
+  const compact = compactModelText(token);
+  return compact.length >= 3 && /[a-z]/i.test(compact) && /\d/.test(compact);
+}
+
+/** همان یکسان‌سازی جستجو، به‌علاوهٔ حذف جداکننده‌های کد مدل */
+export function compactModelText(value: string): string {
+  return normalizeSearchText(value).toLowerCase().replace(MODEL_SEPARATORS_JS, "");
+}
+
+/** ستونِ یکسان‌شده و بی‌جداکننده در برابر الگوی از پیش escape‌شده */
+export function matchesCompactPattern(column: AnyColumn, pattern: string): SQL {
+  return sql`regexp_replace(${normalizedColumn(column)}, ${MODEL_SEPARATORS_SQL}, '', 'g') ilike ${pattern}`;
+}

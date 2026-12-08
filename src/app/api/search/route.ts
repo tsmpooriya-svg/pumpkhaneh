@@ -8,7 +8,10 @@ import { getClientIp } from "@/lib/auth";
 import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { logSearch } from "@/lib/search-log";
 import {
+  compactModelText,
   escapeLikePattern,
+  looksLikeModelCode,
+  matchesCompactPattern,
   matchesPattern,
   normalizedColumn,
   searchTokens,
@@ -42,6 +45,16 @@ function scoreWhen(condition: SQL, weight: number): SQL {
   return sql`case when ${condition} then ${weight}::int else 0 end`;
 }
 
+/** کد مدل/SKU/نام بدون فاصله و خط تیره، در برابر واژهٔ بی‌جداکنندهٔ کاربر */
+function compactModelMatches(text: string): SQL[] {
+  const pattern = `%${escapeLikePattern(compactModelText(text))}%`;
+  return [
+    matchesCompactPattern(products.model, pattern),
+    matchesCompactPattern(products.sku, pattern),
+    matchesCompactPattern(products.name, pattern),
+  ];
+}
+
 /** همان پرس‌وجوی رتبه‌دار برای یک دسته واژه */
 async function findProducts(tokens: string[]) {
   const searchableColumns: AnyColumn[] = [
@@ -64,6 +77,8 @@ async function findProducts(tokens: string[]) {
           const pattern = `%${escapeLikePattern(variant)}%`;
           return searchableColumns.map((column) => matchesPattern(column, pattern));
         }),
+        // «BL20-4» باید «BL 20-4» را پیدا کند (توضیح در search-text.ts)
+        ...(looksLikeModelCode(token) ? compactModelMatches(token) : []),
       ) as SQL,
   );
 
@@ -83,7 +98,11 @@ async function findProducts(tokens: string[]) {
       WEIGHT.brandExact,
     ),
     scoreWhen(
-      or(matchesPattern(products.model, phraseContains), matchesPattern(products.sku, phraseContains)) as SQL,
+      or(
+        matchesPattern(products.model, phraseContains),
+        matchesPattern(products.sku, phraseContains),
+        ...(looksLikeModelCode(phrase) ? compactModelMatches(phrase) : []),
+      ) as SQL,
       WEIGHT.modelOrSku,
     ),
     scoreWhen(
