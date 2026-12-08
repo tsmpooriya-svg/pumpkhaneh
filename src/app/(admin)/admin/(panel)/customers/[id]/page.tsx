@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { AdminPageHeader, DataTable, Panel, StatusBadge, Td, Tr } from "@/components/admin/ui";
 import { ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
 import { formatDate, formatDateTime, formatPrice, toFaDigits } from "@/lib/utils";
-import { getCustomerById } from "@/modules/admin/queries";
+import { ORDER_WON_STATUSES, getCustomerById } from "@/modules/admin/queries";
+import { STAFF_TICKET_STATUS } from "@/modules/support/copy";
 import { requirePageAccess } from "@/lib/auth";
 
 type Params = Promise<{ id: string }>;
@@ -17,15 +18,23 @@ export default async function CustomerDetailPage({ params }: { params: Params })
   const data = await getCustomerById(id);
   if (!data) notFound();
 
-  const { customer, orders } = data;
-  const totalValue = orders.reduce((sum, o) => sum + o.total, 0);
+  const { customer, orders, tickets } = data;
+  /*
+    فقط خریدهای نهایی‌شده؛ پیش‌فاکتورِ بی‌پاسخ، لغوشده یا ردشده خرید نیست و
+    جمع کردنشان ارزش مشتری را چند برابر نشان می‌داد.
+  */
+  const wonOrders = orders.filter((o) => (ORDER_WON_STATUSES as readonly string[]).includes(o.status));
+  const wonValue = wonOrders.reduce((sum, o) => sum + o.total, 0);
 
   return (
     <>
       <AdminPageHeader
-        breadcrumb={[{ label: "پنل", href: "/admin" }, { label: "مشتریان", href: "/admin/customers" }]}
+        breadcrumb={[
+          { label: "پنل", href: "/admin" },
+          { label: "مشتریان", href: "/admin/customers" },
+        ]}
         title={customer.fullName}
-        description={`${toFaDigits(orders.length)} درخواست · مجموع ${formatPrice(totalValue)} · عضویت از ${formatDate(customer.createdAt)}`}
+        description={`${toFaDigits(orders.length)} درخواست · ${toFaDigits(wonOrders.length)} خرید نهایی به مبلغ ${formatPrice(wonValue)} · ${toFaDigits(tickets.length)} تیکت · عضویت از ${formatDate(customer.createdAt)}`}
         actions={
           <a
             href={`tel:${customer.phone}`}
@@ -46,40 +55,73 @@ export default async function CustomerDetailPage({ params }: { params: Params })
                     {order.number}
                   </Link>
                 </Td>
-                <Td><StatusBadge map={ORDER_TYPE} value={order.type} /></Td>
-                <Td><StatusBadge map={ORDER_STATUS} value={order.status} /></Td>
+                <Td>
+                  <StatusBadge map={ORDER_TYPE} value={order.type} />
+                </Td>
+                <Td>
+                  <StatusBadge map={ORDER_STATUS} value={order.status} />
+                </Td>
                 <Td className="whitespace-nowrap font-mono text-xs">
                   {order.total > 0 ? formatPrice(order.total, { withUnit: false }) : "—"}
                 </Td>
-                <Td className="whitespace-nowrap text-micro text-[var(--fg-subtle)]">{formatDateTime(order.createdAt)}</Td>
+                <Td className="whitespace-nowrap text-micro text-[var(--fg-subtle)]">
+                  {formatDateTime(order.createdAt)}
+                </Td>
               </Tr>
             ))}
           </DataTable>
         </Panel>
 
-        <Panel title="اطلاعات مشتری">
-          <dl className="space-y-3 text-meta">
-            {[
-              ["نام", customer.fullName],
-              ["تلفن", customer.phone],
-              ["ایمیل", customer.email],
-              ["نوع", customer.type === "COMPANY" ? "حقوقی" : "حقیقی"],
-              ["شرکت", customer.companyName],
-              ["کد اقتصادی", customer.economicCode],
-              ["استان", customer.province],
-              ["شهر", customer.city],
-              ["کد پستی", customer.postalCode],
-              ["آدرس", customer.address],
-            ]
-              .filter(([, value]) => value)
-              .map(([label, value]) => (
-                <div key={label as string} className="flex items-start justify-between gap-3">
-                  <dt className="shrink-0 text-micro text-[var(--fg-subtle)]">{label}</dt>
-                  <dd className="text-end text-[var(--fg-secondary)]">{value}</dd>
-                </div>
-              ))}
-          </dl>
-        </Panel>
+        <div className="grid gap-4">
+          <Panel title="اطلاعات مشتری">
+            <dl className="space-y-3 text-meta">
+              {[
+                ["نام", customer.fullName],
+                ["تلفن", customer.phone],
+                ["ایمیل", customer.email],
+                ["نوع", customer.type === "COMPANY" ? "حقوقی" : "حقیقی"],
+                ["شرکت", customer.companyName],
+                ["کد اقتصادی", customer.economicCode],
+                ["استان", customer.province],
+                ["شهر", customer.city],
+                ["کد پستی", customer.postalCode],
+                ["آدرس", customer.address],
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label as string} className="flex items-start justify-between gap-3">
+                    <dt className="shrink-0 text-micro text-[var(--fg-subtle)]">{label}</dt>
+                    <dd className="text-end text-[var(--fg-secondary)]">{value}</dd>
+                  </div>
+                ))}
+            </dl>
+          </Panel>
+
+          <Panel title="تیکت‌های پشتیبانی" padded={false}>
+            {tickets.length === 0 ? (
+              <p className="px-4 py-3.5 text-micro text-[var(--fg-subtle)]">این مشتری تیکتی ثبت نکرده است.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--border-hairline)]">
+                {tickets.map((ticket) => (
+                  <li key={ticket.id}>
+                    <Link
+                      href={`/admin/tickets?id=${ticket.id}`}
+                      className="block px-4 py-3 transition-colors hover:bg-[color-mix(in_oklab,var(--brand)_7%,transparent)]"
+                    >
+                      <span className="block truncate text-meta text-[var(--fg-primary)]">{ticket.subject}</span>
+                      <span className="mt-1 flex items-center justify-between gap-2">
+                        <StatusBadge map={STAFF_TICKET_STATUS} value={ticket.status} />
+                        <span className="text-micro text-[var(--fg-subtle)]">
+                          {formatDateTime(ticket.lastMessageAt)}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+        </div>
       </div>
     </>
   );

@@ -44,6 +44,13 @@ import {
 } from "@/lib/constants";
 import type { ProductListFilters, ProductSort } from "./product-filters";
 
+/** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش‌ها */
+export const ORDER_WON_STATUSES = ["CONFIRMED", "IN_PROGRESS", "SHIPPED", "COMPLETED"] as const satisfies readonly OrderStatus[];
+const WON_STATUS_LIST = sql.join(
+  ORDER_WON_STATUSES.map((status) => sql`${status}`),
+  sql`, `,
+);
+
 /* -------------------------------------------------------------------------- */
 /*  نشانگرهای نوار کناری                                                       */
 /* -------------------------------------------------------------------------- */
@@ -647,6 +654,10 @@ export async function listCustomers(filters: { q?: string; page?: number } = {})
       tags: customers.tags,
       createdAt: customers.createdAt,
       orderCount: sql<number>`(select count(*)::int from orders o where o.customer_id = customers.id)`,
+      wonValue: sql<number>`(
+        select coalesce(sum(o.total), 0)::bigint from orders o
+        where o.customer_id = customers.id and o.status in (${WON_STATUS_LIST})
+      )`,
       lastOrderAt: sql<Date | null>`(select max(o.created_at) from orders o where o.customer_id = customers.id)`,
     })
     .from(customers)
@@ -676,7 +687,19 @@ export async function getCustomerById(id: string) {
     .where(eq(orders.customerId, id))
     .orderBy(desc(orders.createdAt));
 
-  return { customer, orders: customerOrders };
+  const tickets = await db
+    .select({
+      id: supportTickets.id,
+      number: supportTickets.number,
+      subject: supportTickets.subject,
+      status: supportTickets.status,
+      lastMessageAt: supportTickets.lastMessageAt,
+    })
+    .from(supportTickets)
+    .where(eq(supportTickets.customerId, id))
+    .orderBy(desc(supportTickets.lastMessageAt));
+
+  return { customer, orders: customerOrders, tickets };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -885,8 +908,6 @@ export async function getTrafficInsights(days = 30) {
   };
 }
 
-/** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش */
-const ORDER_WON_STATUSES = ["CONFIRMED", "IN_PROGRESS", "SHIPPED", "COMPLETED"] as const;
 
 /**
  * گزارش فروش یک بازه و بازهٔ هم‌اندازهٔ پیش از آن: چند پرونده آمد، به چندتا قیمت
@@ -898,10 +919,7 @@ export async function getSalesReport(days = 30) {
   const dayMs = 24 * 60 * 60 * 1000;
   const since = new Date(Date.now() - days * dayMs);
   const previousSince = new Date(Date.now() - 2 * days * dayMs);
-  const won = sql`${orders.status} in (${sql.join(
-    ORDER_WON_STATUSES.map((status) => sql`${status}`),
-    sql`, `,
-  )})`;
+  const won = sql`${orders.status} in (${WON_STATUS_LIST})`;
   const counted = and(gte(orders.createdAt, since), sql`${orders.status} <> 'REJECTED'`);
 
   const summary = (from: Date, to?: Date) =>

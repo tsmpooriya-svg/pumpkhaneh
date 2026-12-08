@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AdminPageHeader, DataTable, Panel, StatusBadge, Td, Tr } from "@/components/admin/ui";
 import { RecordDeleteButton } from "@/components/admin/record-delete";
 import { Pagination } from "@/components/ui/pagination";
-import { buildQuery, formatDate, formatRelative, toFaDigits } from "@/lib/utils";
+import { buildQuery, formatDate, formatPrice, formatRelative, toFaDigits } from "@/lib/utils";
 import { listCustomers } from "@/modules/admin/queries";
 import { requirePageAccess } from "@/lib/auth";
 
@@ -42,7 +42,7 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
       </form>
 
       <Panel padded={false}>
-        <DataTable head={["مشتری", "تماس", "نوع", "شهر", "درخواست‌ها", "آخرین فعالیت", "عضویت", ""]} empty={items.length === 0}>
+        <DataTable head={["مشتری", "تماس", "نوع", "شهر", "درخواست‌ها", "خرید نهایی", "آخرین فعالیت", "عضویت", ""]} empty={items.length === 0}>
           {items.map((customer) => (
             <Tr key={customer.id}>
               <Td>
@@ -75,6 +75,9 @@ export default async function AdminCustomersPage({ searchParams }: { searchParam
               </Td>
               <Td className="text-xs">{customer.city ?? "—"}</Td>
               <Td className="font-mono text-xs">{toFaDigits(customer.orderCount)}</Td>
+              <Td className="whitespace-nowrap font-mono text-xs">
+                {Number(customer.wonValue) > 0 ? formatPrice(Number(customer.wonValue), { withUnit: false }) : "—"}
+              </Td>
               <Td className="text-micro text-[var(--fg-muted)]">
                 {customer.lastOrderAt ? formatRelative(customer.lastOrderAt) : "—"}
               </Td>
