@@ -223,7 +223,12 @@ export function SiteHeader({
       >
         <div className="shell flex h-[var(--header-h)] items-center gap-4">
           {/* لوگو */}
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={settings.name}>
+          {/*
+            بی aria-label: نام دسترس‌پذیر همان متن دیدنی («پمپ خانه Pumpkhaneh») است.
+            برچسب جدا فقط نام فارسی را داشت و با متن دیدنی نمی‌خواند (WCAG 2.5.3)؛
+            کسی که با فرمان صوتی «Pumpkhaneh» را صدا می‌زد به پیوند نمی‌رسید.
+          */}
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
             <BrandMark priority className="size-10 transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:scale-105 sm:size-11" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-[var(--fg-primary)] sm:text-lg">

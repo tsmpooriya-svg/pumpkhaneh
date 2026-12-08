@@ -276,7 +276,8 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
                   id={`${ids}-tab-${card.key}`}
                   aria-selected={front}
                   aria-controls={`${ids}-panel`}
-                  aria-label={`${type.name} — ${toFaDigits(type.productCount)} مدل`}
+                  // برچسب همان متن دیدنی کارت جلو را با همان ترتیب دارد (WCAG 2.5.3: نام دسترس‌پذیر باید متن دیدنی را در بر بگیرد)
+                  aria-label={`${type.name} ${toFaDigits(type.productCount)} مدل · ${toFaDigits(type.brandCount)} برند`}
                   tabIndex={front ? 0 : -1}
                   onMouseMove={() => setHover(col)}
                   onClick={() => (col > 0 ? step(col) : undefined)}
