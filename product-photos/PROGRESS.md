@@ -290,7 +290,8 @@
 | `wqd-a-720351` | تایفو · WQD A | 2 | 🔄 | WQD5-15-0.75A در جدول‌های سایت نیست | 2026-12-07 |
 | `wsd-a-5e0ca2` | تایفو · WSD A | 1 | 🔄 | جدول 50WSD فقط 11-10-1.1 و 15-14-1.5 دارد، نه WSD6-16-0.75A | 2026-12-07 |
 | `tga-c-c46c5b` | تایفو · TGA1C | 1 | 🔄 | TGA1C در جدول صفحهٔ THF6B هست ولی عکس خودش را ندارد | 2026-12-07 |
-| `master-18b4a3 / mr-893607` | تایفو · MASTER و MR80 | 3 | 🔄 | در فهرست ۱۱۹ محصول chinataifu.com و سامانهٔ taifu.xpump.net نیستند | 2026-12-07 |
+| `master-18b4a3` | تایفو · MASTER (هوشمند سایلنت) | 2 | ✅ | در chinataifu.com و taifu.xpump.net نیست؛ اجرای سیزدهم: صفحهٔ فروشندهٔ تایفو در فیلیپین (shop.goldpeaktools.com.ph، «Taifu Master Auto Peripheral Booster Pump») دقیقاً MASTER400 (۴۰۰ وات) و MASTER600 (۶۰۰ وات) دارد؛ عکس جعبهٔ سایلنت با نشان سبز TAIFU (همان رنگ نشان روی محصولات رسمی مثل STAR-A)، بی‌واترمارک — `netlify-db/0027_taifu_master_photos.sql` | 2026-12-08 |
+| `mr-893607` | تایفو · MR80 (پشت آبگرمکنی) | 1 | 🔄 | در فهرست ۱۱۹ محصول chinataifu.com و سامانهٔ taifu.xpump.net نیست | 2026-12-07 |
 | `cb-ff99d4`، `cbt-e870ae`، `kpm-b5be11`، `wgz-ea-ad73b9`، `cm-7c2595`، `cam-f4d621` | الکتروژن (برند ایرانی) | 12 | 🔄 | electrogen.ir و فروشنده‌های ایرانی (famcocorp، torob) از اینجا باز نمی‌شوند؛ جست‌وجوی وب فقط فروشنده‌های ایرانی و پنتاکس CB160 (برند دیگر) را آورد. نیاز به `scripts/fetch-product-photos.mjs` روی دستگاه صاحب سایت | 2026-12-07 |
 | `pfc-40b048` و بقیهٔ پارس فانال | پارس فانال | 149 | 🔄 | تکرار اجرای سوم: pars-fanal.com، parsfanal.ir، famcocorp.com از shell در دسترس نیستند (اتصال برقرار نمی‌شود). سایت‌های ایرانی از این محیط بسته‌اند؛ باید روی دستگاه صاحب سایت با `scripts/fetch-product-photos.mjs` گرفته شوند | 2026-12-07 |
 | `rs-20b98a` | اس‌کا‌اف · بلبرینگ · RS | 2 | ✅ | عکس رسمی 6203-2RSH از skf.com (صفحه با Playwright رندر شد؛ عکس از cdn.skfmediahub.skf.com) | 2026-12-07 |

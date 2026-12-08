@@ -500,3 +500,4 @@ Q(D)X-L/K در سامانهٔ انتخاب پمپ شیمجه است
 |---|---|---|---|
 | `tw-t-860f3f.webp` | تایفو · پمپ بشقابی · TW T | ۲ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TW-T/TW-T-1.jpg |
 | `winner-4056b2.webp` | ابارا · پمپ کف‌کش و شناور · WINNER | ۱ | https://adexuae.com/wp-content/uploads/2025/07/WINNER-4N.png (همان عکس کاتالوگ رسمی ابارا، صفحهٔ ۱۳ «Pompe Sommerse FR»؛ عکس سه‌تایی است، پمپ وسط بریده شد) |
+| `master-18b4a3.webp` | تایفو · سیرکولاتور و پشت آبگرمکنی · MASTER | ۲ | https://shop.goldpeaktools.com.ph/cdn/shop/files/taifu.gif (فروشندهٔ تایفو در فیلیپین، صفحهٔ «Taifu Master Auto Peripheral Booster Pump» با همان دو مدل MASTER400/MASTER600؛ در سایت رسمی chinataifu.com نیست؛ بی‌واترمارک، ۶۰۰ پیکسل) |
