@@ -501,3 +501,34 @@ Q(D)X-L/K در سامانهٔ انتخاب پمپ شیمجه است
 | `tw-t-860f3f.webp` | تایفو · پمپ بشقابی · TW T | ۲ | https://www.chinataifu.com/fodder/product/Domestic-Pump/TW-T/TW-T-1.jpg |
 | `winner-4056b2.webp` | ابارا · پمپ کف‌کش و شناور · WINNER | ۱ | https://adexuae.com/wp-content/uploads/2025/07/WINNER-4N.png (همان عکس کاتالوگ رسمی ابارا، صفحهٔ ۱۳ «Pompe Sommerse FR»؛ عکس سه‌تایی است، پمپ وسط بریده شد) |
 | `master-18b4a3.webp` | تایفو · سیرکولاتور و پشت آبگرمکنی · MASTER | ۲ | https://shop.goldpeaktools.com.ph/cdn/shop/files/taifu.gif (فروشندهٔ تایفو در فیلیپین، صفحهٔ «Taifu Master Auto Peripheral Booster Pump» با همان دو مدل MASTER400/MASTER600؛ در سایت رسمی chinataifu.com نیست؛ بی‌واترمارک، ۶۰۰ پیکسل) |
+
+### ایران رادیاتور — مشعل‌های گازسوز از سایت رسمی — ۵ عکس خانواده + ۹ عکس تک‌محصول، ۱۷ محصول (اتوپایلوت، اجرای هفدهم، ۱۸ آذر ۱۴۰۵)
+
+سایت رسمی ایران رادیاتور (`www.iranradiator.ir`) برخلاف بیشتر سایت‌های ایرانی از
+محیط اتوپایلوت باز می‌شود. وردپرس است و فهرست محصولات با عکس اصلی هرکدام از
+`wp-json/wp/v2/product?per_page=100` و `wp-json/wp/v2/media/<featured_media>`
+می‌آید. هر عکس، عکس اصلی صفحهٔ همان مدل در سایت سازنده است (PNG شفاف ۵۰۰×۵۰۰،
+لوگوی خود ایران رادیاتور روی بدنه، بی‌واترمارک). مدل‌هایی که سازنده برایشان عکس
+جدا دارد (GMG-85/110/220، PGN 0/0A/0SP/1/1A/1SP) عکس تک‌محصول در `products/`
+گرفتند؛ خانواده‌هایی که سازنده یک عکس برای همه می‌گذارد (JGN 80/0..2 با فایل
+`JGN-80.0-80.1-80.2.png`، F55/F88 با `F55-F88-2.png`) عکس خانواده. PGN 1 و PGN 1B
+در سایت سازنده دقیقاً یک فایل دارند (`PGN-1.png` و `PGN-1-B.png` هم‌هش‌اند).
+روی سایت اصلی `netlify-db/0030_iranradiator_burner_photos.sql` این‌ها را در
+deploy بعدی اعمال می‌کند (فقط محصول بی‌عکس).
+
+| فایل | خانواده / محصول | محصول | منبع (`https://www.iranradiator.ir/wp-content/uploads/2025/09/…`) |
+|---|---|---|---|
+| `f-ef6ba3.webp` | مشعل · F (F55، F88) | ۲ | `F55-F88-2.png` |
+| `jgn-687016.webp` | مشعل · JGN (80/0، 80/1، 80/2) | ۳ | `JGN-80.0-80.1-80.2.png` |
+| `pgn-b-3e72f2.webp` | مشعل · PGN B (PGN 1B) | ۱ | `PGN-1-B.png` |
+| `pgn-c-b1aec5.webp` | مشعل · PGN C (PGN 1C) | ۱ | `PGN1c.png` |
+| `ran-c3f855.webp` | مشعل · RAN (RAN 25) | ۱ | `RAN25.png` |
+| `products/iranradiator-burner-gmg-85.webp` | GMG-85 | ۱ | `gmg85-1.png` |
+| `products/iranradiator-burner-gmg-110.webp` | GMG-110 | ۱ | `gmg110.png` |
+| `products/iranradiator-burner-gmg-220.webp` | GMG-220 | ۱ | `gmg220-1.png` |
+| `products/iranradiator-burner-pgn-0.webp` | PGN 0 | ۱ | `PGN-0.png` |
+| `products/iranradiator-burner-pgn-0a.webp` | PGN 0A | ۱ | `PGN-0A.png` |
+| `products/iranradiator-burner-pgn-0sp.webp` | PGN 0SP | ۱ | `pgn-0sp.png` |
+| `products/iranradiator-burner-pgn-1.webp` | PGN 1 | ۱ | `PGN-1.png` |
+| `products/iranradiator-burner-pgn-1a.webp` | PGN 1A | ۱ | `PGN1A-PGN1B-.png` (عکس اصلی صفحهٔ PGN 1A) |
+| `products/iranradiator-burner-pgn-1sp.webp` | PGN 1SP | ۱ | `PGN1-sp.png` |
