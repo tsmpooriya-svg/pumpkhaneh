@@ -716,8 +716,16 @@ export function ProductToolbar({
             </button>
           </div>
 
-          {/* بدنه اسکرول‌شونده */}
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">{filtersSlot}</div>
+          {/*
+            بدنه اسکرول‌شونده.
+            Suspense جدا: پنل فیلتر در HTML ده‌ها کیلوبایت است و React مرزهای
+            بزرگ را جدا و دیرتر (ته جریان HTML) می‌فرستد. این شیت تا باز نشود
+            پنهان است، پس بهتر است همین بخش دیر برسد تا ~۶۰KB پیش از کارت‌های
+            محصول در HTML نیاید و رنگ خوردن آن‌ها را روی اینترنت کند عقب نیندازد.
+          */}
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+            <React.Suspense fallback={null}>{filtersSlot}</React.Suspense>
+          </div>
 
           {/* اقدام چسبان */}
           <div className="shrink-0 border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)] px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">

@@ -228,9 +228,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
           </aside>
 
           <div>
-            <Suspense fallback={null}>
-              <ProductToolbar total={total} filtersSlot={filtersPanel} />
-            </Suspense>
+            {/*
+              بدون Suspense: این صفحه پویاست (searchParams)، پس useSearchParams
+              روی سرور مقدار دارد و چیزی معلق نمی‌شود. با Suspense، React این
+              نوار را پشت مرز بزرگ ستون فیلتر به ته جریان HTML می‌فرستاد؛ روی
+              اینترنت کند کارت‌ها زودتر رنگ می‌خوردند و نوار بعداً بالایشان
+              می‌نشست و ~۹۴px پایین هلشان می‌داد (CLS ۰٫۰۵۷ روی موبایل).
+            */}
+            <ProductToolbar total={total} filtersSlot={filtersPanel} />
 
             {items.length === 0 ? (
               <EmptyResults query={filters.q} hasActiveFilters={hasActiveFilters} />
