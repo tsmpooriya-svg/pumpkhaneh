@@ -1453,19 +1453,38 @@ html:has(.ember-scope),
     stroke-dasharray: 24 100;
     animation: beam-flow 2.4s linear infinite;
   }
+  /* OffscreenPause (components/motion/offscreen-pause.tsx): بیرون از دید متوقف */
+  [data-pause-offscreen][data-offscreen],
+  [data-pause-offscreen][data-offscreen] * {
+    animation-play-state: paused !important;
+  }
+
   @keyframes beam-flow {
     from { stroke-dashoffset: 24; }
     to { stroke-dashoffset: -100; }
   }
 
   /* Placeholders & Vanish Input — rotating example queries */
+  /*
+    همان حرکت قبلی (۳.۲ ثانیه: ورود ۰٪→۱۲٪، ماندن، خروج ۸۵٪→۱۰۰٪)، ولی به‌صورت
+    دو انیمیشن کوتاه. انیمیشن یک‌تکه به‌خاطر filter روی compositor نمی‌رفت و در
+    تمام ۲.۳ ثانیهٔ «ماندن» هم هر فریم رشتهٔ اصلی را بیدار می‌کرد (همیشه، چون
+    نمونه‌ها پشت سر هم می‌چرخند). timing-function هر بازهٔ keyframe جدا اعمال
+    می‌شود، پس ۳۸۴ و ۴۸۰ میلی‌ثانیه با همان منحنی دقیقاً همان قاب‌ها را می‌سازند.
+    ورود fill ندارد (بعدش خود عنصر همان opacity 1 و بی‌transform/filter است، درست
+    مثل بازهٔ ۱۲٪–۸۵٪ قبلی) و خروج فقط forwards است تا پیش از شروعش چیزی را نپوشاند.
+  */
   .placeholder-roll {
-    animation: placeholder-roll 3.2s var(--ease-out-quint) both;
+    animation:
+      placeholder-roll-in 384ms var(--ease-out-quint) backwards,
+      placeholder-roll-out 480ms var(--ease-out-quint) 2720ms forwards;
   }
-  @keyframes placeholder-roll {
+  @keyframes placeholder-roll-in {
     0% { opacity: 0; transform: translateY(70%); filter: blur(2px); }
-    12% { opacity: 1; transform: none; filter: none; }
-    85% { opacity: 1; transform: none; filter: none; }
+    100% { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes placeholder-roll-out {
+    0% { opacity: 1; transform: none; filter: none; }
     100% { opacity: 0; transform: translateY(-70%); filter: blur(2px); }
   }
 
