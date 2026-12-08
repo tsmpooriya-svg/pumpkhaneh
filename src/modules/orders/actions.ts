@@ -19,7 +19,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
 import { db } from "@/db";
-import { newOrderMessage, notifyStaff } from "@/lib/notify";
+import { newOrderMessage, notifyCustomerOrder, notifyStaff } from "@/lib/notify";
 import {
   counters,
   customers,
@@ -338,6 +338,8 @@ export async function createOrder(
         }),
       ),
     );
+    // تأیید ثبت با شمارهٔ پیگیری برای خود مشتری (فقط اگر قالبش تنظیم شده باشد)
+    after(() => notifyCustomerOrder({ type: input.type, number, phone }));
 
     return {
       status: "success",

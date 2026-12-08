@@ -52,6 +52,9 @@ const API_BASE = (process.env.SMS_API_BASE ?? "https://api.sms.ir").replace(/\/$
 /** قالب کد ورود مشتری؛ یک پارامتر به نام CODE */
 const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
 
+/** قالب تأیید ثبت برای خود مشتری؛ پارامترها: KIND و ORDER_NUMBER */
+const CUSTOMER_ORDER_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_CUSTOMER ?? "").trim();
+
 const TEMPLATES = {
   order: (process.env.SMSIR_TEMPLATE_ORDER ?? "").trim(),
   contact: (process.env.SMSIR_TEMPLATE_CONTACT ?? "").trim(),
@@ -357,6 +360,51 @@ export async function sendOtpSms(mobile: string, code: string): Promise<boolean>
   const send = await post(
     "/v1/send/verify",
     { mobile, templateId: OTP_TEMPLATE, parameters: [{ name: "CODE", value: code }] },
+    mobile,
+  );
+  return send.ok;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  تأیید ثبت برای خود مشتری                                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * آیا پیامک تأیید به مشتری فرستاده می‌شود؟
+ *
+ * فقط با قالب Verify، به همان دلیل کد ورود: مسیر انبوه شب‌ها نمی‌فرستد و به
+ * شماره‌ای که تبلیغات را بسته نمی‌رسد. بدون قالب، بی‌صدا هیچ کاری نمی‌کند.
+ */
+export function customerOrderSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(CUSTOMER_ORDER_TEMPLATE);
+}
+
+/**
+ * پیامک «درخواستتان رسید» با شمارهٔ پیگیری، به شماره‌ای که مشتری در فرم داد.
+ *
+ * مشتری‌ای که فقط صفحهٔ تأییدیه را دیده، شمارهٔ پیگیری را با بستن مرورگر گم
+ * می‌کند و نمی‌داند درخواستش واقعاً رسیده یا نه؛ همین تردید به ثبت دوباره یا
+ * رفتن سراغ فروشندهٔ دیگر می‌کشد. هرگز پرتاب نمی‌کند و ثبت سفارش را خراب نمی‌کند.
+ */
+export async function notifyCustomerOrder(input: {
+  type: "QUOTE" | "ORDER";
+  number: string;
+  phone: string;
+}): Promise<boolean> {
+  if (!customerOrderSmsConfigured()) return false;
+  const mobile = toEn(input.phone).replace(/[^0-9]/g, "");
+  // فقط موبایل پیامک می‌گیرد؛ تلفن ثابت در فرم مجاز است ولی پیامک ندارد
+  if (!/^09\d{9}$/.test(mobile)) return false;
+  const send = await post(
+    "/v1/send/verify",
+    {
+      mobile,
+      templateId: CUSTOMER_ORDER_TEMPLATE,
+      parameters: [
+        { name: "KIND", value: slot(input.type === "QUOTE" ? "استعلام قیمت" : "سفارش") },
+        { name: "ORDER_NUMBER", value: slot(input.number) },
+      ],
+    },
     mobile,
   );
   return send.ok;
