@@ -65,7 +65,7 @@ async function nextTicketNumber(tx: Tx): Promise<string> {
     .values({ key: "ticket", value: 1 })
     .onConflictDoUpdate({ target: counters.key, set: { value: sql`${counters.value} + 1` } })
     .returning();
-  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric" })
+  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", timeZone: "Asia/Tehran" })
     .format(new Date())
     .replace(/\D/g, "");
   return `TK-${year}-${String(row!.value).padStart(4, "0")}`;

@@ -89,7 +89,7 @@ async function nextOrderNumber(tx: Tx, type: OrderType): Promise<string> {
     .onConflictDoUpdate({ target: counters.key, set: { value: sql`${counters.value} + 1` } })
     .returning();
 
-  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric" })
+  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", timeZone: "Asia/Tehran" })
     .format(new Date())
     .replace(/\D/g, "");
 

@@ -327,7 +327,7 @@ export function newMessageMessage(input: { name: string; phone: string }): Notif
 
 /** اعلان آزمایشی — همان مسیر سفارش، با داده‌ای که آشکارا آزمایشی است */
 export function testMessage(): Notification {
-  const stamp = new Date().toLocaleTimeString("fa-IR");
+  const stamp = new Date().toLocaleTimeString("fa-IR", { timeZone: "Asia/Tehran" });
   return newOrderMessage({
     type: "QUOTE",
     number: "TEST-0000",
