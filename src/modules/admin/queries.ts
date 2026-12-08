@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -34,7 +34,6 @@ import {
   type MessageStatus,
   type OrderStatus,
   type OrderType,
-  type ProductStatus,
 } from "@/db/schema";
 import {
   ORDER_ACTIONABLE_STATUSES,
@@ -43,6 +42,7 @@ import {
   ORDER_STALE_HOURS,
   PAGE_SIZE,
 } from "@/lib/constants";
+import type { ProductListFilters, ProductSort } from "./product-filters";
 
 /* -------------------------------------------------------------------------- */
 /*  نشانگرهای نوار کناری                                                       */
@@ -368,14 +368,13 @@ export async function getStaffList() {
 /*  محصولات                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export async function listAdminProducts(filters: {
-  q?: string;
-  status?: ProductStatus;
-  categoryId?: string;
-  page?: number;
-} = {}) {
-  const { q, status, categoryId, page = 1 } = filters;
-  const pageSize = PAGE_SIZE.admin;
+/**
+ * شرط‌های فیلتر فهرست محصولات — مشترک بین صفحهٔ فهرست و خروجی اکسل.
+ * فیلتر دسته زیردسته‌ها را هم می‌گیرد: انتخاب «پمپ‌ها» یعنی همهٔ پمپ‌ها، نه فقط
+ * محصول‌هایی که مستقیم زیر خود دستهٔ مادر ثبت شده‌اند.
+ */
+function adminProductConditions(filters: ProductListFilters) {
+  const { q, status, categoryId, brandId, stock, priceMode, photo } = filters;
   const conditions = [];
 
   if (q?.trim()) {
@@ -383,9 +382,44 @@ export async function listAdminProducts(filters: {
     conditions.push(or(ilike(products.name, term), ilike(products.sku, term), ilike(products.model, term))!);
   }
   if (status) conditions.push(eq(products.status, status));
-  if (categoryId) conditions.push(eq(products.categoryId, categoryId));
+  if (categoryId) {
+    conditions.push(
+      or(
+        eq(products.categoryId, categoryId),
+        inArray(
+          products.categoryId,
+          db.select({ id: categories.id }).from(categories).where(eq(categories.parentId, categoryId)),
+        ),
+      )!,
+    );
+  }
+  if (brandId) conditions.push(eq(products.brandId, brandId));
+  if (stock) conditions.push(eq(products.stockStatus, stock));
+  if (priceMode) conditions.push(eq(products.priceMode, priceMode));
+  if (photo) {
+    // طرح SVG جایگزین عکس واقعی نیست؛ «بی‌عکس» یعنی هیچ عکس غیر SVG ندارد
+    const hasPhoto = sql`exists (
+      select 1 from product_images pi
+      where pi.product_id = ${products.id} and pi.url not ilike '%.svg'
+    )`;
+    conditions.push(photo === "has" ? hasPhoto : sql`not ${hasPhoto}`);
+  }
 
-  const where = conditions.length ? and(...conditions) : undefined;
+  return conditions.length ? and(...conditions) : undefined;
+}
+
+const ADMIN_PRODUCT_ORDER: Record<ProductSort, SQL[]> = {
+  updated: [desc(products.updatedAt)],
+  newest: [desc(products.createdAt)],
+  views: [desc(products.viewCount), desc(products.updatedAt)],
+  orders: [desc(products.orderCount), desc(products.viewCount)],
+  name: [asc(products.name)],
+};
+
+export async function listAdminProducts(filters: ProductListFilters & { page?: number } = {}) {
+  const { page = 1, sort = "updated" } = filters;
+  const pageSize = PAGE_SIZE.admin;
+  const where = adminProductConditions(filters);
   const [totalRow] = await db.select({ total: count() }).from(products).where(where);
 
   const items = await db
@@ -414,12 +448,42 @@ export async function listAdminProducts(filters: {
     .innerJoin(categories, eq(products.categoryId, categories.id))
     .leftJoin(brands, eq(products.brandId, brands.id))
     .where(where)
-    .orderBy(desc(products.updatedAt))
+    .orderBy(...ADMIN_PRODUCT_ORDER[sort], asc(products.id))
     .limit(pageSize)
     .offset((page - 1) * pageSize);
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/** همهٔ محصولات فیلترشده برای خروجی اکسل (بی‌صفحه‌بندی) */
+export async function listAdminProductsForExport(filters: ProductListFilters = {}) {
+  return db
+    .select({
+      sku: products.sku,
+      name: products.name,
+      model: products.model,
+      slug: products.slug,
+      status: products.status,
+      priceMode: products.priceMode,
+      price: products.price,
+      stockStatus: products.stockStatus,
+      isFeatured: products.isFeatured,
+      viewCount: products.viewCount,
+      orderCount: products.orderCount,
+      updatedAt: products.updatedAt,
+      categoryName: categories.name,
+      brandName: brands.name,
+      photoCount: sql<number>`(
+        select count(*)::int from product_images pi
+        where pi.product_id = products.id and pi.url not ilike '%.svg'
+      )`,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(adminProductConditions(filters))
+    .orderBy(...ADMIN_PRODUCT_ORDER[filters.sort ?? "updated"], asc(products.id));
 }
 
 export async function getAdminProduct(id: string) {
