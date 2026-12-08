@@ -828,6 +828,32 @@ export const getRelatedProducts = cache(
     const collected: Omit<ProductCardData, "keySpecs">[] = [];
     const seen = new Set<string>([productId]);
 
+    /*
+      اول نزدیک‌ترین هم‌دسته‌ها از نظر توان، هد و دبی.
+
+      قبلاً «گزینه‌های مشابه» فقط پربازدیدترین‌های همان دسته بودند؛ برای یک
+      پمپ طبقاتی ۱٫۵ کیلوواتی، یک کمرکش سه‌اسب دو اینچ و بوسترهایی با کار
+      دیگر می‌آمد. کسی که پمپ‌ها را مقایسه می‌کند دنبال جایگزینِ همان کار است
+      (همان توان و نقطهٔ کار، از سری یا برند دیگر). چیدمان و ظاهر بخش همان
+      است؛ فقط انتخاب کالاها دقیق‌تر شده. اگر محصول مشخصهٔ عددی نداشت، همان
+      روش قبلی اجرا می‌شود.
+    */
+    for (const id of await closestBySpecs(productId, categoryId, limit)) seen.add(id);
+    const closestIds = [...seen].filter((id) => id !== productId);
+    if (closestIds.length > 0) {
+      const rows = (await db
+        .select(cardSelection)
+        .from(products)
+        .innerJoin(categories, eq(products.categoryId, categories.id))
+        .leftJoin(brands, eq(products.brandId, brands.id))
+        .where(inArray(products.id, closestIds))) as Omit<ProductCardData, "keySpecs">[];
+      const byId = new Map(rows.map((row) => [row.id, row]));
+      for (const id of closestIds) {
+        const row = byId.get(id);
+        if (row) collected.push(row);
+      }
+    }
+
     for (const stage of stages) {
       if (collected.length >= limit || !stage) continue;
 
@@ -851,6 +877,64 @@ export const getRelatedProducts = cache(
     return attachKeySpecs(collected);
   },
 );
+
+/** مشخصه‌هایی که «کار» یک پمپ را تعیین می‌کنند؛ مقدارها در واحد پایه */
+const SIMILARITY_SPEC_KEYS = ["power", "head", "flow"] as const;
+/** جریمهٔ نبودن یک مشخصه در کالای دیگر (معادل حدود ۴٫۵ برابر اختلاف) */
+const MISSING_SPEC_PENALTY = 1.5;
+/** بیشتر از این فاصله یعنی کار دیگری می‌کند و «مشابه» نیست */
+const MAX_SIMILARITY_DISTANCE = 2;
+
+/**
+ * هم‌دسته‌هایی که توان/هد/دبی‌شان به این محصول نزدیک‌تر است، نزدیک‌ترین اول.
+ * فاصله = جمع |ln(این/آن)| روی مشخصه‌هایی که خود محصول دارد.
+ */
+async function closestBySpecs(productId: string, categoryId: string, limit: number): Promise<string[]> {
+  const rows = await db
+    .select({
+      id: products.id,
+      key: specDefinitions.key,
+      value: sql<string>`max(${productSpecs.valueBase})`,
+      views: products.viewCount,
+    })
+    .from(products)
+    .innerJoin(productSpecs, eq(productSpecs.productId, products.id))
+    .innerJoin(specDefinitions, eq(specDefinitions.id, productSpecs.definitionId))
+    .where(
+      and(
+        eq(products.categoryId, categoryId),
+        eq(products.status, "PUBLISHED"),
+        inArray(specDefinitions.key, [...SIMILARITY_SPEC_KEYS]),
+        isNotNull(productSpecs.valueBase),
+        sql`${productSpecs.valueBase} > 0`,
+      ),
+    )
+    .groupBy(products.id, specDefinitions.key, products.viewCount);
+
+  const byProduct = new Map<string, { views: number; specs: Map<string, number> }>();
+  for (const row of rows) {
+    const entry = byProduct.get(row.id) ?? { views: row.views, specs: new Map<string, number>() };
+    entry.specs.set(row.key, Number(row.value));
+    byProduct.set(row.id, entry);
+  }
+
+  const own = byProduct.get(productId)?.specs;
+  if (!own || own.size === 0) return [];
+
+  const scored: { id: string; distance: number; views: number }[] = [];
+  for (const [id, { views, specs }] of byProduct) {
+    if (id === productId) continue;
+    let distance = 0;
+    for (const [key, value] of own) {
+      const other = specs.get(key);
+      distance += other ? Math.abs(Math.log(other / value)) : MISSING_SPEC_PENALTY;
+    }
+    if (distance <= MAX_SIMILARITY_DISTANCE) scored.push({ id, distance, views });
+  }
+
+  scored.sort((a, b) => a.distance - b.distance || b.views - a.views);
+  return scored.slice(0, limit).map((item) => item.id);
+}
 
 /** بازه قیمت محصولات دارای قیمت عمومی — برای اسلایدر فیلتر */
 export const getPriceRange = cache(async () => {
