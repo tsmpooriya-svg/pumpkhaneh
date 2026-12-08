@@ -26,6 +26,7 @@ import {
   projects,
   pageViews,
   searchQueries,
+  siteEvents,
   settings,
   specDefinitions,
   units,
@@ -817,6 +818,79 @@ export async function getTrafficInsights(days = 30) {
     visitors: totals[0]?.visitors ?? 0,
     /** ورود مستقیم = بازدیدی که ارجاع‌دهندهٔ بیرونی نداشته */
     direct: (totals[0]?.views ?? 0) - referrers.reduce((sum, r) => sum + r.views, 0),
+  };
+}
+
+/**
+ * قیف فروش: از دیدن تا تماس.
+ *
+ * هر پله «بازدیدکنندهٔ روزانه» است (همان درهم روزانهٔ page_views)، جز ثبت
+ * استعلام و پیام تماس که شمار ردیف‌های خودشان است. پس نسبت پله‌ها تقریبی است،
+ * نه دقیق؛ برای دیدن «کجا رها می‌کنند» کافی است و کسی را دنبال نمی‌کند.
+ */
+export async function getFunnelInsights(days = 30) {
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const viewsSince = gte(pageViews.createdAt, since);
+  const eventsSince = gte(siteEvents.createdAt, since);
+  const distinctVisitors = sql<number>`count(distinct ${pageViews.visitor})::int`;
+  const distinctEventVisitors = sql<number>`count(distinct ${siteEvents.visitor})::int`;
+
+  const [viewSteps, eventSteps, quotes, messages, cartProducts, channels] = await Promise.all([
+    db
+      .select({
+        visitors: distinctVisitors,
+        productViewers: sql<number>`count(distinct ${pageViews.visitor}) filter (where ${pageViews.kind} = 'product')::int`,
+        quoteViewers: sql<number>`count(distinct ${pageViews.visitor}) filter (where ${pageViews.kind} = 'quote')::int`,
+      })
+      .from(pageViews)
+      .where(viewsSince),
+
+    db
+      .select({ name: siteEvents.name, visitors: distinctEventVisitors, total: count() })
+      .from(siteEvents)
+      .where(eventsSince)
+      .groupBy(siteEvents.name),
+
+    db.select({ total: count() }).from(orders).where(gte(orders.createdAt, since)),
+    db.select({ total: count() }).from(contactMessages).where(gte(contactMessages.createdAt, since)),
+
+    db
+      .select({
+        slug: siteEvents.detail,
+        adds: count(),
+        visitors: distinctEventVisitors,
+        name: sql<string | null>`max(${products.name})`,
+      })
+      .from(siteEvents)
+      .leftJoin(products, eq(products.slug, siteEvents.detail))
+      .where(and(eventsSince, eq(siteEvents.name, "cart_add")))
+      .groupBy(siteEvents.detail)
+      .orderBy(desc(count()))
+      .limit(15),
+
+    db
+      .select({ channel: siteEvents.detail, clicks: count(), visitors: distinctEventVisitors })
+      .from(siteEvents)
+      .where(and(eventsSince, eq(siteEvents.name, "contact_click")))
+      .groupBy(siteEvents.detail)
+      .orderBy(desc(count())),
+  ]);
+
+  const event = (name: string) => eventSteps.find((row) => row.name === name);
+
+  return {
+    days,
+    steps: {
+      visitors: viewSteps[0]?.visitors ?? 0,
+      productViewers: viewSteps[0]?.productViewers ?? 0,
+      cartAdders: event("cart_add")?.visitors ?? 0,
+      quoteViewers: viewSteps[0]?.quoteViewers ?? 0,
+      quotes: quotes[0]?.total ?? 0,
+      contactClickers: event("contact_click")?.visitors ?? 0,
+      messages: messages[0]?.total ?? 0,
+    },
+    cartProducts,
+    channels,
   };
 }
 

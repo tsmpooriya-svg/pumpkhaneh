@@ -18,6 +18,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import { trackEvent } from "@/lib/track-event";
+
 export type CartLine = {
   productId: string;
   name: string;
@@ -49,7 +51,9 @@ export const useCart = create<CartState>()(
       lines: [],
       isOpen: false,
 
-      add: (line, quantity = 1) =>
+      add: (line, quantity = 1) => {
+        // قیف فروش در پنل › آمار بازدید؛ فقط نامک، نه چیزی دربارهٔ مشتری
+        trackEvent("cart_add", line.slug);
         set((state) => {
           const existing = state.lines.find((l) => l.productId === line.productId);
           if (existing) {
@@ -62,7 +66,8 @@ export const useCart = create<CartState>()(
             };
           }
           return { lines: [...state.lines, { ...line, quantity }] };
-        }),
+        });
+      },
 
       remove: (productId) =>
         set((state) => ({ lines: state.lines.filter((l) => l.productId !== productId) })),

@@ -4,7 +4,7 @@ import { AdminPageHeader, DataTable, Panel, StatCard, Td, Tr } from "@/component
 import { TrafficChart } from "@/components/admin/traffic-chart";
 import { requirePageAccess } from "@/lib/auth";
 import { toFaDigits } from "@/lib/utils";
-import { getTrafficInsights } from "@/modules/admin/queries";
+import { getFunnelInsights, getTrafficInsights } from "@/modules/admin/queries";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export const dynamic = "force-dynamic";
@@ -30,6 +30,22 @@ const KIND_LABEL: Record<string, string> = {
  * مسیر خام در ستون اصلی بد می‌نشیند: در متن راست‌به‌چپ، «/products/x» به شکل
  * «products/x/» دیده می‌شود، و «/» تنهای صفحهٔ اصلی اصلاً چیزی نمی‌گوید.
  */
+const CHANNEL_LABEL: Record<string, string> = {
+  tel: "تماس تلفنی",
+  whatsapp: "واتس‌اپ",
+  telegram: "تلگرام",
+  email: "ایمیل",
+  sms: "پیامک",
+};
+
+/** درصد نسبت به بازدیدکننده‌ها، با یک رقم اعشار برای عددهای کوچک */
+function percentOf(part: number, whole: number): string {
+  if (whole <= 0) return "—";
+  if (part <= 0) return "۰٪";
+  const value = (part / whole) * 100;
+  return `${toFaDigits(value < 10 ? value.toFixed(1) : Math.round(value))}٪`;
+}
+
 function pageLabel(row: { path: string; kind: string; title: string | null }): string {
   if (row.title) return row.title;
   if (row.path === "/") return "صفحهٔ اصلی";
@@ -43,7 +59,21 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
   const asked = Number(Array.isArray(params.days) ? params.days[0] : params.days);
   const days = RANGES.includes(asked as (typeof RANGES)[number]) ? asked : 30;
 
-  const data = await getTrafficInsights(days);
+  const [data, funnel] = await Promise.all([getTrafficInsights(days), getFunnelInsights(days)]);
+
+  /*
+    پله‌های قیف. ثبت استعلام و پیام تماس شمار پرونده‌اند، نه بازدیدکننده؛ ولی
+    کنار هم همین را نشان می‌دهند که مدیر لازم دارد: مشتری کجا رها می‌کند.
+  */
+  const funnelSteps = [
+    { label: "بازدیدکننده", value: funnel.steps.visitors, hint: "یکتای روزانه" },
+    { label: "دیدن صفحهٔ محصول", value: funnel.steps.productViewers, hint: "بازدیدکننده" },
+    { label: "افزودن به سبد استعلام", value: funnel.steps.cartAdders, hint: "بازدیدکننده" },
+    { label: "باز کردن فرم استعلام", value: funnel.steps.quoteViewers, hint: "بازدیدکننده" },
+    { label: "ثبت استعلام/سفارش", value: funnel.steps.quotes, hint: "پرونده" },
+    { label: "زدن روی تلفن، واتس‌اپ یا ایمیل", value: funnel.steps.contactClickers, hint: "بازدیدکننده" },
+    { label: "پیام از فرم تماس", value: funnel.steps.messages, hint: "پیام" },
+  ];
 
   /*
     نسبت بازدید به بازدیدکننده — «هر نفر چند صفحه دید». عدد خودش کوچک است ولی
@@ -95,6 +125,56 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       <Panel title={`روند ${toFaDigits(days)} روز گذشته`} className="mb-6">
         <TrafficChart data={data.daily} />
       </Panel>
+
+      <Panel title="قیف فروش: از دیدن تا تماس" className="mb-6" padded={false}>
+        <DataTable head={["پله", "شمار", "نسبت به بازدیدکننده‌ها"]}>
+          {funnelSteps.map((step) => (
+            <Tr key={step.label}>
+              <Td>
+                <span className="block text-[var(--fg-primary)]">{step.label}</span>
+                <span className="block text-micro text-[var(--fg-subtle)]">{step.hint}</span>
+              </Td>
+              <Td>{toFaDigits(step.value)}</Td>
+              <Td>{percentOf(step.value, funnel.steps.visitors)}</Td>
+            </Tr>
+          ))}
+        </DataTable>
+      </Panel>
+
+      <div className="mb-6 grid gap-4 lg:grid-cols-2">
+        <Panel title="بیشترین افزوده‌شده به سبد استعلام" padded={false}>
+          <DataTable head={["محصول", "دفعه", "بازدیدکننده"]} empty={funnel.cartProducts.length === 0}>
+            {funnel.cartProducts.map((row) => (
+              <Tr key={row.slug ?? "?"}>
+                <Td>
+                  <span className="block text-[var(--fg-primary)]">{row.name ?? row.slug}</span>
+                  <span
+                    className="block text-micro text-[var(--fg-subtle)]"
+                    dir="ltr"
+                    style={{ textAlign: "start" }}
+                  >
+                    {row.slug}
+                  </span>
+                </Td>
+                <Td>{toFaDigits(row.adds)}</Td>
+                <Td>{toFaDigits(row.visitors)}</Td>
+              </Tr>
+            ))}
+          </DataTable>
+        </Panel>
+
+        <Panel title="راه تماس انتخاب‌شده" padded={false}>
+          <DataTable head={["راه تماس", "کلیک", "بازدیدکننده"]} empty={funnel.channels.length === 0}>
+            {funnel.channels.map((row) => (
+              <Tr key={row.channel ?? "?"}>
+                <Td>{CHANNEL_LABEL[row.channel ?? ""] ?? row.channel}</Td>
+                <Td>{toFaDigits(row.clicks)}</Td>
+                <Td>{toFaDigits(row.visitors)}</Td>
+              </Tr>
+            ))}
+          </DataTable>
+        </Panel>
+      </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="پربازدیدترین صفحه‌ها" padded={false}>

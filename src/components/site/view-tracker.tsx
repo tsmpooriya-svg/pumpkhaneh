@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { contactChannel, trackEvent } from "@/lib/track-event";
+
 /**
  * =============================================================================
  *  گزارش بازدید صفحه
@@ -51,6 +53,25 @@ export function ViewTracker() {
       keepalive: true,
     }).catch(() => {});
   }, [pathname]);
+
+  /*
+    زدن روی پیوندهای تماس (tel:، واتس‌اپ، تلگرام، ایمیل، پیامک) در هر جای سایت.
+    برای کالای استعلامی تماس تلفنی مهم‌ترین مسیر فروش است و بی‌این هیچ ردی
+    نمی‌گذارد. یک شنوندهٔ واحد روی سند، به‌جای دست بردن در تک‌تک دکمه‌ها؛ چیزی
+    رندر یا عوض نمی‌شود.
+  */
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a[href]");
+      if (!anchor) return;
+      const channel = contactChannel(anchor.getAttribute("href") ?? "");
+      if (channel) trackEvent("contact_click", channel);
+    };
+    document.addEventListener("click", onClick, { capture: true, passive: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   return null;
 }

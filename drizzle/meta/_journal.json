@@ -71,6 +71,13 @@
       "when": 1796601413419,
       "tag": "0009_support_tickets",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796741349181,
+      "tag": "0010_site_events",
+      "breakpoints": true
     }
   ]
 }
