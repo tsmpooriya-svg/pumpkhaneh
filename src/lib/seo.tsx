@@ -21,11 +21,29 @@ export function buildBaseMetadata(settings?: {
 
   return {
     ...baseMetadata,
+    verification: siteVerification(),
     title: { default: title, template: `%s | ${name}` },
     description,
     applicationName: name,
     openGraph: { ...baseMetadata.openGraph, siteName: name, title, description },
     twitter: { ...baseMetadata.twitter, title, description },
+  };
+}
+
+/**
+ * کد تأیید مالکیت دامنه در Google Search Console و Bing Webmaster Tools.
+ *
+ * بی این، صاحب سایت نمی‌بیند گوگل کدام صفحه‌ها را نمایه کرده، مردم با چه
+ * عبارتی محصول‌ها را پیدا می‌کنند و sitemap خوانده شده یا نه. کد از متغیر
+ * محیطی می‌آید تا بی‌تغییر کد گذاشته شود؛ خالی باشد، هیچ متایی ساخته نمی‌شود.
+ */
+function siteVerification(): Metadata["verification"] {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
   };
 }
 

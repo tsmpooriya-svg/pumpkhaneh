@@ -48,6 +48,8 @@ npm run dev                 # http://localhost:3000
 | `DATABASE_POOL_MAX` | خیر | بیشینه اتصال‌های pool — پیش‌فرض `10` |
 | `MEDIA_STORAGE_ROOT` | در production بله | ریشه ذخیره‌سازی تصاویر آپلودشده — نمونه: `/var/lib/nirooxen/media` |
 | `MEDIA_MAX_UPLOAD_MB` | خیر | بیشینه حجم هر تصویر — پیش‌فرض `8` |
+| `GOOGLE_SITE_VERIFICATION` | خیر | کد تأیید مالکیت Google Search Console (روش «HTML tag»، فقط مقدار `content`) |
+| `BING_SITE_VERIFICATION` | خیر | کد تأیید Bing Webmaster Tools (`msvalidate.01`) |
 
 ---
 
