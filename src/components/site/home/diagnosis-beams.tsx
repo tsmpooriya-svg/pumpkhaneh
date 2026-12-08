@@ -103,7 +103,7 @@ export function DiagnosisBeams({ symptoms, parts }: { symptoms: Symptom[]; parts
         {/* علامت‌ها */}
         <ul role="tablist" aria-label="علامت‌ها" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0">
           {symptoms.map((s, i) => (
-            <li key={s.slug} className="shrink-0 lg:shrink">
+            <li key={s.slug} role="presentation" className="shrink-0 lg:shrink">
               <button
                 ref={(el) => {
                   symRefs.current[i] = el;

@@ -477,8 +477,11 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-1.5">
       <dt className="sr-only">{label}</dt>
-      <dd className="font-display text-lg font-bold text-[var(--fg-primary)]">{value}</dd>
-      {label !== "توان" && <span className="text-[var(--fg-muted)]">{label}</span>}
+      {/* برچسب دیدنی هم داخل dd است: در dl جز dt و dd فرزند دیگری مجاز نیست */}
+      <dd className="flex items-baseline gap-1.5">
+        <span className="font-display text-lg font-bold text-[var(--fg-primary)]">{value}</span>
+        {label !== "توان" && <span className="text-[var(--fg-muted)]" aria-hidden>{label}</span>}
+      </dd>
     </div>
   );
 }

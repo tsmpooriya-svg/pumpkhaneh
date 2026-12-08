@@ -498,6 +498,8 @@ export function SiteHeader({
           mobileOpen ? "pointer-events-auto" : "pointer-events-none",
         )}
         aria-hidden={!mobileOpen}
+        // بسته که هست، پیوندهای منو نباید با Tab گرفته شوند (فوکوس روی چیزی نامرئی)
+        inert={!mobileOpen}
       >
         <div
           onClick={() => setMobileOpen(false)}
