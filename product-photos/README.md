@@ -449,3 +449,17 @@ STEADYPRES (بی‌شماره) هنوز عکس تمیز رسمی ندارد (ف�
 | `drainmaster-32093a.webp` | اسپرونی · DRAINMASTER | ۱ | دیتاشیت رسمی اسپرونی DRAINMASTER (نسخهٔ نمایندگی Motralec: https://www.motralec.com/public/fichiers/docs/Speroni-DRAINMASTER.pdf)، صفحهٔ ۱ — عکس در PDF به ۶ تکه بریده شده بود و از روی جای هر تکه دوباره سرهم شد |
 | `perla-883738.webp` | ابارا · PERLA | ۱ | دیتاشیت رسمی ابارا PERLA (نسخهٔ Motralec: https://www.motralec.com/public/fichiers/docs/Ebara_PERLA.pdf)، صفحهٔ ۱ — عکس منبع تک‌رنگ است |
 | `steadypres-8b31b0.webp` | پدرولو · STEADYPRES (بی‌شماره) | ۱ | دیتاشیت رسمی پدرولو https://www.pedrollo.com/public/allegati/STEADYPRES_EN_50Hz.pdf، صفحهٔ ۱ (STEADYPRES 4.0 عکس تک‌محصول خودش را دارد و دست نمی‌خورد) |
+
+### لئو از فروشگاه رسمی ایران — ۳ عکس، ۸۱ محصول (اتوپایلوت، ۱۸ آذر ۱۴۰۵)
+
+`leopump.ir` (فروشگاه رسمی لئو پمپ در ایران) برخلاف بقیهٔ سایت‌های ایرانی از
+محیط ابری باز می‌شود. LVB و ECH-F در سایت جهانی لئو نیستند ولی آنجا با عکس
+رسمی سازنده (بی‌واترمارک) هستند؛ سایت برای همهٔ مدل‌های هر سری همان یک عکس را
+گذاشته است. روی سایت اصلی `netlify-db/0024_leo_photos.sql` این‌ها را در deploy
+بعدی اعمال می‌کند (فقط محصول بی‌عکس).
+
+| فایل | خانواده | محصول | منبع |
+|---|---|---|---|
+| `lvb-bc06a9.webp` | پمپ طبقاتی و بوستر · LVB | ۳۹ | www.leopump.ir |
+| `ech-f-713b67.webp` | پمپ طبقاتی و بوستر · ECH F | ۲۳ | www.leopump.ir |
+| `echm-f-32d513.webp` | پمپ طبقاتی و بوستر · ECHm F | ۱۹ | www.leopump.ir |
