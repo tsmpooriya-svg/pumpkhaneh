@@ -3,6 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 
+import { canUseWebGL } from "@/lib/shaders/can-use-webgl";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -30,18 +31,6 @@ const ShaderMount = dynamic(() => import("@/lib/shaders/liquid-metal").then((m) 
 
 const MASK = "/images/hero/electropump-mask.svg";
 const PROCESSED = "/images/hero/electropump-processed.webp";
-
-let webglSupport: boolean | null = null;
-function canUseWebGL() {
-  if (webglSupport !== null) return webglSupport;
-  try {
-    const c = document.createElement("canvas");
-    webglSupport = Boolean(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    webglSupport = false;
-  }
-  return webglSupport;
-}
 
 /** شیدر و ثابت‌هایش یک‌بار برای کل صفحه، و جدا از کد اولیهٔ صفحه بار می‌شوند */
 type ShaderBits = {
