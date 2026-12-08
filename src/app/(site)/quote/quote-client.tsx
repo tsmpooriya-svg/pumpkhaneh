@@ -10,9 +10,30 @@ import { useCart } from "@/modules/cart/store";
 import { ProductThumb } from "@/components/site/product-photo";
 
 export function QuoteClient() {
-  const { lines, setQuantity, remove, clear } = useCart();
+  const { lines: cartLines, setQuantity, remove, clear } = useCart();
   // سبد از localStorage می‌آید، پس تا پیش از هیدریشن نباید رندر شود
   const mounted = useMounted();
+
+  /*
+    بعد از ثبت موفق سبد خالی می‌شود — وگرنه مشتری با برگشتن به این صفحه همان
+    اقلام را می‌بیند، شک می‌کند درخواست رسیده یا نه و گاهی دوباره ثبت می‌کند.
+    ولی تأییدیه (شمارهٔ پیگیری) باید سر جایش بماند، پس اقلامِ لحظهٔ ثبت نگه
+    داشته می‌شوند و صفحه همان چیزی را نشان می‌دهد که پیش از خالی شدن سبد بود.
+  */
+  const [submittedLines, setSubmittedLines] = React.useState<typeof cartLines | null>(null);
+  const lines = submittedLines ?? cartLines;
+
+  // تابع پایدار: فرم با هر بار ساخته شدن دوبارهٔ onSuccess آن را دوباره صدا
+  // می‌زند، و خالی کردن سبد خودش رندر تازه می‌سازد — پس وابستگی نباید داشته باشد
+  const cartLinesRef = React.useRef(cartLines);
+  React.useEffect(() => {
+    cartLinesRef.current = cartLines;
+  }, [cartLines]);
+  const handleSuccess = React.useCallback(() => {
+    if (cartLinesRef.current.length === 0) return;
+    setSubmittedLines(cartLinesRef.current);
+    clear();
+  }, [clear]);
 
   if (!mounted) {
     return <div className="h-64 animate-pulse rounded-xl border border-[var(--border-subtle)]" />;
@@ -158,7 +179,7 @@ export function QuoteClient() {
         <p className="mb-5 text-xs leading-6 text-[var(--fg-muted)]">
           بعد از ثبت، توی اولین فرصت کاری باهاتون تماس می‌گیریم.
         </p>
-        <OrderForm lines={orderLines} type="QUOTE" source="CART" compact />
+        <OrderForm lines={orderLines} type="QUOTE" source="CART" onSuccess={handleSuccess} compact />
       </div>
     </div>
   );
