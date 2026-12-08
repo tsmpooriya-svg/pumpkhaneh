@@ -885,6 +885,92 @@ export async function getTrafficInsights(days = 30) {
   };
 }
 
+/** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش */
+const ORDER_WON_STATUSES = ["CONFIRMED", "IN_PROGRESS", "SHIPPED", "COMPLETED"] as const;
+
+/**
+ * گزارش فروش یک بازه و بازهٔ هم‌اندازهٔ پیش از آن: چند پرونده آمد، به چندتا قیمت
+ * دادیم، چندتا خرید شد و جمع مبلغشان، و سرعت پاسخ. پرونده‌های «رد شده» (اسپم و
+ * نامعتبر) هیچ‌جا شمرده نمی‌شوند. مبنای زمان، زمان ثبت پرونده است؛ پس پرونده‌ای که
+ * این هفته ثبت شده و هفتهٔ بعد خرید شود، در گزارش همین هفته «خرید شده» می‌شود.
+ */
+export async function getSalesReport(days = 30) {
+  const dayMs = 24 * 60 * 60 * 1000;
+  const since = new Date(Date.now() - days * dayMs);
+  const previousSince = new Date(Date.now() - 2 * days * dayMs);
+  const won = sql`${orders.status} in (${sql.join(
+    ORDER_WON_STATUSES.map((status) => sql`${status}`),
+    sql`, `,
+  )})`;
+  const counted = and(gte(orders.createdAt, since), sql`${orders.status} <> 'REJECTED'`);
+
+  const summary = (from: Date, to?: Date) =>
+    db
+      .select({
+        cases: count(),
+        quoted: sql<number>`count(*) filter (where ${orders.quotedAt} is not null)::int`,
+        won: sql<number>`count(*) filter (where ${won})::int`,
+        wonAmount: sql<number>`coalesce(sum(${orders.total}) filter (where ${won}), 0)::bigint`,
+        cancelled: sql<number>`count(*) filter (where ${orders.status} = 'CANCELLED')::int`,
+        /* میانهٔ ساعت‌های ثبت تا اعلام قیمت؛ میانگین با یک پروندهٔ فراموش‌شده بی‌معنا می‌شد */
+        medianQuoteHours: sql<number | null>`percentile_cont(0.5) within group (
+          order by extract(epoch from (${orders.quotedAt} - ${orders.createdAt})) / 3600
+        ) filter (where ${orders.quotedAt} is not null)`,
+      })
+      .from(orders)
+      .where(
+        and(
+          gte(orders.createdAt, from),
+          to ? lt(orders.createdAt, to) : undefined,
+          sql`${orders.status} <> 'REJECTED'`,
+        ),
+      );
+
+  const lineCases = sql<number>`count(distinct ${orders.id})::int`;
+  const lineWon = sql<number>`count(distinct ${orders.id}) filter (where ${won})::int`;
+  const lineQuantity = sql<number>`coalesce(sum(${orderItems.quantity}), 0)::int`;
+
+  const [[current], [previous], byBrand, byProduct] = await Promise.all([
+    summary(since),
+    summary(previousSince, since),
+    db
+      .select({ brand: brands.name, cases: lineCases, won: lineWon, quantity: lineQuantity })
+      .from(orderItems)
+      .innerJoin(orders, eq(orderItems.orderId, orders.id))
+      .leftJoin(products, eq(orderItems.productId, products.id))
+      .leftJoin(brands, eq(products.brandId, brands.id))
+      .where(counted)
+      .groupBy(brands.name)
+      .orderBy(desc(lineCases), desc(lineQuantity))
+      .limit(10),
+    db
+      .select({
+        name: orderItems.productName,
+        slug: orderItems.productSlug,
+        cases: lineCases,
+        won: lineWon,
+        quantity: lineQuantity,
+      })
+      .from(orderItems)
+      .innerJoin(orders, eq(orderItems.orderId, orders.id))
+      .where(counted)
+      .groupBy(orderItems.productName, orderItems.productSlug)
+      .orderBy(desc(lineCases), desc(lineQuantity))
+      .limit(10),
+  ]);
+
+  const normalize = (row: typeof current) => ({
+    cases: Number(row?.cases ?? 0),
+    quoted: Number(row?.quoted ?? 0),
+    won: Number(row?.won ?? 0),
+    wonAmount: Number(row?.wonAmount ?? 0),
+    cancelled: Number(row?.cancelled ?? 0),
+    medianQuoteHours: row?.medianQuoteHours == null ? null : Number(row.medianQuoteHours),
+  });
+
+  return { current: normalize(current), previous: normalize(previous), byBrand, byProduct };
+}
+
 /**
  * قیف فروش: از دیدن تا تماس.
  *

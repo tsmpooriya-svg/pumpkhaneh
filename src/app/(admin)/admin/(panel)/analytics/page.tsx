@@ -3,8 +3,8 @@ import Link from "next/link";
 import { AdminPageHeader, DataTable, Panel, StatCard, Td, Tr } from "@/components/admin/ui";
 import { TrafficChart } from "@/components/admin/traffic-chart";
 import { requirePageAccess } from "@/lib/auth";
-import { toFaDigits } from "@/lib/utils";
-import { getFunnelInsights, getTrafficInsights } from "@/modules/admin/queries";
+import { formatPrice, toFaDigits } from "@/lib/utils";
+import { getFunnelInsights, getSalesReport, getTrafficInsights } from "@/modules/admin/queries";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export const dynamic = "force-dynamic";
@@ -46,6 +46,19 @@ function percentOf(part: number, whole: number): string {
   return `${toFaDigits(value < 10 ? value.toFixed(1) : Math.round(value))}٪`;
 }
 
+/** مقایسه با بازهٔ هم‌اندازهٔ قبلی، مثل «۱۲ در ۳۰ روز قبل» */
+function versusPrevious(previous: number, days: number, format: (n: number) => string = toFaDigits): string {
+  return `${format(previous)} در ${toFaDigits(days)} روز قبل`;
+}
+
+/** ساعت به متن کوتاه: زیر یک روز به ساعت، بیشتر به روز */
+function formatHours(hours: number | null): string {
+  if (hours === null) return "—";
+  if (hours < 1) return "کمتر از ۱ ساعت";
+  if (hours < 48) return `${toFaDigits(Math.round(hours))} ساعت`;
+  return `${toFaDigits(Math.round(hours / 24))} روز`;
+}
+
 function pageLabel(row: { path: string; kind: string; title: string | null }): string {
   if (row.title) return row.title;
   if (row.path === "/") return "صفحهٔ اصلی";
@@ -59,7 +72,12 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
   const asked = Number(Array.isArray(params.days) ? params.days[0] : params.days);
   const days = RANGES.includes(asked as (typeof RANGES)[number]) ? asked : 30;
 
-  const [data, funnel] = await Promise.all([getTrafficInsights(days), getFunnelInsights(days)]);
+  const [data, funnel, sales] = await Promise.all([
+    getTrafficInsights(days),
+    getFunnelInsights(days),
+    getSalesReport(days),
+  ]);
+  const { current: salesNow, previous: salesBefore } = sales;
 
   /*
     پله‌های قیف. ثبت استعلام و پیام تماس شمار پرونده‌اند، نه بازدیدکننده؛ ولی
@@ -120,6 +138,70 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
           hint="بدون ارجاع از سایت دیگر"
           tone="warn"
         />
+      </div>
+
+      {/*
+        گزارش فروش: از پرونده‌های ثبت‌شده در همین بازه. «خرید شده» یعنی وضعیت
+        تأییدشده یا بعد از آن؛ پرونده‌های «رد شده» (اسپم) شمرده نمی‌شوند.
+      */}
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="پروندهٔ استعلام/سفارش"
+          value={toFaDigits(salesNow.cases)}
+          hint={versusPrevious(salesBefore.cases, days)}
+          href={`/admin/orders?days=${days}`}
+        />
+        <StatCard
+          label="قیمت اعلام‌شده"
+          value={`${toFaDigits(salesNow.quoted)} (${percentOf(salesNow.quoted, salesNow.cases)})`}
+          hint={`میانهٔ زمان پاسخ: ${formatHours(salesNow.medianQuoteHours)}`}
+          tone="info"
+        />
+        <StatCard
+          label="خرید نهایی‌شده"
+          value={`${toFaDigits(salesNow.won)} (${percentOf(salesNow.won, salesNow.cases)})`}
+          hint={`${versusPrevious(salesBefore.won, days)} · ${toFaDigits(salesNow.cancelled)} لغو`}
+          tone="ok"
+        />
+        <StatCard
+          label="جمع مبلغ خریدها"
+          value={formatPrice(salesNow.wonAmount)}
+          hint={versusPrevious(salesBefore.wonAmount, days, (n) => formatPrice(n))}
+          tone="warn"
+        />
+      </div>
+
+      {/* تمام‌عرض: جدول‌های پنل کمینهٔ ۴۴rem دارند و در نیم‌عرض ستون‌ها از دید می‌رفتند */}
+      <div className="mb-6 grid gap-4">
+        <Panel title="پرتقاضاترین برندها" padded={false}>
+          <DataTable head={["برند", "پرونده", "خرید شده"]} empty={sales.byBrand.length === 0}>
+            {sales.byBrand.map((row) => (
+              <Tr key={row.brand ?? "-"}>
+                <Td>
+                  <span className="block text-[var(--fg-primary)]">{row.brand ?? "بی‌برند یا محصول حذف‌شده"}</span>
+                  <span className="block text-micro text-[var(--fg-subtle)]">{toFaDigits(row.quantity)} عدد درخواستی</span>
+                </Td>
+                <Td>{toFaDigits(row.cases)}</Td>
+                <Td>{toFaDigits(row.won)}</Td>
+              </Tr>
+            ))}
+          </DataTable>
+        </Panel>
+
+        <Panel title="پرتقاضاترین محصول‌ها" padded={false}>
+          <DataTable head={["محصول", "پرونده", "خرید شده"]} empty={sales.byProduct.length === 0}>
+            {sales.byProduct.map((row) => (
+              <Tr key={`${row.name}|${row.slug ?? ""}`}>
+                <Td>
+                  <span className="block text-[var(--fg-primary)]">{row.name}</span>
+                  <span className="block text-micro text-[var(--fg-subtle)]">{toFaDigits(row.quantity)} عدد درخواستی</span>
+                </Td>
+                <Td>{toFaDigits(row.cases)}</Td>
+                <Td>{toFaDigits(row.won)}</Td>
+              </Tr>
+            ))}
+          </DataTable>
+        </Panel>
       </div>
 
       <Panel title={`روند ${toFaDigits(days)} روز گذشته`} className="mb-6">
