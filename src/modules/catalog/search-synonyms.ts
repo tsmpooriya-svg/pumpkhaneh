@@ -50,3 +50,8 @@ export function tokenVariants(token: string): string[] {
   const extra = SYNONYMS.get(token.toLowerCase());
   return extra ? [token, ...extra] : [token];
 }
+
+/** کلیدهای هم‌معنی — واژه‌هایی که جستجو می‌شناسد حتی اگر در نام هیچ محصولی نباشند */
+export function synonymKeys(): string[] {
+  return [...SYNONYMS.keys()];
+}

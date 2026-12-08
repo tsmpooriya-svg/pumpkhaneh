@@ -14,7 +14,7 @@ import {
   searchTokens,
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
-import { correctBrandTypos } from "@/modules/catalog/search-correction";
+import { correctSearchTypos } from "@/modules/catalog/search-correction";
 import { tokenVariants } from "@/modules/catalog/search-synonyms";
 
 export const dynamic = "force-dynamic";
@@ -149,9 +149,9 @@ export async function GET(request: Request) {
 
   try {
     items = await findProducts(tokens);
-    // هیچ نتیجه‌ای نبود: شاید نام برند غلط تایپ شده («pedrolo»، «پدرلو»)
+    // هیچ نتیجه‌ای نبود: شاید نام برند یا کالا غلط تایپ شده («پدرلو»، «پمب»، «انبصاط»)
     if (items.length === 0) {
-      const corrected = await correctBrandTypos(tokens);
+      const corrected = await correctSearchTypos(tokens);
       if (corrected) items = await findProducts(corrected);
     }
   } catch (error) {

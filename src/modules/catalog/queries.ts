@@ -38,7 +38,7 @@ import {
   type SpecFilterUi,
   type StockStatus,
 } from "@/db/schema";
-import { correctBrandTypos } from "@/modules/catalog/search-correction";
+import { correctSearchTypos } from "@/modules/catalog/search-correction";
 import { tokenVariants } from "@/modules/catalog/search-synonyms";
 import { PAGE_SIZE, type SortOption } from "@/lib/constants";
 
@@ -269,14 +269,14 @@ async function attachKeySpecs(rows: Omit<ProductCardData, "keySpecs">[]): Promis
 
 /**
  * فهرست محصولات. اگر جستجو هیچ نتیجه‌ای نداد و یکی از واژه‌ها غلط تایپیِ نام
- * یک برند بود («pedrolo»، «پدرلو»)، یک بار با نام درست تکرار می‌شود — همان
- * قاعدهٔ جستجوی سریع.
+ * یک برند یا کالا بود («پدرلو»، «پمب»، «انبصاط»)، یک بار با واژهٔ درست تکرار
+ * می‌شود — همان قاعدهٔ جستجوی سریع.
  */
 export async function listProducts(filters: ProductFilters = {}) {
   const result = await listProductsMatching(filters);
   if (result.total > 0 || !filters.q) return result;
 
-  const corrected = await correctBrandTypos(searchTokens(filters.q));
+  const corrected = await correctSearchTypos(searchTokens(filters.q));
   return corrected ? listProductsMatching({ ...filters, q: corrected.join(" ") }) : result;
 }
 
