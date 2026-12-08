@@ -3,49 +3,59 @@ import Link from "next/link";
 import { AdminPageHeader, DataTable, Panel, StatusBadge, Td, Tr } from "@/components/admin/ui";
 import { RecordDeleteButton } from "@/components/admin/record-delete";
 import { Pagination } from "@/components/ui/pagination";
-import type { OrderStatus, OrderType } from "@/db/schema";
-import { ORDER_PRIORITY, ORDER_SOURCE, ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
+import type { OrderStatus } from "@/db/schema";
+import { ORDER_PRIORITY, ORDER_SOURCE, ORDER_STALE_HOURS, ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
 import { buildQuery, formatDateTime, formatPrice, formatRelative, toFaDigits } from "@/lib/utils";
-import { listOrders } from "@/modules/admin/queries";
+import { ORDER_PERIOD_DAYS, orderFilterQuery, parseOrderFilters } from "@/modules/admin/order-filters";
+import { listOrders, staleOrderCutoff } from "@/modules/admin/queries";
 import { requirePageAccess } from "@/lib/auth";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export const dynamic = "force-dynamic";
 
-const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const PERIOD_LABEL: Record<(typeof ORDER_PERIOD_DAYS)[number], string> = {
+  1: "۲۴ ساعت اخیر",
+  7: "۷ روز اخیر",
+  30: "۳۰ روز اخیر",
+  90: "۳ ماه اخیر",
+};
 
 export default async function AdminOrdersPage({ searchParams }: { searchParams: SearchParams }) {
   await requirePageAccess("orders");
 
-  const params = await searchParams;
-
-  const filters = {
-    q: first(params.q),
-    status: first(params.status) as OrderStatus | undefined,
-    type: first(params.type) as OrderType | undefined,
-    assignee: first(params.assignee),
-    open: first(params.open) === "1",
-    page: Math.max(1, Number(first(params.page) ?? 1) || 1),
-  };
+  const filters = parseOrderFilters(await searchParams);
 
   const { items, total, page, pageCount } = await listOrders(filters);
+  const staleBefore = staleOrderCutoff();
 
   const buildHref = (overrides: Record<string, string | undefined>) =>
-    `/admin/orders${buildQuery({
-      q: filters.q,
-      status: filters.status,
-      type: filters.type,
-      assignee: filters.assignee,
-      open: filters.open ? "1" : undefined,
-      ...overrides,
-    })}`;
+    `/admin/orders${buildQuery({ ...orderFilterQuery(filters), ...overrides })}`;
+
+  const exportHref = `/admin/orders/export${buildQuery(orderFilterQuery(filters))}`;
+
+  // فیلدهای پنهان فرم جستجو: همهٔ فیلترهای فعال جز خود عبارت جستجو
+  const hiddenFilters = Object.entries(orderFilterQuery(filters)).filter(
+    (entry): entry is [string, string] => entry[0] !== "q" && Boolean(entry[1]),
+  );
 
   return (
     <>
       <AdminPageHeader
         title="سفارش‌ها و استعلام‌ها"
         description={`${toFaDigits(total)} پرونده ثبت شده است. برای مشاهده جزئیات و ثبت پیش‌فاکتور روی شماره پرونده کلیک کنید.`}
+        actions={
+          <a
+            href={exportHref}
+            download
+            className="flex h-10 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-4 text-sm transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+          >
+            <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+              <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            خروجی اکسل
+          </a>
+        }
       />
 
       {/* فیلترها */}
@@ -58,8 +68,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             placeholder="جستجوی شماره پرونده، نام، تلفن یا شرکت…"
             className="h-10 min-w-56 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 text-sm outline-none transition-colors focus:border-[var(--brand)]"
           />
-          {filters.status && <input type="hidden" name="status" value={filters.status} />}
-          {filters.type && <input type="hidden" name="type" value={filters.type} />}
+          {hiddenFilters.map(([name, value]) => (
+            <input key={name} type="hidden" name={name} value={value} />
+          ))}
           <button
             type="submit"
             className="h-10 shrink-0 rounded-md bg-[var(--brand)] px-5 text-sm font-medium text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
@@ -69,16 +80,28 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
         </form>
 
         <div className="flex flex-wrap gap-1.5">
-          <FilterChip href={buildHref({ status: undefined, open: undefined, page: undefined })} active={!filters.status && !filters.open}>
+          <FilterChip
+            href={buildHref({ status: undefined, open: undefined, stale: undefined, page: undefined })}
+            active={!filters.status && !filters.open && !filters.stale}
+          >
             همه
           </FilterChip>
-          <FilterChip href={buildHref({ open: "1", status: undefined, page: undefined })} active={filters.open}>
+          <FilterChip
+            href={buildHref({ open: "1", status: undefined, stale: undefined, page: undefined })}
+            active={filters.open}
+          >
             نیازمند اقدام
+          </FilterChip>
+          <FilterChip
+            href={buildHref({ stale: "1", status: undefined, open: undefined, page: undefined })}
+            active={filters.stale}
+          >
+            {`بی‌پاسخ بیش از ${toFaDigits(ORDER_STALE_HOURS)} ساعت`}
           </FilterChip>
           {(Object.keys(ORDER_STATUS) as OrderStatus[]).map((status) => (
             <FilterChip
               key={status}
-              href={buildHref({ status, open: undefined, page: undefined })}
+              href={buildHref({ status, open: undefined, stale: undefined, page: undefined })}
               active={filters.status === status}
             >
               {ORDER_STATUS[status].label}
@@ -96,9 +119,27 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           <FilterChip href={buildHref({ type: "ORDER", page: undefined })} active={filters.type === "ORDER"}>
             ثبت سفارش
           </FilterChip>
-          <FilterChip href={buildHref({ assignee: "none", page: undefined })} active={filters.assignee === "none"}>
+          <FilterChip
+            href={buildHref({ assignee: filters.assignee === "none" ? undefined : "none", page: undefined })}
+            active={filters.assignee === "none"}
+          >
             بدون کارشناس
           </FilterChip>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          <FilterChip href={buildHref({ days: undefined, page: undefined })} active={!filters.days}>
+            همهٔ زمان‌ها
+          </FilterChip>
+          {ORDER_PERIOD_DAYS.map((days) => (
+            <FilterChip
+              key={days}
+              href={buildHref({ days: String(days), page: undefined })}
+              active={filters.days === days}
+            >
+              {PERIOD_LABEL[days]}
+            </FilterChip>
+          ))}
         </div>
       </div>
 
@@ -166,6 +207,9 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                 <span className="mt-0.5 block text-micro text-[var(--fg-subtle)]">
                   {formatDateTime(order.createdAt)}
                 </span>
+                {order.status === "NEW" && order.createdAt < staleBefore && (
+                  <span className="mt-0.5 block text-micro font-medium text-[var(--warn-text)]">بی‌پاسخ مانده</span>
+                )}
               </Td>
 
               <Td className="w-12">

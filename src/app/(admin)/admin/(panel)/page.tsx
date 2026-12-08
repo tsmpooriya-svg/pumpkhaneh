@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { AdminPageHeader, DataTable, EmptyState, Panel, StatCard, StatusBadge, Td, Tr } from "@/components/admin/ui";
-import { ORDER_PRIORITY, ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
+import { ORDER_PRIORITY, ORDER_STALE_HOURS, ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
 import { formatPrice, formatRelative, toFaDigits } from "@/lib/utils";
 import { getDashboardData } from "@/modules/admin/queries";
 import { requirePageAccess } from "@/lib/auth";
@@ -35,9 +35,13 @@ export default async function DashboardPage() {
         <StatCard
           label="درخواست‌های در انتظار اقدام"
           value={stats.openOrders}
-          hint="سفارش‌ها و استعلام‌هایی که منتظر پیگیری شما هستند"
-          tone={stats.openOrders > 0 ? "warn" : "ok"}
-          href="/admin/orders?open=1"
+          hint={
+            stats.staleOrders > 0
+              ? `${toFaDigits(stats.staleOrders)} پرونده بیش از ${toFaDigits(ORDER_STALE_HOURS)} ساعت بی‌پاسخ مانده`
+              : "سفارش‌ها و استعلام‌هایی که منتظر پیگیری شما هستند"
+          }
+          tone={stats.staleOrders > 0 ? "danger" : stats.openOrders > 0 ? "warn" : "ok"}
+          href={stats.staleOrders > 0 ? "/admin/orders?stale=1" : "/admin/orders?open=1"}
           icon={icon("M4 3h9l3 3v11H4zM7 8h6M7 11.5h6")}
         />
         <StatCard

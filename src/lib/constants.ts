@@ -59,6 +59,16 @@ export const ORDER_CLOSED_STATUSES: OrderStatus[] = ["COMPLETED", "CANCELLED", "
 /** وضعیت‌هایی که نیازمند اقدام کارشناس هستند — در داشبورد هایلایت می‌شوند */
 export const ORDER_ACTIONABLE_STATUSES: OrderStatus[] = ["NEW", "REVIEWING", "AWAITING_CUSTOMER"];
 
+/**
+ * پرونده‌ای که این‌قدر ساعت در وضعیت «جدید» مانده «بی‌پاسخ» حساب می‌شود و در
+ * فهرست سفارش‌ها و داشبورد هشدار می‌گیرد — مشتری استعلامی که یک روز جواب نگیرد
+ * معمولاً از جای دیگری خریده است.
+ */
+export const ORDER_STALE_HOURS = 24;
+
+/** سقف ردیف‌های خروجی اکسل سفارش‌ها در یک بار دانلود */
+export const ORDER_EXPORT_LIMIT = 5000;
+
 export const ORDER_PRIORITY: LabelMap<OrderPriority> = {
   LOW: { label: "کم", tone: "neutral" },
   NORMAL: { label: "عادی", tone: "info" },

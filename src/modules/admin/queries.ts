@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, lt, or, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -35,7 +35,13 @@ import {
   type OrderType,
   type ProductStatus,
 } from "@/db/schema";
-import { ORDER_ACTIONABLE_STATUSES, ORDER_CLOSED_STATUSES, PAGE_SIZE } from "@/lib/constants";
+import {
+  ORDER_ACTIONABLE_STATUSES,
+  ORDER_CLOSED_STATUSES,
+  ORDER_EXPORT_LIMIT,
+  ORDER_STALE_HOURS,
+  PAGE_SIZE,
+} from "@/lib/constants";
 
 /* -------------------------------------------------------------------------- */
 /*  نشانگرهای نوار کناری                                                       */
@@ -67,6 +73,7 @@ export async function getDashboardData() {
   const [
     totalOrders,
     openOrders,
+    staleOrders,
     quotesLast30,
     completedLast30,
     totalCustomers,
@@ -82,6 +89,10 @@ export async function getDashboardData() {
   ] = await Promise.all([
     db.select({ total: count() }).from(orders),
     db.select({ total: count() }).from(orders).where(inArray(orders.status, ORDER_ACTIONABLE_STATUSES)),
+    db
+      .select({ total: count() })
+      .from(orders)
+      .where(and(eq(orders.status, "NEW"), lt(orders.createdAt, staleOrderCutoff(now)))),
     db.select({ total: count() }).from(orders).where(gte(orders.createdAt, last30)),
     db
       .select({ total: count() })
@@ -162,6 +173,7 @@ export async function getDashboardData() {
     stats: {
       totalOrders: totalOrders[0]?.total ?? 0,
       openOrders: openOrders[0]?.total ?? 0,
+      staleOrders: staleOrders[0]?.total ?? 0,
       quotesLast30: quotesLast30[0]?.total ?? 0,
       completedLast30: completedLast30[0]?.total ?? 0,
       totalCustomers: totalCustomers[0]?.total ?? 0,
@@ -188,12 +200,20 @@ export type OrderListFilters = {
   type?: OrderType;
   assignee?: string;
   open?: boolean;
+  /** پرونده‌ای که بیش از ORDER_STALE_HOURS در وضعیت «جدید» مانده */
+  stale?: boolean;
+  /** فقط پرونده‌های چند روز اخیر */
+  days?: number;
   page?: number;
 };
 
-export async function listOrders(filters: OrderListFilters = {}) {
-  const { q, status, type, assignee, open, page = 1 } = filters;
-  const pageSize = PAGE_SIZE.admin;
+/** مرز «بی‌پاسخ»: پرونده‌ای که پیش از این لحظه ثبت شده و هنوز «جدید» است */
+export function staleOrderCutoff(now = new Date()): Date {
+  return new Date(now.getTime() - ORDER_STALE_HOURS * 60 * 60 * 1000);
+}
+
+function orderConditions(filters: OrderListFilters) {
+  const { q, status, type, assignee, open, stale, days } = filters;
   const conditions = [];
 
   if (q?.trim()) {
@@ -212,8 +232,19 @@ export async function listOrders(filters: OrderListFilters = {}) {
   if (assignee === "none") conditions.push(isNull(orders.assignedToId));
   else if (assignee) conditions.push(eq(orders.assignedToId, assignee));
   if (open) conditions.push(inArray(orders.status, ORDER_ACTIONABLE_STATUSES));
+  if (stale) {
+    conditions.push(eq(orders.status, "NEW"));
+    conditions.push(lt(orders.createdAt, staleOrderCutoff()));
+  }
+  if (days) conditions.push(gte(orders.createdAt, new Date(Date.now() - days * 24 * 60 * 60 * 1000)));
 
-  const where = conditions.length ? and(...conditions) : undefined;
+  return conditions.length ? and(...conditions) : undefined;
+}
+
+export async function listOrders(filters: OrderListFilters = {}) {
+  const { page = 1 } = filters;
+  const pageSize = PAGE_SIZE.admin;
+  const where = orderConditions(filters);
 
   const [totalRow] = await db.select({ total: count() }).from(orders).where(where);
 
@@ -243,6 +274,35 @@ export async function listOrders(filters: OrderListFilters = {}) {
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/**
+ * همهٔ ستون‌های لازم برای خروجی اکسل، با همان فیلترهای فهرست. سقف دارد تا یک
+ * کلیک اشتباه کل جدول را در حافظه بار نکند؛ برای بیشتر، بازهٔ زمانی را تنگ کنید.
+ */
+export async function listOrdersForExport(filters: OrderListFilters = {}) {
+  return db
+    .select({
+      number: orders.number,
+      type: orders.type,
+      status: orders.status,
+      priority: orders.priority,
+      source: orders.source,
+      contactName: orders.contactName,
+      contactPhone: orders.contactPhone,
+      contactCompany: orders.contactCompany,
+      contactCity: orders.contactCity,
+      total: orders.total,
+      createdAt: orders.createdAt,
+      assigneeName: users.name,
+      itemCount: sql<number>`(select count(*)::int from order_items oi where oi.order_id = orders.id)`,
+      itemNames: sql<string | null>`(select string_agg(oi.product_name || ' × ' || oi.quantity, ' | ') from order_items oi where oi.order_id = orders.id)`,
+    })
+    .from(orders)
+    .leftJoin(users, eq(orders.assignedToId, users.id))
+    .where(orderConditions(filters))
+    .orderBy(desc(orders.createdAt))
+    .limit(ORDER_EXPORT_LIMIT);
 }
 
 export async function getOrderById(id: string) {
