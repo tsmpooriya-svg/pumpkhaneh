@@ -1,0 +1,18 @@
+diff --git a/src/components/site/product-detail.tsx b/src/components/site/product-detail.tsx
+index 2b3306a..1329127 100644
+--- a/src/components/site/product-detail.tsx
++++ b/src/components/site/product-detail.tsx
+@@ -247,6 +247,13 @@ export function ProductDetail({ product, category, brand, images, specGroups }:
+                   <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
+                     قیمتش به مشخصات دقیق و تعداد بستگی داره. درخواست بدید، قیمت همون روز رو بهتون می‌گیم.
+                   </p>
++                  <Link
++                    href={`/contact?subject=${encodeURIComponent(`سؤال دربارهٔ ${product.name}`)}`}
++                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-meta font-medium text-[var(--brand)] transition-opacity hover:opacity-80"
++                  >
++                    سؤال فنی دارید؟ اول بپرسید
++                    <span aria-hidden>←</span>
++                  </Link>
+                 </div>
+               )}
+             </div>
