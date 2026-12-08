@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: productSummary({ product, category, brand, specs }) ?? undefined,
     path: `/products/${product.slug}`,
     image: images[0]?.url ?? null,
+    imageSize: images[0] ?? null,
   });
 }
 

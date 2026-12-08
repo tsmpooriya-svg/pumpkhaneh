@@ -144,6 +144,7 @@ export function pageMetadata({
   description,
   path,
   image,
+  imageSize,
   noIndex,
   type = "website",
   publishedTime,
@@ -152,6 +153,8 @@ export function pageMetadata({
   description?: string;
   path: string;
   image?: string | null;
+  /** ابعاد واقعی خود `image` اگر معلوم است (عکس محصول مربع است، نه ۱۲۰۰×۶۳۰) */
+  imageSize?: { width: number | null; height: number | null } | null;
   noIndex?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
@@ -159,6 +162,18 @@ export function pageMetadata({
   const desc = truncate(stripHtml(description ?? siteConfig.description), 300);
   const url = absoluteUrl(path, siteConfig.url);
   const card = ogImage(image);
+  /*
+    کارت عمومی و تصویرهای ساخته‌شده در /images/og/ هر دو ۱۲۰۰×۶۳۰اند. عکس
+    واقعی محصول یا خبر ابعاد خودش را دارد (عکس سازنده ۱۲۰۰×۱۲۰۰)؛ اعلام
+    ۱۲۰۰×۶۳۰ برای آن باعث می‌شد تلگرام، واتس‌اپ و لینکدین پیش‌نمایش را با
+    نسبت غلط بکشند یا ببرند. ابعاد نامعلوم اصلاً اعلام نمی‌شود.
+  */
+  const cardSize =
+    card === OG_FALLBACK || card.startsWith("/images/og/")
+      ? { width: 1200, height: 630 }
+      : imageSize?.width && imageSize.height
+        ? { width: imageSize.width, height: imageSize.height }
+        : {};
 
   return {
     title,
@@ -172,7 +187,7 @@ export function pageMetadata({
       description: desc,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
-      images: [{ url: card, alt: title, width: 1200, height: 630 }],
+      images: [{ url: card, alt: title, ...cardSize }],
       ...(publishedTime ? { publishedTime } : {}),
     },
     twitter: {
