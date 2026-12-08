@@ -14,7 +14,7 @@ import {
   getClientIp,
   verifyPassword,
 } from "@/lib/auth";
-import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
+import { RATE_LIMITS, rateLimit, refundRateLimit } from "@/lib/rate-limit";
 import { LOGIN_ANIM_COOKIE } from "@/modules/auth/constants";
 import { loginSchema, toFieldErrors, type FieldErrors } from "@/lib/validation";
 
@@ -193,6 +193,8 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   await createSession(user.id);
+  // سقف حافظه‌ای IP فقط برای شکست‌هاست؛ این تلاش موفق بود
+  refundRateLimit(`login:${ip}`);
   // ورود موفق، صفحه را پاک می‌کند: شمارنده و قفل هر دو می‌روند
   await db
     .update(users)
