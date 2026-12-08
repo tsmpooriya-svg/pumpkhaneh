@@ -14,6 +14,7 @@ import {
   searchTokens,
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
+import { correctBrandTypos } from "@/modules/catalog/search-correction";
 
 export const dynamic = "force-dynamic";
 
@@ -40,24 +41,8 @@ function scoreWhen(condition: SQL, weight: number): SQL {
   return sql`case when ${condition} then ${weight}::int else 0 end`;
 }
 
-/** جستجوی سریع برای دیالوگ Ctrl+K — حداکثر ۸ نتیجه */
-export async function GET(request: Request) {
-  const headerList = await headers();
-  const ip = getClientIp(headerList) ?? "unknown";
-
-  if (!rateLimit(`search:${ip}`, RATE_LIMITS.search).success) {
-    return NextResponse.json({ items: [], error: "RATE_LIMITED" }, { status: 429 });
-  }
-
-  const { searchParams } = new URL(request.url);
-  const parsed = searchQuerySchema.safeParse(searchParams.get("q") ?? "");
-
-  if (!parsed.success) return NextResponse.json({ items: [] });
-
-  const tokens = searchTokens(parsed.data, MAX_TOKENS);
-
-  if (tokens.length === 0) return NextResponse.json({ items: [] });
-
+/** همان پرس‌وجوی رتبه‌دار برای یک دسته واژه */
+async function findProducts(tokens: string[]) {
   const searchableColumns: AnyColumn[] = [
     products.name,
     products.model,
@@ -103,6 +88,48 @@ export async function GET(request: Request) {
 
   const relevance = sql`(${sql.join(scoreParts, sql` + `)})`;
 
+  return db
+    .select({
+      id: products.id,
+      name: products.name,
+      slug: products.slug,
+      model: products.model,
+      price: products.price,
+      priceMode: products.priceMode,
+      categoryName: categories.name,
+      brandName: brands.name,
+      imageUrl: sql<string | null>`(
+        select pi.url from product_images pi
+        where pi.product_id = products.id
+        order by pi.is_primary desc, pi.position asc limit 1
+      )`,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(and(eq(products.status, "PUBLISHED"), ...tokenConditions))
+    .orderBy(desc(relevance), desc(products.isFeatured), desc(products.viewCount), asc(products.id))
+    .limit(8);
+}
+
+/** جستجوی سریع برای دیالوگ Ctrl+K — حداکثر ۸ نتیجه */
+export async function GET(request: Request) {
+  const headerList = await headers();
+  const ip = getClientIp(headerList) ?? "unknown";
+
+  if (!rateLimit(`search:${ip}`, RATE_LIMITS.search).success) {
+    return NextResponse.json({ items: [], error: "RATE_LIMITED" }, { status: 429 });
+  }
+
+  const { searchParams } = new URL(request.url);
+  const parsed = searchQuerySchema.safeParse(searchParams.get("q") ?? "");
+
+  if (!parsed.success) return NextResponse.json({ items: [] });
+
+  const tokens = searchTokens(parsed.data, MAX_TOKENS);
+
+  if (tokens.length === 0) return NextResponse.json({ items: [] });
+
   /*
     قطعی پایگاه داده نباید این مسیر را به ۵۰۰ با بدنهٔ خالی تبدیل کند؛ کلاینت
     پاسخ را json می‌کند و همان‌جا می‌شکند. شکل پاسخ همان می‌ماند و فقط با
@@ -110,30 +137,15 @@ export async function GET(request: Request) {
     هیچ نتیجهٔ ساختگی برنمی‌گردد؛ فهرست خالی یعنی خالی.
   */
   let items;
+  const phrase = tokens.join(" ");
 
   try {
-    items = await db
-      .select({
-        id: products.id,
-        name: products.name,
-        slug: products.slug,
-        model: products.model,
-        price: products.price,
-        priceMode: products.priceMode,
-        categoryName: categories.name,
-        brandName: brands.name,
-        imageUrl: sql<string | null>`(
-          select pi.url from product_images pi
-          where pi.product_id = products.id
-          order by pi.is_primary desc, pi.position asc limit 1
-        )`,
-      })
-      .from(products)
-      .innerJoin(categories, eq(products.categoryId, categories.id))
-      .leftJoin(brands, eq(products.brandId, brands.id))
-      .where(and(eq(products.status, "PUBLISHED"), ...tokenConditions))
-      .orderBy(desc(relevance), desc(products.isFeatured), desc(products.viewCount), asc(products.id))
-      .limit(8);
+    items = await findProducts(tokens);
+    // هیچ نتیجه‌ای نبود: شاید نام برند غلط تایپ شده («pedrolo»، «پدرلو»)
+    if (items.length === 0) {
+      const corrected = await correctBrandTypos(tokens);
+      if (corrected) items = await findProducts(corrected);
+    }
   } catch (error) {
     console.error("[search] پرس‌وجوی جستجو ناموفق بود:", error);
     return NextResponse.json({ items: [], error: "UNAVAILABLE" }, { status: 503 });

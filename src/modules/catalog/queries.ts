@@ -38,6 +38,7 @@ import {
   type SpecFilterUi,
   type StockStatus,
 } from "@/db/schema";
+import { correctBrandTypos } from "@/modules/catalog/search-correction";
 import { PAGE_SIZE, type SortOption } from "@/lib/constants";
 
 /* -------------------------------------------------------------------------- */
@@ -265,7 +266,20 @@ async function attachKeySpecs(rows: Omit<ProductCardData, "keySpecs">[]): Promis
   return rows.map((row) => ({ ...row, keySpecs: grouped.get(row.id) ?? [] }));
 }
 
+/**
+ * فهرست محصولات. اگر جستجو هیچ نتیجه‌ای نداد و یکی از واژه‌ها غلط تایپیِ نام
+ * یک برند بود («pedrolo»، «پدرلو»)، یک بار با نام درست تکرار می‌شود — همان
+ * قاعدهٔ جستجوی سریع.
+ */
 export async function listProducts(filters: ProductFilters = {}) {
+  const result = await listProductsMatching(filters);
+  if (result.total > 0 || !filters.q) return result;
+
+  const corrected = await correctBrandTypos(searchTokens(filters.q));
+  return corrected ? listProductsMatching({ ...filters, q: corrected.join(" ") }) : result;
+}
+
+async function listProductsMatching(filters: ProductFilters) {
   const {
     q,
     category,
@@ -301,6 +315,13 @@ export async function listProducts(filters: ProductFilters = {}) {
         matchesPattern(products.sku, pattern),
         matchesPattern(products.shortDescription, pattern),
         sql`translate(coalesce(${products.tags}::text, ''), ${FOLD_FROM}, ${FOLD_TO}) ilike ${pattern}`,
+        /*
+          نام برند (فارسی و لاتین) و نام دسته، مثل جستجوی سریع. بدون این،
+          «ebara» یا «pentax» در جستجوی سریع ۸ نتیجه می‌داد ولی با Enter در
+          همین صفحه «چیزی پیدا نشد» — چون نام محصول‌ها برند را فارسی دارند.
+        */
+        sql`exists (select 1 from ${brands} where ${brands.id} = ${products.brandId} and (${matchesPattern(brands.name, pattern)} or ${matchesPattern(brands.latinName, pattern)}))`,
+        sql`exists (select 1 from ${categories} where ${categories.id} = ${products.categoryId} and ${matchesPattern(categories.name, pattern)})`,
       )!,
     );
   }
