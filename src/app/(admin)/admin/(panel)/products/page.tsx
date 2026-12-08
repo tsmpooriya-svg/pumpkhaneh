@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ProductRowActions, ProductBulkBar } from "@/components/admin/product-actions";
 import { AdminPageHeader, DataTable, Panel, StatusBadge, Td, Tr } from "@/components/admin/ui";
 import { Pagination } from "@/components/ui/pagination";
-import type { ProductStatus } from "@/db/schema";
+import { productStatusEnum, type ProductStatus } from "@/db/schema";
 import { PRICE_MODE, PRODUCT_STATUS, STOCK_STATUS } from "@/lib/constants";
 import { buildQuery, formatPrice, formatRelative, toFaDigits } from "@/lib/utils";
 import { getCategoryOptions, listAdminProducts } from "@/modules/admin/queries";
@@ -15,15 +15,22 @@ export const dynamic = "force-dynamic";
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
+// مقدار ناشناخته در نشانی نباید به enum یا ستون uuid پایگاه داده برسد و صفحه را با خطا بیاندازد
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const isProductStatus = (v: string | undefined): v is ProductStatus =>
+  (productStatusEnum.enumValues as readonly string[]).includes(v ?? "");
+
 export default async function AdminProductsPage({ searchParams }: { searchParams: SearchParams }) {
   await requirePageAccess("products");
 
   const params = await searchParams;
 
+  const status = first(params.status);
+  const categoryId = first(params.categoryId);
   const filters = {
     q: first(params.q),
-    status: first(params.status) as ProductStatus | undefined,
-    categoryId: first(params.categoryId),
+    status: isProductStatus(status) ? status : undefined,
+    categoryId: categoryId && UUID.test(categoryId) ? categoryId : undefined,
     page: Math.max(1, Number(first(params.page) ?? 1) || 1),
   };
 

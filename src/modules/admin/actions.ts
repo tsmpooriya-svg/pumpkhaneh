@@ -718,9 +718,15 @@ export async function bulkUpdateProductStatus(
     const user = await requireWritePermission("products");
     if (ids.length === 0) return { status: "error", message: "محصولی انتخاب نشده است." };
 
+    // تاریخ انتشار فقط برای محصولی که تازه منتشر می‌شود؛ انتشار دوبارهٔ محصول
+    // منتشرشده نباید تاریخش را جلو بیاورد (ترتیب «تازه‌ها» و نقشهٔ سایت به آن تکیه دارند)
     await db
       .update(products)
-      .set({ status, updatedAt: new Date(), publishedAt: status === "PUBLISHED" ? new Date() : undefined })
+      .set({
+        status,
+        updatedAt: new Date(),
+        publishedAt: status === "PUBLISHED" ? sql`coalesce(${products.publishedAt}, now())` : undefined,
+      })
       .where(inArray(products.id, ids));
 
     await logActivity({
