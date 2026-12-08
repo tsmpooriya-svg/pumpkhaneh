@@ -1,11 +1,11 @@
 "use server";
 
-import { eq, sql } from "drizzle-orm";
+import { and, count, eq, gt, sql } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { db } from "@/db";
-import { users } from "@/db/schema";
+import { activityLogs, users } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import {
   createSession,
@@ -37,6 +37,33 @@ const LOCK_MINUTES = 15;
 /** شکستی قدیمی‌تر از این، دیگر به شمارش امروز ربطی ندارد */
 const WINDOW_MINUTES = 15;
 
+/**
+ * سقف شکست هر IP، شمرده‌شده در پایگاه داده.
+ *
+ * سقف `rateLimit` در حافظهٔ همان پروسه است. روی Netlify هر درخواست ممکن است
+ * به نمونهٔ تازه‌ای از تابع برسد، پس آن شمارنده بین نمونه‌ها مشترک نیست و سقف
+ * واقعی در شمار نمونه‌ها ضرب می‌شود. هر شکست ورود همین حالا با IP در
+ * activity_logs ثبت می‌شود؛ شمردن همان ردیف‌ها سقفی می‌دهد که همهٔ نمونه‌ها
+ * می‌بینند، بی‌جدول تازه. کمی بالاتر از سقف حافظه‌ای است تا روی یک سرور تنها
+ * رفتار همان بماند.
+ */
+const MAX_IP_FAILURES = 10;
+
+async function recentFailuresFromIp(ip: string): Promise<number> {
+  const since = new Date(Date.now() - WINDOW_MINUTES * 60_000);
+  const [row] = await db
+    .select({ n: count() })
+    .from(activityLogs)
+    .where(
+      and(
+        eq(activityLogs.action, "login_failed"),
+        eq(activityLogs.ip, ip),
+        gt(activityLogs.createdAt, since),
+      ),
+    );
+  return row?.n ?? 0;
+}
+
 
 export type LoginState = {
   status: "idle" | "error" | "success";
@@ -55,6 +82,13 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     return {
       status: "error",
       message: `تلاش‌های ناموفق زیاد بوده است. ${Math.ceil(limit.retryAfterSeconds / 60)} دقیقه دیگر تلاش کنید.`,
+    };
+  }
+
+  if (ip !== "unknown" && (await recentFailuresFromIp(ip)) >= MAX_IP_FAILURES) {
+    return {
+      status: "error",
+      message: `تلاش‌های ناموفق زیاد بوده است. ${WINDOW_MINUTES} دقیقه دیگر تلاش کنید.`,
     };
   }
 

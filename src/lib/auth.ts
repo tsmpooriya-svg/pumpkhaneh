@@ -243,6 +243,18 @@ export class AuthError extends Error {
  * می‌تواند با یک هدر ساختگی سطل محدودسازی تازه بگیرد.
  */
 export function getClientIp(headerList: Headers): string | null {
+  /*
+    روی Netlify جلوی برنامه nginx نیست که X-Real-IP را بازنویسی کند؛ هر مقداری
+    که کلاینت بفرستد ممکن است دست‌نخورده برسد. Netlify فقط برای
+    x-nf-client-connection-ip تضمین می‌دهد و سرآیندهای x-nf-* را خودش
+    می‌گذارد. پس آنجا فقط همان خوانده می‌شود. بیرون از Netlify این سرآیند
+    هیچ اعتباری ندارد (هر کسی می‌تواند بفرستدش)، پس خوانده نمی‌شود.
+  */
+  if (isNetlifyRuntime()) {
+    const netlifyIp = headerList.get("x-nf-client-connection-ip")?.trim();
+    if (netlifyIp) return netlifyIp.slice(0, 60);
+  }
+
   const realIp = headerList.get("x-real-ip")?.trim();
   if (realIp) return realIp.slice(0, 60);
 
@@ -257,4 +269,17 @@ export function getClientIp(headerList: Headers): string | null {
   }
 
   return null;
+}
+
+/**
+ * آیا کد داخل توابع Netlify اجرا می‌شود؟
+ *
+ * متغیر محیطی NETLIFY فقط هنگام build هست، نه در runtime توابع. ولی runtime
+ * توابع Netlify (که سرور Next روی آن اجرا می‌شود) شیء سراسری `Netlify` را
+ * تعریف می‌کند. برای آزمون یا محیط‌های دیگر، CLIENT_IP_SOURCE=netlify هم همین
+ * را روشن می‌کند.
+ */
+function isNetlifyRuntime(): boolean {
+  if (process.env.CLIENT_IP_SOURCE === "netlify") return true;
+  return "Netlify" in globalThis;
 }
