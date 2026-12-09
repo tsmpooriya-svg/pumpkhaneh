@@ -55,6 +55,9 @@ const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
 /** قالب تأیید ثبت برای خود مشتری؛ پارامترها: KIND و ORDER_NUMBER */
 const CUSTOMER_ORDER_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_CUSTOMER ?? "").trim();
 
+/** قالب خبر تغییر وضعیت برای خود مشتری؛ پارامترها: ORDER_NUMBER و STATUS */
+const CUSTOMER_STATUS_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_STATUS ?? "").trim();
+
 const TEMPLATES = {
   order: (process.env.SMSIR_TEMPLATE_ORDER ?? "").trim(),
   contact: (process.env.SMSIR_TEMPLATE_CONTACT ?? "").trim(),
@@ -449,6 +452,59 @@ export async function notifyCustomerOrder(input: {
       parameters: [
         { name: "KIND", value: slot(input.type === "QUOTE" ? "استعلام قیمت" : "سفارش") },
         { name: "ORDER_NUMBER", value: slot(input.number) },
+      ],
+    },
+    mobile,
+  );
+  return send.ok;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  خبر تغییر وضعیت برای خود مشتری                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * وضعیت‌هایی که مشتری باید از آن‌ها باخبر شود، با متنی که در پیامک می‌نشیند.
+ *
+ * فقط گام‌هایی که مشتری کاری با آن‌ها دارد یا منتظرشان است: قیمت آماده شد
+ * (باید تصمیم بگیرد)، سفارش قطعی شد، کالا راه افتاد، و لغو. وضعیت‌های داخلی
+ * («در حال بررسی»، «آماده‌سازی») و «رد شده» (اسپم) پیامک ندارند.
+ */
+export const CUSTOMER_STATUS_SMS: Partial<Record<string, string>> = {
+  QUOTED: "قیمت اعلام شد",
+  CONFIRMED: "تأیید شد",
+  SHIPPED: "ارسال شد",
+  CANCELLED: "لغو شد",
+};
+
+export function customerStatusSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(CUSTOMER_STATUS_TEMPLATE);
+}
+
+/**
+ * پیامک «وضعیت سفارش شما: …» به موبایلی که مشتری در فرم داد.
+ *
+ * خریدار پمپ بعد از ثبت استعلام نمی‌داند کار به کجا رسیده و بیشترِ تماس‌های
+ * «چی شد؟» و رفتن سراغ فروشندهٔ دیگر از همین بی‌خبری است. هرگز پرتاب نمی‌کند؛
+ * true یعنی سرویس پیامک پذیرفت.
+ */
+export async function notifyCustomerStatus(input: {
+  status: string;
+  number: string;
+  phone: string;
+}): Promise<boolean> {
+  const label = CUSTOMER_STATUS_SMS[input.status];
+  if (!label || !customerStatusSmsConfigured()) return false;
+  const mobile = toEn(input.phone).replace(/[^0-9]/g, "");
+  if (!/^09\d{9}$/.test(mobile)) return false;
+  const send = await post(
+    "/v1/send/verify",
+    {
+      mobile,
+      templateId: CUSTOMER_STATUS_TEMPLATE,
+      parameters: [
+        { name: "ORDER_NUMBER", value: slot(input.number) },
+        { name: "STATUS", value: slot(label) },
       ],
     },
     mobile,

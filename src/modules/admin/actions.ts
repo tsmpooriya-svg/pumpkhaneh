@@ -13,6 +13,7 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
 import { db } from "@/db";
 import {
@@ -43,6 +44,7 @@ import {
 } from "@/db/schema";
 import { buildSpecRows } from "@/modules/catalog/spec-writer";
 import { logActivity } from "@/lib/activity";
+import { CUSTOMER_STATUS_SMS, notifyCustomerStatus } from "@/lib/notify";
 import { deleteAssetByPrefix } from "@/lib/media/assets";
 import { isOwnProductAssetPrefix } from "@/lib/storage/keys";
 import { AuthError, destroyAllSessions, hashPassword, requireWritePermission } from "@/lib/auth";
@@ -144,6 +146,24 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
       entityId: orderId,
       summary: `وضعیت سفارش ${current.number} به «${ORDER_STATUS[status].label}» تغییر کرد.`,
     });
+
+    /*
+      خبر به خود مشتری (فقط اگر قالبش تنظیم شده باشد). بعد از پاسخ می‌رود تا
+      کندی سرویس پیامک دکمهٔ پنل را معطل نکند؛ ارسال پذیرفته‌شده در تاریخچهٔ
+      پرونده می‌نشیند تا کارشناس بداند مشتری باخبر است.
+    */
+    if (CUSTOMER_STATUS_SMS[status]) {
+      after(async () => {
+        const sent = await notifyCustomerStatus({ status, number: current.number, phone: current.contactPhone });
+        if (!sent) return;
+        await db.insert(orderEvents).values({
+          orderId,
+          type: "SYSTEM",
+          message: `پیامک «${CUSTOMER_STATUS_SMS[status]}» برای مشتری فرستاده شد.`,
+          meta: { sms: "status", status },
+        });
+      });
+    }
 
     revalidatePath("/admin/orders");
     revalidatePath(`/admin/orders/${orderId}`);
