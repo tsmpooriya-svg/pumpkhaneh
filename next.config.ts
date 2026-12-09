@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
         source: "/fonts/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }],
       },
-      ...["/images/:path*", "/brand/:path*", "/models/:path*"].map((source) => ({
+      ...["/images/:path*", "/brand/:path*", "/models/:path*", "/favicon.ico"].map((source) => ({
         source,
         headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
       })),
