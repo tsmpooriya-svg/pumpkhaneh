@@ -19,6 +19,8 @@ import {
   type TicketStatus,
 } from "@/db/schema";
 import { PAGE_SIZE } from "@/lib/constants";
+import { FOLD_FROM, FOLD_TO } from "@/lib/search-text";
+import { adminTextSearch } from "@/modules/admin/text-search";
 
 export type TicketRow = {
   id: string;
@@ -111,8 +113,21 @@ export type StaffTicketRow = TicketRow & {
   customerPhone: string;
 };
 
-export async function listTickets({ status, page = 1 }: { status?: TicketStatus; page?: number }) {
-  const where: SQL | undefined = status ? eq(supportTickets.status, status) : undefined;
+export async function listTickets({ status, q, page = 1 }: { status?: TicketStatus; q?: string; page?: number }) {
+  /*
+    جستجو در شمارهٔ تیکت، موضوع، نام/شمارهٔ مشتری و متن همهٔ پیام‌ها — مشتری
+    زنگ می‌زند و می‌گوید «همان که دربارهٔ صدای پمپ نوشتم»؛ کارشناس باید با
+    همان واژه‌ها تیکت را پیدا کند، نه با ورق زدن فهرست.
+  */
+  const text = adminTextSearch(q, {
+    columns: [supportTickets.number, supportTickets.subject, customers.fullName, customers.phone],
+    extra: (pattern) => [
+      sql`exists (select 1 from ${supportTicketMessages} m
+        where m.ticket_id = ${supportTickets.id}
+          and translate(m.body, ${FOLD_FROM}, ${FOLD_TO}) ilike ${pattern})`,
+    ],
+  });
+  const where: SQL | undefined = and(status ? eq(supportTickets.status, status) : undefined, text);
   const size = PAGE_SIZE.admin;
 
   const [items, [totalRow]] = await Promise.all([
@@ -137,7 +152,11 @@ export async function listTickets({ status, page = 1 }: { status?: TicketStatus;
       .orderBy(sql`(${supportTickets.status} = 'OPEN') DESC`, desc(supportTickets.lastMessageAt))
       .limit(size)
       .offset((page - 1) * size),
-    db.select({ total: count() }).from(supportTickets).where(where),
+    db
+      .select({ total: count() })
+      .from(supportTickets)
+      .innerJoin(customers, eq(customers.id, supportTickets.customerId))
+      .where(where),
   ]);
 
   const total = totalRow?.total ?? 0;

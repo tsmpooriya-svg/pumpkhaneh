@@ -29,9 +29,10 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
   const status = STATUSES.includes(rawStatus as TicketStatus) ? (rawStatus as TicketStatus) : undefined;
   const page = Math.max(1, Number(first(params.page) ?? 1) || 1);
   const id = first(params.id);
+  const q = first(params.q)?.trim() || undefined;
 
   const [{ items, total, pageCount }, counts, ticket] = await Promise.all([
-    listTickets({ status, page }),
+    listTickets({ status, q, page }),
     countTicketsByStatus(),
     id ? getTicket(id) : Promise.resolve(null),
   ]);
@@ -39,7 +40,7 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
 
   const all = counts.OPEN + counts.ANSWERED + counts.CLOSED;
   const href = (patch: Record<string, string | number | undefined>) =>
-    `/admin/tickets${buildQuery({ status, page: page === 1 ? undefined : page, id, ...patch })}`;
+    `/admin/tickets${buildQuery({ q, status, page: page === 1 ? undefined : page, id, ...patch })}`;
   const readOnly = !canWrite(user.role, "messages");
 
   return (
@@ -52,6 +53,20 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
       <div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
         {/* فهرست */}
         <div className={cn("min-w-0 space-y-3", ticket && "hidden lg:block")}>
+          <form action="/admin/tickets" role="search" className="flex gap-2">
+            {status && <input type="hidden" name="status" value={status} />}
+            <input
+              type="search"
+              name="q"
+              defaultValue={q}
+              aria-label="جستجوی تیکت‌ها"
+              placeholder="شماره، موضوع، مشتری یا متن پیام…"
+              className="h-10 min-w-0 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 text-sm outline-none focus:border-[var(--brand)]"
+            />
+            <button type="submit" className="h-10 rounded-md bg-[var(--brand)] px-4 text-sm font-medium text-[var(--fg-on-brand)] hover:bg-[var(--brand-hover)]">
+              جستجو
+            </button>
+          </form>
           <div className="flex flex-wrap gap-1.5">
             <Chip href={href({ status: undefined, page: undefined, id: undefined })} active={!status}>
               همه <span className="num opacity-70">{toFaDigits(all)}</span>
@@ -65,7 +80,10 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
 
           <Panel padded={false}>
             {items.length === 0 ? (
-              <EmptyState title="تیکتی نیست" />
+              <EmptyState
+                title={q ? "تیکتی با این عبارت پیدا نشد" : "تیکتی نیست"}
+                description={q ? "واژهٔ کوتاه‌تر یا فقط بخشی از شمارهٔ مشتری را امتحان کنید." : undefined}
+              />
             ) : (
               <ul className="divide-y divide-[var(--border-hairline)]">
                 {items.map((item) => (

@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -42,6 +42,7 @@ import {
   ORDER_STALE_HOURS,
   PAGE_SIZE,
 } from "@/lib/constants";
+import { adminTextSearch } from "./text-search";
 import type { ProductListFilters, ProductSort } from "./product-filters";
 
 /** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش‌ها */
@@ -224,17 +225,10 @@ function orderConditions(filters: OrderListFilters) {
   const { q, status, type, assignee, open, stale, days } = filters;
   const conditions = [];
 
-  if (q?.trim()) {
-    const term = `%${q.trim()}%`;
-    conditions.push(
-      or(
-        ilike(orders.number, term),
-        ilike(orders.contactName, term),
-        ilike(orders.contactPhone, term),
-        ilike(orders.contactCompany, term),
-      )!,
-    );
-  }
+  const text = adminTextSearch(q, {
+    columns: [orders.number, orders.contactName, orders.contactPhone, orders.contactCompany, orders.contactEmail],
+  });
+  if (text) conditions.push(text);
   if (status) conditions.push(eq(orders.status, status));
   if (type) conditions.push(eq(orders.type, type));
   if (assignee === "none") conditions.push(isNull(orders.assignedToId));
@@ -384,10 +378,8 @@ function adminProductConditions(filters: ProductListFilters) {
   const { q, status, categoryId, brandId, stock, priceMode, photo } = filters;
   const conditions = [];
 
-  if (q?.trim()) {
-    const term = `%${q.trim()}%`;
-    conditions.push(or(ilike(products.name, term), ilike(products.sku, term), ilike(products.model, term))!);
-  }
+  const text = adminTextSearch(q, { columns: [products.name], modelColumns: [products.sku, products.model] });
+  if (text) conditions.push(text);
   if (status) conditions.push(eq(products.status, status));
   if (categoryId) {
     conditions.push(
@@ -632,13 +624,9 @@ export async function listCustomers(filters: { q?: string; page?: number } = {})
   const { q, page = 1 } = filters;
   const pageSize = PAGE_SIZE.admin;
 
-  const where = q?.trim()
-    ? or(
-        ilike(customers.fullName, `%${q.trim()}%`),
-        ilike(customers.phone, `%${q.trim()}%`),
-        ilike(customers.companyName, `%${q.trim()}%`),
-      )
-    : undefined;
+  const where = adminTextSearch(q, {
+    columns: [customers.fullName, customers.phone, customers.companyName, customers.email, customers.city],
+  });
 
   const [totalRow] = await db.select({ total: count() }).from(customers).where(where);
 
@@ -709,7 +697,7 @@ export async function getCustomerById(id: string) {
 export async function listAdminPosts(filters: { q?: string; page?: number } = {}) {
   const { q, page = 1 } = filters;
   const pageSize = PAGE_SIZE.admin;
-  const where = q?.trim() ? ilike(posts.title, `%${q.trim()}%`) : undefined;
+  const where = adminTextSearch(q, { columns: [posts.title, posts.slug] });
 
   const [totalRow] = await db.select({ total: count() }).from(posts).where(where);
 
