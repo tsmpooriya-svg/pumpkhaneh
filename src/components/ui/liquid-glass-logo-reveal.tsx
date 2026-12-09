@@ -1186,7 +1186,9 @@ export type PumpkhanehGlassRevealProps = Omit<GlassIconRevealProps, "logo">
 export function PumpkhanehGlassReveal({ tuning, ...props }: PumpkhanehGlassRevealProps) {
   return (
     <GlassIconReveal
-      logo="/brand/p-icon.png"
+      // همان p-icon.png به‌صورت WebP بی‌اتلاف (پیکسل‌به‌پیکسل یکی، ۵۸KB به‌جای ۷۶KB)؛
+      // لایهٔ بارگذاری تا رسیدن همین بافت صبر می‌کند
+      logo="/brand/p-icon.webp"
       label="پمپ خانه"
       look="dark"
       originalColors
