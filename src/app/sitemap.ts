@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
 import { solutions } from "@/config/solutions";
-import { getAllProductSlugs, getBrands, getCategoryTree } from "@/modules/catalog/queries";
+import { getAllProductSlugs, getBrands, getCategoryTree, getProductSitemapImages } from "@/modules/catalog/queries";
 import { getAllPostSlugs, getProjects } from "@/modules/content/queries";
 
 export const revalidate = 3600;
@@ -10,8 +10,9 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url.replace(/\/$/, "");
 
-  const [products, posts, brands, categories, projects] = await Promise.all([
+  const [products, productImages, posts, brands, categories, projects] = await Promise.all([
     getAllProductSlugs(),
+    getProductSitemapImages(),
     getAllPostSlugs(),
     getBrands(),
     getCategoryTree(),
@@ -31,6 +32,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!updated) return latest;
     return !latest || updated > latest ? updated : latest;
   }, undefined);
+
+  /*
+    sitemap تصویری: عکس واقعی هر محصول کنار نشانی صفحه‌اش.
+
+    خریدار پمپ زیاد با کد مدل در «تصاویر گوگل» می‌گردد تا مطمئن شود همان
+    پمپی است که روی دستگاهش دارد. بی این فهرست، گوگل عکس را فقط وقتی پیدا
+    می‌کند که خودش صفحه را رندر کند. نشانی مطلق لازم است؛ نشانیِ از پیش
+    مطلق (CDN) دست نمی‌خورد.
+  */
+  const toAbsolute = (url: string) => (/^https?:\/\//.test(url) ? url : encodeURI(`${base}${url.startsWith("/") ? url : `/${url}`}`));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
@@ -70,6 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: product.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+      images: productImages.get(product.id)?.map(toAbsolute),
     })),
     /*
       برندِ بی‌محصول در sitemap نمی‌آید.

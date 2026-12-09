@@ -973,9 +973,33 @@ export async function incrementProductView(productId: string) {
 /** تمام slug های منتشرشده — برای sitemap و generateStaticParams */
 export async function getAllProductSlugs() {
   return db
-    .select({ slug: products.slug, updatedAt: products.updatedAt })
+    .select({ id: products.id, slug: products.slug, updatedAt: products.updatedAt })
     .from(products)
     .where(eq(products.status, "PUBLISHED"));
+}
+
+/**
+ * عکس‌های واقعی هر محصول منتشرشده برای sitemap تصویری.
+ *
+ * طرح‌های SVG جانشین کنار گذاشته می‌شوند: عکس محصول نیستند و گوگل تصاویر
+ * آن‌ها را نمایه نمی‌کند. ترتیب همان ترتیب گالری صفحهٔ محصول است (اصلی اول)
+ * و از هر محصول حداکثر `perProduct` عکس می‌آید تا فایل sitemap سبک بماند.
+ */
+export async function getProductSitemapImages(perProduct = 3): Promise<Map<string, string[]>> {
+  const rows = await db
+    .select({ productId: productImages.productId, url: productImages.url })
+    .from(productImages)
+    .innerJoin(products, eq(products.id, productImages.productId))
+    .where(and(eq(products.status, "PUBLISHED"), sql`${productImages.url} NOT LIKE '%.svg'`))
+    .orderBy(productImages.productId, desc(productImages.isPrimary), asc(productImages.position));
+
+  const byProduct = new Map<string, string[]>();
+  for (const row of rows) {
+    const list = byProduct.get(row.productId) ?? [];
+    if (list.length < perProduct && !list.includes(row.url)) list.push(row.url);
+    byProduct.set(row.productId, list);
+  }
+  return byProduct;
 }
 
 export type ProductDetail = NonNullable<Awaited<ReturnType<typeof getProductBySlug>>>;
