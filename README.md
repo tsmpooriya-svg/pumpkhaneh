@@ -551,6 +551,26 @@ SMS_RECIPIENTS="09120000000,09130000000"
 می‌کند. مقدار هر پارامتر به ۲۵ نویسه بریده می‌شود، چون بریدن بهتر از رد شدنِ
 کل پیامک است.
 
+#### یادآور پرونده‌های بی‌پاسخ
+
+پرونده‌ای که بیش از ۲۴ ساعت در وضعیت «جدید» بماند در پنل قرمز می‌شود، ولی فقط
+برای کسی که پنل را باز کند. با این تنظیم، همان پرونده یک بار با پیامک به یاد تیم
+می‌آید — با همان قالب استعلام/سفارش و `KIND` = «یادآوری استعلام»، پس قالب تازه‌ای
+لازم نیست. هر پرونده فقط یک بار، فقط پرونده‌های هفت روز اخیر، حداکثر ۵ پیامک در
+هر اجرا، و فقط ۸ تا ۲۲ به وقت تهران (`STALE_REMINDER_HOURS`). هر یادآور در پنل ›
+لاگ‌ها با برچسب «یادآور پیامکی» ثبت می‌شود.
+
+```bash
+# روی سرور اوبونتو
+echo "CRON_SECRET=$(openssl rand -hex 24)" | sudo tee -a /etc/nirooxen/nirooxen.env
+sudo systemctl restart nirooxen
+sudo cp deploy/nirooxen-stale-orders.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now nirooxen-stale-orders.timer
+```
+
+روی Netlify فقط متغیر `CRON_SECRET` را در تنظیمات سایت بگذارید؛
+`netlify/functions/stale-orders.mts` هر ساعت همان مسیر را صدا می‌زند.
+
 اگر قالبی تنظیم نشود ولی `SMS_LINE` تنظیم شده باشد، مسیر انبوه به‌عنوان جایگزین
 به کار می‌رود و `sms:test` دربارهٔ محدودیت‌هایش هشدار می‌دهد.
 

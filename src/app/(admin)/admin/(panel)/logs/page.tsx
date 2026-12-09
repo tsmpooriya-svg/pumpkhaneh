@@ -12,6 +12,7 @@ const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v
 const ACTION_LABEL: Record<string, string> = {
   create: "ایجاد", update: "ویرایش", delete: "حذف", status_change: "تغییر وضعیت",
   login: "ورود", login_failed: "ورود ناموفق", logout: "خروج", export: "خروجی", assign: "ارجاع",
+  remind: "یادآور پیامکی",
 };
 
 const ENTITY_LABEL: Record<string, string> = {

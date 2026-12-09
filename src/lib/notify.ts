@@ -318,6 +318,36 @@ export function newOrderMessage(input: {
   };
 }
 
+/**
+ * یادآور پرونده‌ای که بی‌پاسخ مانده.
+ *
+ * قالب تازه‌ای نمی‌خواهد: از همان قالب «استعلام/سفارش» با KIND = «یادآوری
+ * استعلام» می‌رود، پس پیامک می‌شود «یادآوری استعلام تازه PK-… / نام / تماس» —
+ * همان چیزی که کارشناس برای زنگ زدن لازم دارد. متن انبوه ساعت انتظار را هم دارد.
+ */
+export function staleOrderMessage(input: {
+  type: "QUOTE" | "ORDER";
+  number: string;
+  contactName: string;
+  contactPhone: string;
+  itemCount: number;
+  waitedHours: number;
+}): Notification {
+  const kind = input.type === "QUOTE" ? "استعلام" : "سفارش";
+  const phone = toEn(input.contactPhone);
+  return {
+    kind: "order",
+    text: `پمپ خانه | یادآوری: ${kind} ${input.number} ${toFa(input.waitedHours)} ساعت است بی‌پاسخ مانده · ${input.contactName} · ${phone}`,
+    parameters: {
+      KIND: slot(`یادآوری ${kind}`),
+      ORDER_NUMBER: slot(input.number),
+      NAME: slot(input.contactName),
+      PHONE: slot(phone),
+      ITEMS_COUNT: slot(String(input.itemCount)),
+    },
+  };
+}
+
 /** اعلان پیام تماس */
 export function newMessageMessage(input: { name: string; phone: string }): Notification {
   const phone = toEn(input.phone);
