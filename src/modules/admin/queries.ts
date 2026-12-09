@@ -43,7 +43,7 @@ import {
   PAGE_SIZE,
 } from "@/lib/constants";
 import { adminTextSearch } from "./text-search";
-import type { ProductListFilters, ProductSort } from "./product-filters";
+import type { ProductGapFilter, ProductListFilters, ProductSort } from "./product-filters";
 
 /** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش‌ها */
 export const ORDER_WON_STATUSES = ["CONFIRMED", "IN_PROGRESS", "SHIPPED", "COMPLETED"] as const satisfies readonly OrderStatus[];
@@ -382,7 +382,7 @@ export async function getStaffList() {
  * محصول‌هایی که مستقیم زیر خود دستهٔ مادر ثبت شده‌اند.
  */
 function adminProductConditions(filters: ProductListFilters) {
-  const { q, status, categoryId, brandId, stock, priceMode, photo } = filters;
+  const { q, status, categoryId, brandId, stock, priceMode, photo, gap } = filters;
   const conditions = [];
 
   const text = adminTextSearch(q, { columns: [products.name], modelColumns: [products.sku, products.model] });
@@ -402,17 +402,27 @@ function adminProductConditions(filters: ProductListFilters) {
   if (brandId) conditions.push(eq(products.brandId, brandId));
   if (stock) conditions.push(eq(products.stockStatus, stock));
   if (priceMode) conditions.push(eq(products.priceMode, priceMode));
-  if (photo) {
-    // طرح SVG جایگزین عکس واقعی نیست؛ «بی‌عکس» یعنی هیچ عکس غیر SVG ندارد
-    const hasPhoto = sql`exists (
-      select 1 from product_images pi
-      where pi.product_id = ${products.id} and pi.url not ilike '%.svg'
-    )`;
-    conditions.push(photo === "has" ? hasPhoto : sql`not ${hasPhoto}`);
-  }
+  if (photo) conditions.push(photo === "has" ? PRODUCT_HAS_PHOTO : sql`not ${PRODUCT_HAS_PHOTO}`);
+  if (gap) conditions.push(PRODUCT_GAP_CONDITION[gap]);
 
   return conditions.length ? and(...conditions) : undefined;
 }
+
+/** طرح SVG جایگزین عکس واقعی نیست؛ «بی‌عکس» یعنی هیچ عکس غیر SVG ندارد */
+const PRODUCT_HAS_PHOTO = sql`exists (
+  select 1 from product_images pi
+  where pi.product_id = ${products.id} and pi.url not ilike '%.svg'
+)`;
+
+/**
+ * شرط هر کمبود؛ صفحهٔ سلامت کاتالوگ هم با همین شرط‌ها می‌شمارد تا عدد آنجا با
+ * تعداد فهرست فیلترشده یکی باشد.
+ */
+const PRODUCT_GAP_CONDITION: Record<ProductGapFilter, SQL> = {
+  specs: sql`not exists (select 1 from product_specs ps where ps.product_id = ${products.id})`,
+  description: sql`coalesce(btrim(${products.description}), '') = ''`,
+  brand: sql`${products.brandId} is null`,
+};
 
 const ADMIN_PRODUCT_ORDER: Record<ProductSort, SQL[]> = {
   updated: [desc(products.updatedAt)],
@@ -502,6 +512,85 @@ export async function getAdminProduct(id: string) {
   ]);
 
   return { product, images, specs };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  سلامت کاتالوگ                                                              */
+/* -------------------------------------------------------------------------- */
+
+const countWhere = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`;
+const PRODUCT_NO_PHOTO = sql`not ${PRODUCT_HAS_PHOTO}`;
+
+/**
+ * کمبود اطلاعات محصولات منتشرشده به تفکیک برند.
+ *
+ * فقط محصولات منتشرشده شمرده می‌شوند، چون همان‌ها را مشتری می‌بیند؛ عددها با
+ * همان شرط‌های فیلتر فهرست محصولات حساب می‌شوند تا لینک هر خانه دقیقاً همان
+ * تعداد را نشان دهد. ترتیب: برندی که بیشترین محصول ناقص دارد اول.
+ */
+export async function getCatalogHealth() {
+  const published = eq(products.status, "PUBLISHED");
+  const incomplete = or(PRODUCT_NO_PHOTO, PRODUCT_GAP_CONDITION.specs, PRODUCT_GAP_CONDITION.description)!;
+
+  const [totals] = await db
+    .select({
+      published: count(),
+      noPhoto: countWhere(PRODUCT_NO_PHOTO),
+      noSpecs: countWhere(PRODUCT_GAP_CONDITION.specs),
+      noDescription: countWhere(PRODUCT_GAP_CONDITION.description),
+      noBrand: countWhere(PRODUCT_GAP_CONDITION.brand),
+      complete: countWhere(sql`not (${incomplete})`),
+    })
+    .from(products)
+    .where(published);
+
+  const byBrand = await db
+    .select({
+      brandId: products.brandId,
+      brandName: brands.name,
+      brandActive: brands.isActive,
+      total: count(),
+      noPhoto: countWhere(PRODUCT_NO_PHOTO),
+      noSpecs: countWhere(PRODUCT_GAP_CONDITION.specs),
+      noDescription: countWhere(PRODUCT_GAP_CONDITION.description),
+      incomplete: countWhere(incomplete),
+    })
+    .from(products)
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(published)
+    .groupBy(products.brandId, brands.name, brands.isActive)
+    .orderBy(desc(countWhere(incomplete)), desc(count()), asc(brands.name));
+
+  /*
+   * محصول پربازدیدی که عکس یا توضیح ندارد مستقیم فروش از دست می‌دهد؛ تکمیل
+   * این‌ها بیشترین اثر را دارد، پس جدا و به ترتیب بازدید نشان داده می‌شوند.
+   */
+  const topIncomplete = await db
+    .select({
+      id: products.id,
+      name: products.name,
+      slug: products.slug,
+      brandName: brands.name,
+      viewCount: products.viewCount,
+      orderCount: products.orderCount,
+      noPhoto: sql<boolean>`${PRODUCT_NO_PHOTO}`,
+      noSpecs: sql<boolean>`${PRODUCT_GAP_CONDITION.specs}`,
+      noDescription: sql<boolean>`${PRODUCT_GAP_CONDITION.description}`,
+    })
+    .from(products)
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(and(published, incomplete))
+    .orderBy(desc(products.viewCount), desc(products.orderCount), asc(products.name))
+    .limit(15);
+
+  const [drafts] = await db.select({ total: count() }).from(products).where(eq(products.status, "DRAFT"));
+
+  return {
+    totals: totals ?? { published: 0, noPhoto: 0, noSpecs: 0, noDescription: 0, noBrand: 0, complete: 0 },
+    byBrand,
+    topIncomplete,
+    drafts: drafts?.total ?? 0,
+  };
 }
 
 /* -------------------------------------------------------------------------- */

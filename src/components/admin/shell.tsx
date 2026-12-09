@@ -77,6 +77,12 @@ const navGroups: { label: string; items: NavItem[] }[] = [
         icon: icon("M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"),
       },
       {
+        href: "/admin/catalog-health",
+        title: "سلامت کاتالوگ",
+        permission: "products",
+        icon: icon("M3 10h3l2-4.5 4 9 2-4.5h3"),
+      },
+      {
         href: "/admin/categories",
         title: "دسته‌بندی‌ها",
         permission: "categories",

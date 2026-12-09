@@ -33,6 +33,18 @@ export const PRODUCT_PHOTO_FILTERS = {
 } as const;
 export type ProductPhotoFilter = keyof typeof PRODUCT_PHOTO_FILTERS;
 
+/**
+ * کمبودهای اطلاعات محصول — همان چیزهایی که صفحهٔ «سلامت کاتالوگ» می‌شمارد و
+ * از آنجا به فهرست فیلترشده لینک می‌دهد. «بی‌توضیحات» یعنی توضیح کامل خالی
+ * است (خلاصهٔ کوتاه حساب نمی‌شود چون جای توضیح فنی را نمی‌گیرد).
+ */
+export const PRODUCT_GAP_FILTERS = {
+  specs: "بی‌مشخصات فنی",
+  description: "بی‌توضیحات",
+  brand: "بی‌برند",
+} as const;
+export type ProductGapFilter = keyof typeof PRODUCT_GAP_FILTERS;
+
 export type ProductListFilters = {
   q?: string;
   status?: ProductStatus;
@@ -41,6 +53,7 @@ export type ProductListFilters = {
   stock?: StockStatus;
   priceMode?: PriceMode;
   photo?: ProductPhotoFilter;
+  gap?: ProductGapFilter;
   sort?: ProductSort;
 };
 
@@ -63,6 +76,7 @@ export function parseProductFilters(params: RawParams): ProductListFilters & { p
     stock: oneOf(stockStatusEnum.enumValues, first(params.stock)),
     priceMode: oneOf(priceModeEnum.enumValues, first(params.priceMode)),
     photo: oneOf(Object.keys(PRODUCT_PHOTO_FILTERS) as ProductPhotoFilter[], first(params.photo)),
+    gap: oneOf(Object.keys(PRODUCT_GAP_FILTERS) as ProductGapFilter[], first(params.gap)),
     sort: sort === "updated" ? undefined : sort,
     page: Math.max(1, Number(first(params.page) ?? 1) || 1),
   };
@@ -78,6 +92,7 @@ export function productFilterQuery(filters: ProductListFilters): Record<string, 
     stock: filters.stock,
     priceMode: filters.priceMode,
     photo: filters.photo,
+    gap: filters.gap,
     sort: filters.sort,
   };
 }

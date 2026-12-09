@@ -6,6 +6,7 @@ import { Pagination } from "@/components/ui/pagination";
 import { PRICE_MODE, PRODUCT_STATUS, STOCK_STATUS } from "@/lib/constants";
 import { buildQuery, formatPrice, formatRelative, toFaDigits } from "@/lib/utils";
 import {
+  PRODUCT_GAP_FILTERS,
   PRODUCT_PHOTO_FILTERS,
   PRODUCT_SORTS,
   parseProductFilters,
@@ -143,6 +144,14 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
         <select name="photo" defaultValue={filters.photo ?? ""} aria-label="عکس" className={selectClass}>
           <option value="">با عکس و بی‌عکس</option>
           {Object.entries(PRODUCT_PHOTO_FILTERS).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <select name="gap" defaultValue={filters.gap ?? ""} aria-label="کمبود اطلاعات" className={selectClass}>
+          <option value="">همه (کامل و ناقص)</option>
+          {Object.entries(PRODUCT_GAP_FILTERS).map(([key, label]) => (
             <option key={key} value={key}>
               {label}
             </option>
