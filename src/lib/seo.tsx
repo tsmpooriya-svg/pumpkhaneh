@@ -239,6 +239,8 @@ export function organizationJsonLd(settings?: {
     name: siteConfig.legalName,
     alternateName: settings?.name ?? siteConfig.name,
     url: siteConfig.url,
+    // لوگوی خود سایت (همان آیکن ۵۱۲ مانیفست): گوگل آن را کنار نام فروشگاه در نتایج نشان می‌دهد
+    logo: absoluteUrl("/brand/icon-512.png", siteConfig.url),
     description: settings?.description ?? siteConfig.description,
     // فقط وقتی سال تأسیس واقعی ثبت شده باشد در داده ساختاریافته منتشر می‌شود
     ...(siteConfig.foundedYear ? { foundingDate: String(siteConfig.foundedYear) } : {}),
@@ -400,7 +402,8 @@ export function articleJsonLd(post: {
     "@type": "Article",
     headline: post.title,
     description: post.excerpt ?? undefined,
-    image: post.coverUrl ? absoluteUrl(post.coverUrl, siteConfig.url) : undefined,
+    // گوگل SVG را تصویر Article نمی‌پذیرد؛ همان نگاشت og:image (طرح SVG → PNG ساخته‌شده)
+    image: post.coverUrl ? absoluteUrl(ogImage(post.coverUrl), siteConfig.url) : undefined,
     datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
     author: { "@type": "Organization", name: post.authorName ?? siteConfig.legalName },
     publisher: { "@id": `${siteConfig.url}/#organization` },
