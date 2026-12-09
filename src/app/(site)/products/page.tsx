@@ -73,7 +73,7 @@ export async function generateMetadata({
     const brand = await getBrandBySlug(brandSlug);
     if (brand) {
       return pageMetadata({
-        title: `محصولات ${brand.name}`,
+        title: withPage(`محصولات ${brand.name}`),
         description: brand.description ?? undefined,
         /*
           canonical عمداً به `‎/brands/{slug}` می‌رود، نه به خودِ این نشانی.
@@ -87,7 +87,8 @@ export async function generateMetadata({
           نشانی فیلتر عوض نمی‌شود و ریدایرکت هم در کار نیست: کاربر همان‌جا
           می‌ماند و فیلترش کار می‌کند.
         */
-        path: `/brands/${brand.slug}`,
+        // صفحهٔ ۲ به بعد چیزی دارد که در /brands/{slug} نیست، پس canonical خودش را می‌گیرد
+        path: page > 1 ? `/products?brand=${brand.slug}${pageSuffix}` : `/brands/${brand.slug}`,
       });
     }
   }
@@ -101,10 +102,11 @@ export async function generateMetadata({
   }
 
   return pageMetadata({
-    title: "کاتالوگ محصولات",
+    title: withPage("کاتالوگ محصولات"),
     description:
       "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، هر کدوم با کد فنی و جدول مشخصات. قیمت رو هم از همین‌جا بپرسید.",
-    path: "/products",
+    // همان قاعدهٔ دسته‌ها: صفحهٔ ۲ به بعدِ کل کاتالوگ هم canonical خودش را می‌گیرد
+    path: page > 1 ? `/products?page=${page}` : "/products",
   });
 }
 
