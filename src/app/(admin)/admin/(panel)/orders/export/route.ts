@@ -37,7 +37,7 @@ export async function GET(request: Request): Promise<Response> {
   const rows = await listOrdersForExport(filters);
 
   const head = [
-    "شماره پرونده",
+    "شماره سفارش",
     "نوع",
     "وضعیت",
     "اولویت",
@@ -46,8 +46,8 @@ export async function GET(request: Request): Promise<Response> {
     "تلفن",
     "شرکت",
     "شهر",
-    "تعداد قلم",
-    "اقلام",
+    "تعداد کالا",
+    "محصولات",
     "مبلغ (تومان)",
     "پرداخت",
     "کارشناس",
@@ -80,7 +80,7 @@ export async function GET(request: Request): Promise<Response> {
     userId: user.id,
     action: "export",
     entity: "order",
-    summary: `خروجی اکسل ${rows.length} پرونده`,
+    summary: `خروجی اکسل ${rows.length} سفارش`,
     meta: { filters },
   });
 

@@ -20,7 +20,7 @@ export default async function AccountHome() {
       <header>
         <h1 className="font-display text-2xl font-bold">{firstName ? `سلام ${firstName}` : "سلام"}</h1>
         <p className="mt-1.5 text-meta leading-7 text-[var(--fg-muted)]">
-          هر استعلام یا سفارشی که با شمارهٔ {toFaDigits(customer.phone)} ثبت شده این‌جاست، با آخرین وضعیتش.
+          هر سفارشی که با شمارهٔ {toFaDigits(customer.phone)} ثبت شده این‌جاست، با آخرین وضعیتش.
         </p>
       </header>
 
@@ -35,21 +35,21 @@ export default async function AccountHome() {
       )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="پرونده‌های باز" value={counts.open} href="/account/orders" />
-        <Stat label="همهٔ پرونده‌ها" value={counts.all} href="/account/orders" />
+        <Stat label="سفارش‌های در جریان" value={counts.open} href="/account/orders" />
+        <Stat label="همهٔ سفارش‌ها" value={counts.all} href="/account/orders" />
         <Stat label="آدرس‌های ذخیره‌شده" value={addresses.length} href="/account/addresses" />
         <Link
           href="/products"
           className="flex flex-col justify-between rounded-xl border border-[var(--border-brand)] bg-[var(--brand)] p-4 text-[var(--fg-on-brand)] transition-shadow hover:shadow-[var(--shadow-brand)]"
         >
           <span className="text-meta font-medium opacity-90">قطعه لازم دارید؟</span>
-          <span className="mt-3 font-display text-base font-bold">استعلام تازه ←</span>
+          <span className="mt-3 font-display text-base font-bold">سفارش تازه ←</span>
         </Link>
       </div>
 
       <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-base font-bold">آخرین پرونده‌ها</h2>
+          <h2 className="font-display text-base font-bold">آخرین سفارش‌ها</h2>
           {counts.all > orders.length && (
             <Link href="/account/orders" className="text-meta font-medium text-[var(--brand)] hover:underline">
               همه

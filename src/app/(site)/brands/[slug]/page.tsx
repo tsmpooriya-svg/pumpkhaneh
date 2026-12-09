@@ -90,7 +90,7 @@ export default async function BrandPage({ params }: { params: Params }) {
         )}
         {items.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[var(--border-default)] p-12 text-center text-sm text-[var(--fg-muted)]">
-            فعلاً محصولی از این برند توی کاتالوگ نیست. برای استعلام باهامون تماس بگیرید.
+            فعلاً محصولی از این برند توی کاتالوگ نیست. برای قیمت و سفارش باهامون تماس بگیرید.
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

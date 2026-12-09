@@ -229,7 +229,7 @@ export async function updateOrderPriority(orderId: string, priority: OrderPriori
       orderId,
       userId: user.id,
       type: "SYSTEM",
-      message: `اولویت پرونده تغییر کرد.`,
+      message: `اولویت سفارش تغییر کرد.`,
       meta: { priority },
     });
 
@@ -261,7 +261,7 @@ export async function assignOrder(orderId: string, assigneeId: string | null): P
       orderId,
       userId: user.id,
       type: "ASSIGNED",
-      message: assigneeId ? `پرونده به ${assigneeName} ارجاع شد.` : "ارجاع پرونده برداشته شد.",
+      message: assigneeId ? `سفارش به ${assigneeName} ارجاع شد.` : "ارجاع سفارش برداشته شد.",
     });
 
     await logActivity({
@@ -368,7 +368,7 @@ export async function submitQuote(
     const user = await requireWritePermission("orders");
 
     const items = await db.select().from(orderItems).where(eq(orderItems.orderId, orderId));
-    if (items.length === 0) return { status: "error", message: "این پرونده قلمی ندارد." };
+    if (items.length === 0) return { status: "error", message: "این سفارش هیچ کالایی ندارد." };
 
     const discount = Math.max(0, extra.discount ?? 0);
     const tax = Math.max(0, extra.tax ?? 0);

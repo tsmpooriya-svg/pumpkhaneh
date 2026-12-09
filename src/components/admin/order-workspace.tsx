@@ -138,7 +138,7 @@ export function OrderWorkflow({
             onClick={() => run(() => updateOrderStatus(orderId, "CANCELLED"))}
             className="rounded-md border border-[var(--border-subtle)] px-3 py-1.5 text-micro text-[var(--fg-muted)] transition-colors hover:border-[var(--border-default)] hover:text-[var(--fg-primary)] disabled:opacity-50"
           >
-            لغو پرونده
+            لغو سفارش
           </button>
           <button
             type="button"
@@ -297,7 +297,7 @@ export function QuoteBuilder({ orderId, items }: { orderId: string; items: Item[
         open={open}
         onClose={() => setOpen(false)}
         title="صدور پیش‌فاکتور"
-        description="قیمت واحد هر قلم را وارد کنید. با ثبت، وضعیت پرونده به «قیمت اعلام شد» تغییر می‌کند."
+        description="قیمت واحد هر کالا را وارد کنید. با ثبت، وضعیت سفارش به «قیمت اعلام شد» تغییر می‌کند."
         size="lg"
         footer={
           <>
@@ -360,7 +360,7 @@ export function QuoteBuilder({ orderId, items }: { orderId: string; items: Item[
           </div>
 
           <div className="space-y-1.5 rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4 text-sm">
-            <Row label="جمع اقلام" value={formatPrice(subtotal)} />
+            <Row label="جمع کالاها" value={formatPrice(subtotal)} />
             {num(discount) > 0 && <Row label="تخفیف" value={`− ${formatPrice(num(discount))}`} />}
             {num(tax) > 0 && <Row label="مالیات" value={`+ ${formatPrice(num(tax))}`} />}
             {num(shipping) > 0 && <Row label="حمل" value={`+ ${formatPrice(num(shipping))}`} />}

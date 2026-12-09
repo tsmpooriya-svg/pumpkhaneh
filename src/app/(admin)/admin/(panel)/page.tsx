@@ -37,7 +37,7 @@ export default async function DashboardPage() {
           value={stats.openOrders}
           hint={
             stats.staleOrders > 0
-              ? `${toFaDigits(stats.staleOrders)} پرونده بیش از ${toFaDigits(ORDER_STALE_HOURS)} ساعت بی‌پاسخ مانده`
+              ? `${toFaDigits(stats.staleOrders)} سفارش بیش از ${toFaDigits(ORDER_STALE_HOURS)} ساعت بی‌پاسخ مانده`
               : "سفارش‌ها و استعلام‌هایی که منتظر پیگیری شما هستند"
           }
           tone={stats.staleOrders > 0 ? "danger" : stats.openOrders > 0 ? "warn" : "ok"}
@@ -113,7 +113,7 @@ export default async function DashboardPage() {
                 <Td>
                   <StatusBadge map={ORDER_TYPE} value={order.type} />
                   <span className="mt-1 block text-micro text-[var(--fg-subtle)]">
-                    {toFaDigits(order.itemCount)} قلم
+                    {toFaDigits(order.itemCount)} کالا
                   </span>
                 </Td>
                 <Td>
@@ -156,7 +156,7 @@ export default async function DashboardPage() {
           </Panel>
 
           {/* توزیع وضعیت */}
-          <Panel title="توزیع وضعیت پرونده‌ها">
+          <Panel title="توزیع وضعیت سفارش‌ها">
             <ul className="space-y-2.5">
               {statusBreakdown
                 .sort((a, b) => b.total - a.total)

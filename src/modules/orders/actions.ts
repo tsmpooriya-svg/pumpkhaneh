@@ -152,7 +152,7 @@ export async function createOrder(
 
   // honeypot — ربات‌ها این فیلد مخفی را پر می‌کنند
   if (input.website) {
-    return { status: "success", message: "درخواست شما ثبت شد.", orderNumber: "—" };
+    return { status: "success", message: "سفارش شما ثبت شد.", orderNumber: "—" };
   }
 
   // سقف سخت‌گیر: فقط درخواستی شمرده می‌شود که از اعتبارسنجی رد شده و قرار است ثبت شود
@@ -205,7 +205,7 @@ export async function createOrder(
       return {
         status: "error",
         message:
-          "بعضی از اقلام سبدتون دیگه موجود نیستن. سبد رو یه نگاه بندازید و دوباره امتحان کنید.",
+          "بعضی از محصولات سبدتون دیگه موجود نیستن. سبد رو یه نگاه بندازید و دوباره امتحان کنید.",
         values: echo(formData),
       };
     }
@@ -302,7 +302,7 @@ export async function createOrder(
         type: "CREATED",
         message:
           input.type === "QUOTE"
-            ? "درخواست استعلام قیمت از سایت ثبت شد."
+            ? "سفارش از سایت ثبت شد."
             : "سفارش جدید از سایت ثبت شد.",
         meta: { itemCount: lines.length, subtotal },
       });
@@ -345,7 +345,7 @@ export async function createOrder(
       status: "success",
       message:
         input.type === "QUOTE"
-          ? "درخواستتون رسید. اولین فرصت کاری زنگ می‌زنیم."
+          ? "سفارشتون رسید. اولین فرصت کاری زنگ می‌زنیم و قیمت رو می‌گیم."
           : "سفارشتون ثبت شد. برای هماهنگی نهایی باهاتون تماس می‌گیریم.",
       orderNumber: number,
     };

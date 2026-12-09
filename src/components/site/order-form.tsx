@@ -73,7 +73,6 @@ export function OrderForm({
       <OrderSuccess
         message={state.message!}
         orderNumber={state.orderNumber}
-        type={type}
         itemCount={lines.length}
         subtotal={subtotal}
         hasUnpriced={hasUnpriced}
@@ -97,7 +96,7 @@ export function OrderForm({
       {!compact && (
         <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] p-4">
           <p className="mb-3 text-meta font-medium text-[var(--fg-secondary)]">
-            اقلام درخواست ({toFaDigits(lines.length)} قلم)
+            محصولات درخواست ({toFaDigits(lines.length)} کالا)
           </p>
           <ul className="space-y-2.5">
             {lines.map((line, index) => (
@@ -109,20 +108,20 @@ export function OrderForm({
                   </span>
                 </span>
                 <span className="shrink-0 text-[var(--fg-muted)]">
-                  {line.unitPrice ? formatPrice(line.unitPrice * line.quantity) : "استعلامی"}
+                  {line.unitPrice ? formatPrice(line.unitPrice * line.quantity) : "قیمت بعد از سفارش"}
                 </span>
               </li>
             ))}
           </ul>
           {subtotal > 0 && (
             <div className="mt-4 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
-              <span className="text-meta text-[var(--fg-muted)]">جمع اقلام قیمت‌دار</span>
+              <span className="text-meta text-[var(--fg-muted)]">جمع محصولاتی که قیمت دارن</span>
               <span className="font-display text-base font-bold">{formatPrice(subtotal)}</span>
             </div>
           )}
           {hasUnpriced && (
             <p className="mt-3 text-micro leading-6 text-[var(--fg-subtle)]">
-              قیمت بعضی اقلام رو بعد از چک کردن می‌گیم.
+              قیمت بعضی محصولات رو بعد از چک کردن می‌گیم.
             </p>
           )}
         </div>
@@ -247,7 +246,7 @@ export function OrderForm({
             در حال ثبت…
           </>
         ) : type === "QUOTE" ? (
-          "ثبت درخواست استعلام قیمت"
+          "ثبت سفارش"
         ) : (
           "ثبت سفارش"
         )}
@@ -268,14 +267,12 @@ export function OrderForm({
 function OrderSuccess({
   message,
   orderNumber,
-  type,
   itemCount,
   subtotal,
   hasUnpriced,
 }: {
   message: string;
   orderNumber?: string;
-  type: "QUOTE" | "ORDER";
   itemCount: number;
   subtotal: number;
   hasUnpriced: boolean;
@@ -297,8 +294,7 @@ function OrderSuccess({
   }, []);
   const rows: { label: string; value: React.ReactNode; mono?: boolean }[] = [];
   if (orderNumber && orderNumber !== "—") rows.push({ label: "شماره پیگیری", value: orderNumber, mono: true });
-  rows.push({ label: "نوع درخواست", value: type === "QUOTE" ? "استعلام قیمت" : "سفارش" });
-  if (itemCount > 0) rows.push({ label: "اقلام", value: `${toFaDigits(itemCount)} قلم` });
+  if (itemCount > 0) rows.push({ label: "محصولات", value: `${toFaDigits(itemCount)} کالا` });
   rows.push({ label: "تاریخ و ساعت", value: submittedAt });
 
   return (
@@ -309,7 +305,7 @@ function OrderSuccess({
             <path d="m5 12.5 4.5 4.5L19 7" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
           </svg>
         </span>
-        <h3 className="font-display text-xl font-bold leading-9">درخواست شما ثبت شد</h3>
+        <h3 className="font-display text-xl font-bold leading-9">سفارش شما ثبت شد</h3>
         <p className="mt-2 max-w-sm text-meta leading-7 text-[var(--fg-muted)]">{message}</p>
       </div>
 
@@ -334,7 +330,7 @@ function OrderSuccess({
           <dd className="font-display text-lg font-bold">
             {subtotal > 0 ? formatPrice(subtotal) : "بعد از بررسی خبر می‌دیم"}
             {subtotal > 0 && hasUnpriced && (
-              <span className="block text-micro font-normal text-[var(--fg-subtle)]">+ اقلام استعلامی</span>
+              <span className="block text-micro font-normal text-[var(--fg-subtle)]">+ قیمت بقیهٔ محصولات بعداً اعلام می‌شه</span>
             )}
           </dd>
         </div>
@@ -351,7 +347,7 @@ function OrderSuccess({
         می‌تواند با ورود پیامکی وضعیت را ببیند، به‌جای زنگ زدن یا گم کردن شماره.
       */}
       <p className="mt-4 text-center text-meta leading-7 text-[var(--fg-muted)]">
-        وضعیت این درخواست رو هر وقت خواستید با همین شمارهٔ موبایل در{" "}
+        وضعیت این سفارش رو هر وقت خواستید با همین شمارهٔ موبایل در{" "}
         <Link
           href="/account/orders"
           className="font-medium text-[var(--brand-text)] underline-offset-4 hover:underline"

@@ -168,13 +168,13 @@ export default async function PostPage({ params }: { params: Params }) {
             <div className="mt-4 rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] p-5">
               <p className="font-display text-sm font-bold">قطعه‌ش رو لازم دارید؟</p>
               <p className="mt-1.5 text-micro leading-6 text-[var(--fg-muted)]">
-                مدل دستگاه یا عکس پلاک رو بفرستید، قیمت و موجودی رو می‌گیم.
+                مدل دستگاه رو بنویسید یا از خودش عکس بفرستید، قیمت و موجودی رو می‌گیم.
               </p>
               <Link
                 href="/quote"
                 className="press mt-4 flex h-10 items-center justify-center rounded-md bg-[var(--brand)] text-meta font-semibold text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
               >
-                ثبت درخواست استعلام
+                ثبت سفارش
               </Link>
             </div>
           </aside>

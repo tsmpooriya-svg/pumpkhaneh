@@ -64,7 +64,7 @@ export function ProductCard({
       priceMode: product.priceMode,
     });
     toast({
-      title: "به سبد استعلام اضافه شد",
+      title: "به سبد خرید اضافه شد",
       description: product.name,
       tone: "success",
     });
@@ -272,7 +272,7 @@ export function ProductCard({
             </div>
           ) : (
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-meta font-medium text-[var(--brand-text)] sm:text-sm">
-              استعلام قیمت
+              ثبت سفارش
               <svg
                 viewBox="0 0 16 16"
                 className="size-3 transition-transform duration-200 group-hover:-translate-x-1"
@@ -290,8 +290,8 @@ export function ProductCard({
             <button
               type="button"
               onClick={onAdd}
-              aria-label={`افزودن ${product.name} به سبد استعلام`}
-              title="افزودن به سبد استعلام"
+              aria-label={`افزودن ${product.name} به سبد خرید`}
+              title="افزودن به سبد خرید"
               data-added={added || undefined}
               className="pcard-add press relative z-[2] grid size-10 shrink-0 place-items-center overflow-hidden rounded-md border border-[var(--border-default)] text-[var(--fg-secondary)] transition-[color,border-color] duration-200 hover:border-[var(--brand)] hover:text-[var(--fg-on-brand)] data-[added]:border-[var(--brand)] data-[added]:text-[var(--fg-on-brand)]"
             >

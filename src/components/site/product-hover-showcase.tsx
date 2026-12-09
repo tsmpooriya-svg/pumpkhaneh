@@ -191,7 +191,7 @@ export function ProductHoverShowcase({
                 {/* قیمت سمت راست کارت، نقطهٔ موجودی سمت چپ */}
                 <span className="mt-1 flex items-center justify-between gap-2 text-micro">
                   <span className={cn("truncate font-semibold", selected ? "text-[var(--brand-text)]" : "text-[var(--fg-secondary)]")}>
-                    {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "استعلامی"}
+                    {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "قیمت بعد از سفارش"}
                   </span>
                   <span
                     className={cn("size-1.5 shrink-0 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")}
@@ -245,7 +245,7 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
       unitPrice: product.price,
       priceMode: product.priceMode,
     });
-    toast({ title: "به سبد استعلام اضافه شد", description: product.name, tone: "success" });
+    toast({ title: "به سبد خرید اضافه شد", description: product.name, tone: "success" });
   }
 
   return (
@@ -282,7 +282,7 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
         <div key={`${product.id}-price`} className="showcase-swap text-end">
           <p className="text-micro text-[var(--fg-subtle)]">{hasPrice ? "قیمت" : "قیمت روز"}</p>
           <p className="mt-1 font-display text-2xl font-light tabular-nums xl:text-3xl">
-            {hasPrice ? formatPrice(product.price) : "استعلامی"}
+            {hasPrice ? formatPrice(product.price) : "قیمت بعد از سفارش"}
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 text-micro text-[var(--fg-secondary)]">
             <span className={cn("size-1.5 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
@@ -294,8 +294,8 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
             <button
               type="button"
               onClick={onAdd}
-              aria-label={`افزودن ${product.name} به سبد استعلام`}
-              title="افزودن به سبد استعلام"
+              aria-label={`افزودن ${product.name} به سبد خرید`}
+              title="افزودن به سبد خرید"
               className="press grid size-11 place-items-center rounded-md border border-[var(--border-default)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-text)]"
             >
               <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
@@ -307,7 +307,7 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
             href={`/products/${product.slug}`}
             className="press group/cta inline-flex h-11 items-center gap-2 rounded-md bg-[var(--brand)] px-6 text-sm font-bold text-[var(--fg-on-brand)] transition-[background-color,box-shadow] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
           >
-            {hasPrice ? "دیدن و سفارش" : "استعلام قیمت"}
+            دیدن و سفارش
             <svg viewBox="0 0 16 16" className="size-3.5 transition-transform duration-200 group-hover/cta:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

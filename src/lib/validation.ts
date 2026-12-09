@@ -61,7 +61,7 @@ export const orderInputSchema = z.object({
   contactCompany: z.string().trim().max(190).optional(),
   contactCity: z.string().trim().max(80).optional(),
   note: z.string().trim().max(2000).optional(),
-  items: z.array(orderItemInputSchema).min(1, "حداقل یه قلم انتخاب کنید").max(50),
+  items: z.array(orderItemInputSchema).min(1, "حداقل یه محصول انتخاب کنید").max(50),
   /** honeypot ضد ربات — باید خالی بماند */
   website: z.string().max(0).optional(),
 });

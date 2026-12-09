@@ -24,7 +24,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
   return (
     <div className="space-y-5">
       <Link href="/account/orders" className="inline-flex items-center gap-1.5 text-meta text-[var(--fg-muted)] hover:text-[var(--brand)]">
-        <span aria-hidden>→</span> همهٔ پرونده‌ها
+        <span aria-hidden>→</span> همهٔ سفارش‌ها
       </Link>
 
       {/* کارت وضعیت — ساختار از 21st.dev «Delivery progress» (ibrandify) */}
@@ -32,7 +32,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <p className="text-micro font-medium tracking-wide text-[var(--fg-subtle)]">
-              {order.type === "QUOTE" ? "استعلام قیمت" : "سفارش"} ·{" "}
+              سفارش ·{" "}
               <span dir="ltr" className="font-mono">{order.number}</span>
             </p>
             <h1 className="mt-2 font-display text-2xl font-bold">{status.label}</h1>
@@ -140,7 +140,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
             </section>
           )}
           <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 text-meta leading-7">
-            <p className="font-medium">سؤالی دربارهٔ این پرونده دارید؟</p>
+            <p className="font-medium">سؤالی دربارهٔ این سفارش دارید؟</p>
             <p className="text-[var(--fg-muted)]">
               شمارهٔ <span dir="ltr" className="font-mono">{order.number}</span> رو بگید تا زودتر پیداش کنیم.
             </p>

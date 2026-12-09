@@ -127,7 +127,7 @@ export async function remindStaleOrders(now = new Date()): Promise<StaleReminder
       action: REMIND_ACTION,
       entity: "order",
       entityId: order.id,
-      summary: `یادآور پیامکی: پروندهٔ ${order.number} ${waitedHours} ساعت بی‌پاسخ مانده بود.`,
+      summary: `یادآور پیامکی: سفارش ${order.number} ${waitedHours} ساعت بی‌پاسخ مانده بود.`,
       meta: { waitedHours, method: result.method ?? null },
     });
     reminded.push(order.number);

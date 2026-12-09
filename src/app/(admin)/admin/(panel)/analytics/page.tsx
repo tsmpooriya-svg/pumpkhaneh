@@ -86,9 +86,9 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
   const funnelSteps = [
     { label: "بازدیدکننده", value: funnel.steps.visitors, hint: "یکتای روزانه" },
     { label: "دیدن صفحهٔ محصول", value: funnel.steps.productViewers, hint: "بازدیدکننده" },
-    { label: "افزودن به سبد استعلام", value: funnel.steps.cartAdders, hint: "بازدیدکننده" },
+    { label: "افزودن به سبد خرید", value: funnel.steps.cartAdders, hint: "بازدیدکننده" },
     { label: "باز کردن فرم استعلام", value: funnel.steps.quoteViewers, hint: "بازدیدکننده" },
-    { label: "ثبت استعلام/سفارش", value: funnel.steps.quotes, hint: "پرونده" },
+    { label: "ثبت استعلام/سفارش", value: funnel.steps.quotes, hint: "سفارش" },
     { label: "زدن روی تلفن، واتس‌اپ یا ایمیل", value: funnel.steps.contactClickers, hint: "بازدیدکننده" },
     { label: "پیام از فرم تماس", value: funnel.steps.messages, hint: "پیام" },
   ];
@@ -146,7 +146,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       */}
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          label="پروندهٔ استعلام/سفارش"
+          label="استعلام و سفارش"
           value={toFaDigits(salesNow.cases)}
           hint={versusPrevious(salesBefore.cases, days)}
           href={`/admin/orders?days=${days}`}
@@ -174,7 +174,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       {/* تمام‌عرض: جدول‌های پنل کمینهٔ ۴۴rem دارند و در نیم‌عرض ستون‌ها از دید می‌رفتند */}
       <div className="mb-6 grid gap-4">
         <Panel title="پرتقاضاترین برندها" padded={false}>
-          <DataTable head={["برند", "پرونده", "خرید شده"]} empty={sales.byBrand.length === 0}>
+          <DataTable head={["برند", "سفارش", "خرید شده"]} empty={sales.byBrand.length === 0}>
             {sales.byBrand.map((row) => (
               <Tr key={row.brand ?? "-"}>
                 <Td>
@@ -189,7 +189,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
         </Panel>
 
         <Panel title="پرتقاضاترین محصول‌ها" padded={false}>
-          <DataTable head={["محصول", "پرونده", "خرید شده"]} empty={sales.byProduct.length === 0}>
+          <DataTable head={["محصول", "سفارش", "خرید شده"]} empty={sales.byProduct.length === 0}>
             {sales.byProduct.map((row) => (
               <Tr key={`${row.name}|${row.slug ?? ""}`}>
                 <Td>
@@ -224,7 +224,7 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       </Panel>
 
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
-        <Panel title="بیشترین افزوده‌شده به سبد استعلام" padded={false}>
+        <Panel title="بیشترین افزوده‌شده به سبد خرید" padded={false}>
           <DataTable head={["محصول", "دفعه", "بازدیدکننده"]} empty={funnel.cartProducts.length === 0}>
             {funnel.cartProducts.map((row) => (
               <Tr key={row.slug ?? "?"}>

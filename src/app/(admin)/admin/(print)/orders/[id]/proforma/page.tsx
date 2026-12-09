@@ -46,7 +46,7 @@ export default async function ProformaPage({ params }: { params: Params }) {
       <style>{"@page { size: A4; margin: 14mm; }"}</style>
       <div className="mx-auto mb-4 flex max-w-[52rem] items-center justify-between gap-3 px-4 print:hidden">
         <Link href={`/admin/orders/${order.id}`} className="text-sm text-neutral-600 underline">
-          بازگشت به پرونده
+          بازگشت به سفارش
         </Link>
         <PrintButton />
       </div>
@@ -57,7 +57,7 @@ export default async function ProformaPage({ params }: { params: Params }) {
           <div>
             <h1 className="text-2xl font-bold text-neutral-900">پیش‌فاکتور</h1>
             <p className="mt-2 text-sm text-neutral-600">
-              شمارهٔ پرونده: <span dir="ltr">{order.number}</span>
+              شمارهٔ سفارش: <span dir="ltr">{order.number}</span>
             </p>
             <p className="text-sm text-neutral-600">تاریخ: {formatDate(order.quotedAt ?? order.createdAt)}</p>
             {order.quoteValidUntil && (
@@ -135,7 +135,7 @@ export default async function ProformaPage({ params }: { params: Params }) {
         {order.total > 0 ? (
           <dl className="ms-auto mt-4 w-full max-w-[18rem] space-y-1.5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-neutral-600">جمع اقلام</dt>
+              <dt className="text-neutral-600">جمع کالاها</dt>
               <dd>{formatPrice(order.subtotal)}</dd>
             </div>
             {order.discount > 0 && (
@@ -164,8 +164,8 @@ export default async function ProformaPage({ params }: { params: Params }) {
         ) : (
           <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 print:hidden">
             {priced
-              ? "جمع کل پرونده هنوز ثبت نشده است."
-              : "هنوز قیمتی برای این پرونده ثبت نشده است. پیش از فرستادن، در پرونده «ثبت قیمت و صدور پیش‌فاکتور» را بزنید."}
+              ? "جمع کل سفارش هنوز ثبت نشده است."
+              : "هنوز قیمتی برای این سفارش ثبت نشده است. پیش از فرستادن، در سفارش «ثبت قیمت و صدور پیش‌فاکتور» را بزنید."}
           </p>
         )}
       </article>

@@ -36,7 +36,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
           { label: "پنل", href: "/admin" },
           { label: "سفارش‌ها", href: "/admin/orders" },
         ]}
-        title={`پرونده ${order.number}`}
+        title={`سفارش ${order.number}`}
         description={`${ORDER_TYPE[order.type].label} · ثبت‌شده در ${formatDateTime(order.createdAt)} از ${ORDER_SOURCE[order.source].label}`}
         actions={
           <>
@@ -72,7 +72,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
       <div className="grid gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">
         <div className="space-y-4">
           {/* اقلام */}
-          <Panel title={`اقلام درخواست (${toFaDigits(items.length)})`} padded={false}>
+          <Panel title={`محصولات درخواست (${toFaDigits(items.length)})`} padded={false}>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[38rem] text-meta">
                 <thead>
@@ -109,7 +109,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
                         {toFaDigits(item.quantity)} {item.unit}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs text-[var(--fg-muted)]">
-                        {item.unitPrice ? formatPrice(item.unitPrice, { withUnit: false }) : "استعلامی"}
+                        {item.unitPrice ? formatPrice(item.unitPrice, { withUnit: false }) : "استعلام قیمت"}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs">
                         {item.quotedUnitPrice ? (
@@ -131,7 +131,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
 
             {order.total > 0 && (
               <div className="space-y-1.5 border-t border-[var(--border-hairline)] bg-[var(--bg-elev-2)] px-5 py-4 text-xs">
-                <SummaryRow label="جمع اقلام" value={formatPrice(order.subtotal)} />
+                <SummaryRow label="جمع کالاها" value={formatPrice(order.subtotal)} />
                 {order.discount > 0 && <SummaryRow label="تخفیف" value={`− ${formatPrice(order.discount)}`} />}
                 {order.tax > 0 && <SummaryRow label="مالیات" value={`+ ${formatPrice(order.tax)}`} />}
                 {order.shipping > 0 && <SummaryRow label="حمل" value={`+ ${formatPrice(order.shipping)}`} />}
@@ -204,13 +204,13 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
                   href={`/admin/customers/${order.customerId}`}
                   className="block pt-1 text-xs font-medium text-[var(--brand)] hover:opacity-80"
                 >
-                  مشاهده پرونده کامل مشتری ←
+                  مشاهده صفحهٔ کامل مشتری ←
                 </Link>
               )}
             </dl>
           </Panel>
 
-          <Panel title="خلاصه پرونده">
+          <Panel title="خلاصه سفارش">
             <dl className="space-y-3 text-meta">
               <div className="flex items-center justify-between">
                 <dt className="text-micro text-[var(--fg-subtle)]">نوع</dt>

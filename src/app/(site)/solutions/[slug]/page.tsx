@@ -226,13 +226,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                     href="/quote"
                     className="inline-flex h-12 items-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
                   >
-                    ثبت درخواست تأمین
+                    درخواست پیدا کردن قطعه
                   </Link>
                   <Link
                     href="/products"
                     className="inline-flex h-12 items-center rounded-md border border-[var(--border-default)] px-6 text-sm font-medium transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
                   >
-                    مرور کل کاتالوگ
+                    دیدن همهٔ محصولات
                   </Link>
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   هنوز مطمئن نیستید کدوم قطعه‌ست؟
                 </h2>
                 <p className="mt-4 text-sm leading-8 text-[var(--fg-muted)]">
-                  مدل دستگاه و عکس پلاکش رو بفرستید، یا علامتی که می‌بینید رو برامون بنویسید. قطعهٔ درست رو با هم پیدا می‌کنیم.
+                  مدل دستگاه رو بنویسید یا از خودش عکس بفرستید، یا علامتی که می‌بینید رو برامون بنویسید. قطعهٔ درست رو با هم پیدا می‌کنیم.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">
@@ -259,7 +259,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   href="/quote"
                   className="inline-flex h-12 items-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
                 >
-                  استعلام قیمت
+                  ثبت سفارش
                 </Link>
                 <Link
                   href="/contact"

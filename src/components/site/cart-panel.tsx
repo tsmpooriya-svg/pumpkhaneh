@@ -19,7 +19,7 @@ export function CartButton() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={`سبد استعلام${mounted && count ? ` — ${count} قلم` : ""}`}
+      aria-label={`سبد خرید${mounted && count ? ` — ${count} کالا` : ""}`}
       className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
     >
       <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -72,7 +72,7 @@ export function CartPanel() {
       />
       <aside
         role="dialog"
-        aria-label="سبد استعلام"
+        aria-label="سبد خرید"
         className={cn(
           "absolute inset-y-0 start-0 flex w-[min(26rem,92vw)] flex-col border-e border-[var(--border-subtle)]",
           "bg-[var(--bg-elev-1)] shadow-[var(--shadow-xl)] transition-transform duration-500",
@@ -82,9 +82,9 @@ export function CartPanel() {
       >
         <header className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-5">
           <div>
-            <h2 className="font-display text-base font-bold">سبد استعلام</h2>
+            <h2 className="font-display text-base font-bold">سبد خرید</h2>
             <p className="mt-0.5 text-xs text-[var(--fg-subtle)]">
-              {lines.length ? `${toFaDigits(lines.length)} قلم کالا` : "هنوز کالایی اضافه نشده"}
+              {lines.length ? `${toFaDigits(lines.length)} کالا` : "هنوز کالایی اضافه نشده"}
             </p>
           </div>
           <button
@@ -110,7 +110,7 @@ export function CartPanel() {
                 </svg>
               </span>
               <p className="text-sm text-[var(--fg-muted)]">
-                محصولاتی که می‌خواید رو به سبد اضافه کنید و یه‌جا استعلام قیمت بگیرید.
+                محصولاتی که می‌خواید رو به سبد اضافه کنید و یه‌جا سفارش بدید.
               </p>
               <Link
                 href="/products"
@@ -167,7 +167,7 @@ export function CartPanel() {
                       <span className="text-meta text-[var(--fg-muted)]">
                         {line.priceMode === "PUBLIC" && line.unitPrice
                           ? formatPrice(line.unitPrice * line.quantity)
-                          : "استعلامی"}
+                          : "قیمت بعد از سفارش"}
                       </span>
                     </div>
                   </div>
@@ -192,7 +192,7 @@ export function CartPanel() {
           <footer className="shrink-0 border-t border-[var(--border-hairline)] bg-[var(--bg-elev-2)] p-5">
             {total > 0 && (
               <div className="mb-4 flex items-baseline justify-between">
-                <span className="text-sm text-[var(--fg-muted)]">جمع اقلام قیمت‌دار</span>
+                <span className="text-sm text-[var(--fg-muted)]">جمع محصولاتی که قیمت دارن</span>
                 <span className="font-display text-lg font-bold text-[var(--fg-primary)]">
                   {formatPrice(total)}
                 </span>
@@ -201,8 +201,8 @@ export function CartPanel() {
             {hasHiddenPrice && (
               <p className="mb-4 rounded-md border border-[var(--border-brand)] bg-[var(--brand-soft)] p-3 text-xs leading-6 text-[var(--fg-secondary)]">
                 {total > 0
-                  ? "قیمت بعضی اقلام رو بعد از چک کردن می‌گیم؛ پس این عدد هنوز نهایی نیست."
-                  : "قیمت این اقلام رو بعد از چک کردن می‌گیم."}
+                  ? "قیمت بعضی محصولات رو بعد از چک کردن می‌گیم؛ پس این عدد هنوز نهایی نیست."
+                  : "قیمت این محصولات رو بعد از چک کردن می‌گیم."}
               </p>
             )}
             <Link
@@ -210,7 +210,7 @@ export function CartPanel() {
               onClick={close}
               className="flex h-12 items-center justify-center gap-2 rounded-md bg-[var(--brand)] font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
             >
-              ثبت درخواست استعلام
+              ثبت سفارش
               <svg viewBox="0 0 16 16" className="size-4 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.7">
                 <path d="M6 3l5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

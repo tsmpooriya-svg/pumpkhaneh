@@ -732,7 +732,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
         <div className="shell flex min-h-0 flex-1 flex-col">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow mb-3">نمای انفجاری سه‌بعدی</p>
+              <p className="eyebrow mb-3">پمپ باز شده، سه‌بعدی</p>
               <h2 id="exploded3d-title" className="font-display text-section font-bold">
                 یه الکتروپمپ خطی، باز شده تا آخرین قطعه
               </h2>
@@ -823,7 +823,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
                     </span>
                     <span className="text-micro font-medium sm:text-sm">{label.name}</span>
                     <span className="hidden font-mono text-label text-[var(--fg-subtle)] sm:inline">
-                      {toFaDigits(counts[label.slug] ?? 0)} قلم
+                      {toFaDigits(counts[label.slug] ?? 0)} کالا
                     </span>
                   </Link>
                 </li>

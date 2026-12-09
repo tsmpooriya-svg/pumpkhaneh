@@ -9,7 +9,7 @@ import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
  * به خواست صاحب سایت، شیدرش همان پس‌زمینهٔ زندهٔ هیروست (MeshGradient مسی)،
  * با حالت «forge»: کمی گرم‌تر، با چرخش بیشتر و زاویهٔ دیگر تا تکرار عین هیرو نباشد.
  */
-const POINTS = ["پیگیری وضعیت سفارش", "قیمتی که استعلام می‌گیرین", "ثبت و ویرایش آدرس"];
+const POINTS = ["پیگیری وضعیت سفارش", "قیمت سفارش‌هاتون", "ثبت و ویرایش آدرس"];
 
 export function AuthPanel() {
   return (

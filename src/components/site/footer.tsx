@@ -75,7 +75,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </h2>
             </div>
             <ul className="mt-4 hidden flex-wrap gap-x-5 gap-y-2 text-sm text-[var(--fg-muted)] sm:flex">
-              {["به‌روزرسانی قیمت", "اقلام تازه‌وارد", "نکته‌های عیب‌یابی"].map((item) => (
+              {["به‌روزرسانی قیمت", "محصولات تازه", "نکته‌های عیب‌یابی"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <span className="size-1.5 rounded-full bg-[var(--brand)]" aria-hidden />
                   {item}

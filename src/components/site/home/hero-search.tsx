@@ -218,7 +218,7 @@ export function HeroSearch({ className = "", groups }: { className?: string; gro
                 >
                   <DomainIcon name={g.icon} className="size-7 shrink-0 text-[var(--brand)]" />
                   <span className="min-w-0 flex-1 truncate text-sm">{g.name}</span>
-                  <span className="font-mono text-micro text-[var(--fg-subtle)]">{toFaDigits(g.count)} قلم</span>
+                  <span className="font-mono text-micro text-[var(--fg-subtle)]">{toFaDigits(g.count)} کالا</span>
                 </Link>
               ))}
 
@@ -254,7 +254,7 @@ export function HeroSearch({ className = "", groups }: { className?: string; gro
 
             {q && !loading && hits.length === 0 && (
               <p className="px-5 py-6 text-sm text-[var(--fg-muted)]">
-                چیزی با «{q}» پیدا نشد. همهٔ اقلام انبار روی سایت نیست؛ کد رو تلفنی هم می‌تونید استعلام بگیرید.
+                چیزی با «{q}» پیدا نشد. همهٔ کالاهای انبار روی سایت نیست؛ کد رو تلفنی هم می‌تونید بپرسید.
               </p>
             )}
 
