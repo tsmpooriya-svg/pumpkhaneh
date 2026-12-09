@@ -78,7 +78,7 @@ test("جست‌وجو نتیجه برمی‌گرداند", async ({ page, reques
   await expect(page.locator("main")).not.toContainText("خطایی رخ داد");
 });
 
-test("مشتری می‌تواند از صفحهٔ محصول استعلام ثبت کند", async ({ page }) => {
+test("مشتری می‌تواند از صفحهٔ محصول سفارش ثبت کند", async ({ page }) => {
   await page.goto("/products");
   await page.locator('main a[href^="/products/"]:not([aria-hidden="true"])').first().click();
   await page.waitForURL(/\/products\/.+/);
@@ -99,8 +99,8 @@ test("مشتری می‌تواند از صفحهٔ محصول استعلام ث�
   await modal.getByLabel(/شماره تماس/).fill("09120000000");
   await modal.getByRole("button", { name: /ثبت|ارسال/ }).first().click();
 
-  // شمارهٔ درخواست یعنی تراکنش تا انتها رفته، نه فقط فرم اعتبارسنجی شده
-  await expect(page.getByText("درخواست شما ثبت شد")).toBeVisible({ timeout: 20_000 });
+  // شمارهٔ پیگیری یعنی تراکنش تا انتها رفته، نه فقط فرم اعتبارسنجی شده
+  await expect(page.getByText(/(سفارش|درخواست) شما ثبت شد/)).toBeVisible({ timeout: 20_000 });
   await expect(modal).toContainText(/AR[QO]-/);
 });
 
