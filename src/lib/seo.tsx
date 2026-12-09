@@ -293,13 +293,31 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[]) {
   };
 }
 
+/**
+ * عکس‌های Product: عکس‌های واقعی گالری (نه طرح SVG جانشین)، بی‌تکرار و مطلق.
+ * وقتی عکس واقعی نیست همان تصویر OG ساخته‌شده برای طرح به کار می‌رود.
+ */
+function productJsonLdImages(images: string[] | undefined, fallback: string | null | undefined): string | string[] {
+  const real = [...new Set((images ?? []).filter((url) => url && !url.endsWith(".svg")))];
+  if (real.length === 0) return absoluteUrl(ogImage(fallback), siteConfig.url);
+  const absolute = real.map((url) => (/^https?:\/\//.test(url) ? url : absoluteUrl(url, siteConfig.url)));
+  return absolute.length === 1 ? absolute[0] : absolute;
+}
+
 export function productJsonLd(product: {
   name: string;
   slug: string;
   description?: string | null;
   sku?: string | null;
+  /** کد مدل سازنده — همان چیزی که خریدار از روی پلاک پمپ در گوگل می‌زند */
+  model?: string | null;
   brandName?: string | null;
+  categoryName?: string | null;
   image?: string | null;
+  /** همهٔ عکس‌های گالری به همان ترتیب؛ اگر خالی بود `image` به کار می‌رود */
+  images?: string[];
+  /** مشخصات فنی ثبت‌شده (دبی، ارتفاع، توان…) با واحدشان */
+  specs?: { label: string; value: string; unit?: string | null }[];
   price?: number | null;
   priceMode: string;
   stockStatus: string;
@@ -317,8 +335,24 @@ export function productJsonLd(product: {
     name: product.name,
     description: truncate(stripHtml(product.description ?? ""), 400) || undefined,
     sku: product.sku ?? undefined,
+    mpn: product.model?.trim() || undefined,
     brand: product.brandName ? { "@type": "Brand", name: product.brandName } : undefined,
-    image: absoluteUrl(ogImage(product.image), siteConfig.url),
+    category: product.categoryName ?? undefined,
+    image: productJsonLdImages(product.images, product.image),
+    /*
+      مشخصات فنی به زبان ماشین: گوگل این‌ها را برای فهم «پمپ ۱ اسب ۴۵ متری»
+      و مقایسهٔ محصول به کار می‌برد. فقط همان داده‌ای که روی صفحه هست.
+    */
+    additionalProperty: product.specs?.length
+      ? product.specs
+          .filter((spec) => spec.label.trim() && spec.value.trim())
+          .map((spec) => ({
+            "@type": "PropertyValue",
+            name: spec.label,
+            value: spec.value,
+            unitText: spec.unit?.trim() || undefined,
+          }))
+      : undefined,
     url: absoluteUrl(`/products/${product.slug}`, siteConfig.url),
     /*
       Offer فقط وقتی می‌آید که قیمتی برای گفتن باشد.
