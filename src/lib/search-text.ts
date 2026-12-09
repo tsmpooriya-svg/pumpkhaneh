@@ -133,11 +133,15 @@ export function compactModelText(value: string): string {
 /**
  * واژه‌ای که باید بی‌جداکننده هم مقایسه شود: کد مدل، یا واژهٔ فارسیِ بلندی که
  * شاید کاربر دو واژه را چسبیده نوشته باشد («پرشرسوئیچ»، «مکانیکالسیل» در برابر
- * «پرشر سوئیچ» و «مکانیکال سیل» کاتالوگ). واژهٔ کوتاه‌تر از پنج حرف کنار
+ * «پرشر سوئیچ» و «مکانیکال سیل» کاتالوگ)، یا عددِ چسبیده به واژهٔ فارسی («1اسب»).
+ * واژهٔ فارسیِ بی‌رقمِ کوتاه‌تر از پنج حرف کنار
  * می‌ماند تا تکه‌های کوچک از وسط دو واژهٔ بی‌ربط جور نشوند.
  */
 export function wantsCompactMatch(token: string): boolean {
-  return looksLikeModelCode(token) || (token.length >= 5 && /[\u0600-\u06FF]/.test(token));
+  if (looksLikeModelCode(token)) return true;
+  if (!/[\u0600-\u06FF]/.test(token)) return false;
+  // عدد چسبیده به واژهٔ فارسی («1اسب»، «2اینچ») هم دو واژهٔ کاتالوگ است
+  return token.length >= 5 || /\d/.test(token);
 }
 
 /** ستونِ یکسان‌شده و بی‌جداکننده در برابر الگوی از پیش escape‌شده */

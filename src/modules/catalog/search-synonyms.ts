@@ -74,8 +74,29 @@ const PHRASES = new Set(
   ["افزایش فشار", "کم صدا", "آب بند"].map((phrase) => normalizeSearchText(phrase).toLowerCase()),
 );
 
+/*
+  توان پمپ. کاتالوگ گاهی «یک اسب» می‌نویسد (۵۰ محصول) و گاهی «۱ اسب» یا
+  «1 اسب» (۱۸ محصول)؛ مشتری هم هر دو را تایپ می‌کند. «پمپ ۱ اسب» هر «1»ی را
+  در نام‌ها می‌گرفت (۲۴۴ نتیجه، اولی «پروانهٔ پمپ نیم اسب») و «پمپ یک اسب»
+  محصول‌های «۱ اسب» را جا می‌انداخت. عدد و «اسب» کنار هم یک واژهٔ چسبیده
+  می‌شوند («1اسب») که شکل حرفی‌اش («یکاسب») هم‌معنی آن است، و برعکس.
+*/
+const HORSEPOWER_WORDS: Readonly<Record<string, string>> = {
+  "1": "یک",
+  "2": "دو",
+  "3": "سه",
+  "4": "چهار",
+};
+const HORSEPOWER = "اسب";
+const HORSEPOWER_SYNONYMS: Record<string, string[]> = {};
+for (const [digit, word] of Object.entries(HORSEPOWER_WORDS)) {
+  HORSEPOWER_SYNONYMS[digit + HORSEPOWER] = [word + HORSEPOWER];
+  HORSEPOWER_SYNONYMS[word + HORSEPOWER] = [digit + HORSEPOWER];
+}
+const HORSEPOWER_AMOUNTS = new Set([...Object.keys(HORSEPOWER_WORDS), ...Object.values(HORSEPOWER_WORDS), "نیم"]);
+
 const SYNONYMS = new Map(
-  Object.entries(RAW_SYNONYMS).map(([key, values]) => [
+  Object.entries({ ...RAW_SYNONYMS, ...HORSEPOWER_SYNONYMS }).map(([key, values]) => [
     normalizeSearchText(key).toLowerCase(),
     values.map((value) => normalizeSearchText(value).toLowerCase()),
   ]),
@@ -87,7 +108,11 @@ export function catalogSearchTokens(value: string, max = 6): string[] {
   const merged: string[] = [];
   for (let i = 0; i < tokens.length; i++) {
     const next = tokens[i + 1];
-    if (next !== undefined && PHRASES.has(`${tokens[i]} ${next}`.toLowerCase())) {
+    const joinsNext =
+      next !== undefined &&
+      (PHRASES.has(`${tokens[i]} ${next}`.toLowerCase()) ||
+        (next === HORSEPOWER && HORSEPOWER_AMOUNTS.has(tokens[i])));
+    if (joinsNext) {
       merged.push(tokens[i] + next);
       i++;
     } else {
