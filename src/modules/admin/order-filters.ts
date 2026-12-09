@@ -28,7 +28,7 @@ const isAssignee = (v: string | undefined): v is string => v === "none" || UUID.
 
 const isPeriod = (n: number): boolean => (ORDER_PERIOD_DAYS as readonly number[]).includes(n);
 
-export type ParsedOrderFilters = OrderListFilters & { page: number; open: boolean; stale: boolean };
+export type ParsedOrderFilters = OrderListFilters & { page: number; open: boolean; stale: boolean; unpaid: boolean };
 
 export function parseOrderFilters(params: RawParams): ParsedOrderFilters {
   const status = first(params.status);
@@ -44,6 +44,7 @@ export function parseOrderFilters(params: RawParams): ParsedOrderFilters {
     open: first(params.open) === "1",
     stale: first(params.stale) === "1",
     days: isPeriod(days) ? days : undefined,
+    unpaid: first(params.unpaid) === "1",
     page: Math.max(1, Number(first(params.page) ?? 1) || 1),
   };
 }
@@ -58,5 +59,6 @@ export function orderFilterQuery(filters: OrderListFilters): Record<string, stri
     open: filters.open ? "1" : undefined,
     stale: filters.stale ? "1" : undefined,
     days: filters.days ? String(filters.days) : undefined,
+    unpaid: filters.unpaid ? "1" : undefined,
   };
 }

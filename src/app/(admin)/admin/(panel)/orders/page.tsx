@@ -125,6 +125,12 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
           >
             بدون کارشناس
           </FilterChip>
+          <FilterChip
+            href={buildHref({ unpaid: filters.unpaid ? undefined : "1", page: undefined })}
+            active={filters.unpaid}
+          >
+            خرید قطعی، پول نرسیده
+          </FilterChip>
         </div>
 
         <div className="flex flex-wrap gap-1.5">

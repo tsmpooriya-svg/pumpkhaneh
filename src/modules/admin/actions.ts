@@ -36,6 +36,8 @@ import {
   type MessageStatus,
   type OrderPriority,
   type OrderStatus,
+  paymentStatusEnum,
+  type PaymentStatus,
   stockStatusEnum,
   type UserRole,
 } from "@/db/schema";
@@ -44,7 +46,7 @@ import { logActivity } from "@/lib/activity";
 import { deleteAssetByPrefix } from "@/lib/media/assets";
 import { isOwnProductAssetPrefix } from "@/lib/storage/keys";
 import { AuthError, destroyAllSessions, hashPassword, requireWritePermission } from "@/lib/auth";
-import { ORDER_PRIORITY, ORDER_STATUS, STOCK_STATUS } from "@/lib/constants";
+import { ORDER_PRIORITY, ORDER_STATUS, PAYMENT_STATUS, STOCK_STATUS } from "@/lib/constants";
 import { readingTime, slugify, stripHtml, toFaDigits, truncate } from "@/lib/utils";
 import {
   brandFormSchema,
@@ -147,6 +149,51 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
     revalidatePath(`/admin/orders/${orderId}`);
     revalidatePath("/admin");
     return { status: "success", message: "وضعیت به‌روزرسانی شد." };
+  });
+}
+
+/**
+ * وضعیت پرداخت پرونده. پرداخت آنلاین نداریم و پول با کارت‌به‌کارت یا
+ * حواله می‌آید؛ تا امروز این ستون فقط نمایش داده می‌شد و کسی نمی‌توانست
+ * بنویسد «پرداخت شد» — پس معلوم نبود کدام سفارش تأییدشده هنوز پولش نیامده.
+ */
+export async function updatePaymentStatus(orderId: string, paymentStatus: PaymentStatus): Promise<ActionState> {
+  return guard(async () => {
+    const user = await requireWritePermission("orders");
+    if (!paymentStatusEnum.enumValues.includes(paymentStatus)) {
+      return { status: "error", message: "وضعیت پرداخت نامعتبر است." };
+    }
+
+    const [current] = await db
+      .select({ number: orders.number, paymentStatus: orders.paymentStatus })
+      .from(orders)
+      .where(eq(orders.id, orderId))
+      .limit(1);
+    if (!current) return { status: "error", message: "سفارش پیدا نشد." };
+    if (current.paymentStatus === paymentStatus) return { status: "success", message: "وضعیت پرداخت تغییری نکرد." };
+
+    await db.update(orders).set({ paymentStatus, updatedAt: new Date() }).where(eq(orders.id, orderId));
+    const from = PAYMENT_STATUS[current.paymentStatus].label;
+    const to = PAYMENT_STATUS[paymentStatus].label;
+    await db.insert(orderEvents).values({
+      orderId,
+      userId: user.id,
+      type: "PAYMENT",
+      message: `وضعیت پرداخت از «${from}» به «${to}» تغییر کرد.`,
+      meta: { from: current.paymentStatus, to: paymentStatus },
+    });
+
+    await logActivity({
+      userId: user.id,
+      action: "status_change",
+      entity: "order",
+      entityId: orderId,
+      summary: `وضعیت پرداخت سفارش ${current.number} به «${to}» تغییر کرد.`,
+    });
+
+    revalidatePath(`/admin/orders/${orderId}`);
+    revalidatePath("/admin/orders");
+    return { status: "success", message: "وضعیت پرداخت ثبت شد." };
   });
 }
 

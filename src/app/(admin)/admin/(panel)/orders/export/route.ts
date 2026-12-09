@@ -1,6 +1,6 @@
 import { logActivity } from "@/lib/activity";
 import { AuthError, requirePermission } from "@/lib/auth";
-import { ORDER_PRIORITY, ORDER_SOURCE, ORDER_STATUS, ORDER_TYPE } from "@/lib/constants";
+import { ORDER_PRIORITY, ORDER_SOURCE, ORDER_STATUS, ORDER_TYPE, PAYMENT_STATUS } from "@/lib/constants";
 import { formatDateTime } from "@/lib/utils";
 import { parseOrderFilters } from "@/modules/admin/order-filters";
 import { listOrdersForExport } from "@/modules/admin/queries";
@@ -49,6 +49,7 @@ export async function GET(request: Request): Promise<Response> {
     "تعداد قلم",
     "اقلام",
     "مبلغ (تومان)",
+    "پرداخت",
     "کارشناس",
     "زمان ثبت",
   ];
@@ -67,6 +68,7 @@ export async function GET(request: Request): Promise<Response> {
       r.itemCount,
       r.itemNames,
       r.total > 0 ? r.total : "",
+      PAYMENT_STATUS[r.paymentStatus].label,
       r.assigneeName,
       formatDateTime(r.createdAt),
     ]

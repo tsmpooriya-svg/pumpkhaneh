@@ -6,6 +6,7 @@ import {
   CustomerHistory,
   OrderTimeline,
   OrderWorkflow,
+  PaymentStatusPicker,
   QuoteBuilder,
 } from "@/components/admin/order-workspace";
 import { AdminPageHeader, Panel, StatusBadge } from "@/components/admin/ui";
@@ -170,6 +171,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
             <div className="space-y-3">
               <QuoteBuilder orderId={order.id} items={items} />
               <AssigneePicker orderId={order.id} currentId={order.assignedToId} staff={staff} />
+              <PaymentStatusPicker orderId={order.id} current={order.paymentStatus} />
             </div>
           </Panel>
 

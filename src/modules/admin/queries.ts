@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, or, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, notInArray, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -213,6 +213,8 @@ export type OrderListFilters = {
   stale?: boolean;
   /** فقط پرونده‌های چند روز اخیر */
   days?: number;
+  /** خرید نهایی شده (تأیید و بعد از آن) ولی پولش هنوز «پرداخت شده» ثبت نشده */
+  unpaid?: boolean;
   page?: number;
 };
 
@@ -222,7 +224,7 @@ export function staleOrderCutoff(now = new Date()): Date {
 }
 
 function orderConditions(filters: OrderListFilters) {
-  const { q, status, type, assignee, open, stale, days } = filters;
+  const { q, status, type, assignee, open, stale, days, unpaid } = filters;
   const conditions = [];
 
   const text = adminTextSearch(q, {
@@ -239,6 +241,10 @@ function orderConditions(filters: OrderListFilters) {
     conditions.push(lt(orders.createdAt, staleOrderCutoff()));
   }
   if (days) conditions.push(gte(orders.createdAt, new Date(Date.now() - days * 24 * 60 * 60 * 1000)));
+  if (unpaid) {
+    conditions.push(inArray(orders.status, [...ORDER_WON_STATUSES]));
+    conditions.push(notInArray(orders.paymentStatus, ["PAID", "REFUNDED"]));
+  }
 
   return conditions.length ? and(...conditions) : undefined;
 }
@@ -295,6 +301,7 @@ export async function listOrdersForExport(filters: OrderListFilters = {}) {
       contactCompany: orders.contactCompany,
       contactCity: orders.contactCity,
       total: orders.total,
+      paymentStatus: orders.paymentStatus,
       createdAt: orders.createdAt,
       assigneeName: users.name,
       itemCount: sql<number>`(select count(*)::int from order_items oi where oi.order_id = orders.id)`,

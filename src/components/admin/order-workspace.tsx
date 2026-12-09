@@ -9,8 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Modal } from "@/components/ui/modal";
 import { useReadOnly } from "./shell";
 import { useToast } from "@/components/ui/toast";
-import type { OrderPriority, OrderStatus } from "@/db/schema";
-import { ORDER_PRIORITY, ORDER_STATUS, ORDER_STATUS_FLOW } from "@/lib/constants";
+import type { OrderPriority, OrderStatus, PaymentStatus } from "@/db/schema";
+import { ORDER_PRIORITY, ORDER_STATUS, ORDER_STATUS_FLOW, PAYMENT_STATUS } from "@/lib/constants";
 import { cn, formatPrice, formatRelative, toEnDigits, toFaDigits } from "@/lib/utils";
 import {
   addOrderNote,
@@ -19,6 +19,7 @@ import {
   submitQuote,
   updateOrderPriority,
   updateOrderStatus,
+  updatePaymentStatus,
 } from "@/modules/admin/actions";
 
 type Item = {
@@ -187,6 +188,40 @@ export function AssigneePicker({
         {staff.map((person) => (
           <option key={person.id} value={person.id}>
             {person.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function PaymentStatusPicker({ orderId, current }: { orderId: string; current: PaymentStatus }) {
+  const { toast } = useToast();
+  const [pending, startTransition] = useTransition();
+  const readOnly = useReadOnly();
+
+  return (
+    <label className="block">
+      <span className="mb-2 block text-micro text-[var(--fg-muted)]">وضعیت پرداخت</span>
+      <select
+        defaultValue={current}
+        disabled={pending || readOnly}
+        onChange={(event) => {
+          const value = event.target.value as PaymentStatus;
+          startTransition(async () => {
+            const result = await updatePaymentStatus(orderId, value);
+            toast({
+              title: result.status === "success" ? "پرداخت ثبت شد" : "خطا",
+              description: result.message,
+              tone: result.status === "success" ? "success" : "error",
+            });
+          });
+        }}
+        className="h-10 w-full cursor-pointer rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3 text-sm outline-none transition-colors focus:border-[var(--brand)] disabled:opacity-50"
+      >
+        {(Object.keys(PAYMENT_STATUS) as PaymentStatus[]).map((key) => (
+          <option key={key} value={key}>
+            {PAYMENT_STATUS[key].label}
           </option>
         ))}
       </select>
