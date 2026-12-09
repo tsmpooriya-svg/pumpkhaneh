@@ -66,7 +66,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
       />
 
       <div className="mb-4">
-        <OrderWorkflow orderId={order.id} status={order.status} priority={order.priority} />
+        <OrderWorkflow orderId={order.id} status={order.status} priority={order.priority} total={order.total} />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">

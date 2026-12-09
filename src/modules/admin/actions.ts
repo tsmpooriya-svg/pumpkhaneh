@@ -64,6 +64,7 @@ import {
   userFormSchema,
   type FieldErrors,
 } from "@/lib/validation";
+import { orderTransitionError } from "@/modules/admin/order-transitions";
 
 export type ActionState = {
   status: "idle" | "success" | "error";
@@ -123,6 +124,9 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
     const [current] = await db.select().from(orders).where(eq(orders.id, orderId)).limit(1);
     if (!current) return { status: "error", message: "سفارش پیدا نشد." };
     if (current.status === status) return { status: "success", message: "وضعیت تغییری نکرد." };
+
+    const blocked = orderTransitionError(current.status, status, { total: current.total });
+    if (blocked) return { status: "error", message: blocked };
 
     const patch: Partial<typeof orders.$inferInsert> = { status, updatedAt: new Date() };
     if (status === "QUOTED") patch.quotedAt = new Date();

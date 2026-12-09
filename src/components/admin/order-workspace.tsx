@@ -12,6 +12,7 @@ import { useToast } from "@/components/ui/toast";
 import type { OrderPriority, OrderStatus, PaymentStatus } from "@/db/schema";
 import { ORDER_PRIORITY, ORDER_STATUS, ORDER_STATUS_FLOW, PAYMENT_STATUS } from "@/lib/constants";
 import { cn, formatPrice, formatRelative, toEnDigits, toFaDigits } from "@/lib/utils";
+import { orderTransitionError } from "@/modules/admin/order-transitions";
 import {
   addOrderNote,
   assignOrder,
@@ -42,10 +43,13 @@ export function OrderWorkflow({
   orderId,
   status,
   priority,
+  total,
 }: {
   orderId: string;
   status: OrderStatus;
   priority: OrderPriority;
+  /** جمع پیش‌فاکتور؛ برای قواعد گذار وضعیت */
+  total: number;
 }) {
   const { toast } = useToast();
   const [pending, startTransition] = useTransition();
@@ -70,13 +74,14 @@ export function OrderWorkflow({
         {ORDER_STATUS_FLOW.map((step, index) => {
           const done = currentIndex >= 0 && index <= currentIndex;
           const active = step === status;
+          const blocked = orderTransitionError(status, step, { total });
           return (
             <li key={step} className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
-                disabled={pending || readOnly}
+                disabled={pending || readOnly || Boolean(blocked)}
                 onClick={() => run(() => updateOrderStatus(orderId, step))}
-                title={ORDER_STATUS[step].description}
+                title={blocked ?? ORDER_STATUS[step].description}
                 className={cn(
                   "whitespace-nowrap rounded-full border px-3 py-1.5 text-micro font-medium transition-all duration-300",
                   "[transition-timing-function:var(--ease-out-expo)] disabled:opacity-50",
@@ -128,7 +133,8 @@ export function OrderWorkflow({
         <div className="ms-auto flex gap-2">
           <button
             type="button"
-            disabled={pending || readOnly}
+            disabled={pending || readOnly || Boolean(orderTransitionError(status, "CANCELLED", { total }))}
+            title={orderTransitionError(status, "CANCELLED", { total }) ?? undefined}
             onClick={() => run(() => updateOrderStatus(orderId, "CANCELLED"))}
             className="rounded-md border border-[var(--border-subtle)] px-3 py-1.5 text-micro text-[var(--fg-muted)] transition-colors hover:border-[var(--border-default)] hover:text-[var(--fg-primary)] disabled:opacity-50"
           >
@@ -136,7 +142,8 @@ export function OrderWorkflow({
           </button>
           <button
             type="button"
-            disabled={pending || readOnly}
+            disabled={pending || readOnly || Boolean(orderTransitionError(status, "REJECTED", { total }))}
+            title={orderTransitionError(status, "REJECTED", { total }) ?? undefined}
             onClick={() => run(() => updateOrderStatus(orderId, "REJECTED"))}
             className="rounded-md border border-[color-mix(in_oklab,var(--danger)_35%,transparent)] px-3 py-1.5 text-micro text-[var(--danger-text)] transition-colors hover:bg-[var(--danger-soft)] disabled:opacity-50"
           >
