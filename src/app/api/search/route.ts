@@ -14,12 +14,11 @@ import {
   matchesCompactPattern,
   matchesPattern,
   normalizedColumn,
-  searchTokens,
   wantsCompactMatch,
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
 import { correctSearchTypos } from "@/modules/catalog/search-correction";
-import { tokenVariants } from "@/modules/catalog/search-synonyms";
+import { catalogSearchTokens, tokenVariants } from "@/modules/catalog/search-synonyms";
 
 export const dynamic = "force-dynamic";
 
@@ -76,10 +75,13 @@ async function findProducts(tokens: string[]) {
       or(
         ...tokenVariants(token).flatMap((variant) => {
           const pattern = `%${escapeLikePattern(variant)}%`;
-          return searchableColumns.map((column) => matchesPattern(column, pattern));
+          return [
+            ...searchableColumns.map((column) => matchesPattern(column, pattern)),
+            // «BL20-4» باید «BL 20-4» و «پرشرسوئیچ» «پرشر سوئیچ» را پیدا کند (توضیح در search-text.ts)؛
+            // برای هم‌معنی‌ها هم، مثل صفحهٔ محصولات («دورمتغیر» ← «دور متغیر»)
+            ...(wantsCompactMatch(variant) ? compactModelMatches(variant) : []),
+          ];
         }),
-        // «BL20-4» باید «BL 20-4» و «پرشرسوئیچ» «پرشر سوئیچ» را پیدا کند (توضیح در search-text.ts)
-        ...(wantsCompactMatch(token) ? compactModelMatches(token) : []),
       ) as SQL,
   );
 
@@ -161,7 +163,7 @@ export async function GET(request: Request) {
 
   if (!parsed.success) return NextResponse.json({ items: [] });
 
-  const tokens = searchTokens(parsed.data, MAX_TOKENS);
+  const tokens = catalogSearchTokens(parsed.data, MAX_TOKENS);
 
   if (tokens.length === 0) return NextResponse.json({ items: [] });
 

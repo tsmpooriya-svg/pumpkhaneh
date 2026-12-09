@@ -18,7 +18,6 @@ import {
   escapeLikePattern,
   matchesCompactPattern,
   matchesPattern,
-  searchTokens,
   wantsCompactMatch,
 } from "@/lib/search-text";
 import { cache } from "react";
@@ -42,7 +41,7 @@ import {
   type StockStatus,
 } from "@/db/schema";
 import { correctSearchTypos } from "@/modules/catalog/search-correction";
-import { tokenVariants } from "@/modules/catalog/search-synonyms";
+import { catalogSearchTokens, tokenVariants } from "@/modules/catalog/search-synonyms";
 import { PAGE_SIZE, type SortOption } from "@/lib/constants";
 
 /* -------------------------------------------------------------------------- */
@@ -279,7 +278,7 @@ export async function listProducts(filters: ProductFilters = {}) {
   const result = await listProductsMatching(filters);
   if (result.total > 0 || !filters.q) return result;
 
-  const corrected = await correctSearchTypos(searchTokens(filters.q));
+  const corrected = await correctSearchTypos(catalogSearchTokens(filters.q));
   return corrected ? listProductsMatching({ ...filters, q: corrected.join(" ") }) : result;
 }
 
@@ -310,7 +309,7 @@ async function listProductsMatching(filters: ProductFilters) {
     لازم است چون با حذف نیم‌فاصله، «آتش‌نشانی» در پایگاه داده یک واژهٔ چسبیده
     می‌شود در حالی که کاربر آن را با فاصله می‌نویسد.
   */
-  for (const token of searchTokens(q ?? "")) {
+  for (const token of catalogSearchTokens(q ?? "")) {
     // هر واژه با خودش یا یکی از هم‌معنی‌هایش (search-synonyms.ts) جور می‌شود
     conditions.push(or(...tokenVariants(token).map(tokenMatches))!);
   }

@@ -17,7 +17,7 @@
  * =============================================================================
  */
 
-import { normalizeSearchText } from "@/lib/search-text";
+import { normalizeSearchText, searchTokens } from "@/lib/search-text";
 
 const RAW_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   // پمپ فاضلاب = لجن‌کش (پمپ کف‌کش مخصوص آب آلوده)
@@ -36,7 +36,43 @@ const RAW_SYNONYMS: Readonly<Record<string, readonly string[]>> = {
   bearing: ["بلبرینگ"],
   contactor: ["کنتاکتور"],
   submersible: ["شناور", "کفکش"],
+  // نام‌های بازار که در کاتالوگ نیستند و «چیزی پیدا نشد» می‌دادند (اجرای بیست‌وپنجم)
+  // «پمپ سیرکوله» = سیرکولاتور
+  سیرکوله: ["سیرکولاتور"],
+  // «تانکر آب» = مخزن ذخیرهٔ آب (پلاستونیک)
+  تانکر: ["مخزن"],
+  // «سوپاپ پمپ» در بازار همان شیر یک‌طرفه است
+  سوپاپ: ["شیریکطرفه"],
+  // فشارسنج/مانومتر = دستهٔ «گیج فشار (درجه)»
+  فشارسنج: ["گیج"],
+  مانومتر: ["گیج"],
+  // بوستر اینورتری را «دور متغیر» هم می‌نویسند و برعکس
+  اینورتر: ["دورمتغیر"],
+  درایو: ["اینورتر", "دورمتغیر"],
+  // «پمپ آب داغ» = پمپ آب گرم
+  داغ: ["گرم"],
+  // جستجوی انگلیسی رایج
+  water: ["آب"],
+  pump: ["پمپ"],
+  tank: ["منبع", "مخزن"],
+  pressure: ["فشار"],
+  // عبارت‌های دوواژه‌ای (PHRASES پایین): «پمپ افزایش فشار» = بوستر،
+  // «پمپ کم صدا» = سایلنت، «آب‌بند پمپ» = مکانیکال سیل
+  افزایشفشار: ["بوستر"],
+  کمصدا: ["سایلنت"],
+  آببند: ["مکانیکال"],
 };
+
+/*
+  عبارت‌هایی که فقط با هم معنی دارند. «افزایش» و «فشار» جدا هر کدام باید با
+  نام محصول جور شوند (AND)، و هیچ بوستری «افزایش» در نامش ندارد؛ پس دو واژهٔ
+  کنار هم یک واژهٔ چسبیده می‌شوند که هم‌معنی خودش را دارد. واژهٔ چسبیده
+  همچنان بی‌فاصله با نام مقایسه می‌شود (wantsCompactMatch)، پس اگر روزی
+  محصولی واقعاً «افزایش فشار» در نامش داشت، باز پیدا می‌شود.
+*/
+const PHRASES = new Set(
+  ["افزایش فشار", "کم صدا", "آب بند"].map((phrase) => normalizeSearchText(phrase).toLowerCase()),
+);
 
 const SYNONYMS = new Map(
   Object.entries(RAW_SYNONYMS).map(([key, values]) => [
@@ -44,6 +80,22 @@ const SYNONYMS = new Map(
     values.map((value) => normalizeSearchText(value).toLowerCase()),
   ]),
 );
+
+/** واژه‌های جستجوی کاتالوگ: همان searchTokens، با عبارت‌های دوواژه‌ای چسبیده */
+export function catalogSearchTokens(value: string, max = 6): string[] {
+  const tokens = searchTokens(value, max + 1);
+  const merged: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const next = tokens[i + 1];
+    if (next !== undefined && PHRASES.has(`${tokens[i]} ${next}`.toLowerCase())) {
+      merged.push(tokens[i] + next);
+      i++;
+    } else {
+      merged.push(tokens[i]);
+    }
+  }
+  return merged.slice(0, max);
+}
 
 /** واژه و هم‌معنی‌هایش؛ واژهٔ بی‌هم‌معنی فقط خودش را برمی‌گرداند */
 export function tokenVariants(token: string): string[] {
