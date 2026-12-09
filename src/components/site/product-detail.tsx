@@ -105,6 +105,29 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
     toast({ title: "به سبد استعلام اضافه شد", description: product.name, tone: "success" });
   }
 
+  /*
+    خرید پمپ در ایران اغلب با فرستادن لینک برای تعمیرکار یا کارفرما تصمیم
+    گرفته می‌شود. روی موبایل پنجرهٔ اشتراک‌گذاری خود گوشی (واتس‌اپ، تلگرام،
+    ایتا…) باز می‌شود؛ جایی که نیست، لینک کپی می‌شود.
+  */
+  async function shareProduct() {
+    const url = window.location.href.split("#")[0]!;
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: product.name, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({ title: "لینک محصول کپی شد", description: "حالا می‌تونید برای کسی بفرستیدش.", tone: "success" });
+    } catch {
+      toast({ title: "کپی نشد", description: url, tone: "error" });
+    }
+  }
+
   return (
     <>
       {/* pb برای اینکه نوار چسبان موبایل روی محتوای انتهای صفحه نیفتد */}
@@ -247,6 +270,13 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
                     قیمتش به مشخصات دقیق و تعداد بستگی داره. درخواست بدید، قیمت همون روز رو بهتون می‌گیم.
                   </p>
+                  <Link
+                    href={`/contact?subject=${encodeURIComponent(`سؤال دربارهٔ ${product.name}`)}`}
+                    className="mt-2 inline-flex min-h-11 items-center gap-1 text-meta font-medium text-[var(--brand)] transition-opacity hover:opacity-80"
+                  >
+                    سؤال فنی دارید؟ اول بپرسید
+                    <span aria-hidden>←</span>
+                  </Link>
                 </div>
               )}
             </div>
@@ -301,6 +331,20 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   <circle cx="14.5" cy="16" r="1.2" />
                 </svg>
                 افزودن به سبد استعلام
+              </button>
+
+              <button
+                type="button"
+                onClick={shareProduct}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-md text-meta text-[var(--fg-muted)] transition-colors hover:text-[var(--brand)]"
+              >
+                <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <circle cx="15" cy="4.5" r="2" />
+                  <circle cx="5" cy="10" r="2" />
+                  <circle cx="15" cy="15.5" r="2" />
+                  <path d="m6.8 9 6.4-3.5M6.8 11l6.4 3.5" strokeLinecap="round" />
+                </svg>
+                فرستادن این محصول برای تعمیرکار یا همکار
               </button>
             </div>
 
