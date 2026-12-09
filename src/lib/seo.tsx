@@ -21,11 +21,29 @@ export function buildBaseMetadata(settings?: {
 
   return {
     ...baseMetadata,
+    verification: siteVerification(),
     title: { default: title, template: `%s | ${name}` },
     description,
     applicationName: name,
     openGraph: { ...baseMetadata.openGraph, siteName: name, title, description },
     twitter: { ...baseMetadata.twitter, title, description },
+  };
+}
+
+/**
+ * کد تأیید مالکیت دامنه در Google Search Console و Bing Webmaster Tools.
+ *
+ * بی این، صاحب سایت نمی‌بیند گوگل کدام صفحه‌ها را نمایه کرده، مردم با چه
+ * عبارتی محصول‌ها را پیدا می‌کنند و sitemap خوانده شده یا نه. کد از متغیر
+ * محیطی می‌آید تا بی‌تغییر کد گذاشته شود؛ خالی باشد، هیچ متایی ساخته نمی‌شود.
+ */
+function siteVerification(): Metadata["verification"] {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    ...(google ? { google } : {}),
+    ...(bing ? { other: { "msvalidate.01": bing } } : {}),
   };
 }
 
@@ -126,6 +144,7 @@ export function pageMetadata({
   description,
   path,
   image,
+  imageSize,
   noIndex,
   type = "website",
   publishedTime,
@@ -134,6 +153,8 @@ export function pageMetadata({
   description?: string;
   path: string;
   image?: string | null;
+  /** ابعاد واقعی خود `image` اگر معلوم است (عکس محصول مربع است، نه ۱۲۰۰×۶۳۰) */
+  imageSize?: { width: number | null; height: number | null } | null;
   noIndex?: boolean;
   type?: "website" | "article";
   publishedTime?: string;
@@ -141,6 +162,18 @@ export function pageMetadata({
   const desc = truncate(stripHtml(description ?? siteConfig.description), 300);
   const url = absoluteUrl(path, siteConfig.url);
   const card = ogImage(image);
+  /*
+    کارت عمومی و تصویرهای ساخته‌شده در /images/og/ هر دو ۱۲۰۰×۶۳۰اند. عکس
+    واقعی محصول یا خبر ابعاد خودش را دارد (عکس سازنده ۱۲۰۰×۱۲۰۰)؛ اعلام
+    ۱۲۰۰×۶۳۰ برای آن باعث می‌شد تلگرام، واتس‌اپ و لینکدین پیش‌نمایش را با
+    نسبت غلط بکشند یا ببرند. ابعاد نامعلوم اصلاً اعلام نمی‌شود.
+  */
+  const cardSize =
+    card === OG_FALLBACK || card.startsWith("/images/og/")
+      ? { width: 1200, height: 630 }
+      : imageSize?.width && imageSize.height
+        ? { width: imageSize.width, height: imageSize.height }
+        : {};
 
   return {
     title,
@@ -154,7 +187,7 @@ export function pageMetadata({
       description: desc,
       siteName: siteConfig.name,
       locale: siteConfig.locale,
-      images: [{ url: card, alt: title, width: 1200, height: 630 }],
+      images: [{ url: card, alt: title, ...cardSize }],
       ...(publishedTime ? { publishedTime } : {}),
     },
     twitter: {
@@ -206,6 +239,8 @@ export function organizationJsonLd(settings?: {
     name: siteConfig.legalName,
     alternateName: settings?.name ?? siteConfig.name,
     url: siteConfig.url,
+    // لوگوی خود سایت (همان آیکن ۵۱۲ مانیفست): گوگل آن را کنار نام فروشگاه در نتایج نشان می‌دهد
+    logo: absoluteUrl("/brand/icon-512.png", siteConfig.url),
     description: settings?.description ?? siteConfig.description,
     // فقط وقتی سال تأسیس واقعی ثبت شده باشد در داده ساختاریافته منتشر می‌شود
     ...(siteConfig.foundedYear ? { foundingDate: String(siteConfig.foundedYear) } : {}),
@@ -260,13 +295,31 @@ export function breadcrumbJsonLd(items: { name: string; href: string }[]) {
   };
 }
 
+/**
+ * عکس‌های Product: عکس‌های واقعی گالری (نه طرح SVG جانشین)، بی‌تکرار و مطلق.
+ * وقتی عکس واقعی نیست همان تصویر OG ساخته‌شده برای طرح به کار می‌رود.
+ */
+function productJsonLdImages(images: string[] | undefined, fallback: string | null | undefined): string | string[] {
+  const real = [...new Set((images ?? []).filter((url) => url && !url.endsWith(".svg")))];
+  if (real.length === 0) return absoluteUrl(ogImage(fallback), siteConfig.url);
+  const absolute = real.map((url) => (/^https?:\/\//.test(url) ? url : absoluteUrl(url, siteConfig.url)));
+  return absolute.length === 1 ? absolute[0] : absolute;
+}
+
 export function productJsonLd(product: {
   name: string;
   slug: string;
   description?: string | null;
   sku?: string | null;
+  /** کد مدل سازنده — همان چیزی که خریدار از روی پلاک پمپ در گوگل می‌زند */
+  model?: string | null;
   brandName?: string | null;
+  categoryName?: string | null;
   image?: string | null;
+  /** همهٔ عکس‌های گالری به همان ترتیب؛ اگر خالی بود `image` به کار می‌رود */
+  images?: string[];
+  /** مشخصات فنی ثبت‌شده (دبی، ارتفاع، توان…) با واحدشان */
+  specs?: { label: string; value: string; unit?: string | null }[];
   price?: number | null;
   priceMode: string;
   stockStatus: string;
@@ -284,8 +337,24 @@ export function productJsonLd(product: {
     name: product.name,
     description: truncate(stripHtml(product.description ?? ""), 400) || undefined,
     sku: product.sku ?? undefined,
+    mpn: product.model?.trim() || undefined,
     brand: product.brandName ? { "@type": "Brand", name: product.brandName } : undefined,
-    image: absoluteUrl(ogImage(product.image), siteConfig.url),
+    category: product.categoryName ?? undefined,
+    image: productJsonLdImages(product.images, product.image),
+    /*
+      مشخصات فنی به زبان ماشین: گوگل این‌ها را برای فهم «پمپ ۱ اسب ۴۵ متری»
+      و مقایسهٔ محصول به کار می‌برد. فقط همان داده‌ای که روی صفحه هست.
+    */
+    additionalProperty: product.specs?.length
+      ? product.specs
+          .filter((spec) => spec.label.trim() && spec.value.trim())
+          .map((spec) => ({
+            "@type": "PropertyValue",
+            name: spec.label,
+            value: spec.value,
+            unitText: spec.unit?.trim() || undefined,
+          }))
+      : undefined,
     url: absoluteUrl(`/products/${product.slug}`, siteConfig.url),
     /*
       Offer فقط وقتی می‌آید که قیمتی برای گفتن باشد.
@@ -333,7 +402,8 @@ export function articleJsonLd(post: {
     "@type": "Article",
     headline: post.title,
     description: post.excerpt ?? undefined,
-    image: post.coverUrl ? absoluteUrl(post.coverUrl, siteConfig.url) : undefined,
+    // گوگل SVG را تصویر Article نمی‌پذیرد؛ همان نگاشت og:image (طرح SVG → PNG ساخته‌شده)
+    image: post.coverUrl ? absoluteUrl(ogImage(post.coverUrl), siteConfig.url) : undefined,
     datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
     author: { "@type": "Organization", name: post.authorName ?? siteConfig.legalName },
     publisher: { "@id": `${siteConfig.url}/#organization` },

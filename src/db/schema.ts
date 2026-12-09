@@ -1155,6 +1155,35 @@ export const pageViews = pgTable(
   ],
 );
 
+/**
+ * رویدادهای قیف فروش.
+ *
+ * بازدید صفحه فقط می‌گوید مردم کجا رفتند؛ این جدول می‌گوید کجا قصد خرید نشان
+ * دادند — محصولی را به سبد استعلام افزودند یا روی شماره تلفن/واتس‌اپ زدند.
+ * ثبت استعلام و پیام تماس جدا ثبت نمی‌شوند؛ خودشان در orders و
+ * contact_messages هستند. بدون این دو رویداد، مدیر سایت نمی‌بیند مشتری میان
+ * «دیدن محصول» و «ثبت استعلام» کجا رها می‌کند، و تماس تلفنی — مهم‌ترین مسیر
+ * فروش کالای استعلامی — اصلاً هیچ ردی نمی‌گذارد.
+ *
+ * همان قاعدهٔ page_views: IP ذخیره نمی‌شود، visitor درهم روزانه است.
+ */
+export const siteEvents = pgTable(
+  "site_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** cart_add | contact_click */
+    name: varchar("name", { length: 24 }).notNull(),
+    /** مسیری که رویداد در آن رخ داد، بدون کوئری‌استرینگ */
+    path: varchar("path", { length: 200 }).notNull(),
+    /** cart_add: نامک محصول · contact_click: tel | whatsapp | telegram | email | sms */
+    detail: varchar("detail", { length: 200 }),
+    /** درهم روزانه، همان مقدار page_views برای همان بازدیدکننده در همان روز */
+    visitor: varchar("visitor", { length: 16 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("site_events_name_idx").on(t.name, t.createdAt)],
+);
+
 /** شمارنده اتمی برای تولید شماره سفارش بدون تداخل */
 export const counters = pgTable("counters", {
   key: varchar("key", { length: 48 }).primaryKey(),

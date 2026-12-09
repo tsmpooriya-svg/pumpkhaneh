@@ -6,6 +6,7 @@ import {
   CustomerHistory,
   OrderTimeline,
   OrderWorkflow,
+  PaymentStatusPicker,
   QuoteBuilder,
 } from "@/components/admin/order-workspace";
 import { AdminPageHeader, Panel, StatusBadge } from "@/components/admin/ui";
@@ -49,6 +50,12 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
               تماس با مشتری
             </a>
             <Link
+              href={`/admin/orders/${order.id}/proforma`}
+              className="flex h-10 items-center rounded-md border border-[var(--border-subtle)] px-4 text-sm transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+            >
+              پیش‌فاکتور چاپی
+            </Link>
+            <Link
               href="/admin/orders"
               className="flex h-10 items-center rounded-md border border-[var(--border-subtle)] px-4 text-sm transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
             >
@@ -59,7 +66,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
       />
 
       <div className="mb-4">
-        <OrderWorkflow orderId={order.id} status={order.status} priority={order.priority} />
+        <OrderWorkflow orderId={order.id} status={order.status} priority={order.priority} total={order.total} />
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[1fr_22rem] xl:items-start">
@@ -164,6 +171,7 @@ export default async function OrderDetailPage({ params }: { params: Params }) {
             <div className="space-y-3">
               <QuoteBuilder orderId={order.id} items={items} />
               <AssigneePicker orderId={order.id} currentId={order.assignedToId} staff={staff} />
+              <PaymentStatusPicker orderId={order.id} current={order.paymentStatus} />
             </div>
           </Panel>
 

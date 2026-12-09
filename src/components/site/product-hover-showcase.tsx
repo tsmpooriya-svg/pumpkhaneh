@@ -142,7 +142,8 @@ export function ProductHoverShowcase({
       </div>
 
       {/* بندانگشتی‌ها */}
-      <div role="tablist" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-5 pb-5 pt-6">
+      {/* toolbar نه tablist: هر کارت کنار دکمهٔ انتخاب، پیوند «مشاهده» هم دارد که فرزند مجاز tablist نیست */}
+      <div role="toolbar" aria-label={label} className="relative z-10 grid grid-cols-6 gap-3 px-5 pb-5 pt-6">
         {products.map((item, index) => {
           const selected = index === active;
           const inStock = item.stockStatus === "IN_STOCK" || item.stockStatus === "LOW_STOCK";
@@ -172,8 +173,7 @@ export function ProductHoverShowcase({
                   thumbs.current[index] = el;
                 }}
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 tabIndex={selected ? 0 : -1}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
@@ -324,24 +324,26 @@ function SpecCallouts({ product }: { product: ProductCardData }) {
     ? product.keySpecs
     : [{ label: "دسته", value: product.categoryName, unit: null }];
   return (
-    <dl className="flex flex-col gap-2.5">
+    // فهرست به‌جای dl: هر برچسب در جعبهٔ خودش است و dt/dd درون div تودرتو در HTML مجاز نیست
+    <div role="list" className="flex flex-col gap-2.5">
       {rows.map((spec, index) => (
         <div
           key={spec.label}
+          role="listitem"
           className="showcase-callout relative flex items-center gap-3"
           style={{ animationDelay: `${80 + index * 70}ms` }}
         >
           <div className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
-            <dt className="text-micro text-[var(--fg-subtle)]">{spec.label}</dt>
-            <dd className="mt-0.5 truncate font-display text-base font-bold text-[var(--fg-primary)]">
+            <div className="text-micro text-[var(--fg-subtle)]">{spec.label}</div>
+            <div className="mt-0.5 truncate font-display text-base font-bold text-[var(--fg-primary)]">
               {spec.value}
               {spec.unit && <span className="ms-1 text-micro font-normal text-[var(--fg-muted)]">{spec.unit}</span>}
-            </dd>
+            </div>
           </div>
           <span aria-hidden className="h-px min-w-6 flex-1 bg-gradient-to-l from-[var(--border-brand)] to-transparent" />
           <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[var(--brand)] shadow-[0_0_0_4px_var(--brand-soft)]" />
         </div>
       ))}
-    </dl>
+    </div>
   );
 }

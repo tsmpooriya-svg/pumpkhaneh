@@ -140,9 +140,39 @@ function svgToUrl(text: string) {
 
 const logoUrl = (logo: string) => (isMarkup(logo) ? svgToUrl(logo) : logo)
 
+/*
+ * پمپ خانه — کارایی: ساختن بافت و SDF لوگو (۱۰۲۴×۱۰۲۴) روی گوشی میان‌رده با CPU
+ * کند یک کار پیوستهٔ ~۰.۸ تا ۰.۹ ثانیه‌ای روی رشتهٔ اصلی بود، درست وقتی صفحهٔ
+ * اول در حال آماده شدن است (TBT بالا، لمس و اسکرول بی‌پاسخ). همان محاسبه حالا
+ * تکه‌تکه (هر تکه حداکثر ~۸ میلی‌ثانیه) انجام می‌شود و بینش رشته به مرورگر پس
+ * داده می‌شود؛ نتیجه بیت‌به‌بیت همان است، فقط کار بلند دیگر رشته را قفل نمی‌کند.
+ */
+const SLICE_MS = 8
+
+function yieldToMain(): Promise<void> {
+  const sched = (globalThis as { scheduler?: { yield?: () => Promise<void> } }).scheduler
+  if (sched?.yield) return sched.yield()
+  return new Promise((resolve) => {
+    const ch = new MessageChannel()
+    ch.port1.onmessage = () => resolve()
+    ch.port2.postMessage(null)
+  })
+}
+
+/** هر چند ردیف یک‌بار صدا زده می‌شود؛ اگر سهم این تکه تمام شده، رشته را پس می‌دهد */
+function slicer() {
+  let start = performance.now()
+  return async () => {
+    if (performance.now() - start < SLICE_MS) return
+    await yieldToMain()
+    start = performance.now()
+  }
+}
+
 // Draws the source into a TEX×TEX canvas, cropped to its visible pixels and fitted into the logo box.
 // Opaque images (JPG, flat PNG) get their corner colour keyed out so the mark becomes the shape.
-function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
+async function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
+  const pause = slicer()
   const tmp = document.createElement("canvas")
   tmp.width = tmp.height = TEX
   const tc = tmp.getContext("2d", { willReadFrequently: true })!
@@ -160,6 +190,7 @@ function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
 
   let x0 = TEX, y0 = TEX, x1 = -1, y1 = -1
   for (let y = 0; y < TEX; y++) {
+    if ((y & 15) === 0) await pause()
     for (let x = 0; x < TEX; x++) {
       const i = (y * TEX + x) * 4
       const a = opaque ? keyAlpha(d[i], d[i + 1], d[i + 2]) * 255 : d[i + 3]
@@ -184,20 +215,25 @@ function fitToTexture(source: CanvasImageSource, sw: number, sh: number) {
   if (opaque) {
     const im = oc.getImageData(0, 0, TEX, TEX)
     const e = im.data
-    for (let i = 0; i < e.length; i += 4) e[i + 3] = Math.round(e[i + 3] * keyAlpha(e[i], e[i + 1], e[i + 2]))
+    for (let i = 0; i < e.length; i += 4) {
+      if ((i & 0xffff) === 0) await pause()
+      e[i + 3] = Math.round(e[i + 3] * keyAlpha(e[i], e[i + 1], e[i + 2]))
+    }
     oc.putImageData(im, 0, 0)
   }
   return out
 }
 
 // Signed distance field from alpha (TinySDF method): + outside, − inside, in texture units.
-function buildSdf(canvas: HTMLCanvasElement) {
+async function buildSdf(canvas: HTMLCanvasElement) {
+  const pause = slicer()
   const n = TEX * TEX
   const alpha = canvas.getContext("2d", { willReadFrequently: true })!.getImageData(0, 0, TEX, TEX).data
   const INF = 1e20
   const outer = new Float64Array(n)
   const inner = new Float64Array(n)
   for (let i = 0; i < n; i++) {
+    if ((i & 0x3fff) === 0) await pause()
     const a = alpha[i * 4 + 3] / 255
     if (a >= 1) { outer[i] = 0; inner[i] = INF }
     else if (a <= 0) { outer[i] = INF; inner[i] = 0 }
@@ -210,16 +246,25 @@ function buildSdf(canvas: HTMLCanvasElement) {
   const f = new Float64Array(TEX)
   const z = new Float64Array(TEX + 1)
   const v = new Uint16Array(TEX)
-  edt(outer, f, v, z, INF)
-  edt(inner, f, v, z, INF)
+  await edt(outer, f, v, z, INF, pause)
+  await edt(inner, f, v, z, INF, pause)
   const sdf = new Float32Array(n)
-  for (let i = 0; i < n; i++) sdf[i] = (Math.sqrt(outer[i]) - Math.sqrt(inner[i])) / TEX
+  for (let i = 0; i < n; i++) {
+    if ((i & 0x3fff) === 0) await pause()
+    sdf[i] = (Math.sqrt(outer[i]) - Math.sqrt(inner[i])) / TEX
+  }
   return sdf
 }
 
-function edt(grid: Float64Array, f: Float64Array, v: Uint16Array, z: Float64Array, INF: number) {
-  for (let x = 0; x < TEX; x++) edt1d(grid, x, TEX, f, v, z, INF)
-  for (let y = 0; y < TEX; y++) edt1d(grid, y * TEX, 1, f, v, z, INF)
+async function edt(grid: Float64Array, f: Float64Array, v: Uint16Array, z: Float64Array, INF: number, pause: () => Promise<void>) {
+  for (let x = 0; x < TEX; x++) {
+    if ((x & 15) === 0) await pause()
+    edt1d(grid, x, TEX, f, v, z, INF)
+  }
+  for (let y = 0; y < TEX; y++) {
+    if ((y & 15) === 0) await pause()
+    edt1d(grid, y * TEX, 1, f, v, z, INF)
+  }
 }
 
 function edt1d(grid: Float64Array, offset: number, stride: number, f: Float64Array, v: Uint16Array, z: Float64Array, INF: number) {
@@ -253,9 +298,9 @@ const logoCache = new Map<string, Promise<LogoData>>()
 function loadLogo(logo: string) {
   let job = logoCache.get(logo)
   if (!job) {
-    job = loadImage(logoUrl(logo)).then((img) => {
-      const canvas = fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX)
-      return { canvas, sdf: buildSdf(canvas) }
+    job = loadImage(logoUrl(logo)).then(async (img) => {
+      const canvas = await fitToTexture(img, img.naturalWidth || TEX, img.naturalHeight || TEX)
+      return { canvas, sdf: await buildSdf(canvas) }
     })
     logoCache.set(logo, job)
     job.catch(() => logoCache.delete(logo))
@@ -900,6 +945,19 @@ export function GlassIconReveal({
 
   React.useEffect(() => {
     let cancelled = false
+    // پمپ خانه — کارایی: بدون WebGL2 فقط خود عکس لوگو نشان داده می‌شود؛ ساختن
+    // بافت و SDF (پرهزینه‌ترین کار این فایل) آن‌جا هیچ استفاده‌ای ندارد.
+    if (!engineRef.current) {
+      loadImage(logoUrl(logo)).then(
+        () => {
+          if (!cancelled) onStartRef.current?.()
+        },
+        (err) => console.error(err),
+      )
+      return () => {
+        cancelled = true
+      }
+    }
     loadLogo(logo).then(
       (data) => {
         if (cancelled) return
@@ -1128,7 +1186,9 @@ export type PumpkhanehGlassRevealProps = Omit<GlassIconRevealProps, "logo">
 export function PumpkhanehGlassReveal({ tuning, ...props }: PumpkhanehGlassRevealProps) {
   return (
     <GlassIconReveal
-      logo="/brand/p-icon.png"
+      // همان p-icon.png به‌صورت WebP بی‌اتلاف (پیکسل‌به‌پیکسل یکی، ۵۸KB به‌جای ۷۶KB)؛
+      // لایهٔ بارگذاری تا رسیدن همین بافت صبر می‌کند
+      logo="/brand/p-icon.webp"
       label="پمپ خانه"
       look="dark"
       originalColors

@@ -84,4 +84,6 @@ export const BODY_LIMITS = {
   subscribe: 8 * 1024,
   /** یک مسیر و یک ارجاع‌دهنده */
   view: 4 * 1024,
+  /** یک رویداد: نام، مسیر و نامک محصول */
+  event: 4 * 1024,
 } as const;

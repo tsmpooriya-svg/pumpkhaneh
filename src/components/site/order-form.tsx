@@ -52,6 +52,16 @@ export function OrderForm({
     if (state.status === "success") onSuccess?.();
   }, [state.status, onSuccess]);
 
+  /*
+    ثبت ناموفق: مکان‌نما به اولین خانهٔ غلط می‌رود. روی موبایل پیام خطا ممکن
+    است بالاتر از جایی باشد که کاربر دکمه را زده، و بدون این، فقط می‌بیند که
+    «هیچ اتفاقی نیفتاد».
+  */
+  React.useEffect(() => {
+    if (!state.errors) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
+
   const subtotal = lines.reduce(
     (sum, line) => sum + (line.unitPrice ? line.unitPrice * line.quantity : 0),
     0,
@@ -272,6 +282,19 @@ function OrderSuccess({
 }) {
   // لحظهٔ ثبت؛ فقط بعد از پاسخ سرور ساخته می‌شود، پس ناهمخوانی هیدریشن ندارد
   const [submittedAt] = React.useState(() => formatDateTime(new Date()));
+
+  /*
+    فرم بلند جایش را به این کارت کوتاه می‌دهد؛ روی موبایل صفحه همان‌جا که دکمه
+    زده شده می‌ماند و مشتری به‌جای تأییدیه، پاورقی را می‌بیند. پس کارت به دید
+    آورده می‌شود (در پنجرهٔ استعلام هم داخل همان پنجره).
+  */
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+    const { top, bottom } = card.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) card.scrollIntoView({ block: "center" });
+  }, []);
   const rows: { label: string; value: React.ReactNode; mono?: boolean }[] = [];
   if (orderNumber && orderNumber !== "—") rows.push({ label: "شماره پیگیری", value: orderNumber, mono: true });
   rows.push({ label: "نوع درخواست", value: type === "QUOTE" ? "استعلام قیمت" : "سفارش" });
@@ -279,7 +302,7 @@ function OrderSuccess({
   rows.push({ label: "تاریخ و ساعت", value: submittedAt });
 
   return (
-    <div className="confirm-card anim-pop mx-auto w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 shadow-[var(--shadow-lg)] sm:p-8">
+    <div ref={cardRef} className="confirm-card anim-pop mx-auto w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 shadow-[var(--shadow-lg)] sm:p-8">
       <div className="flex flex-col items-center text-center">
         <span className="confirm-check mb-5 grid size-14 place-items-center rounded-full border-2 border-[var(--ok)] text-[var(--ok-text)]">
           <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
@@ -323,6 +346,20 @@ function OrderSuccess({
       >
         برگشت به محصولات
       </Link>
+      {/*
+        سفارش مهمان با همین شماره به حساب مشتری وصل می‌شود؛ فقط باید بداند که
+        می‌تواند با ورود پیامکی وضعیت را ببیند، به‌جای زنگ زدن یا گم کردن شماره.
+      */}
+      <p className="mt-4 text-center text-meta leading-7 text-[var(--fg-muted)]">
+        وضعیت این درخواست رو هر وقت خواستید با همین شمارهٔ موبایل در{" "}
+        <Link
+          href="/account/orders"
+          className="font-medium text-[var(--brand-text)] underline-offset-4 hover:underline"
+        >
+          حساب من
+        </Link>{" "}
+        ببینید.
+      </p>
     </div>
   );
 }

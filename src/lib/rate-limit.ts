@@ -80,6 +80,17 @@ export function rateLimit(
   return { success: true, remaining: limit - bucket.count, retryAfterSeconds: 0 };
 }
 
+/**
+ * پس دادن یک تلاشِ شمرده‌شده — برای جایی که فقط شکست باید به سقف برسد.
+ * ورود موفق پنل نباید از سهم آن IP کم کند: چند کارشناس پشت یک IP اداری که
+ * در یک ربع ساعت هر کدام چند بار وارد می‌شوند، وگرنه با پیام «تلاش‌های ناموفق
+ * زیاد بوده» بیرون می‌ماندند بی‌آنکه رمزی را اشتباه زده باشند.
+ */
+export function refundRateLimit(key: string): void {
+  const bucket = buckets.get(key);
+  if (bucket && bucket.count > 0) bucket.count -= 1;
+}
+
 /** پیش‌تنظیم‌های رایج */
 export const RATE_LIMITS = {
   /** ثبت سفارش/استعلام: ۵ بار در ۱۰ دقیقه از هر IP */
@@ -115,6 +126,8 @@ export const RATE_LIMITS = {
    * با چند هزار ردیف جعلی بی‌معنا کند.
    */
   view: { limit: 60, windowMs: 60_000 },
+  /** رویداد قیف (افزودن به سبد، زدن روی تلفن): همان منطق بازدید */
+  event: { limit: 30, windowMs: 60_000 },
   /** کد ورود پیامکی: هر شماره ۳ بار در ۱۰ دقیقه، هر IP ۱۰ بار */
   otpPhone: { limit: 3, windowMs: 10 * 60_000 },
   otpIp: { limit: 10, windowMs: 10 * 60_000 },

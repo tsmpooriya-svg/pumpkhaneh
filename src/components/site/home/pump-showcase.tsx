@@ -276,7 +276,8 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
                   id={`${ids}-tab-${card.key}`}
                   aria-selected={front}
                   aria-controls={`${ids}-panel`}
-                  aria-label={`${type.name} — ${toFaDigits(type.productCount)} مدل`}
+                  // برچسب همان متن دیدنی کارت جلو را با همان ترتیب دارد (WCAG 2.5.3: نام دسترس‌پذیر باید متن دیدنی را در بر بگیرد)
+                  aria-label={`${type.name} ${toFaDigits(type.productCount)} مدل · ${toFaDigits(type.brandCount)} برند`}
                   tabIndex={front ? 0 : -1}
                   onMouseMove={() => setHover(col)}
                   onClick={() => (col > 0 ? step(col) : undefined)}
@@ -477,8 +478,11 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-1.5">
       <dt className="sr-only">{label}</dt>
-      <dd className="font-display text-lg font-bold text-[var(--fg-primary)]">{value}</dd>
-      {label !== "توان" && <span className="text-[var(--fg-muted)]">{label}</span>}
+      {/* برچسب دیدنی هم داخل dd است: در dl جز dt و dd فرزند دیگری مجاز نیست */}
+      <dd className="flex items-baseline gap-1.5">
+        <span className="font-display text-lg font-bold text-[var(--fg-primary)]">{value}</span>
+        {label !== "توان" && <span className="text-[var(--fg-muted)]" aria-hidden>{label}</span>}
+      </dd>
     </div>
   );
 }

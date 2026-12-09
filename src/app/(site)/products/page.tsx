@@ -13,7 +13,7 @@ import { logSearch } from "@/lib/search-log";
 import { ProductCardSkeleton } from "@/components/ui/skeleton";
 import { pageMetadata } from "@/lib/seo";
 import { SPEC_PARAM_PREFIX, parseSpecParams } from "@/lib/spec-filter-params";
-import { buildQuery } from "@/lib/utils";
+import { buildQuery, toFaDigits } from "@/lib/utils";
 import { sortFilterSchema, stockFilterSchema } from "@/lib/validation";
 import {
   getBrandBySlug,
@@ -39,15 +39,33 @@ export async function generateMetadata({
   const categorySlug = first(params.category);
   const brandSlug = first(params.brand);
   const q = first(params.q);
+  /*
+    صفحه‌های ۲ به بعدِ یک دسته canonical خودشان را می‌گیرند.
+
+    قبلاً canonical همهٔ صفحه‌ها صفحهٔ ۱ بود؛ گوگل آن‌ها را تکراری صفحهٔ ۱
+    می‌شمرد و پیوند محصولاتی که فقط در صفحهٔ ۲ به بعد هستند از دید خزنده
+    بی‌اعتبار می‌شد (راهنمای گوگل: canonical صفحهٔ اول برای صفحه‌های بعدی نگذارید).
+    عنوان هم شمارهٔ صفحه می‌گیرد تا عنوان‌ها تکراری نشوند.
+  */
+  const page = Math.max(1, Math.floor(Number(first(params.page) ?? 1)) || 1);
+  const pageSuffix = page > 1 ? `&page=${page}` : "";
+  const withPage = (title: string) => (page > 1 ? `${title} — صفحهٔ ${toFaDigits(page)}` : title);
 
   if (categorySlug) {
     const category = await getCategoryBySlug(categorySlug);
     if (category) {
       return pageMetadata({
-        title: category.metaTitle ?? `${category.name} — خرید و استعلام قیمت`,
+        title: withPage(category.metaTitle ?? `${category.name} — خرید و استعلام قیمت`),
         description: category.metaDescription ?? category.description ?? undefined,
-        path: `/products?category=${category.slug}`,
+        path: `/products?category=${category.slug}${pageSuffix}`,
       });
+    }
+    /*
+      دستهٔ ناموجود (نشانی قدیمی یا غلط تایپی) فهرستی خالی با «نتیجه‌ای پیدا
+      نشد» نشان می‌دهد؛ این صفحهٔ خالی نباید در گوگل بماند (soft 404).
+    */
+    if (!brandSlug && !q) {
+      return pageMetadata({ title: "کاتالوگ محصولات", path: "/products", noIndex: true });
     }
   }
 
@@ -55,7 +73,7 @@ export async function generateMetadata({
     const brand = await getBrandBySlug(brandSlug);
     if (brand) {
       return pageMetadata({
-        title: `محصولات ${brand.name}`,
+        title: withPage(`محصولات ${brand.name}`),
         description: brand.description ?? undefined,
         /*
           canonical عمداً به `‎/brands/{slug}` می‌رود، نه به خودِ این نشانی.
@@ -69,7 +87,8 @@ export async function generateMetadata({
           نشانی فیلتر عوض نمی‌شود و ریدایرکت هم در کار نیست: کاربر همان‌جا
           می‌ماند و فیلترش کار می‌کند.
         */
-        path: `/brands/${brand.slug}`,
+        // صفحهٔ ۲ به بعد چیزی دارد که در /brands/{slug} نیست، پس canonical خودش را می‌گیرد
+        path: page > 1 ? `/products?brand=${brand.slug}${pageSuffix}` : `/brands/${brand.slug}`,
       });
     }
   }
@@ -83,10 +102,11 @@ export async function generateMetadata({
   }
 
   return pageMetadata({
-    title: "کاتالوگ محصولات",
+    title: withPage("کاتالوگ محصولات"),
     description:
       "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، هر کدوم با کد فنی و جدول مشخصات. قیمت رو هم از همین‌جا بپرسید.",
-    path: "/products",
+    // همان قاعدهٔ دسته‌ها: صفحهٔ ۲ به بعدِ کل کاتالوگ هم canonical خودش را می‌گیرد
+    path: page > 1 ? `/products?page=${page}` : "/products",
   });
 }
 
@@ -210,9 +230,14 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
           </aside>
 
           <div>
-            <Suspense fallback={null}>
-              <ProductToolbar total={total} filtersSlot={filtersPanel} />
-            </Suspense>
+            {/*
+              بدون Suspense: این صفحه پویاست (searchParams)، پس useSearchParams
+              روی سرور مقدار دارد و چیزی معلق نمی‌شود. با Suspense، React این
+              نوار را پشت مرز بزرگ ستون فیلتر به ته جریان HTML می‌فرستاد؛ روی
+              اینترنت کند کارت‌ها زودتر رنگ می‌خوردند و نوار بعداً بالایشان
+              می‌نشست و ~۹۴px پایین هلشان می‌داد (CLS ۰٫۰۵۷ روی موبایل).
+            */}
+            <ProductToolbar total={total} filtersSlot={filtersPanel} />
 
             {items.length === 0 ? (
               <EmptyResults query={filters.q} hasActiveFilters={hasActiveFilters} />

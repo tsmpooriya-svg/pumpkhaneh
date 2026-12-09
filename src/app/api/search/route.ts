@@ -8,12 +8,17 @@ import { getClientIp } from "@/lib/auth";
 import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { logSearch } from "@/lib/search-log";
 import {
+  compactModelText,
   escapeLikePattern,
+  looksLikeModelCode,
+  matchesCompactPattern,
   matchesPattern,
   normalizedColumn,
-  searchTokens,
+  wantsCompactMatch,
 } from "@/lib/search-text";
 import { searchQuerySchema } from "@/lib/validation";
+import { correctSearchTypos } from "@/modules/catalog/search-correction";
+import { catalogSearchTokens, tokenVariants } from "@/modules/catalog/search-synonyms";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +45,110 @@ function scoreWhen(condition: SQL, weight: number): SQL {
   return sql`case when ${condition} then ${weight}::int else 0 end`;
 }
 
+/** کد مدل/SKU/نام بدون فاصله و خط تیره، در برابر واژهٔ بی‌جداکنندهٔ کاربر */
+function compactModelMatches(text: string): SQL[] {
+  const pattern = `%${escapeLikePattern(compactModelText(text))}%`;
+  return [
+    matchesCompactPattern(products.model, pattern),
+    matchesCompactPattern(products.sku, pattern),
+    matchesCompactPattern(products.name, pattern),
+  ];
+}
+
+/** همان پرس‌وجوی رتبه‌دار برای یک دسته واژه */
+async function findProducts(tokens: string[]) {
+  const searchableColumns: AnyColumn[] = [
+    products.name,
+    products.model,
+    products.sku,
+    products.shortDescription,
+    categories.name,
+    brands.name,
+    brands.latinName,
+  ];
+
+  const tokenPatterns = tokens.map((token) => `%${escapeLikePattern(token)}%`);
+
+  // هر واژه با خودش یا یکی از هم‌معنی‌هایش (search-synonyms.ts) جور می‌شود؛ رتبه با واژهٔ خود کاربر
+  const tokenConditions = tokens.map(
+    (token) =>
+      or(
+        ...tokenVariants(token).flatMap((variant) => {
+          const pattern = `%${escapeLikePattern(variant)}%`;
+          return [
+            ...searchableColumns.map((column) => matchesPattern(column, pattern)),
+            // «BL20-4» باید «BL 20-4» و «پرشرسوئیچ» «پرشر سوئیچ» را پیدا کند (توضیح در search-text.ts)؛
+            // برای هم‌معنی‌ها هم، مثل صفحهٔ محصولات («دورمتغیر» ← «دور متغیر»)
+            ...(wantsCompactMatch(variant) ? compactModelMatches(variant) : []),
+          ];
+        }),
+      ) as SQL,
+  );
+
+  // عبارت کامل پس از یکسان‌سازی: ZWNJ حذف، ارقام فارسی به لاتین، فاصله‌ها یکی
+  const phrase = tokens.join(" ");
+  const phraseExact = phrase.toLowerCase();
+  const phrasePrefix = `${escapeLikePattern(phrase)}%`;
+  const phraseContains = `%${escapeLikePattern(phrase)}%`;
+
+  const scoreParts: SQL[] = [
+    scoreWhen(sql`lower(${normalizedColumn(products.name)}) = ${phraseExact}`, WEIGHT.nameExact),
+    scoreWhen(matchesPattern(products.name, phrasePrefix), WEIGHT.namePrefix),
+    scoreWhen(
+      or(
+        matchesPattern(products.name, phraseContains),
+        // «لجن‌کش» با نیم‌فاصله حالا دو واژه است؛ نام «لجن‌کش» کاتالوگ چسبیده می‌ماند
+        matchesCompactPattern(products.name, `%${escapeLikePattern(compactModelText(phrase))}%`),
+      ) as SQL,
+      WEIGHT.nameContains,
+    ),
+    ...tokenPatterns.map((pattern) => scoreWhen(matchesPattern(products.name, pattern), WEIGHT.nameToken)),
+    scoreWhen(
+      sql`lower(${normalizedColumn(brands.name)}) = ${phraseExact} or lower(${normalizedColumn(brands.latinName)}) = ${phraseExact}`,
+      WEIGHT.brandExact,
+    ),
+    scoreWhen(
+      or(
+        matchesPattern(products.model, phraseContains),
+        matchesPattern(products.sku, phraseContains),
+        ...(looksLikeModelCode(phrase) ? compactModelMatches(phrase) : []),
+      ) as SQL,
+      WEIGHT.modelOrSku,
+    ),
+    scoreWhen(
+      or(matchesPattern(brands.name, phraseContains), matchesPattern(brands.latinName, phraseContains)) as SQL,
+      WEIGHT.brandContains,
+    ),
+    scoreWhen(matchesPattern(categories.name, phraseContains), WEIGHT.category),
+    scoreWhen(matchesPattern(products.shortDescription, phraseContains), WEIGHT.description),
+  ];
+
+  const relevance = sql`(${sql.join(scoreParts, sql` + `)})`;
+
+  return db
+    .select({
+      id: products.id,
+      name: products.name,
+      slug: products.slug,
+      model: products.model,
+      price: products.price,
+      priceMode: products.priceMode,
+      categoryName: categories.name,
+      brandName: brands.name,
+      imageUrl: sql<string | null>`(
+        select pi.url from product_images pi
+        where pi.product_id = products.id
+        order by pi.is_primary desc, pi.position asc limit 1
+      )`,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(and(eq(products.status, "PUBLISHED"), ...tokenConditions))
+    .orderBy(desc(relevance), desc(products.isFeatured), desc(products.viewCount), asc(products.id))
+    .limit(8);
+}
+
 /** جستجوی سریع برای دیالوگ Ctrl+K — حداکثر ۸ نتیجه */
 export async function GET(request: Request) {
   const headerList = await headers();
@@ -54,54 +163,9 @@ export async function GET(request: Request) {
 
   if (!parsed.success) return NextResponse.json({ items: [] });
 
-  const tokens = searchTokens(parsed.data, MAX_TOKENS);
+  const tokens = catalogSearchTokens(parsed.data, MAX_TOKENS);
 
   if (tokens.length === 0) return NextResponse.json({ items: [] });
-
-  const searchableColumns: AnyColumn[] = [
-    products.name,
-    products.model,
-    products.sku,
-    products.shortDescription,
-    categories.name,
-    brands.name,
-    brands.latinName,
-  ];
-
-  const tokenPatterns = tokens.map((token) => `%${escapeLikePattern(token)}%`);
-
-  const tokenConditions = tokenPatterns.map(
-    (pattern) => or(...searchableColumns.map((column) => matchesPattern(column, pattern))) as SQL,
-  );
-
-  // عبارت کامل پس از یکسان‌سازی: ZWNJ حذف، ارقام فارسی به لاتین، فاصله‌ها یکی
-  const phrase = tokens.join(" ");
-  const phraseExact = phrase.toLowerCase();
-  const phrasePrefix = `${escapeLikePattern(phrase)}%`;
-  const phraseContains = `%${escapeLikePattern(phrase)}%`;
-
-  const scoreParts: SQL[] = [
-    scoreWhen(sql`lower(${normalizedColumn(products.name)}) = ${phraseExact}`, WEIGHT.nameExact),
-    scoreWhen(matchesPattern(products.name, phrasePrefix), WEIGHT.namePrefix),
-    scoreWhen(matchesPattern(products.name, phraseContains), WEIGHT.nameContains),
-    ...tokenPatterns.map((pattern) => scoreWhen(matchesPattern(products.name, pattern), WEIGHT.nameToken)),
-    scoreWhen(
-      sql`lower(${normalizedColumn(brands.name)}) = ${phraseExact} or lower(${normalizedColumn(brands.latinName)}) = ${phraseExact}`,
-      WEIGHT.brandExact,
-    ),
-    scoreWhen(
-      or(matchesPattern(products.model, phraseContains), matchesPattern(products.sku, phraseContains)) as SQL,
-      WEIGHT.modelOrSku,
-    ),
-    scoreWhen(
-      or(matchesPattern(brands.name, phraseContains), matchesPattern(brands.latinName, phraseContains)) as SQL,
-      WEIGHT.brandContains,
-    ),
-    scoreWhen(matchesPattern(categories.name, phraseContains), WEIGHT.category),
-    scoreWhen(matchesPattern(products.shortDescription, phraseContains), WEIGHT.description),
-  ];
-
-  const relevance = sql`(${sql.join(scoreParts, sql` + `)})`;
 
   /*
     قطعی پایگاه داده نباید این مسیر را به ۵۰۰ با بدنهٔ خالی تبدیل کند؛ کلاینت
@@ -110,30 +174,15 @@ export async function GET(request: Request) {
     هیچ نتیجهٔ ساختگی برنمی‌گردد؛ فهرست خالی یعنی خالی.
   */
   let items;
+  const phrase = tokens.join(" ");
 
   try {
-    items = await db
-      .select({
-        id: products.id,
-        name: products.name,
-        slug: products.slug,
-        model: products.model,
-        price: products.price,
-        priceMode: products.priceMode,
-        categoryName: categories.name,
-        brandName: brands.name,
-        imageUrl: sql<string | null>`(
-          select pi.url from product_images pi
-          where pi.product_id = products.id
-          order by pi.is_primary desc, pi.position asc limit 1
-        )`,
-      })
-      .from(products)
-      .innerJoin(categories, eq(products.categoryId, categories.id))
-      .leftJoin(brands, eq(products.brandId, brands.id))
-      .where(and(eq(products.status, "PUBLISHED"), ...tokenConditions))
-      .orderBy(desc(relevance), desc(products.isFeatured), desc(products.viewCount), asc(products.id))
-      .limit(8);
+    items = await findProducts(tokens);
+    // هیچ نتیجه‌ای نبود: شاید نام برند یا کالا غلط تایپ شده («پدرلو»، «پمب»، «انبصاط»)
+    if (items.length === 0) {
+      const corrected = await correctSearchTypos(tokens);
+      if (corrected) items = await findProducts(corrected);
+    }
   } catch (error) {
     console.error("[search] پرس‌وجوی جستجو ناموفق بود:", error);
     return NextResponse.json({ items: [], error: "UNAVAILABLE" }, { status: 503 });

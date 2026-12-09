@@ -13,6 +13,7 @@
 import { and, eq, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 
 import { db } from "@/db";
@@ -26,6 +27,7 @@ import {
 } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { AuthError, requireWritePermission } from "@/lib/auth";
+import { newTicketMessage, notifyStaff } from "@/lib/notify";
 import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { toFaDigits } from "@/lib/utils";
 import { toFieldErrors, type FieldErrors } from "@/lib/validation";
@@ -65,7 +67,7 @@ async function nextTicketNumber(tx: Tx): Promise<string> {
     .values({ key: "ticket", value: 1 })
     .onConflictDoUpdate({ target: counters.key, set: { value: sql`${counters.value} + 1` } })
     .returning();
-  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric" })
+  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", timeZone: "Asia/Tehran" })
     .format(new Date())
     .replace(/\D/g, "");
   return `TK-${year}-${String(row!.value).padStart(4, "0")}`;
@@ -130,6 +132,10 @@ export async function createTicket(_prev: TicketFormState, formData: FormData): 
     });
     return ticketNumber;
   });
+
+  // مثل سفارش و پیام تماس: پیامک به تیم بعد از پاسخ، و شکستش به مشتری نمی‌رسد.
+  // بدون این، تیکت تا وقتی کسی پنل را باز نکند دیده نمی‌شد.
+  after(() => notifyStaff(newTicketMessage({ number, name: customer.fullName, phone: customer.phone })));
 
   revalidatePath("/account/tickets");
   revalidatePath("/admin/tickets");

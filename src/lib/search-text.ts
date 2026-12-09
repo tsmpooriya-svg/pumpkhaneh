@@ -81,7 +81,16 @@ export function escapeLikePattern(value: string): string {
  * تطبیقِ واژه‌به‌واژه همین شکاف را پر می‌کند.
  */
 export function searchTokens(value: string, max = 6): string[] {
-  return normalizeSearchText(value).split(/\s+/).filter(Boolean).slice(0, max);
+  /*
+    نیم‌فاصلهٔ خود کاربر مرز واژه است. «منبع تحت‌فشار» (با نیم‌فاصله، همان که
+    کیبورد فارسی می‌نویسد) یکپارچه «تحتفشار» می‌شد و در «منبع تحت فشار»
+    کاتالوگ پیدا نمی‌شد: ۰ نتیجه برای ۸۶ منبع. با شکستن، «تحت» و «فشار» هم
+    در «تحت فشار» پیدا می‌شوند و هم در «تحت‌فشار» چسبیده.
+  */
+  return normalizeSearchText(value.replace(/[\u200B\u200C]/g, " "))
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, max);
 }
 
 /** ستون، پس از همان یکسان‌سازی */
@@ -92,4 +101,50 @@ export function normalizedColumn(column: AnyColumn): SQL {
 /** ستونِ یکسان‌شده در برابر الگوی از پیش escape‌شده */
 export function matchesPattern(column: AnyColumn, pattern: string): SQL {
   return sql`${normalizedColumn(column)} ilike ${pattern}`;
+}
+
+/*
+  کد مدل بی‌جداکننده.
+
+  کاتالوگ کد مدل را همان‌طور که سازنده نوشته نگه می‌دارد: «BL 20-4»،
+  «CPJN-T1»، «WQ20-75/3». ولی کسی که کد را از روی پلاک پمپ یا فاکتور قبلی
+  تایپ می‌کند فاصله و خط تیره را جا می‌اندازد یا جابه‌جا می‌گذارد: «BL20-4»،
+  «cpjnt1». واژهٔ «BL20-4» در هیچ ستونی نیست، پس جستجو «نتیجه‌ای پیدا نشد»
+  می‌داد — درست برای خریداری که دقیق‌ترین اطلاعات را دارد.
+
+  هر دو طرف (ستون و واژهٔ کاربر) بی فاصله، خط تیره، اسلش و زیرخط مقایسه
+  می‌شوند. نقطه نگه داشته می‌شود چون بخشی از عدد است (QDX1.5) و برداشتنش
+  1.5 را با 15 یکی می‌کرد.
+*/
+const MODEL_SEPARATORS_JS = /[\s\-/_]+/g;
+const MODEL_SEPARATORS_SQL = "[[:space:]/_-]+";
+
+/** واژه‌ای که شبیه کد مدل است: هم حرف لاتین دارد هم رقم، و دست‌کم سه نویسه */
+export function looksLikeModelCode(token: string): boolean {
+  const compact = compactModelText(token);
+  return compact.length >= 3 && /[a-z]/i.test(compact) && /\d/.test(compact);
+}
+
+/** همان یکسان‌سازی جستجو، به‌علاوهٔ حذف جداکننده‌های کد مدل */
+export function compactModelText(value: string): string {
+  return normalizeSearchText(value).toLowerCase().replace(MODEL_SEPARATORS_JS, "");
+}
+
+/**
+ * واژه‌ای که باید بی‌جداکننده هم مقایسه شود: کد مدل، یا واژهٔ فارسیِ بلندی که
+ * شاید کاربر دو واژه را چسبیده نوشته باشد («پرشرسوئیچ»، «مکانیکالسیل» در برابر
+ * «پرشر سوئیچ» و «مکانیکال سیل» کاتالوگ)، یا عددِ چسبیده به واژهٔ فارسی («1اسب»).
+ * واژهٔ فارسیِ بی‌رقمِ کوتاه‌تر از پنج حرف کنار
+ * می‌ماند تا تکه‌های کوچک از وسط دو واژهٔ بی‌ربط جور نشوند.
+ */
+export function wantsCompactMatch(token: string): boolean {
+  if (looksLikeModelCode(token)) return true;
+  if (!/[\u0600-\u06FF]/.test(token)) return false;
+  // عدد چسبیده به واژهٔ فارسی («1اسب»، «2اینچ») هم دو واژهٔ کاتالوگ است
+  return token.length >= 5 || /\d/.test(token);
+}
+
+/** ستونِ یکسان‌شده و بی‌جداکننده در برابر الگوی از پیش escape‌شده */
+export function matchesCompactPattern(column: AnyColumn, pattern: string): SQL {
+  return sql`regexp_replace(${normalizedColumn(column)}, ${MODEL_SEPARATORS_SQL}, '', 'g') ilike ${pattern}`;
 }

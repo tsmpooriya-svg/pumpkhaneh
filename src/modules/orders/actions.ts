@@ -19,7 +19,7 @@ import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 
 import { db } from "@/db";
-import { newOrderMessage, notifyStaff } from "@/lib/notify";
+import { newOrderMessage, notifyCustomerOrder, notifyStaff } from "@/lib/notify";
 import {
   counters,
   customers,
@@ -89,7 +89,7 @@ async function nextOrderNumber(tx: Tx, type: OrderType): Promise<string> {
     .onConflictDoUpdate({ target: counters.key, set: { value: sql`${counters.value} + 1` } })
     .returning();
 
-  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric" })
+  const year = new Intl.DateTimeFormat("en-US-u-ca-persian", { year: "numeric", timeZone: "Asia/Tehran" })
     .format(new Date())
     .replace(/\D/g, "");
 
@@ -338,6 +338,8 @@ export async function createOrder(
         }),
       ),
     );
+    // تأیید ثبت با شمارهٔ پیگیری برای خود مشتری (فقط اگر قالبش تنظیم شده باشد)
+    after(() => notifyCustomerOrder({ type: input.type, number, phone }));
 
     return {
       status: "success",

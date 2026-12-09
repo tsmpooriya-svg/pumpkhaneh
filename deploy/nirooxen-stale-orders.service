@@ -1,0 +1,30 @@
+# =============================================================================
+#  یادآور پیامکی پرونده‌های بی‌پاسخ — با nirooxen-stale-orders.timer اجرا می‌شود
+# =============================================================================
+#  پیش‌نیاز: در /etc/nirooxen/nirooxen.env یک رمز تصادفی بگذارید و سرویس سایت
+#  را یک بار راه‌اندازی دوباره کنید:
+#      echo "CRON_SECRET=$(openssl rand -hex 24)" | sudo tee -a /etc/nirooxen/nirooxen.env
+#      sudo systemctl restart nirooxen
+#
+#  نصب:
+#      sudo cp deploy/nirooxen-stale-orders.{service,timer} /etc/systemd/system/
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now nirooxen-stale-orders.timer
+#
+#  اجرای دستی:   sudo systemctl start nirooxen-stale-orders.service
+#  نتیجه:        journalctl -u nirooxen-stale-orders -n 20 --no-pager
+# =============================================================================
+[Unit]
+Description=یادآور پیامکی استعلام‌های بی‌پاسخ نیروکسن
+After=nirooxen.service
+Requires=nirooxen.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/nirooxen/nirooxen.env
+# رمز از متغیر محیطی خوانده می‌شود و در خط فرمان (ps) دیده نمی‌شود
+ExecStart=/usr/bin/bash -c 'curl -fsS --max-time 30 -X POST -H @- http://127.0.0.1:3000/api/cron/stale-orders <<< "Authorization: Bearer $CRON_SECRET"'
+DynamicUser=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nirooxen-stale-orders

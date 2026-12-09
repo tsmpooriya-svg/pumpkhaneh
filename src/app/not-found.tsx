@@ -5,7 +5,7 @@ import { BrandMark } from "@/components/ui/brand-mark";
 export default function NotFound() {
   return (
     <div className="blueprint grain flex min-h-dvh flex-col items-center justify-center px-6 text-center">
-      <BrandMark className="mb-8 size-20" />
+      <BrandMark className="mb-8 size-20" sizes="80px" />
 
       <p className="font-mono text-[4rem] font-bold leading-none text-[var(--brand)] opacity-25">404</p>
 

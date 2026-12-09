@@ -1,0 +1,25 @@
+diff --git a/src/components/site/order-form.tsx b/src/components/site/order-form.tsx
+index 31e994f..e2efb53 100644
+--- a/src/components/site/order-form.tsx
++++ b/src/components/site/order-form.tsx
+@@ -346,6 +346,20 @@ function OrderSuccess({
+       >
+         برگشت به محصولات
+       </Link>
++      {/*
++        سفارش مهمان با همین شماره به حساب مشتری وصل می‌شود؛ فقط باید بداند که
++        می‌تواند با ورود پیامکی وضعیت را ببیند، به‌جای زنگ زدن یا گم کردن شماره.
++      */}
++      <p className="mt-4 text-center text-meta leading-7 text-[var(--fg-muted)]">
++        وضعیت این درخواست رو هر وقت خواستید با همین شمارهٔ موبایل در{" "}
++        <Link
++          href="/account/orders"
++          className="font-medium text-[var(--brand-text)] underline-offset-4 hover:underline"
++        >
++          حساب من
++        </Link>{" "}
++        ببینید.
++      </p>
+     </div>
+   );
+ }

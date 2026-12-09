@@ -49,25 +49,11 @@ export function LiquidGlassFilters() {
         </filter>
 
         {/*
-          عدسی ذره‌بین محصول: شکست قوی‌تر روی لبه، با موجی که آرام جابه‌جا
-          می‌شود تا شیشه زنده به نظر برسد. پراش رنگی مسی/طلایی، هم‌رنگ سایت.
+          فیلتر «lg-lens» (عدسی شیشه‌ای ذره‌بین، با انیمیشن SMIL بی‌پایان) این‌جا
+          بود ولی هیچ عنصری از آن استفاده نمی‌کرد (ذره‌بین ساده است — lens.tsx).
+          انیمیشن SMIL روی همهٔ صفحه‌ها هر فریم رشتهٔ اصلی را بیدار می‌کرد
+          (صفحهٔ محصول بیکار: ~۱۶٪ رشتهٔ اصلی با CPU ×۴)؛ برای همین برداشته شد.
         */}
-        <filter id="lg-lens" x="-15%" y="-15%" width="130%" height="130%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.024" numOctaves="2" seed="11" result="noise">
-            <animate
-              attributeName="baseFrequency"
-              dur="7s"
-              values="0.018 0.024;0.026 0.017;0.018 0.024"
-              repeatCount="indefinite"
-            />
-          </feTurbulence>
-          <feGaussianBlur in="noise" stdDeviation="1.2" result="soft" />
-          <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G" result="d1" />
-          <feDisplacementMap in="SourceGraphic" in2="soft" scale="44" xChannelSelector="R" yChannelSelector="G" result="d2" />
-          <feColorMatrix in="d1" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
-          <feColorMatrix in="d2" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
-          <feBlend in="r" in2="gb" mode="screen" />
-        </filter>
       </defs>
     </svg>
   );

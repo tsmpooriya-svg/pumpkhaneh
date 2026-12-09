@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: productSummary({ product, category, brand, specs }) ?? undefined,
     path: `/products/${product.slug}`,
     image: images[0]?.url ?? null,
+    imageSize: images[0] ?? null,
   });
 }
 
@@ -79,8 +80,12 @@ export default async function ProductPage({ params }: { params: Params }) {
           slug: product.slug,
           description: productSummary({ product, category, brand, specs }),
           sku: product.sku,
+          model: product.model,
           brandName: brand?.name ?? null,
+          categoryName: category.name,
           image: images[0]?.url ?? null,
+          images: images.map((image) => image.url),
+          specs: specs.map((spec) => ({ label: spec.label, value: spec.value, unit: spec.unit })),
           price: product.price,
           priceMode: product.priceMode,
           stockStatus: product.stockStatus,

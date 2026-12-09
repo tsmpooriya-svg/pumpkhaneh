@@ -7,8 +7,9 @@ import { useTransition } from "react";
 import { ConfirmDialog } from "@/components/ui/modal";
 import { useReadOnly } from "./shell";
 import { useToast } from "@/components/ui/toast";
+import { STOCK_STATUS } from "@/lib/constants";
 import { toFaDigits } from "@/lib/utils";
-import { bulkUpdateProductStatus, deleteProduct } from "@/modules/admin/actions";
+import { bulkUpdateProductStatus, bulkUpdateProductStock, deleteProduct } from "@/modules/admin/actions";
 
 /** دکمه‌های ردیف: مشاهده در سایت، ویرایش، حذف */
 export function ProductRowActions({
@@ -120,8 +121,12 @@ export function ProductBulkBar({
   }
 
   function apply(status: "PUBLISHED" | "DRAFT" | "ARCHIVED") {
+    run(() => bulkUpdateProductStatus(selected, status));
+  }
+
+  function run(action: () => Promise<{ status: string; message?: string }>) {
     startTransition(async () => {
-      const result = await bulkUpdateProductStatus(selected, status);
+      const result = await action();
       toast({
         title: result.status === "success" ? "انجام شد" : "خطا",
         description: result.message,
@@ -157,7 +162,24 @@ export function ProductBulkBar({
           {selected.length > 0 ? `${toFaDigits(selected.length)} مورد انتخاب شده` : "برای عملیات گروهی، محصولات را انتخاب کنید"}
         </span>
 
-        <div className="ms-auto flex gap-2">
+        <div className="ms-auto flex flex-wrap gap-2">
+          <select
+            aria-label="تغییر موجودی محصولات انتخاب‌شده"
+            value=""
+            disabled={selected.length === 0 || pending}
+            onChange={(e) => {
+              const stockStatus = e.target.value;
+              if (stockStatus) run(() => bulkUpdateProductStock(selected, stockStatus));
+            }}
+            className="cursor-pointer rounded-md border border-[var(--border-default)] bg-transparent px-2 py-1.5 text-micro transition-colors hover:border-[var(--border-brand)] disabled:opacity-40"
+          >
+            <option value="">تغییر موجودی…</option>
+            {Object.entries(STOCK_STATUS).map(([key, entry]) => (
+              <option key={key} value={key}>
+                {entry.label}
+              </option>
+            ))}
+          </select>
           {(["PUBLISHED", "DRAFT", "ARCHIVED"] as const).map((status) => (
             <button
               key={status}

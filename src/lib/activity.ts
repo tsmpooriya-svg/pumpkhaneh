@@ -19,7 +19,9 @@ export type ActivityAction =
   | "login_failed"
   | "logout"
   | "export"
-  | "assign";
+  | "assign"
+  /** یادآور پیامکی خودکار پروندهٔ بی‌پاسخ (src/modules/orders/stale-reminder.ts) */
+  | "remind";
 
 export async function logActivity(input: {
   userId?: string | null;

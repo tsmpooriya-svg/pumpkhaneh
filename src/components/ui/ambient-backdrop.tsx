@@ -3,6 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "@/components/theme-provider";
+import { canUseWebGL } from "@/lib/shaders/can-use-webgl";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
@@ -15,7 +16,7 @@ import { useMounted } from "@/lib/use-mounted";
  * تا آماده‌شدن WebGL، و برای «کاهش حرکت»، یک گرادیان CSS ثابت با همان رنگ‌ها
  * نمایش داده می‌شود.
  */
-const MeshGradient = dynamic(() => import("@paper-design/shaders-react").then((m) => m.MeshGradient), {
+const MeshGradient = dynamic(() => import("@/lib/shaders/mesh-gradient").then((m) => m.MeshGradient), {
   ssr: false,
 });
 
@@ -116,7 +117,7 @@ export function AmbientBackdrop({
               : "radial-gradient(60% 50% at 20% 10%, #a4522a44, transparent), radial-gradient(50% 50% at 90% 80%, #1c2a3666, transparent), #0b0b0c",
         }}
       />
-      {mounted && !reduce && seen && (
+      {mounted && !reduce && seen && canUseWebGL() && (
         <MeshGradient
           className="absolute inset-0 size-full"
           style={{ opacity: intensity }}

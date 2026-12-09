@@ -1,0 +1,20 @@
+-- عکس برای ۱ پمپ شیمجه: QDX1.5-12-0.25-F (کف‌کش کوچک فلوتردار، بدنهٔ کلاسیک QDX بی‌پسوند K/L).
+-- منبع: veligaa.com (نمایندهٔ فروش شیمجه در مالدیو، صفحهٔ «SHIMGE QDX TYPE SUBMERSIBLE PUMP» با مدل QDX1.5-17-0.37T(F)، همان سری QDX1.5 فلوتردار، بی‌واترمارک) — سامانهٔ رسمی شیمجه دیگر QDX بی‌پسوند ندارد.
+-- فقط محصولی عکس می‌گیرد که هنوز جز طرح SVG عکسی ندارد؛ عکسی که از پنل آپلود شده دست نمی‌خورد.
+CREATE TEMP TABLE _shimge_qdxf_photos (slug text PRIMARY KEY, url text NOT NULL, width int, height int, backdrop varchar(8)) ON COMMIT DROP;
+INSERT INTO _shimge_qdxf_photos (slug, url, width, height, backdrop) VALUES
+('shimge-qdx1-5-12-0-25-f', '/images/products/maker/2a29a3d51c48.webp', 1200, 1200, 'cut');
+
+WITH target AS (
+  SELECT p.id, m.url, m.width, m.height, m.backdrop
+    FROM _shimge_qdxf_photos m
+    JOIN public.products p ON p.slug = m.slug
+   WHERE NOT EXISTS (
+     SELECT 1 FROM public.product_images i
+      WHERE i.product_id = p.id AND i.url NOT LIKE '%.svg')
+), dropped AS (
+  DELETE FROM public.product_images i USING target t
+   WHERE i.product_id = t.id AND i.url LIKE '%.svg'
+)
+INSERT INTO public.product_images (product_id, url, alt, position, is_primary, width, height, backdrop)
+SELECT t.id, t.url, NULL, 0, true, t.width, t.height, t.backdrop FROM target t;

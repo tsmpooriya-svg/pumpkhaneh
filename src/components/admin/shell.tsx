@@ -77,6 +77,12 @@ const navGroups: { label: string; items: NavItem[] }[] = [
         icon: icon("M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"),
       },
       {
+        href: "/admin/catalog-health",
+        title: "سلامت کاتالوگ",
+        permission: "products",
+        icon: icon("M3 10h3l2-4.5 4 9 2-4.5h3"),
+      },
+      {
         href: "/admin/categories",
         title: "دسته‌بندی‌ها",
         permission: "categories",
@@ -270,6 +276,8 @@ export function AdminShell({
       <div
         className={cn("fixed inset-0 z-50 lg:hidden", mobileOpen ? "pointer-events-auto" : "pointer-events-none")}
         aria-hidden={!mobileOpen}
+        // بسته که هست پیوندهایش نباید با Tab فوکوس بگیرند (فوکوس روی چیزی نامرئی)؛ همان کار منوی موبایل سایت
+        inert={!mobileOpen}
       >
         <div
           onClick={() => setMobileOpen(false)}
@@ -329,6 +337,8 @@ export function AdminShell({
               <circle cx="9" cy="9" r="6" />
               <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
             </svg>
+            {/* روی موبایل متن دیدنی پنهان است و دکمه بی‌نام می‌ماند؛ این فقط برای صفحه‌خوان است */}
+            <span className="sr-only sm:hidden">رفتن به بخش</span>
             <span className="hidden flex-1 text-start sm:block">رفتن به بخش…</span>
             <kbd className="hidden rounded-md border border-[var(--border-subtle)] px-1.5 font-mono text-label sm:block">Ctrl K</kbd>
           </button>

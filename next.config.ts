@@ -48,6 +48,22 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      /*
+       * فایل‌های پوشهٔ public به‌طور پیش‌فرض «max-age=0» می‌گیرند؛ یعنی در هر بازدید
+       * دوباره، مرورگر برای هر فونت و آیکن یک رفت‌وبرگشت جدا می‌زند تا 304 بگیرد
+       * (روی اینترنت موبایل با تأخیر بالا، هر کدام چند صد میلی‌ثانیه). نام این
+       * فایل‌ها هش ندارد، پس immutable نمی‌گذاریم: مدتی تازه می‌مانند و بعد در
+       * پس‌زمینه دوباره بررسی می‌شوند (stale-while-revalidate) تا اگر فایلی با همان
+       * نام عوض شد، بازدیدکننده نسخهٔ تازه را هم بگیرد.
+       */
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=31536000" }],
+      },
+      ...["/images/:path*", "/brand/:path*", "/models/:path*", "/favicon.ico"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      })),
       {
         source: "/admin/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

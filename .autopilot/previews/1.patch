@@ -1,0 +1,31 @@
+diff --git a/src/components/site/cart-panel.tsx b/src/components/site/cart-panel.tsx
+index 0576bf8..bbb85ab 100644
+--- a/src/components/site/cart-panel.tsx
++++ b/src/components/site/cart-panel.tsx
+@@ -190,15 +190,19 @@ export function CartPanel() {
+ 
+         {lines.length > 0 && (
+           <footer className="shrink-0 border-t border-[var(--border-hairline)] bg-[var(--bg-elev-2)] p-5">
+-            <div className="mb-4 flex items-baseline justify-between">
+-              <span className="text-sm text-[var(--fg-muted)]">جمع اقلام قیمت‌دار</span>
+-              <span className="font-display text-lg font-bold text-[var(--fg-primary)]">
+-                {formatPrice(total)}
+-              </span>
+-            </div>
++            {total > 0 && (
++              <div className="mb-4 flex items-baseline justify-between">
++                <span className="text-sm text-[var(--fg-muted)]">جمع اقلام قیمت‌دار</span>
++                <span className="font-display text-lg font-bold text-[var(--fg-primary)]">
++                  {formatPrice(total)}
++                </span>
++              </div>
++            )}
+             {hasHiddenPrice && (
+               <p className="mb-4 rounded-md border border-[var(--border-brand)] bg-[var(--brand-soft)] p-3 text-xs leading-6 text-[var(--fg-secondary)]">
+-                قیمت بعضی اقلام رو بعد از چک کردن می‌گیم؛ پس این عدد هنوز نهایی نیست.
++                {total > 0
++                  ? "قیمت بعضی اقلام رو بعد از چک کردن می‌گیم؛ پس این عدد هنوز نهایی نیست."
++                  : "قیمت این اقلام رو بعد از چک کردن می‌گیم."}
+               </p>
+             )}
+             <Link

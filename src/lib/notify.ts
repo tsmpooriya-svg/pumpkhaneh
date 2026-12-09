@@ -52,6 +52,12 @@ const API_BASE = (process.env.SMS_API_BASE ?? "https://api.sms.ir").replace(/\/$
 /** قالب کد ورود مشتری؛ یک پارامتر به نام CODE */
 const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
 
+/** قالب تأیید ثبت برای خود مشتری؛ پارامترها: KIND و ORDER_NUMBER */
+const CUSTOMER_ORDER_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_CUSTOMER ?? "").trim();
+
+/** قالب خبر تغییر وضعیت برای خود مشتری؛ پارامترها: ORDER_NUMBER و STATUS */
+const CUSTOMER_STATUS_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_STATUS ?? "").trim();
+
 const TEMPLATES = {
   order: (process.env.SMSIR_TEMPLATE_ORDER ?? "").trim(),
   contact: (process.env.SMSIR_TEMPLATE_CONTACT ?? "").trim(),
@@ -315,6 +321,36 @@ export function newOrderMessage(input: {
   };
 }
 
+/**
+ * یادآور پرونده‌ای که بی‌پاسخ مانده.
+ *
+ * قالب تازه‌ای نمی‌خواهد: از همان قالب «استعلام/سفارش» با KIND = «یادآوری
+ * استعلام» می‌رود، پس پیامک می‌شود «یادآوری استعلام تازه PK-… / نام / تماس» —
+ * همان چیزی که کارشناس برای زنگ زدن لازم دارد. متن انبوه ساعت انتظار را هم دارد.
+ */
+export function staleOrderMessage(input: {
+  type: "QUOTE" | "ORDER";
+  number: string;
+  contactName: string;
+  contactPhone: string;
+  itemCount: number;
+  waitedHours: number;
+}): Notification {
+  const kind = input.type === "QUOTE" ? "استعلام" : "سفارش";
+  const phone = toEn(input.contactPhone);
+  return {
+    kind: "order",
+    text: `پمپ خانه | یادآوری: ${kind} ${input.number} ${toFa(input.waitedHours)} ساعت است بی‌پاسخ مانده · ${input.contactName} · ${phone}`,
+    parameters: {
+      KIND: slot(`یادآوری ${kind}`),
+      ORDER_NUMBER: slot(input.number),
+      NAME: slot(input.contactName),
+      PHONE: slot(phone),
+      ITEMS_COUNT: slot(String(input.itemCount)),
+    },
+  };
+}
+
 /** اعلان پیام تماس */
 export function newMessageMessage(input: { name: string; phone: string }): Notification {
   const phone = toEn(input.phone);
@@ -325,9 +361,25 @@ export function newMessageMessage(input: { name: string; phone: string }): Notif
   };
 }
 
+/**
+ * اعلان تیکت پشتیبانی تازه.
+ *
+ * قالب جدایی ندارد و از قالب «پیام تماس» (NAME و PHONE) استفاده می‌کند: برای
+ * کارشناس همان معنی را دارد — مشتری‌ای پیام گذاشته و منتظر جواب است — و صاحب
+ * سایت لازم نیست قالب تازه‌ای در sms.ir ثبت کند. متن انبوه شمارهٔ تیکت را دارد.
+ */
+export function newTicketMessage(input: { number: string; name: string; phone: string }): Notification {
+  const phone = toEn(input.phone);
+  return {
+    kind: "contact",
+    text: `پمپ خانه | تیکت پشتیبانی تازه ${input.number} از ${input.name} · ${phone}`,
+    parameters: { NAME: slot(input.name), PHONE: slot(phone) },
+  };
+}
+
 /** اعلان آزمایشی — همان مسیر سفارش، با داده‌ای که آشکارا آزمایشی است */
 export function testMessage(): Notification {
-  const stamp = new Date().toLocaleTimeString("fa-IR");
+  const stamp = new Date().toLocaleTimeString("fa-IR", { timeZone: "Asia/Tehran" });
   return newOrderMessage({
     type: "QUOTE",
     number: "TEST-0000",
@@ -357,6 +409,104 @@ export async function sendOtpSms(mobile: string, code: string): Promise<boolean>
   const send = await post(
     "/v1/send/verify",
     { mobile, templateId: OTP_TEMPLATE, parameters: [{ name: "CODE", value: code }] },
+    mobile,
+  );
+  return send.ok;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  تأیید ثبت برای خود مشتری                                                   */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * آیا پیامک تأیید به مشتری فرستاده می‌شود؟
+ *
+ * فقط با قالب Verify، به همان دلیل کد ورود: مسیر انبوه شب‌ها نمی‌فرستد و به
+ * شماره‌ای که تبلیغات را بسته نمی‌رسد. بدون قالب، بی‌صدا هیچ کاری نمی‌کند.
+ */
+export function customerOrderSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(CUSTOMER_ORDER_TEMPLATE);
+}
+
+/**
+ * پیامک «درخواستتان رسید» با شمارهٔ پیگیری، به شماره‌ای که مشتری در فرم داد.
+ *
+ * مشتری‌ای که فقط صفحهٔ تأییدیه را دیده، شمارهٔ پیگیری را با بستن مرورگر گم
+ * می‌کند و نمی‌داند درخواستش واقعاً رسیده یا نه؛ همین تردید به ثبت دوباره یا
+ * رفتن سراغ فروشندهٔ دیگر می‌کشد. هرگز پرتاب نمی‌کند و ثبت سفارش را خراب نمی‌کند.
+ */
+export async function notifyCustomerOrder(input: {
+  type: "QUOTE" | "ORDER";
+  number: string;
+  phone: string;
+}): Promise<boolean> {
+  if (!customerOrderSmsConfigured()) return false;
+  const mobile = toEn(input.phone).replace(/[^0-9]/g, "");
+  // فقط موبایل پیامک می‌گیرد؛ تلفن ثابت در فرم مجاز است ولی پیامک ندارد
+  if (!/^09\d{9}$/.test(mobile)) return false;
+  const send = await post(
+    "/v1/send/verify",
+    {
+      mobile,
+      templateId: CUSTOMER_ORDER_TEMPLATE,
+      parameters: [
+        { name: "KIND", value: slot(input.type === "QUOTE" ? "استعلام قیمت" : "سفارش") },
+        { name: "ORDER_NUMBER", value: slot(input.number) },
+      ],
+    },
+    mobile,
+  );
+  return send.ok;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  خبر تغییر وضعیت برای خود مشتری                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * وضعیت‌هایی که مشتری باید از آن‌ها باخبر شود، با متنی که در پیامک می‌نشیند.
+ *
+ * فقط گام‌هایی که مشتری کاری با آن‌ها دارد یا منتظرشان است: قیمت آماده شد
+ * (باید تصمیم بگیرد)، سفارش قطعی شد، کالا راه افتاد، و لغو. وضعیت‌های داخلی
+ * («در حال بررسی»، «آماده‌سازی») و «رد شده» (اسپم) پیامک ندارند.
+ */
+export const CUSTOMER_STATUS_SMS: Partial<Record<string, string>> = {
+  QUOTED: "قیمت اعلام شد",
+  CONFIRMED: "تأیید شد",
+  SHIPPED: "ارسال شد",
+  CANCELLED: "لغو شد",
+};
+
+export function customerStatusSmsConfigured(): boolean {
+  return PROVIDER === "smsir" && Boolean(API_KEY) && Boolean(CUSTOMER_STATUS_TEMPLATE);
+}
+
+/**
+ * پیامک «وضعیت سفارش شما: …» به موبایلی که مشتری در فرم داد.
+ *
+ * خریدار پمپ بعد از ثبت استعلام نمی‌داند کار به کجا رسیده و بیشترِ تماس‌های
+ * «چی شد؟» و رفتن سراغ فروشندهٔ دیگر از همین بی‌خبری است. هرگز پرتاب نمی‌کند؛
+ * true یعنی سرویس پیامک پذیرفت.
+ */
+export async function notifyCustomerStatus(input: {
+  status: string;
+  number: string;
+  phone: string;
+}): Promise<boolean> {
+  const label = CUSTOMER_STATUS_SMS[input.status];
+  if (!label || !customerStatusSmsConfigured()) return false;
+  const mobile = toEn(input.phone).replace(/[^0-9]/g, "");
+  if (!/^09\d{9}$/.test(mobile)) return false;
+  const send = await post(
+    "/v1/send/verify",
+    {
+      mobile,
+      templateId: CUSTOMER_STATUS_TEMPLATE,
+      parameters: [
+        { name: "ORDER_NUMBER", value: slot(input.number) },
+        { name: "STATUS", value: slot(label) },
+      ],
+    },
     mobile,
   );
   return send.ok;

@@ -33,6 +33,8 @@ export type SessionUser = {
   email: string;
   role: UserRole;
   avatarUrl: string | null;
+  /** رمزش هنوز همان رمز عمومیِ دادهٔ نمونه است؛ تا عوض نشود، پنل فقط فرم تغییر رمز را نشان می‌دهد */
+  mustChangePassword: boolean;
 };
 
 /* ------------------------------ رمز عبور --------------------------------- */
@@ -43,6 +45,27 @@ export function hashPassword(plain: string): Promise<string> {
 
 export function verifyPassword(plain: string, hash: string): Promise<boolean> {
   return bcrypt.compare(plain, hash);
+}
+
+/**
+ * هش رمزهایی که همه می‌دانند.
+ *
+ * netlify-db/0002_catalog_data.sql سه حساب نمونه (admin@ / sales@ / editor@
+ * example.com) را با همین هش می‌سازد، و رمزش (Admin@12345) در README و
+ * src/db/seed.ts آمده. روی سایت واقعی، هر کس این را بخواند می‌تواند با نقش
+ * OWNER وارد پنل شود. حساب غیرفعال نمی‌شود — شاید صاحب سایت با همین حساب کار
+ * می‌کند و قفل شدنش راه برگشت ندارد — ولی تا رمز عوض نشود، پنل در production
+ * جز فرم تغییر رمز چیزی نشان نمی‌دهد و هیچ اکشنی با مجوز اجرا نمی‌شود.
+ *
+ * مقایسهٔ رشتهٔ هش کافی است: این هش‌ها از فایل SQL ثابت آمده‌اند. در توسعه
+ * (next dev) اعمال نمی‌شود تا پنل محلی و آزمون‌های دود با دادهٔ نمونه کار کنند.
+ */
+const PUBLIC_SEED_PASSWORD_HASHES: ReadonlySet<string> = new Set([
+  "$2b$12$uRFDuxZnMr3r6WG7R/fxNe.e6Qc7skvNwFguzUqCCJwRg/DPIRfXW",
+]);
+
+export function hasPublicSeedPassword(passwordHash: string): boolean {
+  return process.env.NODE_ENV === "production" && PUBLIC_SEED_PASSWORD_HASHES.has(passwordHash);
 }
 
 /* ------------------------------- توکن‌ها ---------------------------------- */
@@ -143,6 +166,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
       role: users.role,
       avatarUrl: users.avatarUrl,
       isActive: users.isActive,
+      passwordHash: users.passwordHash,
     })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
@@ -158,6 +182,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
     email: user.email,
     role: user.role,
     avatarUrl: user.avatarUrl,
+    mustChangePassword: hasPublicSeedPassword(user.passwordHash),
   };
 });
 
@@ -168,8 +193,12 @@ export async function requireUser(): Promise<SessionUser> {
   return user;
 }
 
+const MUST_CHANGE_PASSWORD_MESSAGE =
+  "رمز این حساب هنوز رمز پیش‌فرض عمومی است. اول از «حساب من» رمز را عوض کنید.";
+
 export async function requirePermission(key: PermissionKey): Promise<SessionUser> {
   const user = await requireUser();
+  if (user.mustChangePassword) throw new AuthError(MUST_CHANGE_PASSWORD_MESSAGE);
   if (!can(user.role, key)) {
     throw new AuthError("شما به این بخش دسترسی ندارید.");
   }
@@ -178,6 +207,7 @@ export async function requirePermission(key: PermissionKey): Promise<SessionUser
 
 export async function requireWritePermission(key: PermissionKey): Promise<SessionUser> {
   const user = await requireUser();
+  if (user.mustChangePassword) throw new AuthError(MUST_CHANGE_PASSWORD_MESSAGE);
   if (!canWrite(user.role, key)) {
     throw new AuthError("حساب شما فقط اجازه مشاهده دارد و نمی‌تواند این تغییر را انجام دهد.");
   }
@@ -187,6 +217,7 @@ export async function requireWritePermission(key: PermissionKey): Promise<Sessio
 export async function requirePageAccess(key: PermissionKey): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/admin/login");
+  if (user.mustChangePassword) redirect("/admin/profile");
   if (!can(user.role, key)) redirect("/admin");
   return user;
 }
@@ -212,6 +243,18 @@ export class AuthError extends Error {
  * می‌تواند با یک هدر ساختگی سطل محدودسازی تازه بگیرد.
  */
 export function getClientIp(headerList: Headers): string | null {
+  /*
+    روی Netlify جلوی برنامه nginx نیست که X-Real-IP را بازنویسی کند؛ هر مقداری
+    که کلاینت بفرستد ممکن است دست‌نخورده برسد. Netlify فقط برای
+    x-nf-client-connection-ip تضمین می‌دهد و سرآیندهای x-nf-* را خودش
+    می‌گذارد. پس آنجا فقط همان خوانده می‌شود. بیرون از Netlify این سرآیند
+    هیچ اعتباری ندارد (هر کسی می‌تواند بفرستدش)، پس خوانده نمی‌شود.
+  */
+  if (isNetlifyRuntime()) {
+    const netlifyIp = headerList.get("x-nf-client-connection-ip")?.trim();
+    if (netlifyIp) return netlifyIp.slice(0, 60);
+  }
+
   const realIp = headerList.get("x-real-ip")?.trim();
   if (realIp) return realIp.slice(0, 60);
 
@@ -226,4 +269,17 @@ export function getClientIp(headerList: Headers): string | null {
   }
 
   return null;
+}
+
+/**
+ * آیا کد داخل توابع Netlify اجرا می‌شود؟
+ *
+ * متغیر محیطی NETLIFY فقط هنگام build هست، نه در runtime توابع. ولی runtime
+ * توابع Netlify (که سرور Next روی آن اجرا می‌شود) شیء سراسری `Netlify` را
+ * تعریف می‌کند. برای آزمون یا محیط‌های دیگر، CLIENT_IP_SOURCE=netlify هم همین
+ * را روشن می‌کند.
+ */
+function isNetlifyRuntime(): boolean {
+  if (process.env.CLIENT_IP_SOURCE === "netlify") return true;
+  return "Netlify" in globalThis;
 }

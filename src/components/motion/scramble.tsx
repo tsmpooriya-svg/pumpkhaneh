@@ -9,7 +9,7 @@ import * as React from "react";
  *
  * - روی سرور و اولین رندر، متن واقعی است (بدون hydration mismatch).
  * - با `trigger` (مثلاً هاور کارت والد) یک بار اجرا می‌شود.
- * - صفحه‌خوان همیشه متن واقعی را از aria-label می‌خواند.
+ * - صفحه‌خوان همیشه متن واقعی را از span مخفیِ بصری می‌خواند.
  */
 const GLYPHS = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789-/";
 
@@ -48,7 +48,12 @@ export function Scramble({
   }, [text, trigger]);
 
   return (
-    <span className={className} aria-label={text} dir="ltr">
+    /*
+      aria-label روی span بی‌نقش مجاز نیست و صفحه‌خوان‌ها نادیده‌اش می‌گیرند؛
+      متن واقعی به‌جایش در یک span مخفیِ بصری می‌آید.
+    */
+    <span className={className} dir="ltr">
+      <span className="sr-only">{text}</span>
       <span aria-hidden>{out}</span>
     </span>
   );

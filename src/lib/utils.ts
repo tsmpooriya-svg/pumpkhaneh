@@ -56,19 +56,29 @@ export function formatCompact(value: number): string {
 /*  تاریخ شمسی                                                                  */
 /* -------------------------------------------------------------------------- */
 
+/*
+  ساعت و روز همیشه به وقت تهران. این توابع روی سرور هم اجرا می‌شوند (پنل مدیریت،
+  سفارش‌های حساب کاربری) و سرور Netlify روی UTC است؛ بدون timeZone سفارشی که
+  ساعت ۲۳:۳۰ تهران ثبت شده، با ساعت ۲۰:۰۰ و گاهی تاریخ روز قبل نشان داده می‌شد.
+*/
+const TEHRAN = "Asia/Tehran";
+
 const jalaliDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  timeZone: TEHRAN,
   year: "numeric",
   month: "long",
   day: "numeric",
 });
 
 const jalaliDateShort = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  timeZone: TEHRAN,
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
 });
 
 const jalaliDateTime = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  timeZone: TEHRAN,
   year: "numeric",
   month: "long",
   day: "numeric",
@@ -110,7 +120,7 @@ export function formatRelative(value: Date | string | null | undefined): string 
 /** سال شمسی جاری */
 export function currentJalaliYear(): number {
   return Number(
-    toEnDigits(new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric" }).format(new Date())),
+    toEnDigits(new Intl.DateTimeFormat("fa-IR-u-ca-persian", { year: "numeric", timeZone: TEHRAN }).format(new Date())),
   );
 }
 

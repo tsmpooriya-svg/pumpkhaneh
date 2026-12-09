@@ -27,6 +27,11 @@ npm run dev                 # http://localhost:3000
 **ورود به پنل (فقط محیط توسعه):** `/admin/login` — ایمیل `admin@example.com` / رمز `Admin@12345`
 این حساب را `db:seed` می‌سازد و رمزش عمومی است، پس فقط برای توسعه است.
 روی production از `npm run bootstrap:admin` استفاده کنید (بخش «استقرار»).
+`netlify-db/0002_catalog_data.sql` هم همین سه حساب نمونه (admin@ / sales@ / editor@example.com)
+را با همین رمز می‌سازد؛ برای همین در production (`next build && next start` یا Netlify)
+تا رمز این حساب‌ها عوض نشود، پنل فقط صفحهٔ «حساب من» را با فرم تغییر رمز نشان می‌دهد
+(`hasPublicSeedPassword` در `src/lib/auth.ts`). آزمون دودِ «رمز درست به پنل می‌رساند» روی
+سرور production فقط بعد از عوض کردن این رمز (و `E2E_ADMIN_PASSWORD`) سبز می‌شود؛ روی `next dev` محافظ خاموش است.
 
 > ⚠️ `npm run db:seed` تمام جدول‌ها را TRUNCATE می‌کند و فقط برای توسعه/تست است.
 > اجرای آن با `NODE_ENV=production` رد می‌شود و هیچ نوشتنی انجام نمی‌دهد.
@@ -43,6 +48,8 @@ npm run dev                 # http://localhost:3000
 | `DATABASE_POOL_MAX` | خیر | بیشینه اتصال‌های pool — پیش‌فرض `10` |
 | `MEDIA_STORAGE_ROOT` | در production بله | ریشه ذخیره‌سازی تصاویر آپلودشده — نمونه: `/var/lib/nirooxen/media` |
 | `MEDIA_MAX_UPLOAD_MB` | خیر | بیشینه حجم هر تصویر — پیش‌فرض `8` |
+| `GOOGLE_SITE_VERIFICATION` | خیر | کد تأیید مالکیت Google Search Console (روش «HTML tag»، فقط مقدار `content`). صفحه‌های ایستا (مثل صفحهٔ اصلی) آن را هنگام build می‌گیرند، پس پس از گذاشتنش یک بار دوباره deploy کنید |
+| `BING_SITE_VERIFICATION` | خیر | کد تأیید Bing Webmaster Tools (`msvalidate.01`) |
 
 ---
 
@@ -494,7 +501,8 @@ GOOGLE_CLIENT_SECRET="…"
 SMS_PROVIDER="smsir"
 SMSIR_API_KEY="…"                   # پنل sms.ir ← توسعه‌دهندگان ← کلید API
 SMSIR_TEMPLATE_ORDER="…"            # شناسهٔ قالب استعلام/سفارش
-SMSIR_TEMPLATE_CONTACT="…"          # شناسهٔ قالب پیام تماس
+SMSIR_TEMPLATE_CONTACT="…"          # شناسهٔ قالب پیام تماس (برای تیکت پشتیبانی تازه هم همین قالب فرستاده می‌شود)
+SMSIR_TEMPLATE_ORDER_CUSTOMER="…"   # اختیاری: پیامک تأیید ثبت برای خود مشتری
 SMS_RECIPIENTS="09120000000,09130000000"
 ```
 
@@ -512,11 +520,16 @@ SMS_RECIPIENTS="09120000000,09130000000"
 
 ```
 نیروکسن
-#KIND# تازه #NUMBER#
+#KIND# تازه #ORDER_NUMBER#
 نام: #NAME#
 تماس: #PHONE#
-تعداد: #COUNT# قلم
+تعداد: #ITEMS_COUNT# قلم
 ```
+
+> **توجه:** نسخه‌های قبلی این راهنما در قالب سفارش `#NUMBER#` و `#COUNT#` نوشته
+> بودند، ولی کد از اول `ORDER_NUMBER` و `ITEMS_COUNT` می‌فرستد. اگر قالب را با
+> آن نام‌ها ثبت کرده‌اید، در پنل sms.ir نام دو پارامتر را به همین‌ها عوض کنید و
+> با `npm run sms:test` آزمایش کنید؛ وگرنه پیامک سفارش تازه به تیم نمی‌رسد.
 
 ```
 نیروکسن
@@ -525,9 +538,50 @@ SMS_RECIPIENTS="09120000000,09130000000"
 تماس: #PHONE#
 ```
 
+قالب اختیاری سوم (`SMSIR_TEMPLATE_ORDER_CUSTOMER`) برای خود مشتری است: بعد از
+ثبت استعلام یا سفارش، شمارهٔ پیگیری به موبایلی که در فرم داده می‌رود (تلفن ثابت
+پیامک نمی‌گیرد). متن قالب را خودتان بنویسید؛ فقط این دو پارامتر را دارد:
+
+```
+نیروکسن
+#KIND# شما با شمارهٔ #ORDER_NUMBER# ثبت شد.
+```
+
 نام پارامترها باید عیناً همین باشد؛ `src/lib/notify.ts` با همین نام‌ها پر
 می‌کند. مقدار هر پارامتر به ۲۵ نویسه بریده می‌شود، چون بریدن بهتر از رد شدنِ
 کل پیامک است.
+
+قالب اختیاری چهارم (`SMSIR_TEMPLATE_ORDER_STATUS`) هم برای خود مشتری است: وقتی
+کارشناس در پنل وضعیت پرونده را به «قیمت اعلام شد»، «تأیید شده»، «ارسال شده» یا
+«لغو شده» می‌برد، یک پیامک به موبایل مشتری می‌رود و در تاریخچهٔ پرونده ثبت
+می‌شود. وضعیت‌های داخلی («در حال بررسی»، «آماده‌سازی») و «رد شده» پیامک ندارند.
+پارامترها: `ORDER_NUMBER` و `STATUS` (مقدارش یکی از «قیمت اعلام شد»، «تأیید شد»،
+«ارسال شد»، «لغو شد» است):
+
+```
+نیروکسن
+وضعیت درخواست #ORDER_NUMBER#: #STATUS#
+```
+
+#### یادآور پرونده‌های بی‌پاسخ
+
+پرونده‌ای که بیش از ۲۴ ساعت در وضعیت «جدید» بماند در پنل قرمز می‌شود، ولی فقط
+برای کسی که پنل را باز کند. با این تنظیم، همان پرونده یک بار با پیامک به یاد تیم
+می‌آید — با همان قالب استعلام/سفارش و `KIND` = «یادآوری استعلام»، پس قالب تازه‌ای
+لازم نیست. هر پرونده فقط یک بار، فقط پرونده‌های هفت روز اخیر، حداکثر ۵ پیامک در
+هر اجرا، و فقط ۸ تا ۲۲ به وقت تهران (`STALE_REMINDER_HOURS`). هر یادآور در پنل ›
+لاگ‌ها با برچسب «یادآور پیامکی» ثبت می‌شود.
+
+```bash
+# روی سرور اوبونتو
+echo "CRON_SECRET=$(openssl rand -hex 24)" | sudo tee -a /etc/nirooxen/nirooxen.env
+sudo systemctl restart nirooxen
+sudo cp deploy/nirooxen-stale-orders.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now nirooxen-stale-orders.timer
+```
+
+روی Netlify فقط متغیر `CRON_SECRET` را در تنظیمات سایت بگذارید؛
+`netlify/functions/stale-orders.mts` هر ساعت همان مسیر را صدا می‌زند.
 
 اگر قالبی تنظیم نشود ولی `SMS_LINE` تنظیم شده باشد، مسیر انبوه به‌عنوان جایگزین
 به کار می‌رود و `sms:test` دربارهٔ محدودیت‌هایش هشدار می‌دهد.

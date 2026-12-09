@@ -13,6 +13,7 @@
 
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
 import { db } from "@/db";
 import {
@@ -36,15 +37,19 @@ import {
   type MessageStatus,
   type OrderPriority,
   type OrderStatus,
+  paymentStatusEnum,
+  type PaymentStatus,
+  stockStatusEnum,
   type UserRole,
 } from "@/db/schema";
 import { buildSpecRows } from "@/modules/catalog/spec-writer";
 import { logActivity } from "@/lib/activity";
+import { CUSTOMER_STATUS_SMS, notifyCustomerStatus } from "@/lib/notify";
 import { deleteAssetByPrefix } from "@/lib/media/assets";
 import { isOwnProductAssetPrefix } from "@/lib/storage/keys";
 import { AuthError, destroyAllSessions, hashPassword, requireWritePermission } from "@/lib/auth";
-import { ORDER_PRIORITY, ORDER_STATUS } from "@/lib/constants";
-import { readingTime, slugify, stripHtml, truncate } from "@/lib/utils";
+import { ORDER_PRIORITY, ORDER_STATUS, PAYMENT_STATUS, STOCK_STATUS } from "@/lib/constants";
+import { readingTime, slugify, stripHtml, toFaDigits, truncate } from "@/lib/utils";
 import {
   brandFormSchema,
   categoryFormSchema,
@@ -59,6 +64,7 @@ import {
   userFormSchema,
   type FieldErrors,
 } from "@/lib/validation";
+import { orderTransitionError } from "@/modules/admin/order-transitions";
 
 export type ActionState = {
   status: "idle" | "success" | "error";
@@ -119,6 +125,9 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
     if (!current) return { status: "error", message: "سفارش پیدا نشد." };
     if (current.status === status) return { status: "success", message: "وضعیت تغییری نکرد." };
 
+    const blocked = orderTransitionError(current.status, status, { total: current.total });
+    if (blocked) return { status: "error", message: blocked };
+
     const patch: Partial<typeof orders.$inferInsert> = { status, updatedAt: new Date() };
     if (status === "QUOTED") patch.quotedAt = new Date();
     if (status === "CONFIRMED") patch.confirmedAt = new Date();
@@ -142,10 +151,73 @@ export async function updateOrderStatus(orderId: string, status: OrderStatus): P
       summary: `وضعیت سفارش ${current.number} به «${ORDER_STATUS[status].label}» تغییر کرد.`,
     });
 
+    /*
+      خبر به خود مشتری (فقط اگر قالبش تنظیم شده باشد). بعد از پاسخ می‌رود تا
+      کندی سرویس پیامک دکمهٔ پنل را معطل نکند؛ ارسال پذیرفته‌شده در تاریخچهٔ
+      پرونده می‌نشیند تا کارشناس بداند مشتری باخبر است.
+    */
+    if (CUSTOMER_STATUS_SMS[status]) {
+      after(async () => {
+        const sent = await notifyCustomerStatus({ status, number: current.number, phone: current.contactPhone });
+        if (!sent) return;
+        await db.insert(orderEvents).values({
+          orderId,
+          type: "SYSTEM",
+          message: `پیامک «${CUSTOMER_STATUS_SMS[status]}» برای مشتری فرستاده شد.`,
+          meta: { sms: "status", status },
+        });
+      });
+    }
+
     revalidatePath("/admin/orders");
     revalidatePath(`/admin/orders/${orderId}`);
     revalidatePath("/admin");
     return { status: "success", message: "وضعیت به‌روزرسانی شد." };
+  });
+}
+
+/**
+ * وضعیت پرداخت پرونده. پرداخت آنلاین نداریم و پول با کارت‌به‌کارت یا
+ * حواله می‌آید؛ تا امروز این ستون فقط نمایش داده می‌شد و کسی نمی‌توانست
+ * بنویسد «پرداخت شد» — پس معلوم نبود کدام سفارش تأییدشده هنوز پولش نیامده.
+ */
+export async function updatePaymentStatus(orderId: string, paymentStatus: PaymentStatus): Promise<ActionState> {
+  return guard(async () => {
+    const user = await requireWritePermission("orders");
+    if (!paymentStatusEnum.enumValues.includes(paymentStatus)) {
+      return { status: "error", message: "وضعیت پرداخت نامعتبر است." };
+    }
+
+    const [current] = await db
+      .select({ number: orders.number, paymentStatus: orders.paymentStatus })
+      .from(orders)
+      .where(eq(orders.id, orderId))
+      .limit(1);
+    if (!current) return { status: "error", message: "سفارش پیدا نشد." };
+    if (current.paymentStatus === paymentStatus) return { status: "success", message: "وضعیت پرداخت تغییری نکرد." };
+
+    await db.update(orders).set({ paymentStatus, updatedAt: new Date() }).where(eq(orders.id, orderId));
+    const from = PAYMENT_STATUS[current.paymentStatus].label;
+    const to = PAYMENT_STATUS[paymentStatus].label;
+    await db.insert(orderEvents).values({
+      orderId,
+      userId: user.id,
+      type: "PAYMENT",
+      message: `وضعیت پرداخت از «${from}» به «${to}» تغییر کرد.`,
+      meta: { from: current.paymentStatus, to: paymentStatus },
+    });
+
+    await logActivity({
+      userId: user.id,
+      action: "status_change",
+      entity: "order",
+      entityId: orderId,
+      summary: `وضعیت پرداخت سفارش ${current.number} به «${to}» تغییر کرد.`,
+    });
+
+    revalidatePath(`/admin/orders/${orderId}`);
+    revalidatePath("/admin/orders");
+    return { status: "success", message: "وضعیت پرداخت ثبت شد." };
   });
 }
 
@@ -718,9 +790,15 @@ export async function bulkUpdateProductStatus(
     const user = await requireWritePermission("products");
     if (ids.length === 0) return { status: "error", message: "محصولی انتخاب نشده است." };
 
+    // تاریخ انتشار فقط برای محصولی که تازه منتشر می‌شود؛ انتشار دوبارهٔ محصول
+    // منتشرشده نباید تاریخش را جلو بیاورد (ترتیب «تازه‌ها» و نقشهٔ سایت به آن تکیه دارند)
     await db
       .update(products)
-      .set({ status, updatedAt: new Date(), publishedAt: status === "PUBLISHED" ? new Date() : undefined })
+      .set({
+        status,
+        updatedAt: new Date(),
+        publishedAt: status === "PUBLISHED" ? sql`coalesce(${products.publishedAt}, now())` : undefined,
+      })
       .where(inArray(products.id, ids));
 
     await logActivity({
@@ -731,10 +809,45 @@ export async function bulkUpdateProductStatus(
       meta: { ids, status },
     });
 
-    revalidatePath("/admin/products");
-    revalidatePath("/products");
-    return { status: "success", message: `${ids.length} محصول به‌روزرسانی شد.` };
+    revalidateProductPages();
+    return { status: "success", message: `${toFaDigits(ids.length)} محصول به‌روزرسانی شد.` };
   });
+}
+
+/**
+ * تغییر گروهی وضعیت موجودی — مثلاً وقتی بار یک برند رسید یا تولید مدلی متوقف شد.
+ * مقدار از کلاینت می‌آید، پس پیش از رسیدن به enum پایگاه داده بررسی می‌شود.
+ */
+export async function bulkUpdateProductStock(ids: string[], stockStatus: string): Promise<ActionState> {
+  return guard(async () => {
+    const user = await requireWritePermission("products");
+    if (ids.length === 0) return { status: "error", message: "محصولی انتخاب نشده است." };
+    const value = stockStatusEnum.enumValues.find((v) => v === stockStatus);
+    if (!value) return { status: "error", message: "وضعیت موجودی نامعتبر است." };
+
+    await db.update(products).set({ stockStatus: value, updatedAt: new Date() }).where(inArray(products.id, ids));
+
+    await logActivity({
+      userId: user.id,
+      action: "update",
+      entity: "product",
+      summary: `تغییر موجودی گروهی ${ids.length} محصول به «${STOCK_STATUS[value].label}»`,
+      meta: { ids, stockStatus: value },
+    });
+
+    revalidateProductPages();
+    return { status: "success", message: `موجودی ${toFaDigits(ids.length)} محصول به «${STOCK_STATUS[value].label}» تغییر کرد.` };
+  });
+}
+
+/**
+ * تغییر گروهی روی همهٔ صفحه‌های محصول اثر دارد؛ صفحهٔ هر محصول ISR نیم‌ساعته است،
+ * پس بدون این، محصولی که بایگانی یا ناموجود شده تا نیم ساعت با وضعیت قبلی دیده می‌شد.
+ */
+function revalidateProductPages() {
+  revalidatePath("/admin/products");
+  revalidatePath("/products");
+  revalidatePath("/products/[slug]", "page");
 }
 
 /* ========================================================================== */

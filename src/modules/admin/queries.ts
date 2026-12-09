@@ -5,7 +5,7 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, gte, ilike, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, notInArray, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -26,6 +26,7 @@ import {
   projects,
   pageViews,
   searchQueries,
+  siteEvents,
   settings,
   specDefinitions,
   units,
@@ -33,9 +34,23 @@ import {
   type MessageStatus,
   type OrderStatus,
   type OrderType,
-  type ProductStatus,
 } from "@/db/schema";
-import { ORDER_ACTIONABLE_STATUSES, ORDER_CLOSED_STATUSES, PAGE_SIZE } from "@/lib/constants";
+import {
+  ORDER_ACTIONABLE_STATUSES,
+  ORDER_CLOSED_STATUSES,
+  ORDER_EXPORT_LIMIT,
+  ORDER_STALE_HOURS,
+  PAGE_SIZE,
+} from "@/lib/constants";
+import { adminTextSearch } from "./text-search";
+import type { ProductGapFilter, ProductListFilters, ProductSort } from "./product-filters";
+
+/** وضعیت‌هایی که یعنی مشتری خرید را نهایی کرده — «فروش» در گزارش‌ها */
+export const ORDER_WON_STATUSES = ["CONFIRMED", "IN_PROGRESS", "SHIPPED", "COMPLETED"] as const satisfies readonly OrderStatus[];
+const WON_STATUS_LIST = sql.join(
+  ORDER_WON_STATUSES.map((status) => sql`${status}`),
+  sql`, `,
+);
 
 /* -------------------------------------------------------------------------- */
 /*  نشانگرهای نوار کناری                                                       */
@@ -67,6 +82,7 @@ export async function getDashboardData() {
   const [
     totalOrders,
     openOrders,
+    staleOrders,
     quotesLast30,
     completedLast30,
     totalCustomers,
@@ -82,6 +98,10 @@ export async function getDashboardData() {
   ] = await Promise.all([
     db.select({ total: count() }).from(orders),
     db.select({ total: count() }).from(orders).where(inArray(orders.status, ORDER_ACTIONABLE_STATUSES)),
+    db
+      .select({ total: count() })
+      .from(orders)
+      .where(and(eq(orders.status, "NEW"), lt(orders.createdAt, staleOrderCutoff(now)))),
     db.select({ total: count() }).from(orders).where(gte(orders.createdAt, last30)),
     db
       .select({ total: count() })
@@ -162,6 +182,7 @@ export async function getDashboardData() {
     stats: {
       totalOrders: totalOrders[0]?.total ?? 0,
       openOrders: openOrders[0]?.total ?? 0,
+      staleOrders: staleOrders[0]?.total ?? 0,
       quotesLast30: quotesLast30[0]?.total ?? 0,
       completedLast30: completedLast30[0]?.total ?? 0,
       totalCustomers: totalCustomers[0]?.total ?? 0,
@@ -188,32 +209,50 @@ export type OrderListFilters = {
   type?: OrderType;
   assignee?: string;
   open?: boolean;
+  /** پرونده‌ای که بیش از ORDER_STALE_HOURS در وضعیت «جدید» مانده */
+  stale?: boolean;
+  /** فقط پرونده‌های چند روز اخیر */
+  days?: number;
+  /** خرید نهایی شده (تأیید و بعد از آن) ولی پولش هنوز «پرداخت شده» ثبت نشده */
+  unpaid?: boolean;
   page?: number;
 };
 
-export async function listOrders(filters: OrderListFilters = {}) {
-  const { q, status, type, assignee, open, page = 1 } = filters;
-  const pageSize = PAGE_SIZE.admin;
+/** مرز «بی‌پاسخ»: پرونده‌ای که پیش از این لحظه ثبت شده و هنوز «جدید» است */
+export function staleOrderCutoff(now = new Date()): Date {
+  return new Date(now.getTime() - ORDER_STALE_HOURS * 60 * 60 * 1000);
+}
+
+function orderConditions(filters: OrderListFilters) {
+  const { q, status, type, assignee, open, stale, days, unpaid } = filters;
   const conditions = [];
 
-  if (q?.trim()) {
-    const term = `%${q.trim()}%`;
-    conditions.push(
-      or(
-        ilike(orders.number, term),
-        ilike(orders.contactName, term),
-        ilike(orders.contactPhone, term),
-        ilike(orders.contactCompany, term),
-      )!,
-    );
-  }
+  const text = adminTextSearch(q, {
+    columns: [orders.number, orders.contactName, orders.contactPhone, orders.contactCompany, orders.contactEmail],
+  });
+  if (text) conditions.push(text);
   if (status) conditions.push(eq(orders.status, status));
   if (type) conditions.push(eq(orders.type, type));
   if (assignee === "none") conditions.push(isNull(orders.assignedToId));
   else if (assignee) conditions.push(eq(orders.assignedToId, assignee));
   if (open) conditions.push(inArray(orders.status, ORDER_ACTIONABLE_STATUSES));
+  if (stale) {
+    conditions.push(eq(orders.status, "NEW"));
+    conditions.push(lt(orders.createdAt, staleOrderCutoff()));
+  }
+  if (days) conditions.push(gte(orders.createdAt, new Date(Date.now() - days * 24 * 60 * 60 * 1000)));
+  if (unpaid) {
+    conditions.push(inArray(orders.status, [...ORDER_WON_STATUSES]));
+    conditions.push(notInArray(orders.paymentStatus, ["PAID", "REFUNDED"]));
+  }
 
-  const where = conditions.length ? and(...conditions) : undefined;
+  return conditions.length ? and(...conditions) : undefined;
+}
+
+export async function listOrders(filters: OrderListFilters = {}) {
+  const { page = 1 } = filters;
+  const pageSize = PAGE_SIZE.admin;
+  const where = orderConditions(filters);
 
   const [totalRow] = await db.select({ total: count() }).from(orders).where(where);
 
@@ -243,6 +282,36 @@ export async function listOrders(filters: OrderListFilters = {}) {
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/**
+ * همهٔ ستون‌های لازم برای خروجی اکسل، با همان فیلترهای فهرست. سقف دارد تا یک
+ * کلیک اشتباه کل جدول را در حافظه بار نکند؛ برای بیشتر، بازهٔ زمانی را تنگ کنید.
+ */
+export async function listOrdersForExport(filters: OrderListFilters = {}) {
+  return db
+    .select({
+      number: orders.number,
+      type: orders.type,
+      status: orders.status,
+      priority: orders.priority,
+      source: orders.source,
+      contactName: orders.contactName,
+      contactPhone: orders.contactPhone,
+      contactCompany: orders.contactCompany,
+      contactCity: orders.contactCity,
+      total: orders.total,
+      paymentStatus: orders.paymentStatus,
+      createdAt: orders.createdAt,
+      assigneeName: users.name,
+      itemCount: sql<number>`(select count(*)::int from order_items oi where oi.order_id = orders.id)`,
+      itemNames: sql<string | null>`(select string_agg(oi.product_name || ' × ' || oi.quantity, ' | ') from order_items oi where oi.order_id = orders.id)`,
+    })
+    .from(orders)
+    .leftJoin(users, eq(orders.assignedToId, users.id))
+    .where(orderConditions(filters))
+    .orderBy(desc(orders.createdAt))
+    .limit(ORDER_EXPORT_LIMIT);
 }
 
 export async function getOrderById(id: string) {
@@ -307,24 +376,66 @@ export async function getStaffList() {
 /*  محصولات                                                                     */
 /* -------------------------------------------------------------------------- */
 
-export async function listAdminProducts(filters: {
-  q?: string;
-  status?: ProductStatus;
-  categoryId?: string;
-  page?: number;
-} = {}) {
-  const { q, status, categoryId, page = 1 } = filters;
-  const pageSize = PAGE_SIZE.admin;
+/**
+ * شرط‌های فیلتر فهرست محصولات — مشترک بین صفحهٔ فهرست و خروجی اکسل.
+ * فیلتر دسته زیردسته‌ها را هم می‌گیرد: انتخاب «پمپ‌ها» یعنی همهٔ پمپ‌ها، نه فقط
+ * محصول‌هایی که مستقیم زیر خود دستهٔ مادر ثبت شده‌اند.
+ */
+function adminProductConditions(filters: ProductListFilters) {
+  const { q, status, categoryId, brandId, stock, priceMode, photo, gap } = filters;
   const conditions = [];
 
-  if (q?.trim()) {
-    const term = `%${q.trim()}%`;
-    conditions.push(or(ilike(products.name, term), ilike(products.sku, term), ilike(products.model, term))!);
-  }
+  const text = adminTextSearch(q, { columns: [products.name], modelColumns: [products.sku, products.model] });
+  if (text) conditions.push(text);
   if (status) conditions.push(eq(products.status, status));
-  if (categoryId) conditions.push(eq(products.categoryId, categoryId));
+  if (categoryId) {
+    conditions.push(
+      or(
+        eq(products.categoryId, categoryId),
+        inArray(
+          products.categoryId,
+          db.select({ id: categories.id }).from(categories).where(eq(categories.parentId, categoryId)),
+        ),
+      )!,
+    );
+  }
+  if (brandId) conditions.push(eq(products.brandId, brandId));
+  if (stock) conditions.push(eq(products.stockStatus, stock));
+  if (priceMode) conditions.push(eq(products.priceMode, priceMode));
+  if (photo) conditions.push(photo === "has" ? PRODUCT_HAS_PHOTO : sql`not ${PRODUCT_HAS_PHOTO}`);
+  if (gap) conditions.push(PRODUCT_GAP_CONDITION[gap]);
 
-  const where = conditions.length ? and(...conditions) : undefined;
+  return conditions.length ? and(...conditions) : undefined;
+}
+
+/** طرح SVG جایگزین عکس واقعی نیست؛ «بی‌عکس» یعنی هیچ عکس غیر SVG ندارد */
+const PRODUCT_HAS_PHOTO = sql`exists (
+  select 1 from product_images pi
+  where pi.product_id = ${products.id} and pi.url not ilike '%.svg'
+)`;
+
+/**
+ * شرط هر کمبود؛ صفحهٔ سلامت کاتالوگ هم با همین شرط‌ها می‌شمارد تا عدد آنجا با
+ * تعداد فهرست فیلترشده یکی باشد.
+ */
+const PRODUCT_GAP_CONDITION: Record<ProductGapFilter, SQL> = {
+  specs: sql`not exists (select 1 from product_specs ps where ps.product_id = ${products.id})`,
+  description: sql`coalesce(btrim(${products.description}), '') = ''`,
+  brand: sql`${products.brandId} is null`,
+};
+
+const ADMIN_PRODUCT_ORDER: Record<ProductSort, SQL[]> = {
+  updated: [desc(products.updatedAt)],
+  newest: [desc(products.createdAt)],
+  views: [desc(products.viewCount), desc(products.updatedAt)],
+  orders: [desc(products.orderCount), desc(products.viewCount)],
+  name: [asc(products.name)],
+};
+
+export async function listAdminProducts(filters: ProductListFilters & { page?: number } = {}) {
+  const { page = 1, sort = "updated" } = filters;
+  const pageSize = PAGE_SIZE.admin;
+  const where = adminProductConditions(filters);
   const [totalRow] = await db.select({ total: count() }).from(products).where(where);
 
   const items = await db
@@ -353,12 +464,42 @@ export async function listAdminProducts(filters: {
     .innerJoin(categories, eq(products.categoryId, categories.id))
     .leftJoin(brands, eq(products.brandId, brands.id))
     .where(where)
-    .orderBy(desc(products.updatedAt))
+    .orderBy(...ADMIN_PRODUCT_ORDER[sort], asc(products.id))
     .limit(pageSize)
     .offset((page - 1) * pageSize);
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/** همهٔ محصولات فیلترشده برای خروجی اکسل (بی‌صفحه‌بندی) */
+export async function listAdminProductsForExport(filters: ProductListFilters = {}) {
+  return db
+    .select({
+      sku: products.sku,
+      name: products.name,
+      model: products.model,
+      slug: products.slug,
+      status: products.status,
+      priceMode: products.priceMode,
+      price: products.price,
+      stockStatus: products.stockStatus,
+      isFeatured: products.isFeatured,
+      viewCount: products.viewCount,
+      orderCount: products.orderCount,
+      updatedAt: products.updatedAt,
+      categoryName: categories.name,
+      brandName: brands.name,
+      photoCount: sql<number>`(
+        select count(*)::int from product_images pi
+        where pi.product_id = products.id and pi.url not ilike '%.svg'
+      )`,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(adminProductConditions(filters))
+    .orderBy(...ADMIN_PRODUCT_ORDER[filters.sort ?? "updated"], asc(products.id));
 }
 
 export async function getAdminProduct(id: string) {
@@ -371,6 +512,85 @@ export async function getAdminProduct(id: string) {
   ]);
 
   return { product, images, specs };
+}
+
+/* -------------------------------------------------------------------------- */
+/*  سلامت کاتالوگ                                                              */
+/* -------------------------------------------------------------------------- */
+
+const countWhere = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`;
+const PRODUCT_NO_PHOTO = sql`not ${PRODUCT_HAS_PHOTO}`;
+
+/**
+ * کمبود اطلاعات محصولات منتشرشده به تفکیک برند.
+ *
+ * فقط محصولات منتشرشده شمرده می‌شوند، چون همان‌ها را مشتری می‌بیند؛ عددها با
+ * همان شرط‌های فیلتر فهرست محصولات حساب می‌شوند تا لینک هر خانه دقیقاً همان
+ * تعداد را نشان دهد. ترتیب: برندی که بیشترین محصول ناقص دارد اول.
+ */
+export async function getCatalogHealth() {
+  const published = eq(products.status, "PUBLISHED");
+  const incomplete = or(PRODUCT_NO_PHOTO, PRODUCT_GAP_CONDITION.specs, PRODUCT_GAP_CONDITION.description)!;
+
+  const [totals] = await db
+    .select({
+      published: count(),
+      noPhoto: countWhere(PRODUCT_NO_PHOTO),
+      noSpecs: countWhere(PRODUCT_GAP_CONDITION.specs),
+      noDescription: countWhere(PRODUCT_GAP_CONDITION.description),
+      noBrand: countWhere(PRODUCT_GAP_CONDITION.brand),
+      complete: countWhere(sql`not (${incomplete})`),
+    })
+    .from(products)
+    .where(published);
+
+  const byBrand = await db
+    .select({
+      brandId: products.brandId,
+      brandName: brands.name,
+      brandActive: brands.isActive,
+      total: count(),
+      noPhoto: countWhere(PRODUCT_NO_PHOTO),
+      noSpecs: countWhere(PRODUCT_GAP_CONDITION.specs),
+      noDescription: countWhere(PRODUCT_GAP_CONDITION.description),
+      incomplete: countWhere(incomplete),
+    })
+    .from(products)
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(published)
+    .groupBy(products.brandId, brands.name, brands.isActive)
+    .orderBy(desc(countWhere(incomplete)), desc(count()), asc(brands.name));
+
+  /*
+   * محصول پربازدیدی که عکس یا توضیح ندارد مستقیم فروش از دست می‌دهد؛ تکمیل
+   * این‌ها بیشترین اثر را دارد، پس جدا و به ترتیب بازدید نشان داده می‌شوند.
+   */
+  const topIncomplete = await db
+    .select({
+      id: products.id,
+      name: products.name,
+      slug: products.slug,
+      brandName: brands.name,
+      viewCount: products.viewCount,
+      orderCount: products.orderCount,
+      noPhoto: sql<boolean>`${PRODUCT_NO_PHOTO}`,
+      noSpecs: sql<boolean>`${PRODUCT_GAP_CONDITION.specs}`,
+      noDescription: sql<boolean>`${PRODUCT_GAP_CONDITION.description}`,
+    })
+    .from(products)
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(and(published, incomplete))
+    .orderBy(desc(products.viewCount), desc(products.orderCount), asc(products.name))
+    .limit(15);
+
+  const [drafts] = await db.select({ total: count() }).from(products).where(eq(products.status, "DRAFT"));
+
+  return {
+    totals: totals ?? { published: 0, noPhoto: 0, noSpecs: 0, noDescription: 0, noBrand: 0, complete: 0 },
+    byBrand,
+    topIncomplete,
+    drafts: drafts?.total ?? 0,
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -500,13 +720,9 @@ export async function listCustomers(filters: { q?: string; page?: number } = {})
   const { q, page = 1 } = filters;
   const pageSize = PAGE_SIZE.admin;
 
-  const where = q?.trim()
-    ? or(
-        ilike(customers.fullName, `%${q.trim()}%`),
-        ilike(customers.phone, `%${q.trim()}%`),
-        ilike(customers.companyName, `%${q.trim()}%`),
-      )
-    : undefined;
+  const where = adminTextSearch(q, {
+    columns: [customers.fullName, customers.phone, customers.companyName, customers.email, customers.city],
+  });
 
   const [totalRow] = await db.select({ total: count() }).from(customers).where(where);
 
@@ -522,6 +738,10 @@ export async function listCustomers(filters: { q?: string; page?: number } = {})
       tags: customers.tags,
       createdAt: customers.createdAt,
       orderCount: sql<number>`(select count(*)::int from orders o where o.customer_id = customers.id)`,
+      wonValue: sql<number>`(
+        select coalesce(sum(o.total), 0)::bigint from orders o
+        where o.customer_id = customers.id and o.status in (${WON_STATUS_LIST})
+      )`,
       lastOrderAt: sql<Date | null>`(select max(o.created_at) from orders o where o.customer_id = customers.id)`,
     })
     .from(customers)
@@ -551,7 +771,19 @@ export async function getCustomerById(id: string) {
     .where(eq(orders.customerId, id))
     .orderBy(desc(orders.createdAt));
 
-  return { customer, orders: customerOrders };
+  const tickets = await db
+    .select({
+      id: supportTickets.id,
+      number: supportTickets.number,
+      subject: supportTickets.subject,
+      status: supportTickets.status,
+      lastMessageAt: supportTickets.lastMessageAt,
+    })
+    .from(supportTickets)
+    .where(eq(supportTickets.customerId, id))
+    .orderBy(desc(supportTickets.lastMessageAt));
+
+  return { customer, orders: customerOrders, tickets };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -561,7 +793,7 @@ export async function getCustomerById(id: string) {
 export async function listAdminPosts(filters: { q?: string; page?: number } = {}) {
   const { q, page = 1 } = filters;
   const pageSize = PAGE_SIZE.admin;
-  const where = q?.trim() ? ilike(posts.title, `%${q.trim()}%`) : undefined;
+  const where = adminTextSearch(q, { columns: [posts.title, posts.slug] });
 
   const [totalRow] = await db.select({ total: count() }).from(posts).where(where);
 
@@ -760,10 +992,179 @@ export async function getTrafficInsights(days = 30) {
   };
 }
 
-export async function listActivityLogs(filters: { entity?: string; page?: number } = {}) {
-  const { entity, page = 1 } = filters;
+
+/**
+ * گزارش فروش یک بازه و بازهٔ هم‌اندازهٔ پیش از آن: چند پرونده آمد، به چندتا قیمت
+ * دادیم، چندتا خرید شد و جمع مبلغشان، و سرعت پاسخ. پرونده‌های «رد شده» (اسپم و
+ * نامعتبر) هیچ‌جا شمرده نمی‌شوند. مبنای زمان، زمان ثبت پرونده است؛ پس پرونده‌ای که
+ * این هفته ثبت شده و هفتهٔ بعد خرید شود، در گزارش همین هفته «خرید شده» می‌شود.
+ */
+export async function getSalesReport(days = 30) {
+  const dayMs = 24 * 60 * 60 * 1000;
+  const since = new Date(Date.now() - days * dayMs);
+  const previousSince = new Date(Date.now() - 2 * days * dayMs);
+  const won = sql`${orders.status} in (${WON_STATUS_LIST})`;
+  const counted = and(gte(orders.createdAt, since), sql`${orders.status} <> 'REJECTED'`);
+
+  const summary = (from: Date, to?: Date) =>
+    db
+      .select({
+        cases: count(),
+        quoted: sql<number>`count(*) filter (where ${orders.quotedAt} is not null)::int`,
+        won: sql<number>`count(*) filter (where ${won})::int`,
+        wonAmount: sql<number>`coalesce(sum(${orders.total}) filter (where ${won}), 0)::bigint`,
+        cancelled: sql<number>`count(*) filter (where ${orders.status} = 'CANCELLED')::int`,
+        /* میانهٔ ساعت‌های ثبت تا اعلام قیمت؛ میانگین با یک پروندهٔ فراموش‌شده بی‌معنا می‌شد */
+        medianQuoteHours: sql<number | null>`percentile_cont(0.5) within group (
+          order by extract(epoch from (${orders.quotedAt} - ${orders.createdAt})) / 3600
+        ) filter (where ${orders.quotedAt} is not null)`,
+      })
+      .from(orders)
+      .where(
+        and(
+          gte(orders.createdAt, from),
+          to ? lt(orders.createdAt, to) : undefined,
+          sql`${orders.status} <> 'REJECTED'`,
+        ),
+      );
+
+  const lineCases = sql<number>`count(distinct ${orders.id})::int`;
+  const lineWon = sql<number>`count(distinct ${orders.id}) filter (where ${won})::int`;
+  const lineQuantity = sql<number>`coalesce(sum(${orderItems.quantity}), 0)::int`;
+
+  const [[current], [previous], byBrand, byProduct] = await Promise.all([
+    summary(since),
+    summary(previousSince, since),
+    db
+      .select({ brand: brands.name, cases: lineCases, won: lineWon, quantity: lineQuantity })
+      .from(orderItems)
+      .innerJoin(orders, eq(orderItems.orderId, orders.id))
+      .leftJoin(products, eq(orderItems.productId, products.id))
+      .leftJoin(brands, eq(products.brandId, brands.id))
+      .where(counted)
+      .groupBy(brands.name)
+      .orderBy(desc(lineCases), desc(lineQuantity))
+      .limit(10),
+    db
+      .select({
+        name: orderItems.productName,
+        slug: orderItems.productSlug,
+        cases: lineCases,
+        won: lineWon,
+        quantity: lineQuantity,
+      })
+      .from(orderItems)
+      .innerJoin(orders, eq(orderItems.orderId, orders.id))
+      .where(counted)
+      .groupBy(orderItems.productName, orderItems.productSlug)
+      .orderBy(desc(lineCases), desc(lineQuantity))
+      .limit(10),
+  ]);
+
+  const normalize = (row: typeof current) => ({
+    cases: Number(row?.cases ?? 0),
+    quoted: Number(row?.quoted ?? 0),
+    won: Number(row?.won ?? 0),
+    wonAmount: Number(row?.wonAmount ?? 0),
+    cancelled: Number(row?.cancelled ?? 0),
+    medianQuoteHours: row?.medianQuoteHours == null ? null : Number(row.medianQuoteHours),
+  });
+
+  return { current: normalize(current), previous: normalize(previous), byBrand, byProduct };
+}
+
+/**
+ * قیف فروش: از دیدن تا تماس.
+ *
+ * هر پله «بازدیدکنندهٔ روزانه» است (همان درهم روزانهٔ page_views)، جز ثبت
+ * استعلام و پیام تماس که شمار ردیف‌های خودشان است. پس نسبت پله‌ها تقریبی است،
+ * نه دقیق؛ برای دیدن «کجا رها می‌کنند» کافی است و کسی را دنبال نمی‌کند.
+ */
+export async function getFunnelInsights(days = 30) {
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  const viewsSince = gte(pageViews.createdAt, since);
+  const eventsSince = gte(siteEvents.createdAt, since);
+  const distinctVisitors = sql<number>`count(distinct ${pageViews.visitor})::int`;
+  const distinctEventVisitors = sql<number>`count(distinct ${siteEvents.visitor})::int`;
+
+  const [viewSteps, eventSteps, quotes, messages, cartProducts, channels] = await Promise.all([
+    db
+      .select({
+        visitors: distinctVisitors,
+        productViewers: sql<number>`count(distinct ${pageViews.visitor}) filter (where ${pageViews.kind} = 'product')::int`,
+        quoteViewers: sql<number>`count(distinct ${pageViews.visitor}) filter (where ${pageViews.kind} = 'quote')::int`,
+      })
+      .from(pageViews)
+      .where(viewsSince),
+
+    db
+      .select({ name: siteEvents.name, visitors: distinctEventVisitors, total: count() })
+      .from(siteEvents)
+      .where(eventsSince)
+      .groupBy(siteEvents.name),
+
+    db.select({ total: count() }).from(orders).where(gte(orders.createdAt, since)),
+    db.select({ total: count() }).from(contactMessages).where(gte(contactMessages.createdAt, since)),
+
+    db
+      .select({
+        slug: siteEvents.detail,
+        adds: count(),
+        visitors: distinctEventVisitors,
+        name: sql<string | null>`max(${products.name})`,
+      })
+      .from(siteEvents)
+      .leftJoin(products, eq(products.slug, siteEvents.detail))
+      .where(and(eventsSince, eq(siteEvents.name, "cart_add")))
+      .groupBy(siteEvents.detail)
+      .orderBy(desc(count()))
+      .limit(15),
+
+    db
+      .select({ channel: siteEvents.detail, clicks: count(), visitors: distinctEventVisitors })
+      .from(siteEvents)
+      .where(and(eventsSince, eq(siteEvents.name, "contact_click")))
+      .groupBy(siteEvents.detail)
+      .orderBy(desc(count())),
+  ]);
+
+  const event = (name: string) => eventSteps.find((row) => row.name === name);
+
+  return {
+    days,
+    steps: {
+      visitors: viewSteps[0]?.visitors ?? 0,
+      productViewers: viewSteps[0]?.productViewers ?? 0,
+      cartAdders: event("cart_add")?.visitors ?? 0,
+      quoteViewers: viewSteps[0]?.quoteViewers ?? 0,
+      quotes: quotes[0]?.total ?? 0,
+      contactClickers: event("contact_click")?.visitors ?? 0,
+      messages: messages[0]?.total ?? 0,
+    },
+    cartProducts,
+    channels,
+  };
+}
+
+export type ActivityLogFilters = {
+  entity?: string;
+  action?: string;
+  userId?: string;
+  days?: number;
+  page?: number;
+};
+
+export async function listActivityLogs(filters: ActivityLogFilters = {}) {
+  const { entity, action, userId, days, page = 1 } = filters;
   const pageSize = 40;
-  const where = entity ? eq(activityLogs.entity, entity) : undefined;
+  const conditions = [];
+  if (entity) conditions.push(eq(activityLogs.entity, entity));
+  if (action) conditions.push(eq(activityLogs.action, action));
+  // «system» یعنی رویدادهای بی‌کاربر، مثل ورود ناموفق با ایمیل ناشناخته
+  if (userId === "system") conditions.push(isNull(activityLogs.userId));
+  else if (userId) conditions.push(eq(activityLogs.userId, userId));
+  if (days) conditions.push(gte(activityLogs.createdAt, new Date(Date.now() - days * 24 * 60 * 60 * 1000)));
+  const where = conditions.length ? and(...conditions) : undefined;
 
   const [totalRow] = await db.select({ total: count() }).from(activityLogs).where(where);
 
@@ -787,6 +1188,11 @@ export async function listActivityLogs(filters: { entity?: string; page?: number
 
   const total = totalRow?.total ?? 0;
   return { items, total, page, pageCount: Math.max(1, Math.ceil(total / pageSize)) };
+}
+
+/** کاربرهای پنل برای فیلتر «چه کسی» در لاگ فعالیت */
+export async function getActivityUserOptions() {
+  return db.select({ id: users.id, name: users.name }).from(users).orderBy(asc(users.name));
 }
 
 export { ORDER_CLOSED_STATUSES };
