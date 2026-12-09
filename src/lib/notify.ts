@@ -310,7 +310,7 @@ export function newOrderMessage(input: {
   const phone = toEn(input.contactPhone);
   return {
     kind: "order",
-    text: `پمپ خانه | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} قلم · ${phone}`,
+    text: `پمپ خانه | ${kind} تازه ${input.number} · ${input.contactName} · ${toFa(input.itemCount)} کالا · ${phone}`,
     parameters: {
       KIND: slot(kind),
       ORDER_NUMBER: slot(input.number),

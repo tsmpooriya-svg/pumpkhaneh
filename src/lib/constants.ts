@@ -36,7 +36,7 @@ export const ORDER_STATUS: LabelMap<OrderStatus> = {
   CONFIRMED: { label: "تأیید شده", tone: "ok", description: "مشتری سفارش را نهایی کرد" },
   IN_PROGRESS: { label: "در حال آماده‌سازی", tone: "brand", description: "تأمین و آماده‌سازی کالا" },
   SHIPPED: { label: "ارسال شده", tone: "brand", description: "کالا ارسال شده است" },
-  COMPLETED: { label: "تکمیل شده", tone: "ok", description: "پرونده بسته شد" },
+  COMPLETED: { label: "تکمیل شده", tone: "ok", description: "سفارش بسته شد" },
   CANCELLED: { label: "لغو شده", tone: "neutral", description: "توسط مشتری یا شرکت لغو شد" },
   REJECTED: { label: "رد شده", tone: "danger", description: "نامعتبر یا اسپم" },
 };
@@ -78,7 +78,7 @@ export const ORDER_PRIORITY: LabelMap<OrderPriority> = {
 
 export const ORDER_SOURCE: LabelMap<OrderSource> = {
   PRODUCT_PAGE: { label: "صفحه محصول", tone: "neutral" },
-  CART: { label: "سبد استعلام", tone: "neutral" },
+  CART: { label: "سبد خرید", tone: "neutral" },
   CONTACT_FORM: { label: "فرم تماس", tone: "neutral" },
   PHONE: { label: "تماس تلفنی", tone: "neutral" },
   ADMIN: { label: "ثبت توسط کارشناس", tone: "neutral" },
@@ -112,7 +112,7 @@ export const PRICE_MODE: LabelMap<PriceMode> = {
 export const STOCK_STATUS: LabelMap<StockStatus> = {
   IN_STOCK: { label: "موجود در انبار", tone: "ok" },
   LOW_STOCK: { label: "موجودی محدود", tone: "warn" },
-  ORDER_ONLY: { label: "تأمین با سفارش", tone: "info" },
+  ORDER_ONLY: { label: "سفارشی", tone: "info" },
   OUT_OF_STOCK: { label: "ناموجود", tone: "danger" },
   DISCONTINUED: { label: "تولید متوقف شده", tone: "neutral" },
 };

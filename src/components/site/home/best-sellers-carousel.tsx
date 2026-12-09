@@ -160,7 +160,7 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
       unitPrice: product.price,
       priceMode: product.priceMode,
     });
-    toast({ title: "به سبد استعلام اضافه شد", description: product.name, tone: "success" });
+    toast({ title: "به سبد خرید اضافه شد", description: product.name, tone: "success" });
   }
 
   return (
@@ -187,8 +187,8 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
           <button
             type="button"
             onClick={onAdd}
-            aria-label={`افزودن ${product.name} به سبد استعلام`}
-            title="افزودن به سبد استعلام"
+            aria-label={`افزودن ${product.name} به سبد خرید`}
+            title="افزودن به سبد خرید"
             data-added={added || undefined}
             className="press absolute end-2.5 top-2.5 z-[2] grid size-9 place-items-center rounded-full bg-[var(--bg-glass-strong)] text-[var(--fg-primary)] backdrop-blur-sm transition-[background-color,color] duration-200 hover:bg-[var(--brand)] hover:text-[var(--fg-on-brand)] data-[added]:bg-[var(--brand)] data-[added]:text-[var(--fg-on-brand)]"
           >
@@ -230,7 +230,7 @@ function CarouselCard({ product, rank }: { product: ProductCardData; rank: numbe
             )}
             aria-hidden
           >
-            {hasPrice ? formatPrice(product.price) : "استعلام قیمت"}
+            {hasPrice ? formatPrice(product.price) : "قیمت بعد از سفارش"}
           </span>
         </div>
       </div>

@@ -55,7 +55,7 @@ export async function generateMetadata({
     const category = await getCategoryBySlug(categorySlug);
     if (category) {
       return pageMetadata({
-        title: withPage(category.metaTitle ?? `${category.name} — خرید و استعلام قیمت`),
+        title: withPage(category.metaTitle ?? `${category.name} — قیمت و خرید`),
         description: category.metaDescription ?? category.description ?? undefined,
         path: `/products?category=${category.slug}${pageSuffix}`,
       });
@@ -169,7 +169,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const description =
     category?.description ??
     brand?.description ??
-    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر. هر قلم کد فنی و جدول مشخصات داره؛ قیمت رو هم از همین‌جا بپرسید.";
+    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر. هر قطعه کد فنی و جدول مشخصات داره؛ قیمت رو هم از همین‌جا بپرسید.";
 
   const filtersPanel = (
     <ProductFilters
@@ -297,7 +297,7 @@ function EmptyResults({ query, hasActiveFilters }: { query?: string; hasActiveFi
             href={`/contact?subject=${encodeURIComponent(query)}`}
             className="inline-flex h-11 items-center rounded-md bg-[var(--brand)] px-6 text-sm font-medium text-[var(--fg-on-brand)] transition-colors duration-300 hover:bg-[var(--brand-hover)]"
           >
-            درخواست تأمین این کالا
+            این کالا رو برام پیدا کنید
           </Link>
           <Link
             href="/products"

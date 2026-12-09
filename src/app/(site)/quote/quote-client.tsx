@@ -49,9 +49,9 @@ export function QuoteClient() {
             <circle cx="17.5" cy="19.5" r="1.5" />
           </svg>
         </span>
-        <h2 className="font-display text-lg font-bold">سبد استعلام خالیه</h2>
+        <h2 className="font-display text-lg font-bold">سبد خرید خالیه</h2>
         <p className="mt-3 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-          محصولاتی که می‌خواید رو از کاتالوگ انتخاب کنید تا همه رو یه‌جا استعلام بگیرید.
+          محصولاتی که می‌خواید رو از کاتالوگ انتخاب کنید تا همه رو یه‌جا سفارش بدید.
         </p>
         <Link
           href="/products"
@@ -85,7 +85,7 @@ export function QuoteClient() {
       <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)]">
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4">
           <h2 className="font-display text-base font-bold">
-            اقلام انتخاب‌شده ({toFaDigits(lines.length)})
+            محصولات انتخاب‌شده ({toFaDigits(lines.length)})
           </h2>
           <button
             type="button"
@@ -147,7 +147,7 @@ export function QuoteClient() {
                 <p className="text-sm font-semibold">
                   {line.priceMode === "PUBLIC" && line.unitPrice
                     ? formatPrice(line.unitPrice * line.quantity)
-                    : "استعلامی"}
+                    : "قیمت بعد از سفارش"}
                 </p>
               </div>
 
@@ -167,7 +167,7 @@ export function QuoteClient() {
 
         {subtotal > 0 && (
           <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-elev-2)] px-5 py-4">
-            <span className="text-sm text-[var(--fg-muted)]">جمع اقلام دارای قیمت</span>
+            <span className="text-sm text-[var(--fg-muted)]">جمع محصولاتی که قیمت دارن</span>
             <span className="font-display text-lg font-bold">{formatPrice(subtotal)}</span>
           </div>
         )}

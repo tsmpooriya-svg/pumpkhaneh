@@ -130,7 +130,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="ابزار"
             title="منبع و پرشر سوئیچ برای ساختمون شما"
-            description="تعداد طبقه و واحد رو بدید؛ رنج پرشر سوئیچ، باد منبع و حجم منبع رو تقریبی پیشنهاد می‌دیم."
+            description="تعداد طبقه و واحد رو بدید؛ تنظیم پرشر سوئیچ، باد منبع و حجم منبع رو تقریبی پیشنهاد می‌دیم."
           />
           <PressureDial />
         </div>

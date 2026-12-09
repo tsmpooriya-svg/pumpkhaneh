@@ -26,7 +26,7 @@ export default async function AccountProfilePage({
         <p className="mt-1.5 text-meta leading-7 text-[var(--fg-muted)]">
           {welcome
             ? "حسابتون ساخته شد. اسمتون رو بنویسید تا کارشناس بدونه با کی صحبت می‌کنه."
-            : "این اطلاعات توی فرم استعلام خودکار پر می‌شه."}
+            : "این اطلاعات توی فرم سفارش خودکار پر می‌شه."}
         </p>
       </header>
 

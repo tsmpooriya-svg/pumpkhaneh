@@ -49,7 +49,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
         <div className="relative z-10 order-2 lg:order-1">
           <div data-hero="rest">
             <p className="mb-6 font-mono text-micro text-[var(--fg-subtle)]">
-              <span className="text-[var(--brand)]">{toFaDigits(total)}</span> قلم قطعه و تجهیز در{" "}
+              <span className="text-[var(--brand)]">{toFaDigits(total)}</span> قطعه و تجهیز در{" "}
               {toFaDigits(categories.length)} گروه
             </p>
           </div>
@@ -65,7 +65,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
 
           <div data-hero="rest">
             <p className="mt-6 max-w-[44ch] text-lead text-[var(--fg-muted)]">
-              بلبرینگ، مکانیکال سیل، پروانه و کوپلینگ تا ترموستات، رله مشعل و شیرآلات آذر. هر قلم با کد فنی و جدول
+              بلبرینگ، مکانیکال سیل، پروانه و کوپلینگ تا ترموستات، رله مشعل و شیرآلات آذر. هر قطعه با کد فنی و جدول
               مشخصات، تا دقیقاً همون قطعه‌ای رو بخرید که لازم دارید.
             </p>
           </div>
@@ -84,7 +84,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
                 href={`tel:${settings.contact.mobileRaw}`}
                 className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-brand)] underline-offset-[6px] transition-colors hover:text-[var(--brand)]"
               >
-                عکس پلاک پمپ رو بفرستید
+                عکس خود دستگاه رو بفرستید
               </a>
             </p>
           </div>
@@ -97,7 +97,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
 
             {/* قطعه‌هایی که دور پروانه می‌گردند — «Orbiting Circles» از 21st.dev.
                 با رفتن نشانگر روی شکل می‌ایستند تا بشود رویشان زد. */}
-            <ul data-pause-offscreen className="orbit absolute inset-0" aria-label="دسته‌های پرمراجعه">
+            <ul data-pause-offscreen className="orbit absolute inset-0" aria-label="دسته‌های پرطرفدار">
               {orbit.map((c, i) => (
                 <li
                   key={c.id}
@@ -154,7 +154,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
                 <span className="min-w-0">
                   <span className="line-clamp-2 block text-sm leading-snug font-medium text-[var(--fg-primary)] sm:truncate lg:line-clamp-2 lg:whitespace-normal">{group.name}</span>
                   <span className="mt-0.5 block font-mono text-micro text-[var(--fg-subtle)]">
-                    {toFaDigits(String(i + 1).padStart(2, "0"))} · {toFaDigits(group.productCount)} قلم
+                    {toFaDigits(String(i + 1).padStart(2, "0"))} · {toFaDigits(group.productCount)} کالا
                   </span>
                 </span>
               </Link>

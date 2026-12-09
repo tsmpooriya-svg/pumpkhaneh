@@ -10,7 +10,7 @@ import { CUSTOMER_STATUS } from "@/modules/account/status-copy";
 /** یک ردیف فشرده در فهرست سفارش‌ها؛ کل ردیف لینک است */
 export function OrderRow({ order }: { order: AccountOrderRow }) {
   const status = CUSTOMER_STATUS[order.status];
-  const more = order.itemCount > 1 ? ` و ${toFaDigits(order.itemCount - 1)} قلم دیگه` : "";
+  const more = order.itemCount > 1 ? ` و ${toFaDigits(order.itemCount - 1)} کالای دیگه` : "";
   return (
     <Link
       href={`/account/orders/${encodeURIComponent(order.number)}`}
@@ -25,11 +25,11 @@ export function OrderRow({ order }: { order: AccountOrderRow }) {
             {order.number}
           </span>
           <Badge size="sm" tone={ORDER_TYPE[order.type].tone}>
-            {order.type === "QUOTE" ? "استعلام" : "سفارش"}
+            سفارش
           </Badge>
         </span>
         <span className="mt-1 block truncate text-sm text-[var(--fg-secondary)]">
-          {order.firstItem ? `${order.firstItem}${more}` : "بدون قلم"}
+          {order.firstItem ? `${order.firstItem}${more}` : "بدون کالا"}
         </span>
         <span className="num mt-0.5 block text-micro text-[var(--fg-subtle)]">{formatDate(order.createdAt)}</span>
       </span>

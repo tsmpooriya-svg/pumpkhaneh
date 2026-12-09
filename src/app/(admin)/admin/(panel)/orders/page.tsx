@@ -43,7 +43,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
     <>
       <AdminPageHeader
         title="سفارش‌ها و استعلام‌ها"
-        description={`${toFaDigits(total)} پرونده ثبت شده است. برای مشاهده جزئیات و ثبت پیش‌فاکتور روی شماره پرونده کلیک کنید.`}
+        description={`${toFaDigits(total)} سفارش ثبت شده است. برای مشاهده جزئیات و ثبت پیش‌فاکتور روی شماره سفارش کلیک کنید.`}
         actions={
           <a
             href={exportHref}
@@ -65,7 +65,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
             type="search"
             name="q"
             defaultValue={filters.q}
-            placeholder="جستجوی شماره پرونده، نام، تلفن یا شرکت…"
+            placeholder="جستجوی شماره سفارش، نام، تلفن یا شرکت…"
             className="h-10 min-w-56 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 text-sm outline-none transition-colors focus:border-[var(--brand)]"
           />
           {hiddenFilters.map(([name, value]) => (
@@ -188,7 +188,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               <Td>
                 <StatusBadge map={ORDER_TYPE} value={order.type} />
                 <span className="mt-1 block text-micro text-[var(--fg-subtle)]">
-                  {ORDER_SOURCE[order.source].label} · {toFaDigits(order.itemCount)} قلم
+                  {ORDER_SOURCE[order.source].label} · {toFaDigits(order.itemCount)} کالا
                 </span>
               </Td>
 

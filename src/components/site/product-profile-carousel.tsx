@@ -112,7 +112,7 @@ export function ProductProfileCarousel({
               href={`/products/${product.slug}`}
               className="press inline-flex h-11 items-center gap-2 rounded-lg bg-[var(--brand)] px-5 text-sm font-bold text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
             >
-              {hasPrice ? "دیدن و سفارش" : "استعلام قیمت"}
+              دیدن و سفارش
               <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                 <path d="m10 3-5 5 5 5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>

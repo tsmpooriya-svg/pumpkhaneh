@@ -83,7 +83,7 @@ function GroupTile({ group, lead }: { group: CategoryNode; lead?: boolean }) {
       </DrawOnView>
 
       <span className="relative font-mono text-label text-[var(--fg-subtle)]">
-        {toFaDigits(group.productCount)} قلم · {toFaDigits(group.children.length)} دسته
+        {toFaDigits(group.productCount)} کالا · {toFaDigits(group.children.length)} دسته
       </span>
 
       <h3
@@ -193,23 +193,23 @@ export function SolutionsSection({ summaries }: { summaries: SolutionSummary[] }
 const advantages = [
   {
     icon: "gauge",
-    title: "تطبیق با کد فنی",
-    body: "هر قلم با کد فنی و ابعاد ثبت شده. اگه کد ندارید، از روی پلاک یا نمونهٔ قطعه معادلش رو پیدا می‌کنیم.",
+    title: "قطعه با کد فنی",
+    body: "هر قطعه با کد فنی و ابعاد ثبت شده. اگه کد ندارید، از روی عکس دستگاه یا خود قطعه معادلش رو پیدا می‌کنیم.",
   },
   {
     icon: "certificate",
-    title: "جدول مشخصات برای هر قلم",
-    body: "قطر، جنس، رنج فشار و دما رو قبل از خرید می‌بینید؛ لازم نیست اول بخرید بعد ببینید جا می‌افته یا نه.",
+    title: "جدول مشخصات برای هر قطعه",
+    body: "قطر، جنس، بازهٔ فشار و دما رو قبل از خرید می‌بینید؛ لازم نیست اول بخرید بعد ببینید جا می‌افته یا نه.",
   },
   {
     icon: "install",
     title: "موجوده یا باید سفارش داد؟",
-    body: "کنار هر قلم نوشتیم. اگه سفارشیه، چند روز طول می‌کشه رو هم نوشتیم.",
+    body: "کنار هر قطعه نوشتیم. اگه سفارشیه، چند روز طول می‌کشه رو هم نوشتیم.",
   },
   {
     icon: "support",
     title: "یک‌جا برای تعمیرکار",
-    body: "قطعات پمپ، کنترل مشعل و لوازم موتورخانه توی یه لیست استعلام؛ یه تماس به‌جای پنج‌تا مغازه.",
+    body: "قطعات پمپ، کنترل مشعل و لوازم موتورخانه توی یه سبد خرید؛ یه تماس به‌جای پنج‌تا مغازه.",
   },
 ] as const;
 
@@ -290,7 +290,7 @@ export function AdvantagesSection() {
 /* -------------------------------------------------------------------------- */
 
 const steps = [
-  { title: "انتخاب و استعلام", body: "قطعه‌ها رو به لیست استعلام اضافه کنید. اگه مطمئن نیستید، مدل پمپ یا مشعل رو بنویسید." },
+  { title: "انتخاب و ثبت سفارش", body: "قطعه‌ها رو به سبد خرید اضافه کنید. اگه مطمئن نیستید، مدل پمپ یا مشعل رو بنویسید." },
   { title: "چک کردن سازگاری", body: "می‌بینیم قطعه به دستگاهتون می‌خوره یا نه. اگه نخوره، معادلش رو می‌گیم." },
   { title: "قیمت و تأیید", body: "قیمت همون روز و زمان تحویل رو براتون پیامک می‌کنیم. تا تأیید نکنید، چیزی قطعی نیست." },
   { title: "تحویل", body: "حضوری بیاید ببرید، یا با پست و باربری می‌فرستیم." },
@@ -301,7 +301,7 @@ export function ProcessSection() {
     <Section>
       <div className="shell">
         <SectionHeading
-          eyebrow="فرآیند خرید"
+          eyebrow="مراحل خرید"
           title="خرید از ما چطوریه؟"
           description="قیمت قطعه‌های تأسیساتی هر هفته عوض می‌شه. برای همین اول مطمئن می‌شیم قطعه درسته، بعد قیمت همون روز رو می‌دیم."
         />
@@ -474,7 +474,7 @@ export function ProjectsSection({
     <Section>
       <div className="shell">
         <SectionHeading
-          eyebrow="کارنامه اجرایی"
+          eyebrow="کارهای ما"
           title="پروژه‌هایی که تحویل دادیم"
           description="موتورخونه‌ها و ساختمون‌هایی که قطعه‌شون رو از ما گرفتن."
           action={{ label: "همه پروژه‌ها", href: "/projects" }}
@@ -559,7 +559,7 @@ export function NewsSection({
     <Section className="border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
       <div className="shell">
         <SectionHeading
-          eyebrow="دانش فنی"
+          eyebrow="راهنما و مقاله"
           title="مقالات و اخبار"
           description="عیب‌یابی و انتخاب قطعه، به زبان ساده."
           action={{ label: "همه مطالب", href: "/news" }}
@@ -605,7 +605,7 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
 
             <p className="eyebrow mb-5">کد قطعه رو ندارید؟</p>
             <h2 className="mx-auto max-w-2xl font-display text-[1.75rem] font-extrabold leading-tight sm:text-[2.25rem]">
-              مدل دستگاه یا عکس پلاک رو بفرستید، پیدا کردن قطعه‌ش با ما
+              مدل دستگاه رو بنویسید یا از خودش عکس بفرستید، پیدا کردن قطعه‌ش با ما
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
               یه بلبرینگ باشه یا قطعه‌های یه موتورخونهٔ کامل، می‌گیم چی می‌خوره، چند درمیاد و کی می‌رسه.
@@ -616,7 +616,7 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
                 href="/contact"
                 className="inline-flex h-[3.25rem] items-center gap-2.5 rounded-md bg-[var(--brand)] px-8 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
               >
-                ثبت درخواست استعلام
+                ثبت سفارش
               </Link>
               <a
                 href={`tel:${settings.contact.phonesRaw[0]}`}

@@ -114,7 +114,7 @@ export default async function ContactPage({
                     >
                       {settings.contact.salesEmail}
                     </a>
-                    <span className="ms-2 text-xs text-[var(--fg-subtle)]">— فروش و استعلام</span>
+                    <span className="ms-2 text-xs text-[var(--fg-subtle)]">— فروش و سفارش</span>
                   </li>
                 </ul>
               </ContactCard>

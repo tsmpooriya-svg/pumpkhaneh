@@ -231,7 +231,7 @@ export function ProductForm({
               label="قیمت (تومان)"
               htmlFor="price"
               error={state.errors?.price}
-              hint={priceMode !== "PUBLIC" ? "در حالت استعلامی نادیده گرفته می‌شود." : undefined}
+              hint={priceMode !== "PUBLIC" ? "در حالت استعلام قیمت نادیده گرفته می‌شود." : undefined}
             >
               <Input
                 id="price"
@@ -266,7 +266,7 @@ export function ProductForm({
               </Select>
             </Field>
 
-            <Field label="زمان تأمین (روز)" htmlFor="leadTimeDays">
+            <Field label="زمان آماده شدن (روز)" htmlFor="leadTimeDays">
               <Input id="leadTimeDays" name="leadTimeDays" defaultValue={values.leadTimeDays} dir="ltr" inputMode="numeric" className="text-start font-mono" />
             </Field>
 

@@ -67,7 +67,7 @@ export function BestSellersStack({ products, className }: { products: ProductCar
                   )}
                 </span>
                 <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-meta font-medium text-[var(--brand-text)]">
-                  استعلام قیمت
+                  ثبت سفارش
                   <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                     <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>

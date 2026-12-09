@@ -46,7 +46,7 @@ test("صفحهٔ اصلی با دسته‌بندی‌ها بالا می‌آید
   await expect(page).toHaveTitle(/\S/);
   // فهرست دسته‌ها از پایگاه داده می‌آید؛ خالی بودنش یعنی کوئری شکسته
   await expect(page.getByRole("link", { name: /محصولات/ }).first()).toBeVisible();
-  await expect(page.locator("main")).toContainText(/قلم کالا|محصول/);
+  await expect(page.locator("main")).toContainText(/کالا|محصول/);
 });
 
 test("از فهرست محصولات می‌شود به صفحهٔ یک محصول رفت", async ({ page }) => {

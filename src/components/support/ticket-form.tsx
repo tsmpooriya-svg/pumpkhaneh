@@ -123,7 +123,7 @@ export function NewTicketForm({
         htmlFor="t-body"
         required
         error={e.body}
-        hint="مدل دستگاه یا مشخصات پلاک رو هم بنویسید تا سریع‌تر جواب بگیرید."
+        hint="مدل دستگاه رو هم بنویسید تا سریع‌تر جواب بگیرید."
       >
         <Textarea
           id="t-body"

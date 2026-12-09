@@ -258,7 +258,7 @@ export function SearchDialog() {
                   <span className="shrink-0 text-meta text-[var(--fg-muted)]">
                     {hit.priceMode === "PUBLIC" && hit.price
                       ? formatPrice(hit.price)
-                      : "استعلام قیمت"}
+                      : "قیمت بعد از سفارش"}
                   </span>
                 </Link>
               ))}

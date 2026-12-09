@@ -101,7 +101,7 @@ export default async function SolutionsPage() {
                     بگید دستگاه چی کار می‌کنه، ما می‌گیم قطعه‌ش چیه
                   </h2>
                   <p className="mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
-                    اگه مشکلتون توی هیچ‌کدوم از این‌ها نیست، حدس نزنید. مدل دستگاه، عکس پلاک و اینکه چه علامتی داره رو بفرستید؛ قطعه، قیمت و زمان تحویل رو بهتون می‌گیم.
+                    اگه مشکلتون توی هیچ‌کدوم از این‌ها نیست، حدس نزنید. مدل دستگاه، یه عکس از خودش و اینکه چه علامتی داره رو بفرستید؛ قطعه، قیمت و زمان تحویل رو بهتون می‌گیم.
                   </p>
                 </div>
 
@@ -110,7 +110,7 @@ export default async function SolutionsPage() {
                     href="/quote"
                     className="inline-flex h-12 items-center justify-center rounded-md bg-[var(--brand)] px-7 text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
                   >
-                    ثبت درخواست استعلام
+                    ثبت سفارش
                   </Link>
                   <a
                     href={`tel:${settings.contact.mobileRaw}`}

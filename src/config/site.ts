@@ -60,7 +60,7 @@ export const siteConfig = {
   latinName: "Pumpkhaneh",
   tagline: "قطعات پمپ، کنترل‌های تأسیساتی و لوازم موتورخانه",
   description:
-    "بلبرینگ، مکانیکال سیل، پروانه و قطعات یدکی پمپ، ترموستات و رله مشعل، منبع تحت فشار، لوله مسی، فن دمنده و شیرآلات آذر؛ هر قلم با کد فنی و جدول مشخصات، تا همون قطعه‌ای رو بخرید که لازم دارید.",
+    "بلبرینگ، مکانیکال سیل، پروانه و قطعات یدکی پمپ، ترموستات و رله مشعل، منبع تحت فشار، لوله مسی، فن دمنده و شیرآلات آذر؛ هر قطعه با کد فنی و جدول مشخصات، تا همون قطعه‌ای رو بخرید که لازم دارید.",
 
   url: resolveSiteUrl(),
   locale: "fa_IR",
@@ -198,7 +198,7 @@ export const footerNav = [
     title: "خدمات ما",
     links: [
       { title: "مشاوره و انتخاب تجهیزات", href: "/services#consulting" },
-      { title: "تطبیق با نمونه", href: "/services#design" },
+      { title: "معادل‌یابی قطعه", href: "/services#design" },
       { title: "نصب و راه‌اندازی", href: "/services#installation" },
       { title: "سرویس و نگهداری", href: "/services#maintenance" },
       { title: "تأمین قطعات یدکی", href: "/services#parts" },
@@ -209,7 +209,7 @@ export const footerNav = [
     links: [
       { title: "درباره ما", href: "/about" },
       { title: "تماس با ما", href: "/contact" },
-      { title: "استعلام قیمت", href: "/products" },
+      { title: "ثبت سفارش", href: "/products" },
       { title: "پرسش‌های متداول", href: "/about#faq" },
       { title: "شرایط و قوانین", href: "/terms" },
     ],

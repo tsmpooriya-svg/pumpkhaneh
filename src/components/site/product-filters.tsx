@@ -360,7 +360,7 @@ export function ProductFilters({
           href="/contact"
           className="mt-3 flex h-9 items-center justify-center rounded-md bg-[var(--brand)] text-meta font-medium text-[var(--fg-on-brand)] transition-colors hover:bg-[var(--brand-hover)]"
         >
-          درخواست تأمین کالا
+          درخواست کالای دیگه
         </Link>
       </div>
     </div>

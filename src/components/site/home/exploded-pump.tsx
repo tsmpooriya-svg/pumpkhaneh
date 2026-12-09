@@ -223,7 +223,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow mb-3">نمای انفجاری</p>
+              <p className="eyebrow mb-3">پمپ از نزدیک</p>
               <h2 id="exploded-title" className="font-display text-section font-bold">
                 یک الکتروپمپ، هفت قطعهٔ یدکی
               </h2>
@@ -308,7 +308,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
                       </span>
                       <span className="block text-sm font-medium">{LABEL[g.key]}</span>
                       <span className="block font-mono text-micro text-[var(--fg-subtle)]">
-                        {toFaDigits(count)} قلم
+                        {toFaDigits(count)} کالا
                       </span>
                     </Link>
                   </li>
@@ -353,7 +353,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
                       </span>
                       <span className="block text-base font-medium">{LABEL[g.key]}</span>
                     </span>
-                    <span className="font-mono text-micro text-[var(--fg-subtle)]">{toFaDigits(counts[slug] ?? 0)} قلم</span>
+                    <span className="font-mono text-micro text-[var(--fg-subtle)]">{toFaDigits(counts[slug] ?? 0)} کالا</span>
                     <svg viewBox="0 0 16 16" className="size-3.5 shrink-0 text-[var(--fg-subtle)]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                       <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

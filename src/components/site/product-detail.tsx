@@ -102,7 +102,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
       },
       quantity,
     );
-    toast({ title: "به سبد استعلام اضافه شد", description: product.name, tone: "success" });
+    toast({ title: "به سبد خرید اضافه شد", description: product.name, tone: "success" });
   }
 
   /*
@@ -266,9 +266,9 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                 </>
               ) : (
                 <div className="rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4">
-                  <p className="text-sm font-semibold text-[var(--brand)]">استعلام قیمت</p>
+                  <p className="text-sm font-semibold text-[var(--brand)]">قیمت بعد از ثبت سفارش</p>
                   <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
-                    قیمتش به مشخصات دقیق و تعداد بستگی داره. درخواست بدید، قیمت همون روز رو بهتون می‌گیم.
+                    قیمتش به مشخصات و تعداد بستگی داره. سفارش رو ثبت کنید، قیمت همون روز رو بهتون می‌گیم.
                   </p>
                   <Link
                     href={`/contact?subject=${encodeURIComponent(`سؤال دربارهٔ ${product.name}`)}`}
@@ -317,7 +317,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                 onClick={() => setOrderOpen(true)}
                 className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[var(--brand)] text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
               >
-                {hasPrice ? "ثبت سفارش" : "استعلام قیمت"}
+                ثبت سفارش
               </button>
 
               <button
@@ -330,7 +330,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   <circle cx="8.5" cy="16" r="1.2" />
                   <circle cx="14.5" cy="16" r="1.2" />
                 </svg>
-                افزودن به سبد استعلام
+                افزودن به سبد خرید
               </button>
 
               <button
@@ -354,7 +354,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                 <InfoRow label="گارانتی" value={`${toFaDigits(product.warrantyMonths)} ماه`} />
               )}
               {product.leadTimeDays && (
-                <InfoRow label="زمان تأمین" value={`حدود ${toFaDigits(product.leadTimeDays)} روز کاری`} />
+                <InfoRow label="زمان آماده شدن" value={`حدود ${toFaDigits(product.leadTimeDays)} روز کاری`} />
               )}
               <InfoRow label="حداقل سفارش" value={`${toFaDigits(product.minOrderQty)} ${product.unit}`} />
               <InfoRow label="دسته‌بندی" value={category.name} href={`/products?category=${category.slug}`} />
@@ -494,7 +494,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
       <Modal
         open={orderOpen}
         onClose={() => setOrderOpen(false)}
-        title={hasPrice ? "ثبت سفارش" : "استعلام قیمت"}
+        title="ثبت سفارش"
         description={product.name}
         size="md"
       >
@@ -539,7 +539,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               </>
             ) : (
               <>
-                <p className="text-meta font-semibold text-[var(--brand-text)]">استعلام قیمت</p>
+                <p className="text-meta font-semibold text-[var(--brand-text)]">قیمت بعد از سفارش</p>
                 <p className="mt-0.5 truncate text-micro text-[var(--fg-subtle)]">{stock.label}</p>
               </>
             )}
@@ -548,7 +548,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
           <button
             type="button"
             onClick={addToCart}
-            aria-label={`افزودن ${product.name} به سبد استعلام`}
+            aria-label={`افزودن ${product.name} به سبد خرید`}
             className="grid size-11 shrink-0 place-items-center rounded-md border border-[var(--border-default)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
           >
             <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -563,7 +563,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
             onClick={() => setOrderOpen(true)}
             className="flex h-11 shrink-0 items-center justify-center rounded-md bg-[var(--brand)] px-6 text-meta font-medium text-[var(--fg-on-brand)]"
           >
-            {hasPrice ? "ثبت سفارش" : "استعلام قیمت"}
+            ثبت سفارش
           </button>
         </div>
       </div>

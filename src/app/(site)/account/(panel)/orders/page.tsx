@@ -14,7 +14,7 @@ export default async function AccountOrdersPage() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-display text-2xl font-bold">سفارش‌ها و استعلام‌ها</h1>
+        <h1 className="font-display text-2xl font-bold">سفارش‌ها</h1>
         <p className="mt-1.5 text-meta text-[var(--fg-muted)]">روی هر کدوم بزنید تا قطعه‌ها، قیمت و وضعیتش رو ببینید.</p>
       </header>
       {orders.length === 0 ? (
