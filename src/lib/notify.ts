@@ -450,7 +450,11 @@ export async function notifyCustomerOrder(input: {
       mobile,
       templateId: CUSTOMER_ORDER_TEMPLATE,
       parameters: [
-        { name: "KIND", value: slot(input.type === "QUOTE" ? "استعلام قیمت" : "سفارش") },
+        /*
+          مشتری هر دو را «سفارش» می‌شناسد (قیمت کالای بی‌قیمت بعد از سفارش اعلام
+          می‌شود)؛ واژهٔ «استعلام» فقط در پنل کارشناس می‌ماند.
+        */
+        { name: "KIND", value: slot("سفارش") },
         { name: "ORDER_NUMBER", value: slot(input.number) },
       ],
     },
