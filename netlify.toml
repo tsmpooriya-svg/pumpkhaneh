@@ -1,0 +1,7 @@
+# تنظیمات build پیش‌نمایش Netlify (سایت اصلی روی سرور خودمان است و از این فایل استفاده نمی‌کند)
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -66,3 +66,6 @@ next-env.d.ts
 
 # local embedded database
 .pglite/
+
+# حالت محلی Netlify CLI
+.netlify/
