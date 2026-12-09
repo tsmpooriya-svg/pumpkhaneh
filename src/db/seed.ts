@@ -180,7 +180,7 @@ async function main() {
         icon: `part:${c.art}`,
         imageUrl: img(c.art),
         description: `${c.description}. ${c.body}`,
-        metaTitle: `خرید ${c.name} | استعلام قیمت`,
+        metaTitle: `خرید ${c.name} | قیمت و خرید`,
         metaDescription: c.description,
       })),
     )
@@ -244,7 +244,7 @@ async function main() {
         isFeatured: featuredSkus.has(item.sku),
         position: index,
         tags: [info.name, ...(item.brand ? [brandName[item.brand]!] : [])],
-        metaTitle: `${item.name} | استعلام قیمت`,
+        metaTitle: `${item.name} | قیمت و خرید`,
         metaDescription: `${info.description}؛ ${specLine}.`,
         publishedAt: new Date(now.getTime() - index * 36e5 * 6),
       })
@@ -329,7 +329,7 @@ async function main() {
             warrantyMonths: item.warrantyMonths,
             position: index,
             tags: [info.name, ...(item.brand ? [brandName[item.brand]!] : [])],
-            metaTitle: `${item.name} | استعلام قیمت`,
+            metaTitle: `${item.name} | قیمت و خرید`,
             metaDescription: short,
             publishedAt: new Date(now.getTime() - index * 36e5 * 2),
           };
