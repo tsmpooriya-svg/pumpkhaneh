@@ -551,3 +551,4 @@ deploy بعدی اعمال می‌کند (فقط محصول بی‌عکس).
 |---|---|---|---|
 | `wsd-a43bf7.webp` | پمپ کف‌کش و شناور · WSD (شیمجه WSD75/50) | ۱ | https://veligaa.com/Home/Image/4463 (صفحهٔ https://veligaa.com/Item/View/1198) |
 | `wqds-a-d2fe5c.webp` | پمپ کف‌کش و شناور · WQDS A (شیمجه WQDS10-7-0.75A) | ۱ | https://veligaa.com/Home/Image/13503 (صفحهٔ https://veligaa.com/Item/View/1199) |
+| `qdx-f-845a03.webp` | پمپ کف‌کش و شناور · QDX F (شیمجه QDX1.5-12-0.25-F) | ۱ | https://veligaa.com/Home/Image/15497 (صفحهٔ https://veligaa.com/Item/View/1202) |
