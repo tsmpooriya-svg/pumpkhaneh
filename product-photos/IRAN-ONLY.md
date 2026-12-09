@@ -10,7 +10,7 @@
 
 | برند | محصول بی‌عکس | سایت رسمی (از اینجا بسته) |
 |---|---|---|
-| پارس فانال | 149 | pars-fanal.com |
+| پارس فانال | 149 | pars-fanal.com؛ اجرای بیست‌وسوم: صفحهٔ رسمی کنتاکتورها `https://parsfanal.com/Default.aspx?PageID=562` و صفحه‌های تک‌محصول PFC در electrosheed.com (مثلاً `/product/180-amp-pars-fanal-contactor-model-pfc-180/`) پیدا شدند — هر دو ایرانی‌اند و از اینجا بسته (curl ۰۰۰، WebFetch: robots.txt خوانده نشد) |
 | شیوا امواج | 106 | shivaamvaj.com |
 | میکرومکس | 68 | — |
 | شکوه الکترونیک | 46 | shokouhelectronic.com |
