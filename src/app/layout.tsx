@@ -35,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fa" dir="rtl" data-theme="dark" data-palette={PALETTE} suppressHydrationWarning>
       <head>
+        {/* Netlify رایگان یک توضیح HTML داخل head می‌گذارد؛ hydration با آن ناهماهنگ می‌شد و صفحه (و لودینگ) از نو ساخته می‌شد */}
+        <script dangerouslySetInnerHTML={{ __html: "[].slice.call(document.head.childNodes).forEach(function(n){n.nodeType!==1&&n.remove()})" }} />
         {/* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم بدون پرش اعمال شود */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* شیشهٔ مایع: در Chromium فیلتر شکست نور روشن می‌شود */}
