@@ -8,12 +8,11 @@ import type { SiteSettings } from "@/modules/settings/queries";
 
 import { AmbientBackdrop } from "@/components/ui/ambient-backdrop";
 
-import { HeroIntro } from "./hero-intro";
 import { HeroSearch } from "./hero-search";
 import { MoltenImpeller } from "./molten-impeller";
 
 /** علامت‌هایی که در خط اول تیتر می‌چرخند — «Text Cycle» از 21st.dev */
-const SYMPTOMS = ["پمپ خوابیده؟", "مشعل روشن نمی‌شه؟", "از پمپ آب می‌چکه؟", "فن‌کوئل باد نمی‌زنه؟"] as const;
+const SYMPTOMS = ["پمپ از کار افتاده؟", "مشعل روشن نمی‌شه؟", "از پمپ آب می‌چکه؟", "فن‌کوئل باد نمی‌زنه؟", "پکیج خرابه؟", "چیلر خاموش شده؟", "کولر گازی خنک نمی‌کنه؟"] as const;
 
 /** دسته‌هایی که دور الکتروپمپ می‌گردند */
 const ORBIT = ["bearing", "mechanical-seal", "coupling", "pressure-switch", "immersion-thermostat", "check-valve"];
@@ -36,63 +35,70 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
 
   return (
     <section
-      data-hero-pending=""
       className="hero hero-under-header relative isolate overflow-hidden border-b border-[var(--border-hairline)]"
     >
       {/* همان پس‌زمینهٔ زندهٔ پنل مدیریت (Mesh drift)، این‌جا فقط پشت هیرو */}
-      <AmbientBackdrop contained className="[mask-image:linear-gradient(to_bottom,#000_65%,transparent)]" />
+      <AmbientBackdrop
+        foreground
+        eager
+        startAfterLoader
+        contained
+        className="[mask-image:linear-gradient(to_bottom,#000_65%,transparent)]"
+      />
       <div className="blueprint absolute inset-0 -z-10 opacity-60" aria-hidden />
-      <HeroIntro />
 
-      <div className="shell grid items-center gap-8 pb-10 pt-10 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h)-var(--topbar-h))] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-16 lg:pt-10">
+      <div className="relative z-10 shell grid items-center gap-5 pb-8 pt-5 sm:gap-8 sm:pb-10 sm:pt-14 lg:min-h-[calc(100svh-var(--header-h)-var(--topbar-h))] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-16 lg:pt-10">
         {/* متن */}
         <div className="relative z-10 order-2 lg:order-1">
-          <div data-hero="rest">
-            <p className="mb-6 font-mono text-micro text-[var(--fg-subtle)]">
+          <div>
+            <p className="mb-3 font-mono sm:mb-6 text-micro text-[var(--fg-subtle)]">
               <span className="text-[var(--brand)]">{toFaDigits(total)}</span> قطعه و تجهیز در{" "}
               {toFaDigits(categories.length)} گروه
             </p>
           </div>
 
           <h1 className="font-display text-display-1 font-extrabold [text-wrap:normal]">
-            <span data-hero="q" data-hero-first={SYMPTOMS[2]} className="relative z-30 block min-h-[1.2em] w-fit origin-center whitespace-nowrap">
-              <TextCycle phrases={SYMPTOMS} startEvent="pk:hero-intro-done" />
+            <span className="relative z-30 block min-h-[2.35em] max-w-full origin-center whitespace-normal min-[340px]:min-h-[1.2em] min-[340px]:w-fit min-[340px]:whitespace-nowrap">
+              <TextCycle phrases={SYMPTOMS} />
             </span>
-            <span data-hero="a" className="block w-fit text-[var(--brand)]">
-              قطعه‌اش همین‌جاست
+            <span className="block w-fit text-[var(--brand)]">
+              قطعه‌ش رو داریم
             </span>
           </h1>
 
-          <div data-hero="rest">
-            <p className="mt-6 max-w-[44ch] text-lead text-[var(--fg-muted)]">
-              بلبرینگ، مکانیکال سیل، پروانه و کوپلینگ تا ترموستات، رله مشعل و شیرآلات آذر. هر قطعه با کد فنی و جدول
-              مشخصات، تا دقیقاً همون قطعه‌ای رو بخرید که لازم دارید.
+          <div>
+            <p className="mt-3 max-w-[44ch] text-lead max-sm:text-sm max-sm:leading-7 sm:mt-6 text-[var(--fg-muted)]">
+              بلبرینگ، مکانیکال سیل، پروانه و کوپلینگ تا ترموستات، رله مشعل و شیرآلات آذر.
+              <span className="max-sm:hidden">
+                {" "}
+                کد فنی و مشخصات هر قطعه رو ببینید و آنلاین سفارش بدید.
+              </span>
             </p>
           </div>
 
-          <div data-hero="rest" className="relative z-20">
+          <div className="relative z-20">
             <HeroSearch
-              className="mt-9 max-w-xl"
+              className="mt-5 max-w-xl sm:mt-9"
               groups={categories.map((c) => ({ slug: c.slug, name: c.name, icon: c.icon, count: c.productCount }))}
             />
           </div>
 
-          <div data-hero="rest">
-            <p className="mt-5 text-meta text-[var(--fg-muted)]">
+          <div>
+            <p className="mt-4 text-meta sm:mt-5 text-[var(--fg-muted)]">
               کد قطعه رو نمی‌دونید؟{" "}
               <a
                 href={`tel:${settings.contact.mobileRaw}`}
                 className="font-medium text-[var(--fg-primary)] underline decoration-[var(--border-brand)] underline-offset-[6px] transition-colors hover:text-[var(--brand)]"
               >
-                عکس خود دستگاه رو بفرستید
+                تماس بگیرید تا راهنماییتون کنیم
               </a>
             </p>
           </div>
         </div>
 
         {/* لحظهٔ اصلی */}
-        <div data-hero="visual" className="relative order-1 lg:order-2">
-          <figure className="orbit-stage relative mx-auto aspect-square w-[88%] max-w-[34rem] sm:w-full">
+        <div className="relative order-1 lg:order-2">
+          <figure className="orbit-stage relative mx-auto aspect-square w-[54%] max-w-[34rem] sm:w-full">
             <MoltenImpeller className="absolute inset-0" />
 
             {/* قطعه‌هایی که دور پروانه می‌گردند — «Orbiting Circles» از 21st.dev.
@@ -128,7 +134,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
                 <path d="M44 384l8-3v6zM356 384l-8-3v6z" />
               </g>
             </svg>
-            <figcaption className="pointer-events-none absolute inset-x-0 -bottom-1 flex justify-center">
+            <figcaption className="pointer-events-none absolute inset-x-0 -bottom-1 flex justify-center max-sm:hidden">
               <span dir="ltr" className="bg-[var(--bg-base)] px-3 font-mono text-label tracking-[0.18em] text-[var(--fg-subtle)]">
                 ELECTROPUMP · 2900 RPM
               </span>
@@ -138,7 +144,7 @@ export function Hero({ categories, settings }: { categories: CategoryNode[]; set
       </div>
 
       {/* ریل گروه‌ها */}
-      <nav data-hero="rest" aria-label="گروه‌های کاتالوگ" className="relative border-t border-[var(--border-hairline)]">
+      <nav aria-label="گروه‌های کاتالوگ" className="relative z-10 border-t border-[var(--border-hairline)]">
         {/* در دسکتاپ همهٔ گروه‌ها در یک ردیف؛ قبلاً با ۵ ستون، گروه ششم تنها به ردیف بعد می‌رفت */}
         <ul
           className="shell grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[repeat(var(--rail-cols),minmax(0,1fr))]"

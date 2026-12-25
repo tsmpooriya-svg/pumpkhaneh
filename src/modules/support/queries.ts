@@ -2,22 +2,26 @@
  * خواندنی‌های تیکت پشتیبانی.
  *
  * پرسش‌های مشتری همیشه با شناسهٔ مشتری محدود می‌شوند؛ هیچ تیکتی فقط با
- * شماره‌اش برنمی‌گردد. نام کارشناس هرگز به مشتری نمی‌رسد.
+ * شماره‌اش برنمی‌گردد. نام کارشناس از حساب کاربری واقعیِ پاسخ‌دهنده خوانده می‌شود.
  */
 import "server-only";
 
-import { and, count, desc, eq, gt, isNull, or, sql, type SQL } from "drizzle-orm";
+import { and, count, desc, eq, gt, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
   customers,
   orders,
+  supportTicketAttachments,
+  supportTicketCustomerPresence,
   supportTicketMessages,
+  supportTicketPresence,
   supportTickets,
   users,
   type TicketCategory,
   type TicketStatus,
 } from "@/db/schema";
+import { getStorage } from "@/lib/storage";
 import { PAGE_SIZE } from "@/lib/constants";
 import { FOLD_FROM, FOLD_TO } from "@/lib/search-text";
 import { adminTextSearch } from "@/modules/admin/text-search";
@@ -33,13 +37,89 @@ export type TicketRow = {
   unread: boolean;
 };
 
+export type TicketReplyTarget = {
+  id: string;
+  author: "CUSTOMER" | "STAFF";
+  staffName: string | null;
+  body: string;
+};
+
 export type TicketMessage = {
   id: string;
   author: "CUSTOMER" | "STAFF";
   staffName: string | null;
   body: string;
   createdAt: Date;
+  replyToMessageId: string | null;
+  replyTo: TicketReplyTarget | null;
+  attachments: TicketAttachment[];
 };
+
+export type TicketAttachment = {
+  id: string;
+  url: string;
+  filename: string;
+  mimeType: string;
+  sizeBytes: number;
+  width: number | null;
+  height: number | null;
+};
+
+export type OnlineStaff = {
+  id: string;
+  name: string;
+};
+
+export type OnlineCustomer = {
+  id: string;
+  name: string;
+};
+
+export type TicketPresence = {
+  onlineStaff: OnlineStaff[];
+  onlineCustomers: OnlineCustomer[];
+  typingStaff: OnlineStaff[];
+  typingCustomers: OnlineCustomer[];
+};
+
+const ONLINE_STAFF_WINDOW_MS = 30_000;
+
+/** وضعیت آنلاین و در حال نوشتن هر دو طرف همان تیکت. */
+export async function getTicketPresence(ticketId: string): Promise<TicketPresence> {
+  const seenAfter = new Date(Date.now() - ONLINE_STAFF_WINDOW_MS);
+  const [staffRows, customerRows] = await Promise.all([
+    db
+      .select({ id: users.id, name: users.name, isTyping: supportTicketPresence.isTyping })
+      .from(supportTicketPresence)
+      .innerJoin(users, eq(users.id, supportTicketPresence.userId))
+      .where(
+        and(
+          eq(supportTicketPresence.ticketId, ticketId),
+          gt(supportTicketPresence.lastSeenAt, seenAfter),
+          eq(users.isActive, true),
+        ),
+      )
+      .orderBy(desc(supportTicketPresence.lastSeenAt)),
+    db
+      .select({ id: customers.id, name: customers.fullName, isTyping: supportTicketCustomerPresence.isTyping })
+      .from(supportTicketCustomerPresence)
+      .innerJoin(customers, eq(customers.id, supportTicketCustomerPresence.customerId))
+      .where(
+        and(
+          eq(supportTicketCustomerPresence.ticketId, ticketId),
+          gt(supportTicketCustomerPresence.lastSeenAt, seenAfter),
+        ),
+      )
+      .orderBy(desc(supportTicketCustomerPresence.lastSeenAt)),
+  ]);
+
+  return {
+    onlineStaff: staffRows.map(({ id, name }) => ({ id, name })),
+    onlineCustomers: customerRows.map(({ id, name }) => ({ id, name })),
+    typingStaff: staffRows.filter((row) => row.isTyping).map(({ id, name }) => ({ id, name })),
+    typingCustomers: customerRows.filter((row) => row.isTyping).map(({ id, name }) => ({ id, name })),
+  };
+}
 
 /** «خوانده‌نشده» یعنی آخرین پیام بعد از آخرین بازدید این طرف آمده است */
 const unreadFor = (readAt: typeof supportTickets.customerReadAt | typeof supportTickets.staffReadAt) =>
@@ -90,6 +170,8 @@ export async function getCustomerTicket(customerId: string, number: string) {
       subject: supportTickets.subject,
       category: supportTickets.category,
       status: supportTickets.status,
+      satisfactionRating: supportTickets.satisfactionRating,
+      satisfactionComment: supportTickets.satisfactionComment,
       createdAt: supportTickets.createdAt,
       orderNumber: orders.number,
     })
@@ -99,8 +181,8 @@ export async function getCustomerTicket(customerId: string, number: string) {
     .limit(1);
   if (!ticket) return null;
 
-  const messages = await listMessages(ticket.id, false);
-  return { ...ticket, messages };
+  const [messages, presence] = await Promise.all([listMessages(ticket.id), getTicketPresence(ticket.id)]);
+  return { ...ticket, messages, presence };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -188,6 +270,8 @@ export async function getTicket(id: string) {
       subject: supportTickets.subject,
       category: supportTickets.category,
       status: supportTickets.status,
+      satisfactionRating: supportTickets.satisfactionRating,
+      satisfactionComment: supportTickets.satisfactionComment,
       createdAt: supportTickets.createdAt,
       orderId: supportTickets.orderId,
       orderNumber: orders.number,
@@ -202,11 +286,11 @@ export async function getTicket(id: string) {
     .limit(1);
   if (!ticket) return null;
 
-  const messages = await listMessages(ticket.id, true);
-  return { ...ticket, messages };
+  const [messages, presence] = await Promise.all([listMessages(ticket.id), getTicketPresence(ticket.id)]);
+  return { ...ticket, messages, presence };
 }
 
-async function listMessages(ticketId: string, withStaffName: boolean): Promise<TicketMessage[]> {
+export async function listMessages(ticketId: string): Promise<TicketMessage[]> {
   const rows = await db
     .select({
       id: supportTicketMessages.id,
@@ -214,12 +298,75 @@ async function listMessages(ticketId: string, withStaffName: boolean): Promise<T
       staffName: users.name,
       body: supportTicketMessages.body,
       createdAt: supportTicketMessages.createdAt,
+      replyToMessageId: supportTicketMessages.replyToMessageId,
     })
     .from(supportTicketMessages)
     .leftJoin(users, eq(users.id, supportTicketMessages.userId))
     .where(eq(supportTicketMessages.ticketId, ticketId))
     .orderBy(supportTicketMessages.createdAt);
-  return rows.map((row) => ({ ...row, staffName: withStaffName ? row.staffName : null }));
+  const messageIds = rows.map((row) => row.id);
+  const attachmentRows = messageIds.length
+    ? await db
+        .select({
+          id: supportTicketAttachments.id,
+          messageId: supportTicketAttachments.messageId,
+          storageKey: supportTicketAttachments.storageKey,
+          filename: supportTicketAttachments.filename,
+          mimeType: supportTicketAttachments.mimeType,
+          sizeBytes: supportTicketAttachments.sizeBytes,
+          width: supportTicketAttachments.width,
+          height: supportTicketAttachments.height,
+        })
+        .from(supportTicketAttachments)
+        .where(inArray(supportTicketAttachments.messageId, messageIds))
+    : [];
+  const storage = getStorage();
+  const rowsById = new Map(rows.map((row) => [row.id, row]));
+  const attachmentsByMessage = new Map<string, TicketAttachment[]>();
+  for (const attachment of attachmentRows) {
+    const list = attachmentsByMessage.get(attachment.messageId) ?? [];
+    list.push({
+      id: attachment.id,
+      url: storage.publicUrl(attachment.storageKey),
+      filename: attachment.filename,
+      mimeType: attachment.mimeType,
+      sizeBytes: attachment.sizeBytes,
+      width: attachment.width,
+      height: attachment.height,
+    });
+    attachmentsByMessage.set(attachment.messageId, list);
+  }
+  return rows.map((row) => ({
+    ...row,
+    replyTo: row.replyToMessageId
+      ? (() => {
+          const target = rowsById.get(row.replyToMessageId);
+          return target
+            ? {
+                id: target.id,
+                author: target.author,
+                staffName: target.staffName,
+                body: target.body,
+              }
+            : null;
+        })()
+      : null,
+    attachments: attachmentsByMessage.get(row.id) ?? [],
+  }));
+}
+
+/** متادیتای سبک برای stream؛ پیام‌ها فقط وقتی lastMessageAt عوض شود خوانده می‌شوند. */
+export async function getTicketRealtimeMeta(ticketId: string) {
+  const [ticket] = await db
+    .select({
+      status: supportTickets.status,
+      satisfactionRating: supportTickets.satisfactionRating,
+      lastMessageAt: supportTickets.lastMessageAt,
+    })
+    .from(supportTickets)
+    .where(eq(supportTickets.id, ticketId))
+    .limit(1);
+  return ticket ?? null;
 }
 
 /* -------------------------------------------------------------------------- */

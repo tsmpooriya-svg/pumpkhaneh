@@ -59,6 +59,12 @@ const navGroups: { label: string; items: NavItem[] }[] = [
         icon: icon("M3 4.5h14v9H9.5L6 16.5v-3H3zM6.5 8h7M6.5 10.5h4"),
       },
       {
+        href: "/admin/tickets/templates",
+        title: "قالب‌های پاسخ",
+        permission: "messages",
+        icon: icon("M4 3.5h12v13H4zM7 7h6M7 10h6M7 13h3"),
+      },
+      {
         href: "/admin/messages",
         title: "پیام‌های تماس",
         permission: "messages",
@@ -421,7 +427,7 @@ function SidebarBody({
         )}
       </div>
 
-      <nav ref={navRef} className="relative flex-1 space-y-5 overflow-y-auto overflow-x-hidden px-3 py-3" aria-label="ناوبری پنل">
+      <nav ref={navRef} className="relative flex-1 space-y-5 overflow-y-auto px-3 py-3" aria-label="ناوبری پنل">
         {/* نشانگر لغزان آیتم فعال */}
         <span
           ref={pillRef}
@@ -532,7 +538,7 @@ function AdminPalette({
 
   return (
     <div className="fixed inset-0 z-[90] flex items-start justify-center p-4 pt-[14vh]" role="dialog" aria-modal="true" aria-label="رفتن به بخش">
-      <div className="anim-fade-in absolute inset-0 bg-[var(--bg-scrim-soft)] backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <button type="button" className="anim-fade-in absolute inset-0 cursor-default bg-[var(--bg-scrim-soft)] backdrop-blur-sm" onClick={onClose} aria-label="بستن جستجوی بخش" />
       <div className="anim-pop liquid-glass-strong relative w-full max-w-lg overflow-hidden rounded-2xl">
         <div className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-4">
           <svg viewBox="0 0 20 20" className="size-5 shrink-0 text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
@@ -540,7 +546,6 @@ function AdminPalette({
             <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
           </svg>
           <input
-            autoFocus
             value={q}
             onChange={(e) => {
               setQ(e.target.value);
@@ -561,7 +566,7 @@ function AdminPalette({
             }}
             placeholder="نام بخش، مثلاً سفارش‌ها"
             aria-label="جستجوی بخش"
-            className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-[var(--fg-subtle)]"
+            className="h-14 flex-1 bg-transparent text-base placeholder:text-[var(--fg-subtle)] focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)] focus-visible:outline-none"
           />
           <kbd className="rounded-md border border-[var(--border-subtle)] px-1.5 font-mono text-label text-[var(--fg-subtle)]">Esc</kbd>
         </div>

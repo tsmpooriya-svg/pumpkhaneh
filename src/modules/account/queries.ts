@@ -5,11 +5,27 @@
  */
 import "server-only";
 
-import { and, asc, count, desc, eq, inArray, notInArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
 
 import { db } from "@/db";
-import { customerAddresses, orderItems, orders, type OrderStatus, type OrderType } from "@/db/schema";
+import { customerAddresses, orderEvents, orderItems, orders, type OrderStatus, type OrderType } from "@/db/schema";
 import { ORDER_CLOSED_STATUSES } from "@/lib/constants";
+
+type Owner = { id: string; phoneVerified: boolean };
+
+/**
+ * سفارش‌های یک حساب. فرم سفارش ناشناس است و هر کسی می‌تواند شمارهٔ دیگری را بنویسد؛ پس
+ * حسابی که شماره‌اش با پیامک تأیید نشده فقط سفارش‌هایی را می‌بیند که خودش بعد از ورود
+ * ثبت کرده (نشانه‌اش در رویداد CREATED همان سفارش است)، وگرنه با ساختن حساب روی شمارهٔ
+ * دیگران سفارش‌هایشان دیده می‌شد.
+ */
+export const ownedBy = (owner: Owner) =>
+  and(
+    eq(orders.customerId, owner.id),
+    owner.phoneVerified
+      ? undefined
+      : sql`exists (select 1 from ${orderEvents} where ${orderEvents.orderId} = ${orders.id} and ${orderEvents.type} = 'CREATED' and ${orderEvents.meta}->>'signedIn' = 'true')`,
+  );
 
 export type AccountOrderRow = {
   id: string;
@@ -23,7 +39,7 @@ export type AccountOrderRow = {
   firstImage: string | null;
 };
 
-export async function listCustomerOrders(customerId: string, limit = 100): Promise<AccountOrderRow[]> {
+export async function listCustomerOrders(owner: Owner, limit = 100): Promise<AccountOrderRow[]> {
   const rows = await db
     .select({
       id: orders.id,
@@ -34,7 +50,7 @@ export async function listCustomerOrders(customerId: string, limit = 100): Promi
       createdAt: orders.createdAt,
     })
     .from(orders)
-    .where(eq(orders.customerId, customerId))
+    .where(ownedBy(owner))
     .orderBy(desc(orders.createdAt))
     .limit(limit);
 
@@ -64,16 +80,16 @@ export async function listCustomerOrders(customerId: string, limit = 100): Promi
   });
 }
 
-export async function countOpenOrders(customerId: string) {
+export async function countOpenOrders(owner: Owner) {
   const [open] = await db
     .select({ n: count() })
     .from(orders)
-    .where(and(eq(orders.customerId, customerId), notInArray(orders.status, ORDER_CLOSED_STATUSES)));
-  const [all] = await db.select({ n: count() }).from(orders).where(eq(orders.customerId, customerId));
+    .where(and(ownedBy(owner), notInArray(orders.status, ORDER_CLOSED_STATUSES)));
+  const [all] = await db.select({ n: count() }).from(orders).where(ownedBy(owner));
   return { open: open?.n ?? 0, all: all?.n ?? 0 };
 }
 
-export async function getCustomerOrder(customerId: string, number: string) {
+export async function getCustomerOrder(owner: Owner, number: string) {
   const [order] = await db
     .select({
       id: orders.id,
@@ -97,7 +113,7 @@ export async function getCustomerOrder(customerId: string, number: string) {
       updatedAt: orders.updatedAt,
     })
     .from(orders)
-    .where(and(eq(orders.customerId, customerId), eq(orders.number, number)))
+    .where(and(ownedBy(owner), eq(orders.number, number)))
     .limit(1);
   if (!order) return null;
 

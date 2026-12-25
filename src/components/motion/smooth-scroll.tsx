@@ -96,8 +96,19 @@ export function SmoothScroll() {
   React.useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    lenis.scrollTo(window.scrollY, { immediate: true, force: true });
-    lenis.resize();
+
+    // Next ابتدا DOM مسیر جدید را می‌گذارد و بعد scroll restoration را اعمال می‌کند.
+    // خواندن مقدار قدیمی در همین فریم باعث می‌شود Lenis یک فریم عقب بماند و صفحه بپرد.
+    let firstFrame = 0;
+    let secondFrame = 0;
+    firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const current = lenisRef.current;
+        if (!current) return;
+        current.scrollTo(window.scrollY, { immediate: true, force: true });
+        current.resize();
+      });
+    });
 
     const drift = window.matchMedia("(pointer: fine)").matches
       ? Array.from(document.querySelectorAll<HTMLElement>(DRIFT_TARGETS))
@@ -105,6 +116,8 @@ export function SmoothScroll() {
     drift.forEach((el) => el.classList.add("scroll-drift"));
     driftRef.current = drift;
     return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
       drift.forEach((el) => {
         el.classList.remove("scroll-drift");
         el.style.translate = "";

@@ -34,7 +34,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
     <>
       <PageHeader
         title="اخبار و مقالات فنی"
-        description="عیب‌یابی، انتخاب قطعه و نکته‌های نگهداری؛ همون سؤال‌هایی که هر روز پشت تلفن جواب می‌دیم."
+        description="عیب‌یابی، انتخاب قطعه و نکته‌های نگهداری؛ به زبان ساده."
         crumbs={[{ name: "اخبار و مقالات", href: "/news" }]}
       />
 

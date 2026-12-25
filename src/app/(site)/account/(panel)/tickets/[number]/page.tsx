@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ReplyForm } from "@/components/support/reply-form";
-import { TicketThread } from "@/components/support/ticket-thread";
+import { TicketChat } from "@/components/support/ticket-chat";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { formatDate } from "@/lib/utils";
 import { requireCustomerPage } from "@/modules/account/session";
-import { closeTicketAsCustomer } from "@/modules/support/actions";
 import { CUSTOMER_TICKET_STATUS, TICKET_CATEGORIES } from "@/modules/support/copy";
 import { getCustomerTicket, markTicketRead } from "@/modules/support/queries";
 
@@ -32,22 +29,24 @@ export default async function AccountTicketPage({
 
   return (
     <div className="space-y-5">
-      <Link href="/account/tickets" className="inline-flex items-center gap-1.5 text-meta text-[var(--fg-muted)] hover:text-[var(--brand)]">
-        <span aria-hidden>→</span> همهٔ تیکت‌ها
-      </Link>
-
       {query.new === "1" && (
         <p className="rounded-xl border border-[var(--border-brand)] bg-[var(--brand-soft)] px-5 py-3.5 text-sm font-medium text-[var(--brand-text)]" role="status">
           تیکتتون ثبت شد. جواب کارشناس همین‌جا میاد.
         </p>
       )}
 
-      <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
+      <section className="glass overflow-hidden rounded-2xl border border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] px-5 pb-4 pt-4 sm:px-6 sm:pt-5">
           <div className="min-w-0">
-            <p className="text-micro font-medium tracking-wide text-[var(--fg-subtle)]">
-              {TICKET_CATEGORIES[ticket.category]} · <span dir="ltr" className="font-mono">{ticket.number}</span> ·{" "}
-              <span className="num">{formatDate(ticket.createdAt)}</span>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-micro font-medium tracking-wide text-[var(--fg-subtle)]">
+              <span>{TICKET_CATEGORIES[ticket.category]}</span>
+              <span aria-hidden>·</span>
+              <span dir="ltr" className="font-mono">{ticket.number}</span>
+              <span aria-hidden>·</span>
+              <span className="inline-flex items-center gap-1 whitespace-nowrap" dir="rtl">
+                <span className="text-[var(--fg-subtle)]">تاریخ ثبت:</span>
+                <time dateTime={new Date(ticket.createdAt).toISOString()} className="num">{formatDate(ticket.createdAt)}</time>
+              </span>
             </p>
             <h1 className="mt-2 font-display text-xl font-bold sm:text-2xl">{ticket.subject}</h1>
             {ticket.orderNumber && (
@@ -62,19 +61,15 @@ export default async function AccountTicketPage({
           <Badge tone={status.tone}>{status.label}</Badge>
         </div>
 
-        <div className="py-6">
-          <TicketThread messages={ticket.messages} viewer="customer" />
-        </div>
-
-        <div className="border-t border-[var(--border-hairline)] pt-5">
-          <ReplyForm side="customer" number={ticket.number} closed={closed} />
-          {!closed && (
-            <form action={closeTicketAsCustomer} className="mt-4">
-              <input type="hidden" name="number" value={ticket.number} />
-              <Button type="submit" variant="ghost" size="sm">مشکلم حل شد، تیکت رو ببند</Button>
-            </form>
-          )}
-        </div>
+        <TicketChat
+          key={ticket.number}
+          viewer="customer"
+          messages={ticket.messages}
+          number={ticket.number}
+          closed={closed}
+          satisfactionRating={ticket.satisfactionRating}
+          presence={ticket.presence}
+        />
       </section>
     </div>
   );

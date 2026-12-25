@@ -115,13 +115,13 @@ export function OrderForm({
           </ul>
           {subtotal > 0 && (
             <div className="mt-4 flex items-center justify-between border-t border-[var(--border-hairline)] pt-3">
-              <span className="text-meta text-[var(--fg-muted)]">جمع محصولاتی که قیمت دارن</span>
+              <span className="text-meta text-[var(--fg-muted)]">جمع کالاهای قیمت‌دار</span>
               <span className="font-display text-base font-bold">{formatPrice(subtotal)}</span>
             </div>
           )}
           {hasUnpriced && (
             <p className="mt-3 text-micro leading-6 text-[var(--fg-subtle)]">
-              قیمت بعضی محصولات رو بعد از چک کردن می‌گیم.
+              قیمت بعضی کالاها بعد از بررسی سفارش اعلام می‌شه.
             </p>
           )}
         </div>
@@ -211,7 +211,7 @@ export function OrderForm({
       <Field
         label="توضیحات"
         htmlFor="note"
-        hint="مدل دستگاه، کد قطعهٔ قبلی یا مشکلی که داره. هر چی بیشتر بنویسید، زودتر به جواب می‌رسیم."
+        hint="مدل دستگاه، کد قطعهٔ قبلی یا مشکلی که داره. هرچی دقیق‌تر بنویسید، سریع‌تر راهنماییتون می‌کنیم."
       >
         <Textarea
           id="note"

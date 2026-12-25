@@ -12,7 +12,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = pageMetadata({
   title: "پروژه‌های اجراشده",
   description:
-    "نمونه‌ای از موتورخونه‌ها و تأسیساتی که قطعه و تجهیزاتشون رو ما دادیم.",
+    "نمونه‌ای از موتورخونه‌ها و تأسیساتی که قطعات و تجهیزاتشون رو تأمین کردیم.",
   path: "/projects",
 });
 
@@ -23,7 +23,7 @@ export default async function ProjectsPage() {
     <>
       <PageHeader
         title="پروژه‌های اجراشده"
-        description="چندتا از موتورخونه‌ها و ساختمون‌هایی که قطعه یا تجهیزاتشون رو ما دادیم."
+        description="چندتا از موتورخونه‌ها و ساختمون‌هایی که قطعات و تجهیزاتشون رو تأمین کردیم."
         crumbs={[{ name: "پروژه‌ها", href: "/projects" }]}
       />
 
@@ -32,10 +32,10 @@ export default async function ProjectsPage() {
           <div className="brackets mx-auto max-w-xl rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] px-8 py-16 text-center">
             <p className="eyebrow mb-4">به‌زودی</p>
             <h2 className="font-display text-xl font-bold">
-              نمونه‌کارها دارن آماده می‌شن
+              نمونه‌کارها به‌زودی اضافه می‌شه
             </h2>
             <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-              داریم عکس‌ها و توضیح کارها رو جمع می‌کنیم. تا اون موقع اگه می‌خواید بدونید برای کاری شبیه کار شما چی دادیم، زنگ بزنید تا براتون بگیم.
+              عکس‌ها و توضیح پروژه‌ها در حال آماده شدنه. تا اون موقع اگه دربارهٔ پروژهٔ خودتون سؤالی دارید، با ما تماس بگیرید.
             </p>
             <Link
               href="/contact"

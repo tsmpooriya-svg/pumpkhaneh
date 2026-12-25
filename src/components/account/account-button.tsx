@@ -7,8 +7,8 @@ import * as React from "react";
 import { LoginClient } from "@/app/(site)/account/login/login-client";
 import { AuthPanel, AuthStrip } from "@/components/account/auth-panel";
 import { Modal } from "@/components/ui/modal";
-import { initials } from "@/lib/utils";
 
+import { AccountMenu } from "./account-menu";
 import { useAccountState } from "./use-account";
 
 /**
@@ -32,6 +32,8 @@ export function AccountButton() {
   const label = account ? `حساب من${account.fullName ? ` — ${account.fullName}` : ""}` : "ورود / حساب من";
   const canOpenInPlace = Boolean(state && !account && state.login && pathname !== "/account/login");
 
+  if (account) return <AccountMenu account={account} />;
+
   return (
     <>
       <Link
@@ -43,19 +45,17 @@ export function AccountButton() {
           if (!canOpenInPlace || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
           e.preventDefault();
           setOpenedAt(pathname);
-          setReturnTo(window.location.pathname + window.location.search);
+          // ورود از مودال باید کاربر را به خود پنل حساب ببرد؛ ماندن روی صفحهٔ خانه
+          // باعث می‌شد بعد از redirect، وضعیت دکمهٔ هدر همچنان از کشِ مهمان خوانده شود.
+          setReturnTo("/account");
           setOpen(true);
         }}
-        className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
+        className="relative grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-[color,background-color,border-color,box-shadow,transform] duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)]"
       >
-        {account?.fullName ? (
-          <span className="font-display text-meta font-bold text-[var(--brand)]">{initials(account.fullName)}</span>
-        ) : (
-          <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-            <circle cx="10" cy="7" r="3.2" />
-            <path d="M3.8 17c1-3 3.3-4.6 6.2-4.6s5.2 1.6 6.2 4.6" strokeLinecap="round" />
-          </svg>
-        )}
+        <svg viewBox="0 0 20 20" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
+          <circle cx="10" cy="7" r="3.2" />
+          <path d="M3.8 17c1-3 3.3-4.6 6.2-4.6s5.2 1.6 6.2 4.6" strokeLinecap="round" />
+        </svg>
       </Link>
 
       {state?.login && (

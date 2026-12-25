@@ -15,7 +15,7 @@ export default async function AccountTicketsPage() {
         <div>
           <h1 className="font-display text-2xl font-bold">پشتیبانی</h1>
           <p className="mt-1.5 text-meta text-[var(--fg-muted)]">
-            سؤال یا مشکلی دارید؟ تیکت بدید؛ کارشناس همین‌جا جواب می‌ده.
+            اگه سؤال یا مشکلی دارید، تیکت ثبت کنید. جوابش رو همین‌جا می‌بینید.
           </p>
         </div>
         <ButtonLink href="/account/tickets/new" size="lg" iconStart={<span aria-hidden>+</span>}>
@@ -25,7 +25,7 @@ export default async function AccountTicketsPage() {
 
       {tickets.length === 0 ? (
         <div className="glass rounded-2xl border border-[var(--border-subtle)] p-6 text-center">
-          <p className="font-display text-base font-bold">هنوز تیکتی ندادید</p>
+          <p className="font-display text-base font-bold">هنوز تیکتی ثبت نکردید</p>
           <p className="mt-2 text-meta leading-7 text-[var(--fg-muted)]">
             دربارهٔ سفارش، قطعهٔ مناسب دستگاهتون یا ارسال، هر سؤالی دارید بپرسید.
           </p>

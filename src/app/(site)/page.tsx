@@ -66,25 +66,12 @@ export default async function HomePage() {
         // بلافاصله بعد از نمای انفجاری: بی‌خط جداکننده و با فاصلهٔ بالای کمتر، چون لبهٔ
         // پایین صحنه خودش در پس‌زمینه محو می‌شود
         <Section className="pb-6 pt-4 sm:pb-10 sm:pt-8 lg:pt-10">
-          {/* باکس شیشه‌ای: پس‌زمینهٔ زندهٔ هیرو، تیره‌تر و مات؛ پهن‌تر از ستون معمول صفحه */}
           <div className="mx-auto w-[calc(100%-1.5rem)] max-w-[92rem] sm:w-[calc(100%-3rem)]">
-            <div className="bs-glass relative isolate overflow-hidden rounded-3xl px-5 py-6 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
-              <AmbientBackdrop contained intensity={0.7} />
-              <div aria-hidden className="bs-glass-veil absolute inset-0 -z-10" />
-              <BestSellersCarousel
-                products={featured}
-                action={{ label: "همه محصولات", href: "/products" }}
-                heading={
-                  <SectionHeading
-                    align="stack"
-                    eyebrow="پرفروش‌ترین‌ها"
-                    title="پرفروش‌ترین محصولات"
-                    description="قطعه‌هایی که بیشتر از همه می‌برن."
-                    className="[&_.eyebrow]:text-sm [&_.eyebrow]:font-bold sm:[&_.eyebrow]:text-base"
-                  />
-                }
-              />
-            </div>
+            <BestSellersCarousel
+              products={featured}
+              partCount={categories.reduce((sum, group) => sum + group.productCount, 0)}
+              groupCount={categories.length}
+            />
           </div>
         </Section>
       )}
@@ -103,8 +90,8 @@ export default async function HomePage() {
         <div className="shell">
           <SectionHeading
             eyebrow="عیب‌یاب"
-            title="اسم قطعه رو نمی‌دونید؟ از علامتش شروع کنید"
-            description="روی علامتی که می‌بینید یا صدایی که می‌شنوید بزنید؛ قطعه‌هایی که معمولاً مقصرن روشن می‌شن."
+            title="مشکل دستگاهتون چیه؟"
+            description="مشکل رو انتخاب کنید تا قطعه‌هایی رو ببینید که معمولاً باعثش می‌شن."
             action={{ label: "همه راهنماها", href: "/solutions" }}
           />
           <DiagnosisBeams symptoms={symptoms} parts={diagParts} />
@@ -117,7 +104,7 @@ export default async function HomePage() {
             <SectionHeading
               eyebrow="پمپ آب"
               title={`${toFaDigits(pumpTotal)} پمپ، از کف‌کش تا طبقاتی`}
-              description="نوع پمپ رو انتخاب کنید؛ برندها، بازهٔ توان و چندتا از مدل‌هاش همین‌جا معلومه."
+              description="نوع پمپ رو انتخاب کنید تا برندها، توان و مدل‌هاش رو ببینید."
               action={{ label: "همه پمپ‌ها", href: "/products?category=pumps" }}
             />
             <PumpShowcase types={pumpTypes} />
@@ -130,7 +117,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="ابزار"
             title="منبع و پرشر سوئیچ برای ساختمون شما"
-            description="تعداد طبقه و واحد رو بدید؛ تنظیم پرشر سوئیچ، باد منبع و حجم منبع رو تقریبی پیشنهاد می‌دیم."
+            description="تعداد طبقه و واحد رو وارد کنید تا حجم منبع و تنظیم تقریبی پرشر سوئیچ رو ببینید."
           />
           <PressureDial />
         </div>

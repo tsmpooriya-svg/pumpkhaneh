@@ -104,7 +104,7 @@ export async function generateMetadata({
   return pageMetadata({
     title: withPage("کاتالوگ محصولات"),
     description:
-      "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، هر کدوم با کد فنی و جدول مشخصات. قیمت رو هم از همین‌جا بپرسید.",
+      "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر، همراه با کد فنی و جدول مشخصات.",
     // همان قاعدهٔ دسته‌ها: صفحهٔ ۲ به بعدِ کل کاتالوگ هم canonical خودش را می‌گیرد
     path: page > 1 ? `/products?page=${page}` : "/products",
   });
@@ -169,7 +169,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
   const description =
     category?.description ??
     brand?.description ??
-    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر. هر قطعه کد فنی و جدول مشخصات داره؛ قیمت رو هم از همین‌جا بپرسید.";
+    "قطعات پمپ، ترموستات و مشعل، لوازم موتورخونه و شیرآلات آذر. کد فنی و مشخصات هر قطعه رو ببینید و سفارشتون رو ثبت کنید.";
 
   const filtersPanel = (
     <ProductFilters
@@ -269,10 +269,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 function EmptyResults({ query, hasActiveFilters }: { query?: string; hasActiveFilters: boolean }) {
   const heading = hasActiveFilters ? "نتیجه‌ای پیدا نشد" : "هنوز کالایی توی کاتالوگ ثبت نشده";
   const body = query
-    ? `«${query}» توی کاتالوگ نیست، ولی همهٔ انبار هم روی سایت نیومده. بپرسید، شاید داشته باشیم یا بتونیم بیاریم.`
+    ? `«${query}» توی کاتالوگ پیدا نشد. همهٔ کالاهامون هنوز روی سایت نیست؛ درخواست بدید تا موجودیش رو بررسی کنیم.`
     : hasActiveFilters
-      ? "با این فیلترها چیزی پیدا نشد. یکی دوتاشون رو بردارید."
-      : "داریم کاتالوگ رو کامل می‌کنیم. تا اون موقع زنگ بزنید و مستقیم بپرسید.";
+      ? "با این فیلترها کالایی پیدا نشد. چندتا از فیلترها رو حذف کنید."
+      : "کاتالوگ در حال تکمیله. تا اون موقع می‌تونید تلفنی از ما بپرسید.";
 
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-default)] px-6 py-20 text-center">

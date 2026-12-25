@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 import { googleConfigured } from "@/modules/account/google";
 import { otpAvailable } from "@/modules/account/otp";
 import { getCurrentCustomer } from "@/modules/account/session";
-import { listAddresses } from "@/modules/account/queries";
+import { countOpenOrders, listAddresses } from "@/modules/account/queries";
+import { countCustomerUnreadTickets } from "@/modules/support/queries";
 
 /**
  * حساب جاری برای کامپوننت‌های کلاینت (آیکون هدر، پر کردن خودکار فرم استعلام).
@@ -19,7 +20,11 @@ export async function GET() {
       { headers: { "Cache-Control": "no-store" } },
     );
   }
-  const addresses = await listAddresses(customer.id);
+  const [addresses, orderCounts, unreadTickets] = await Promise.all([
+    listAddresses(customer.id),
+    countOpenOrders(customer),
+    countCustomerUnreadTickets(customer.id),
+  ]);
   const main = addresses[0];
   return NextResponse.json(
     {
@@ -29,6 +34,8 @@ export async function GET() {
         email: customer.email,
         companyName: customer.companyName,
         city: main?.city ?? customer.city,
+        openOrders: orderCounts.open,
+        unreadTickets,
       },
     },
     { headers: { "Cache-Control": "no-store, private" } },

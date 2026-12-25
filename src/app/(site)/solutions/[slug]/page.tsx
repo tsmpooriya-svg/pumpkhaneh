@@ -109,7 +109,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
                 <div className="mt-7 border-t border-[var(--border-hairline)] pt-6">
                   <p className="mb-4 font-mono text-micro tracking-[0.2em] text-[var(--fg-subtle)]">
-                    قبل از خرید اینا رو بدونید
+                    نکته‌های قبل از خرید
                   </p>
                   <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
                     {solution.considerations.map((item) => (
@@ -143,9 +143,9 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         <Section className="border-t border-[var(--border-hairline)] bg-[var(--bg-elev-1)]">
           <div className="shell">
             <SectionHeading
-              eyebrow="از کجا شروع کنم"
+              eyebrow="عیب‌یابی"
               title="قطعه‌هایی که باید چک کنید"
-              description="هر دسته یکی از مقصرهای احتمالیه. از اولی شروع کنید."
+              description="این قطعه‌ها رایج‌ترین علت این مشکلن. به ترتیب بررسیشون کنید."
             />
 
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,7 +219,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
                   هنوز کالایی برای این راهکار ثبت نشده
                 </h3>
                 <p className="mx-auto mt-4 max-w-lg text-sm leading-8 text-[var(--fg-muted)]">
-                  هنوز قطعه‌های این بخش رو روی سایت نیاوردیم. مدل دستگاه یا عکس قطعهٔ قبلی رو بفرستید، پیداش می‌کنیم.
+                  قطعه‌های این بخش هنوز روی سایت نیست. مدل دستگاه یا عکس قطعهٔ قبلی رو بفرستید تا راهنماییتون کنیم.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                   <Link
@@ -248,10 +248,10 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] p-8 sm:p-10 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <h2 className="font-display text-[1.375rem] font-bold leading-[1.6] tracking-tight sm:text-[1.625rem]">
-                  هنوز مطمئن نیستید کدوم قطعه‌ست؟
+                  برای انتخاب قطعه کمک لازم دارید؟
                 </h2>
                 <p className="mt-4 text-sm leading-8 text-[var(--fg-muted)]">
-                  مدل دستگاه رو بنویسید یا از خودش عکس بفرستید، یا علامتی که می‌بینید رو برامون بنویسید. قطعهٔ درست رو با هم پیدا می‌کنیم.
+                  مدل یا عکس دستگاه و توضیح مشکل رو برامون بفرستید تا قطعهٔ مناسب رو پیشنهاد بدیم.
                 </p>
               </div>
               <div className="flex shrink-0 flex-wrap gap-3">

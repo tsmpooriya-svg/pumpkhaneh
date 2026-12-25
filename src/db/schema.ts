@@ -708,7 +708,8 @@ export const customerOtps = pgTable(
   "customer_otps",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    phone: varchar("phone", { length: 24 }).notNull(),
+    // نام ستون برای سازگاری با migration قبلی حفظ شده؛ مقدار می‌تواند شماره یا ایمیل باشد.
+    phone: varchar("phone", { length: 190 }).notNull(),
     codeHash: varchar("code_hash", { length: 128 }).notNull(),
     attempts: integer("attempts").notNull().default(0),
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
@@ -764,6 +765,10 @@ export const supportTickets = pgTable(
     customerReadAt: timestamp("customer_read_at", { withTimezone: true }),
     staffReadAt: timestamp("staff_read_at", { withTimezone: true }),
     closedAt: timestamp("closed_at", { withTimezone: true }),
+    /** امتیاز رضایت مشتری بعد از بسته شدن تیکت، از یک تا پنج ستاره */
+    satisfactionRating: integer("satisfaction_rating"),
+    satisfactionComment: text("satisfaction_comment"),
+    satisfactionRatedAt: timestamp("satisfaction_rated_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -782,12 +787,114 @@ export const supportTicketMessages = pgTable(
       .notNull()
       .references(() => supportTickets.id, { onDelete: "cascade" }),
     author: ticketAuthorEnum("author").notNull(),
-    /** کارشناسی که جواب داده؛ نامش به مشتری نشان داده نمی‌شود */
+    /** کارشناس واقعیِ پاسخ‌دهنده؛ نامش در گفت‌وگو نمایش داده می‌شود */
     userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+    /** پیام مرجعی که این پیام در پاسخ به آن نوشته شده است. */
+    replyToMessageId: uuid("reply_to_message_id").references((): AnyPgColumn => supportTicketMessages.id, {
+      onDelete: "set null",
+    }),
     body: text("body").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("support_ticket_messages_ticket_idx").on(t.ticketId, t.createdAt)],
+);
+
+/** آخرین heartbeat کارشناس در صفحهٔ یک تیکت؛ رکورد قدیمی به‌صورت خودکار آفلاین محسوب می‌شود. */
+export const supportTicketPresence = pgTable(
+  "support_ticket_presence",
+  {
+    ticketId: uuid("ticket_id")
+      .notNull()
+      .references(() => supportTickets.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    isTyping: boolean("is_typing").notNull().default(false),
+  },
+  (t) => [
+    uniqueIndex("support_ticket_presence_ticket_user_key").on(t.ticketId, t.userId),
+    index("support_ticket_presence_seen_idx").on(t.ticketId, t.lastSeenAt),
+  ],
+);
+
+/** حضور و وضعیت تایپ مشتری در همان تیکت. */
+export const supportTicketCustomerPresence = pgTable(
+  "support_ticket_customer_presence",
+  {
+    ticketId: uuid("ticket_id")
+      .notNull()
+      .references(() => supportTickets.id, { onDelete: "cascade" }),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    lastSeenAt: timestamp("last_seen_at", { withTimezone: true }).notNull().defaultNow(),
+    isTyping: boolean("is_typing").notNull().default(false),
+  },
+  (t) => [
+    uniqueIndex("support_ticket_customer_presence_ticket_customer_key").on(t.ticketId, t.customerId),
+    index("support_ticket_customer_presence_seen_idx").on(t.ticketId, t.lastSeenAt),
+  ],
+);
+
+/** تصاویر پیش از ارسال پیام؛ بعد از ثبت، به support_ticket_attachments منتقل می‌شوند. */
+export const supportTicketUploads = pgTable(
+  "support_ticket_uploads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    ticketId: uuid("ticket_id").references(() => supportTickets.id, { onDelete: "cascade" }),
+    customerId: uuid("customer_id").references(() => customers.id, { onDelete: "cascade" }),
+    userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }),
+    storageKey: text("storage_key").notNull(),
+    filename: varchar("filename", { length: 220 }).notNull(),
+    mimeType: varchar("mime_type", { length: 80 }).notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    width: integer("width"),
+    height: integer("height"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index("support_ticket_uploads_customer_idx").on(t.customerId, t.createdAt),
+    index("support_ticket_uploads_user_idx").on(t.userId, t.createdAt),
+    index("support_ticket_uploads_expires_idx").on(t.expiresAt),
+  ],
+);
+
+/** تصاویر نهاییِ پیام؛ دسترسی و مالکیتشان از خود تیکت به ارث می‌رسد. */
+export const supportTicketAttachments = pgTable(
+  "support_ticket_attachments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    messageId: uuid("message_id")
+      .notNull()
+      .references(() => supportTicketMessages.id, { onDelete: "cascade" }),
+    storageKey: text("storage_key").notNull(),
+    filename: varchar("filename", { length: 220 }).notNull(),
+    mimeType: varchar("mime_type", { length: 80 }).notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    width: integer("width"),
+    height: integer("height"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("support_ticket_attachments_message_idx").on(t.messageId)],
+);
+
+/** قالب‌های پاسخ تیم پشتیبانی؛ {{customerName}} هنگام ارسال با نام مشتری جایگزین می‌شود. */
+export const supportReplyTemplates = pgTable(
+  "support_reply_templates",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    title: varchar("title", { length: 140 }).notNull(),
+    body: text("body").notNull(),
+    category: ticketCategoryEnum("category"),
+    position: integer("position").notNull().default(0),
+    isActive: boolean("is_active").notNull().default(true),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("support_reply_templates_active_idx").on(t.isActive, t.position, t.updatedAt)],
 );
 
 export const customerNotes = pgTable(
@@ -1354,6 +1461,7 @@ export type MessageStatus = (typeof messageStatusEnum.enumValues)[number];
 export type TicketStatus = (typeof ticketStatusEnum.enumValues)[number];
 export type TicketCategory = (typeof ticketCategoryEnum.enumValues)[number];
 export type SupportTicket = typeof supportTickets.$inferSelect;
+export type SupportReplyTemplate = typeof supportReplyTemplates.$inferSelect;
 export type SpecDataType = (typeof specDataTypeEnum.enumValues)[number];
 export type SpecFilterUi = (typeof specFilterUiEnum.enumValues)[number];
 export type UnitDimension = (typeof unitDimensionEnum.enumValues)[number];

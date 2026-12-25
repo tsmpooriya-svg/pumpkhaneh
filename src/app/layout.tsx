@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from "next";
 
-import { heroIntroGateScript } from "@/components/site/home/hero-intro";
 import { loaderGateScript } from "@/components/site/loading-screen";
 import { ThemeProvider, themeScript } from "@/components/theme-provider";
 import { LiquidGlassFilters, liquidGlassScript, perfTierScript } from "@/components/ui/liquid-glass";
 import { ToastProvider } from "@/components/ui/toast";
+import { PALETTE, pal } from "@/lib/palette";
 import { buildBaseMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/modules/settings/queries";
 
 import "./globals.css";
+import "./palette-blue.css";
 
 /**
  * متادیتا از تنظیمات پایگاه داده ساخته می‌شود تا مدیر بتواند نام سایت و
@@ -32,13 +33,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" data-theme="dark" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme="dark" data-palette={PALETTE} suppressHydrationWarning>
       <head>
         {/* پیش از اولین رنگ‌آمیزی اجرا می‌شود تا تم بدون پرش اعمال شود */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* شیشهٔ مایع: در Chromium فیلتر شکست نور روشن می‌شود */}
         <script dangerouslySetInnerHTML={{ __html: perfTierScript }} />
         <script dangerouslySetInnerHTML={{ __html: liquidGlassScript }} />
+        <link rel="preload" as="image" href={`/images/backgrounds/ambient-${pal("copper", "blue")}-dark.png`} />
+        <link rel="preload" as="image" href={`/images/backgrounds/ambient-${pal("copper", "blue")}-light.png`} />
         {/*
           دروازهٔ لایهٔ بارگذاری و انیمیشن ورود هیرو. باید این‌جا باشند نه داخل
           کامپوننت‌ها: ریشه فقط روی سرور رندر می‌شود، ولی اسکریپتی که داخل
@@ -46,13 +49,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           هشدار می‌دهد. هر دو فقط یک ویژگی روی <html> می‌گذارند.
         */}
         <script dangerouslySetInnerHTML={{ __html: loaderGateScript }} />
-        <script dangerouslySetInnerHTML={{ __html: heroIntroGateScript }} />
         {/* بدون جاوااسکریپت، Reveal هرگز کلاس نمایش نمی‌گیرد؛ این‌جا محتوا را آشکار می‌کنیم */}
         <noscript>
           <style
             dangerouslySetInnerHTML={{
               __html:
-                "[data-reveal],[data-hero]{opacity:1!important;transform:none!important;filter:none!important}",
+                "[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}",
             }}
           />
         </noscript>

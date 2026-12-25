@@ -50,7 +50,7 @@ export default async function SolutionsPage() {
 
       <PageHeader
         title="راهکارها"
-        description="لازم نیست اسم قطعه رو بدونید. بگید دستگاه چه کار می‌کنه که نباید بکنه؛ قطعه‌هایی که معمولاً مقصرن رو کنار هم گذاشتیم."
+        description="اگه اسم قطعه رو نمی‌دونید، مشکل دستگاه رو انتخاب کنید تا علت‌های رایج و قطعه‌های مربوط بهش رو ببینید."
         crumbs={[{ name: "راهکارها", href: "/solutions" }]}
       />
 
@@ -98,10 +98,10 @@ export default async function SolutionsPage() {
                 <div>
                   <p className="eyebrow mb-4">مطمئن نیستید کدوم؟</p>
                   <h2 className="font-display text-[1.5rem] font-bold leading-[1.5] tracking-tight sm:text-[1.875rem]">
-                    بگید دستگاه چی کار می‌کنه، ما می‌گیم قطعه‌ش چیه
+                    مشکلتون توی فهرست نیست؟
                   </h2>
                   <p className="mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
-                    اگه مشکلتون توی هیچ‌کدوم از این‌ها نیست، حدس نزنید. مدل دستگاه، یه عکس از خودش و اینکه چه علامتی داره رو بفرستید؛ قطعه، قیمت و زمان تحویل رو بهتون می‌گیم.
+                    مدل دستگاه، یه عکس ازش و توضیح مشکل رو برامون بفرستید تا قطعهٔ مناسب، قیمت و زمان تحویل رو بهتون بگیم.
                   </p>
                 </div>
 

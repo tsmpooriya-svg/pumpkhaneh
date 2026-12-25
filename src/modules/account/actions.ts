@@ -9,14 +9,14 @@
  * =============================================================================
  */
 
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, isNotNull, ne, sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { db } from "@/db";
-import { customerAddresses, customers } from "@/db/schema";
+import { customerAddresses, customerSessions, customers } from "@/db/schema";
 import { getClientIp, hashPassword, verifyPassword } from "@/lib/auth";
 import { RATE_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { normalizePhone, toEnDigits, toFaDigits } from "@/lib/utils";
@@ -46,6 +46,31 @@ async function clientIp(): Promise<string> {
   return getClientIp(await headers()) ?? "unknown";
 }
 
+const emailSchema = z.string().trim().toLowerCase().email("ایمیل معتبر نیست.");
+type Identifier = { value: string; kind: "phone" | "email" };
+
+function parseIdentifier(value: unknown): { data?: Identifier; error?: string } {
+  const raw = String(value ?? "").trim();
+  if (!raw) return { error: "ایمیل یا شماره موبایل را وارد کنید." };
+  if (raw.includes("@")) {
+    const parsed = emailSchema.safeParse(raw);
+    return parsed.success ? { data: { value: parsed.data, kind: "email" } } : { error: parsed.error.issues[0]?.message };
+  }
+  const parsed = mobileSchema.safeParse(raw);
+  return parsed.success ? { data: { value: parsed.data, kind: "phone" } } : { error: parsed.error.issues[0]?.message };
+}
+
+async function findCustomer(identifier: Identifier) {
+  const [customer] = await db
+    .select()
+    .from(customers)
+    .where(identifier.kind === "email" ? eq(customers.email, identifier.value) : eq(customers.phone, identifier.value))
+    // ایمیل را مهمان هم می‌تواند در سفارش بنویسد؛ حسابی که رمز دارد جلوتر است
+    .orderBy(sql`${customers.passwordHash} is null`)
+    .limit(1);
+  return customer;
+}
+
 const minutes = (seconds: number) => toFaDigits(Math.max(1, Math.ceil(seconds / 60)));
 
 /* -------------------------------------------------------------------------- */
@@ -53,14 +78,71 @@ const minutes = (seconds: number) => toFaDigits(Math.max(1, Math.ceil(seconds / 
 /* -------------------------------------------------------------------------- */
 
 export type LoginState = {
-  step: "phone" | "code" | "password";
+  step: "phone" | "code" | "password" | "signup";
+  identifier?: string;
+  kind?: "phone" | "email";
   phone?: string;
   message?: string;
   error?: string;
   resendIn?: number;
+  errors?: FieldErrors;
 };
 
 export async function requestCode(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const parsed = parseIdentifier(formData.get("identifier") ?? formData.get("phone"));
+  if (!parsed.data) return { step: "phone", error: parsed.error };
+  const identifier = parsed.data;
+  const customer = await findCustomer(identifier);
+  const forceCode = formData.get("forceCode") === "1";
+
+  if (customer?.passwordHash && !forceCode) {
+    return {
+      step: "password",
+      identifier: identifier.value,
+      kind: identifier.kind,
+      message: `برای ورود با ${identifier.kind === "email" ? "ایمیل" : "شماره موبایل"} رمز حسابتان را وارد کنید.`,
+    };
+  }
+
+  // پیامک وصل نیست: حساب با رمز ساخته می‌شود
+  if (!otpAvailable()) return { step: "signup", identifier: identifier.value, kind: identifier.kind };
+
+  const ip = await clientIp();
+  const byIp = rateLimit(`otp:ip:${ip}`, RATE_LIMITS.otpIp);
+  const byIdentifier = rateLimit(`otp:${identifier.kind}:${identifier.value}`, RATE_LIMITS.otpPhone);
+  if (!byIp.success || !byIdentifier.success) {
+    const wait = Math.max(byIp.retryAfterSeconds, byIdentifier.retryAfterSeconds);
+    return {
+      step: "phone",
+      identifier: identifier.value,
+      kind: identifier.kind,
+      error: `چند بار پشت هم کد خواستید. ${minutes(wait)} دقیقهٔ دیگه دوباره امتحان کنید.`,
+    };
+  }
+
+  const sent = await issueOtp(identifier.value, ip);
+  if (!sent) {
+    return {
+      step: "phone",
+      identifier: identifier.value,
+      kind: identifier.kind,
+      error: identifier.kind === "email" ? "ایمیل کد ارسال نشد. چند دقیقهٔ دیگر دوباره امتحان کنید." : "پیامک فرستاده نشد. چند دقیقهٔ دیگر دوباره امتحان کنید.",
+    };
+  }
+
+  return {
+    step: "code",
+    identifier: identifier.value,
+    kind: identifier.kind,
+    message: identifier.kind === "email"
+      ? `کد ${toFaDigits(OTP_LENGTH)} رقمی به ایمیل ${identifier.value} ارسال شد.`
+      : `کد ${toFaDigits(OTP_LENGTH)} رقمی به ${toFaDigits(identifier.value)} پیامک شد.`,
+    resendIn: RESEND_AFTER_SECONDS,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+async function requestCodeLegacy(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = mobileSchema.safeParse(formData.get("phone"));
   if (!parsed.success) {
     return { step: "phone", error: parsed.error.issues[0]?.message };
@@ -105,6 +187,47 @@ export async function requestCode(_prev: LoginState, formData: FormData): Promis
 }
 
 export async function verifyCode(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const parsed = parseIdentifier(formData.get("identifier") ?? formData.get("phone"));
+  if (!parsed.data) return { step: "phone", error: parsed.error };
+  const identifier = parsed.data;
+  const code = toEnDigits(String(formData.get("code") ?? "")).replace(/\D/g, "");
+  const state = (error?: string): LoginState => ({ step: "code", identifier: identifier.value, kind: identifier.kind, error });
+
+  if (code.length !== OTP_LENGTH) return state(`کد ${toFaDigits(OTP_LENGTH)} رقمی رو کامل وارد کنید.`);
+
+  const ip = await clientIp();
+  const limit = rateLimit(`account:login:${ip}`, RATE_LIMITS.accountLogin);
+  if (!limit.success) return state(`تعداد تلاش‌ها زیاد شد. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه دوباره امتحان کنید.`);
+
+  const result = await checkOtp(identifier.value, code);
+  if (result === "wrong") return state("کد درست نیست. لطفاً دوباره بررسیش کنید.");
+  if (result === "expired") return { ...state("این کد منقضی شده. یه کد تازه بگیرید."), resendIn: 0 };
+  if (result === "locked") return { ...state("چند بار کد اشتباه زده شد. یه کد تازه بگیرید."), resendIn: 0 };
+
+  const now = new Date();
+  const existing = await findCustomer(identifier);
+  /*
+    حسابی که با رمز و بدون پیامک ساخته شده شاید مال صاحب این شماره نباشد. اولین باری که شماره
+    واقعاً تأیید می‌شود، رمز و ورودهای قبلی باطل می‌شوند تا سازندهٔ قبلی دیگر داخل حساب نماند.
+  */
+  const claimed = identifier.kind === "phone" && existing && !existing.phoneVerifiedAt;
+  if (claimed) await db.delete(customerSessions).where(eq(customerSessions.customerId, existing.id));
+  const [customer] = existing
+    ? await db.update(customers).set({ phoneVerifiedAt: identifier.kind === "phone" ? now : existing.phoneVerifiedAt, ...(claimed && { passwordHash: null }), updatedAt: now }).where(eq(customers.id, existing.id)).returning()
+    : identifier.kind === "phone"
+      ? await db.insert(customers).values({ fullName: "", phone: identifier.value, phoneVerifiedAt: now }).returning()
+      : [];
+
+  if (!customer || customer.isBlocked) return { step: "phone", identifier: identifier.value, kind: identifier.kind, error: "این حساب پیدا نشد یا بسته شده. لطفاً با ما تماس بگیرید." };
+
+  await linkPendingGoogle(customer.id, customer.fullName, customer.email);
+  await createCustomerSession(customer.id);
+  const next = safeNext(formData.get("next"));
+  redirect(customer.fullName ? next : `/account/profile?welcome=1&next=${encodeURIComponent(next)}`);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+async function verifyCodeLegacy(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const phoneParsed = mobileSchema.safeParse(formData.get("phone"));
   if (!phoneParsed.success) return { step: "phone", error: phoneParsed.error.issues[0]?.message };
   const phone = phoneParsed.data;
@@ -117,11 +240,11 @@ export async function verifyCode(_prev: LoginState, formData: FormData): Promise
   const ip = await clientIp();
   const limit = rateLimit(`account:login:${ip}`, RATE_LIMITS.accountLogin);
   if (!limit.success) {
-    return { step: "code", phone, error: `تلاش زیاد بود. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه.` };
+    return { step: "code", phone, error: `تعداد تلاش‌ها زیاد شد. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه دوباره امتحان کنید.` };
   }
 
   const result = await checkOtp(phone, code);
-  if (result === "wrong") return { step: "code", phone, error: "کد درست نیست. یه بار دیگه نگاه کنید." };
+  if (result === "wrong") return { step: "code", phone, error: "کد درست نیست. لطفاً دوباره بررسیش کنید." };
   if (result === "expired") {
     return { step: "code", phone, error: "این کد منقضی شده. یه کد تازه بگیرید.", resendIn: 0 };
   }
@@ -178,6 +301,38 @@ async function linkPendingGoogle(customerId: string, fullName: string, email: st
 /* -------------------------------------------------------------------------- */
 
 export async function passwordLogin(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const parsed = parseIdentifier(formData.get("identifier") ?? formData.get("phone"));
+  if (!parsed.data) return { step: "password", error: parsed.error };
+  const identifier = parsed.data;
+  const password = String(formData.get("password") ?? "");
+  const fail = (error: string): LoginState => ({ step: "password", identifier: identifier.value, kind: identifier.kind, error });
+
+  const ip = await clientIp();
+  const limit = rateLimit(`account:login:${ip}`, RATE_LIMITS.accountLogin);
+  if (!limit.success) return fail(`تعداد تلاش‌ها زیاد شد. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه دوباره امتحان کنید.`);
+
+  const customer = await findCustomer(identifier);
+  const wrong = otpAvailable() ? "ایمیل یا شماره یا رمز درست نیست. اگه رمز یادتون رفته، با کد تأیید وارد بشید." : "ایمیل یا شماره یا رمز درست نیست.";
+  if (!customer?.passwordHash) {
+    dummyHash ??= hashPassword("pumpkhaneh-timing-guard");
+    await verifyPassword(password, await dummyHash);
+    return fail(wrong);
+  }
+  if (customer.isBlocked) return fail("این حساب بسته شده. لطفاً با ما تماس بگیرید.");
+  if (customer.lockedUntil && customer.lockedUntil > new Date()) return fail("چند بار رمز اشتباه زده شد. یه ربع دیگه امتحان کنید.");
+
+  if (!(await verifyPassword(password, customer.passwordHash))) {
+    const failures = customer.failedLoginCount + 1;
+    await db.update(customers).set({ failedLoginCount: failures, lockedUntil: failures >= MAX_FAILURES ? new Date(Date.now() + LOCK_MINUTES * 60_000) : null }).where(eq(customers.id, customer.id));
+    return fail(wrong);
+  }
+
+  await createCustomerSession(customer.id);
+  redirect(safeNext(formData.get("next")));
+}
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+async function passwordLoginLegacy(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const phoneParsed = mobileSchema.safeParse(formData.get("phone"));
   if (!phoneParsed.success) return { step: "password", error: phoneParsed.error.issues[0]?.message };
   const phone = phoneParsed.data;
@@ -186,7 +341,7 @@ export async function passwordLogin(_prev: LoginState, formData: FormData): Prom
 
   const ip = await clientIp();
   const limit = rateLimit(`account:login:${ip}`, RATE_LIMITS.accountLogin);
-  if (!limit.success) return fail(`تلاش زیاد بود. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه.`);
+  if (!limit.success) return fail(`تعداد تلاش‌ها زیاد شد. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه دوباره امتحان کنید.`);
 
   const [customer] = await db.select().from(customers).where(eq(customers.phone, phone)).limit(1);
   const wrong = "شماره یا رمز درست نیست. اگه رمز ندارید یا یادتون رفته، با کد پیامکی وارد بشید.";
@@ -213,6 +368,55 @@ export async function passwordLogin(_prev: LoginState, formData: FormData): Prom
       .where(eq(customers.id, customer.id));
     return fail(wrong);
   }
+
+  await createCustomerSession(customer.id);
+  redirect(safeNext(formData.get("next")));
+}
+
+/* -------------------------------------------------------------------------- */
+/*  ساخت حساب با رمز (تا وقتی سرویس پیامک وصل نشده)                            */
+/* -------------------------------------------------------------------------- */
+
+const signupSchema = z.object({
+  fullName: z.string().trim().min(3, "اسم و فامیلتون رو بنویسید.").max(160),
+  phone: mobileSchema,
+  email: z.union([z.literal("").transform(() => null), emailSchema]),
+  password: z.string().min(8, "رمز حداقل ۸ حرف باشه.").max(200),
+});
+
+export async function signup(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  if (otpAvailable()) return { step: "phone" };
+  const text = (key: string) => String(formData.get(key) ?? "");
+  const state = (rest: Partial<LoginState>): LoginState => ({ step: "signup", identifier: text("identifier"), ...rest });
+
+  const limit = rateLimit(`account:login:${await clientIp()}`, RATE_LIMITS.accountLogin);
+  if (!limit.success) return state({ error: `تعداد تلاش‌ها زیاد شد. ${minutes(limit.retryAfterSeconds)} دقیقهٔ دیگه دوباره امتحان کنید.` });
+
+  const parsed = signupSchema.safeParse({ fullName: text("fullName"), phone: text("phone"), email: text("email").trim(), password: text("password") });
+  if (!parsed.success) return state({ errors: toFieldErrors(parsed.error) });
+  const { fullName, phone, email, password } = parsed.data;
+
+  if (email) {
+    const [taken] = await db.select({ id: customers.id }).from(customers).where(and(eq(customers.email, email), isNotNull(customers.passwordHash), ne(customers.phone, phone))).limit(1);
+    if (taken) return state({ errors: { email: "با این ایمیل قبلاً حساب ساخته شده. با همون وارد بشید." } });
+  }
+
+  const passwordHash = await hashPassword(password);
+  /*
+    ردیف مهمان (کسی که قبلاً بدون حساب سفارش داده) به حساب تبدیل می‌شود، ولی چیزی از اطلاعات
+    قبلی‌اش به صاحب تازه نشان داده نمی‌شود؛ شماره هنوز تأیید نشده. ردیفی که رمز، گوگل یا شمارهٔ
+    تأییدشده دارد صاحب دارد و دست نمی‌خورد. شرط در خود UPDATE است تا دو درخواست هم‌زمان رد نشوند.
+  */
+  const [customer] = await db
+    .insert(customers)
+    .values({ fullName, phone, email, passwordHash })
+    .onConflictDoUpdate({
+      target: customers.phone,
+      set: { fullName, email, passwordHash, companyName: null, city: null, type: "INDIVIDUAL", updatedAt: new Date() },
+      setWhere: sql`${customers.passwordHash} is null and ${customers.googleSub} is null and ${customers.phoneVerifiedAt} is null and not ${customers.isBlocked}`,
+    })
+    .returning({ id: customers.id });
+  if (!customer) return state({ errors: { phone: "با این شماره قبلاً حساب ساخته شده. با رمز وارد بشید یا با ما تماس بگیرید." } });
 
   await createCustomerSession(customer.id);
   redirect(safeNext(formData.get("next")));

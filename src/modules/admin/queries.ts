@@ -520,6 +520,17 @@ export async function getAdminProduct(id: string) {
 
 const countWhere = (condition: SQL) => sql<number>`(count(*) filter (where ${condition}))::int`;
 const PRODUCT_NO_PHOTO = sql`not ${PRODUCT_HAS_PHOTO}`;
+const PRODUCT_REPEATED_DESCRIPTION = sql`(
+  coalesce(btrim(${products.description}), '') <> ''
+  and ${products.description} in (
+    select repeated_description.description
+    from products repeated_description
+    where repeated_description.status = 'PUBLISHED'
+      and coalesce(btrim(repeated_description.description), '') <> ''
+    group by repeated_description.description
+    having count(*) >= 5
+  )
+)`;
 
 /**
  * کمبود اطلاعات محصولات منتشرشده به تفکیک برند.
@@ -532,17 +543,32 @@ export async function getCatalogHealth() {
   const published = eq(products.status, "PUBLISHED");
   const incomplete = or(PRODUCT_NO_PHOTO, PRODUCT_GAP_CONDITION.specs, PRODUCT_GAP_CONDITION.description)!;
 
-  const [totals] = await db
+  const [[totals], repeatedDescriptions] = await Promise.all([
+    db
     .select({
       published: count(),
       noPhoto: countWhere(PRODUCT_NO_PHOTO),
       noSpecs: countWhere(PRODUCT_GAP_CONDITION.specs),
       noDescription: countWhere(PRODUCT_GAP_CONDITION.description),
       noBrand: countWhere(PRODUCT_GAP_CONDITION.brand),
+      repeatedDescription: countWhere(PRODUCT_REPEATED_DESCRIPTION),
       complete: countWhere(sql`not (${incomplete})`),
     })
     .from(products)
-    .where(published);
+    .where(published),
+    db
+      .select({
+        description: products.description,
+        productCount: sql<number>`count(*)::int`,
+        productNames: sql<string[]>`array_agg(${products.name} order by ${products.viewCount} desc, ${products.name} asc)`,
+      })
+      .from(products)
+      .where(and(published, sql`coalesce(btrim(${products.description}), '') <> ''`))
+      .groupBy(products.description)
+      .having(sql`count(*) >= 5`)
+      .orderBy(desc(count()))
+      .limit(5),
+  ]);
 
   const byBrand = await db
     .select({
@@ -586,9 +612,18 @@ export async function getCatalogHealth() {
   const [drafts] = await db.select({ total: count() }).from(products).where(eq(products.status, "DRAFT"));
 
   return {
-    totals: totals ?? { published: 0, noPhoto: 0, noSpecs: 0, noDescription: 0, noBrand: 0, complete: 0 },
+    totals: totals ?? {
+      published: 0,
+      noPhoto: 0,
+      noSpecs: 0,
+      noDescription: 0,
+      noBrand: 0,
+      repeatedDescription: 0,
+      complete: 0,
+    },
     byBrand,
     topIncomplete,
+    repeatedDescriptions,
     drafts: drafts?.total ?? 0,
   };
 }

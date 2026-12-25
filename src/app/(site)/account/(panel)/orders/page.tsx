@@ -7,7 +7,7 @@ import { EmptyOrders } from "@/components/account/empty-orders";
 
 export default async function AccountOrdersPage() {
   const customer = await requireCustomerPage("/account/orders");
-  const orders = await listCustomerOrders(customer.id);
+  const orders = await listCustomerOrders(customer);
   const open = orders.filter((o) => !ORDER_CLOSED_STATUSES.includes(o.status));
   const closed = orders.filter((o) => ORDER_CLOSED_STATUSES.includes(o.status));
 

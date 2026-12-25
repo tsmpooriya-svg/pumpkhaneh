@@ -1,0 +1,142 @@
+/*
+  پالت آبی. با PALETTE در src/lib/palette.ts روشن و خاموش می‌شود.
+  فقط توکن‌ها بازنویسی می‌شوند؛ شکل و اندازهٔ هیچ چیزی عوض نمی‌شود.
+  نام --copper-* همان «رنگ اصلی» است و این‌جا مقدار آبی می‌گیرد.
+*/
+[data-palette="blue"]:where(:not(:has(.admin-root, .ember-scope))) {
+  --copper-50: #edf4fe;
+  --copper-100: #d5e6fd;
+  --copper-200: #aacdfb;
+  --copper-300: #85b7f9;
+  --copper-400: #5f9ff5;
+  --copper-500: #3d82e0;
+  --copper-600: #1f5db3;
+  --copper-700: #194c94;
+  --copper-800: #133a72;
+  --copper-900: #0e2a53;
+
+  --graphite-950: #090c11;
+  --graphite-900: #0f131a;
+  --graphite-850: #141922;
+  --graphite-800: #1a202b;
+  --graphite-750: #212835;
+  --graphite-700: #293140;
+  --graphite-600: #364052;
+
+  --ash-050: #f1f5fa;
+  --ash-100: #e1e8f1;
+  --ash-200: #ccd5e1;
+  --ash-300: #b0bbca;
+  --ash-400: #94a1b3;
+  --ash-500: #7e8b9d;
+  --ash-600: #5b6779;
+
+  --brand-rgb: 95 159 245;
+  --brand-mid-rgb: 74 132 204;
+  --brand-deep-rgb: 48 96 160;
+  --promo-bg: #0f3670;
+  --promo-glow: #2b6cc8;
+  --promo-veil: 5 20 48;
+  --promo-ink: #194c94;
+  --err-a: #5f9ff5;
+  --err-b: #85b7f9;
+  --err-c: #aacdfb;
+  --err-ink: #04122a;
+  --err-glow: 61 130 224;
+  --scene-dark: url("/images/backgrounds/ambient-blue-dark.png");
+  --scene-light: url("/images/backgrounds/ambient-blue-light.png");
+}
+
+[data-palette="blue"]:where([data-theme="dark"]):where(:not(:has(.admin-root, .ember-scope))) {
+  --bg-sunken: #05070b;
+  --bg-inset: #070a0f;
+  --bg-glass: rgb(14 18 25 / 0.74);
+  --bg-glass-strong: rgb(9 12 17 / 0.92);
+  --fg-subtle: #8794a6;
+  --fg-on-brand: #04122a;
+
+  --border-hairline: rgb(226 238 255 / 0.07);
+  --border-subtle: rgb(226 238 255 / 0.1);
+  --border-default: rgb(226 238 255 / 0.15);
+  --border-strong: rgb(226 238 255 / 0.26);
+  --grid-line: rgb(226 238 255 / 0.03);
+
+  --brand-chip: #14233a;
+  --plate-from: #d3dae3;
+  --plate-to: #bcc6d3;
+  --plate-grid: rgb(19 58 114 / 0.08);
+
+  /* رنگ دوم سایت که قبلاً آبی آب بود، حالا مسی است تا از رنگ اصلی جدا بماند */
+  --signal: #e0915e;
+  --signal-soft: rgb(224 145 94 / 0.14);
+  --signal-chip: #2a1d15;
+  --glow-signal: rgb(224 145 94 / 0.14);
+  --chart-visitors: #e0915e;
+
+  --lg-tint: rgb(22 28 38 / 0.42);
+  --lg-tint-strong: rgb(16 21 29 / 0.62);
+  --lg-rim: rgb(222 236 255 / 0.28);
+  --lg-rim-soft: rgb(222 236 255 / 0.08);
+  --lg-sheen: rgb(214 230 255 / 0.09);
+}
+
+[data-palette="blue"]:where([data-theme="light"]):where(:not(:has(.admin-root, .ember-scope))) {
+  --bg-base: #ebf0f6;
+  --bg-sunken: #dbe3ed;
+  --bg-elev-1: #fcfdff;
+  --bg-elev-2: #f4f7fb;
+  --bg-elev-3: #e8eef5;
+  --bg-inset: #dfe7f0;
+  --bg-glass: rgb(251 253 255 / 0.84);
+  --bg-glass-strong: rgb(251 253 255 / 0.96);
+  --bg-scrim: rgb(10 16 26 / 0.45);
+  --bg-scrim-soft: rgb(10 16 26 / 0.28);
+
+  --fg-primary: #0e141d;
+  --fg-secondary: #28344a;
+  --fg-muted: #42506a;
+  --fg-subtle: #4e5c74;
+
+  --border-hairline: rgb(14 28 52 / 0.08);
+  --border-subtle: rgb(14 28 52 / 0.13);
+  --border-default: rgb(14 28 52 / 0.2);
+  --border-strong: rgb(14 28 52 / 0.3);
+  --border-brand: rgb(31 93 179 / 0.45);
+
+  --plate-from: #f3f6fa;
+  --plate-to: #dfe7f0;
+  --plate-grid: rgb(19 58 114 / 0.07);
+  --plate-glow: rgb(61 130 224 / 0.1);
+
+  --brand-soft: rgb(31 93 179 / 0.09);
+  --brand-soft-hover: rgb(31 93 179 / 0.16);
+  --brand-ring: rgb(31 93 179 / 0.45);
+  --brand-chip: #e2ecf9;
+
+  --signal: #a4522a;
+  --signal-text: #a4522a;
+  --signal-soft: rgb(164 82 42 / 0.1);
+  --signal-chip: #f6ebe3;
+  --glow-signal: rgb(207 122 69 / 0.1);
+  --chart-visitors: #a4522a;
+
+  --grid-line: rgb(14 28 52 / 0.1);
+  --grid-line-strong: rgb(31 93 179 / 0.14);
+  --glow-brand: rgb(61 130 224 / 0.17);
+
+  --shadow-xs: 0 1px 2px rgb(12 28 56 / 0.07);
+  --shadow-sm: 0 2px 6px rgb(12 28 56 / 0.08), 0 1px 2px rgb(12 28 56 / 0.05);
+  --shadow-md: 0 10px 26px -8px rgb(12 28 56 / 0.18), 0 2px 6px rgb(12 28 56 / 0.07);
+  --shadow-lg: 0 26px 60px -18px rgb(12 28 56 / 0.25), 0 6px 16px rgb(12 28 56 / 0.09);
+  --shadow-xl: 0 44px 100px -30px rgb(12 28 56 / 0.3);
+  --shadow-brand: 0 14px 40px -14px rgb(31 93 179 / 0.4);
+
+  --lg-tint: rgb(242 247 255 / 0.44);
+  --lg-tint-strong: rgb(242 247 255 / 0.64);
+  --lg-rim-soft: rgb(34 61 105 / 0.16);
+  --lg-shadow: 0 20px 52px -20px rgb(20 40 70 / 0.3), 0 3px 10px rgb(20 40 70 / 0.1);
+}
+
+html[data-palette="blue"][data-theme="light"]:not(:has(.admin-root, .ember-scope)) .glass {
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.38), transparent 45%), rgb(242 247 255 / 0.56);
+}

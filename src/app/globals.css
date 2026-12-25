@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Pumpkhaneh Apple Emoji";
+  src: url("/fonts/apple-color-emoji-pumpkhaneh.ttf") format("truetype");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
+@layer utilities {
+  .font-emoji {
+    font-family: "Pumpkhaneh Apple Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-variant-emoji: emoji;
+  }
+}
+
 /* ==========================================================================
    Pumpkhaneh — Design System
    «مس مذاب» / Molten Copper
@@ -10,6 +25,64 @@
 /* --------------------------------------------------------------------------
    1. FONT FACES — self-hosted, variable, no external requests
    -------------------------------------------------------------------------- */
+/* یکان بخ: فونت تیترها. برای برگشت به شبنم، اسمش را از ‎--font-display‎ بردارید. */
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/YekanBakh-Regular.woff2") format("woff2");
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/YekanBakh-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/YekanBakh-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/YekanBakh-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Yekan Bakh";
+  src: url("/fonts/YekanBakh-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+/* شبنم: فونت تیترها. عددها عمداً بیرون از unicode-range مانده‌اند و از استعداد می‌آیند. */
+@font-face {
+  font-family: "Shabnam";
+  src: url("/fonts/Shabnam-Medium.woff2") format("woff2");
+  font-weight: 100 599;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-065F, U+066E-06EF, U+06FA-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
+@font-face {
+  font-family: "Shabnam";
+  src: url("/fonts/Shabnam-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-065F, U+066E-06EF, U+06FA-06FF, U+FB50-FDFF, U+FE70-FEFF, U+200C;
+}
 @font-face {
   font-family: "Estedad";
   src: url("/fonts/Estedad-Var-Arabic.woff2") format("woff2-variations");
@@ -138,14 +211,14 @@
   --border-subtle: rgb(255 244 236 / 0.09);
   --border-default: rgb(255 244 236 / 0.14);
   --border-strong: rgb(255 244 236 / 0.24);
-  --border-brand: rgb(224 145 94 / 0.45);
+  --border-brand: rgb(var(--brand-rgb, 224 145 94) / 0.45);
 
   --brand: var(--copper-400);
   --brand-hover: var(--copper-300);
   --brand-pressed: var(--copper-500);
-  --brand-soft: rgb(224 145 94 / 0.12);
-  --brand-soft-hover: rgb(224 145 94 / 0.2);
-  --brand-ring: rgb(224 145 94 / 0.6);
+  --brand-soft: rgb(var(--brand-rgb, 224 145 94) / 0.12);
+  --brand-soft-hover: rgb(var(--brand-rgb, 224 145 94) / 0.2);
+  --brand-ring: rgb(var(--brand-rgb, 224 145 94) / 0.6);
   --brand-on-soft: var(--brand);
 
   --signal: var(--water-400);
@@ -181,18 +254,18 @@
   --plate-from: #d8d0c8;
   --plate-to: #c6bcb1;
   --plate-grid: rgb(107 52 26 / 0.08);
-  --plate-glow: rgb(224 145 94 / 0.16);
+  --plate-glow: rgb(var(--brand-rgb, 224 145 94) / 0.16);
   --plate-grid-size: 24px;
 
   --chart-views: var(--copper-400);
   --chart-visitors: var(--water-400);
 
   --grid-line: rgb(255 244 236 / 0.03);
-  --grid-line-strong: rgb(224 145 94 / 0.08);
+  --grid-line-strong: rgb(var(--brand-rgb, 224 145 94) / 0.08);
   --noise-opacity: 0.04;
   --grain-blend: overlay;
   --blueprint-mask: radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 82%);
-  --glow-brand: rgb(224 145 94 / 0.24);
+  --glow-brand: rgb(var(--brand-rgb, 224 145 94) / 0.24);
   --glow-signal: rgb(127 178 214 / 0.14);
 
   --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.45);
@@ -200,7 +273,7 @@
   --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.35);
   --shadow-lg: 0 24px 60px -14px rgb(0 0 0 / 0.7), 0 6px 16px rgb(0 0 0 / 0.4);
   --shadow-xl: 0 40px 96px -24px rgb(0 0 0 / 0.78);
-  --shadow-brand: 0 12px 40px -14px rgb(224 145 94 / 0.45);
+  --shadow-brand: 0 12px 40px -14px rgb(var(--brand-rgb, 224 145 94) / 0.45);
 }
 
 /* --------------------------------------------------------------------------
@@ -209,22 +282,22 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-base: #f4f1ec;
-  --bg-sunken: #ebe6df;
-  --bg-elev-1: #ffffff;
-  --bg-elev-2: #ffffff;
-  --bg-elev-3: #f9f7f4;
-  --bg-inset: #efebe5;
-  --bg-glass: rgb(255 255 255 / 0.82);
-  --bg-glass-strong: rgb(255 255 255 / 0.95);
+  --bg-base: #f2eee8;
+  --bg-sunken: #e5ded4;
+  --bg-elev-1: #fffdfa;
+  --bg-elev-2: #faf7f2;
+  --bg-elev-3: #f1ebe3;
+  --bg-inset: #e9e1d8;
+  --bg-glass: rgb(255 253 250 / 0.84);
+  --bg-glass-strong: rgb(255 253 250 / 0.96);
   --bg-scrim: rgb(20 14 10 / 0.45);
   --bg-scrim-soft: rgb(20 14 10 / 0.28);
 
   --fg-primary: #17130f;
-  --fg-secondary: #3b342e;
-  --fg-muted: #5f5750;
+  --fg-secondary: #3b3028;
+  --fg-muted: #56483f;
   /* 4.7:1 on --bg-sunken */
-  --fg-subtle: #665d55;
+  --fg-subtle: #625348;
   --fg-inverse: #ffffff;
   --fg-on-brand: #ffffff;
   --fg-on-danger: #ffffff;
@@ -278,19 +351,19 @@
   --danger-chip: #f9e9e8;
   --info-chip: #e9f0f6;
 
-  --grid-line: rgb(36 24 14 / 0.06);
-  --grid-line-strong: rgb(164 82 42 / 0.1);
+  --grid-line: rgb(36 24 14 / 0.1);
+  --grid-line-strong: rgb(164 82 42 / 0.14);
   --noise-opacity: 0.05;
   --grain-blend: multiply;
   --blueprint-mask: radial-gradient(140% 105% at 50% 0%, #000 48%, transparent 94%);
-  --glow-brand: rgb(207 122 69 / 0.12);
+  --glow-brand: rgb(207 122 69 / 0.17);
   --glow-signal: rgb(47 102 144 / 0.07);
 
-  --shadow-xs: 0 1px 2px rgb(40 24 12 / 0.06);
-  --shadow-sm: 0 2px 6px rgb(40 24 12 / 0.07), 0 1px 2px rgb(40 24 12 / 0.05);
-  --shadow-md: 0 10px 26px -8px rgb(40 24 12 / 0.16), 0 2px 6px rgb(40 24 12 / 0.06);
-  --shadow-lg: 0 26px 60px -18px rgb(40 24 12 / 0.22), 0 6px 16px rgb(40 24 12 / 0.08);
-  --shadow-xl: 0 44px 100px -30px rgb(40 24 12 / 0.28);
+  --shadow-xs: 0 1px 2px rgb(40 24 12 / 0.07);
+  --shadow-sm: 0 2px 6px rgb(40 24 12 / 0.08), 0 1px 2px rgb(40 24 12 / 0.05);
+  --shadow-md: 0 10px 26px -8px rgb(40 24 12 / 0.18), 0 2px 6px rgb(40 24 12 / 0.07);
+  --shadow-lg: 0 26px 60px -18px rgb(40 24 12 / 0.25), 0 6px 16px rgb(40 24 12 / 0.09);
+  --shadow-xl: 0 44px 100px -30px rgb(40 24 12 / 0.3);
   --shadow-brand: 0 14px 40px -14px rgb(164 82 42 / 0.4);
 }
 
@@ -363,7 +436,7 @@
   --color-danger-chip: var(--danger-chip);
   --color-info-chip: var(--info-chip);
 
-  --font-display: "Estedad", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Yekan Bakh", "Shabnam", "Estedad", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Vazirmatn", "Estedad", ui-sans-serif, system-ui, sans-serif;
   /* Vazirmatn sits INSIDE the mono stack, immediately after JetBrains Mono.
      JetBrains Mono is declared for Latin only (its @font-face unicode-range is
@@ -422,7 +495,7 @@
      loses its dots and diacritics, so Persian never uses this step. Audited:
      the four call sites are the latin wordmark, "ADMIN CONSOLE" and log
      entity ids — all Latin all-caps mono. The step stays. */
-  --text-label: 0.6875rem;
+  --text-label: 0.75rem;
   --text-label--line-height: 1.5;
 
   /* ---- Tailwind's own steps, re-pinned ----------------------------------
@@ -480,6 +553,11 @@
   --shell-max: 82.5rem;
   --gutter: 1.25rem;
 }
+@media (max-width: 39.998rem) {
+  :root {
+    --gutter: clamp(1rem, 5vw, 1.25rem);
+  }
+}
 @media (min-width: 48rem) {
   :root {
     --header-h: 5rem;
@@ -521,7 +599,7 @@
     transform: scaleX(0);
     transform-origin: right;
     background: linear-gradient(to left, var(--copper-300), var(--brand), var(--copper-600));
-    box-shadow: 0 0 10px rgb(224 145 94 / 0.55);
+    box-shadow: 0 0 10px rgb(var(--brand-rgb, 224 145 94) / 0.55);
     pointer-events: none;
   }
   html:not(.lenis) .scroll-progress {
@@ -584,6 +662,14 @@
   input, textarea, select, button {
     font: inherit;
     color: inherit;
+  }
+
+  @media (max-width: 47.998rem) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 
   /* Latin numerals inside Persian copy read best in the technical mono */
@@ -753,6 +839,28 @@
   html[data-lg="refract"] .glass {
     backdrop-filter: url(#lg-refract-sm) blur(10px) saturate(180%);
     -webkit-backdrop-filter: url(#lg-refract-sm) blur(10px) saturate(180%);
+  }
+  html[data-theme="light"] .glass {
+    border-bottom: 1px solid color-mix(in oklab, var(--border-default) 76%, white);
+    background:
+      linear-gradient(170deg, rgb(255 255 255 / 0.38), transparent 45%),
+      rgb(255 248 240 / 0.56);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.78),
+      0 10px 28px -24px rgb(70 40 20 / 0.35);
+  }
+
+  /* The mega menu needs a stronger glass surface than the sticky header:
+     otherwise text from the page underneath competes with the menu labels. */
+  html[data-theme="light"] [data-mega-panel] {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.5), transparent 50%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.24), rgb(var(--brand-deep-rgb, 150 82 48) / 0.1) 58%, rgb(255 255 255 / 0.18)),
+      rgb(255 250 245 / 0.84);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.84),
+      inset 0 -1px 0 rgb(105 61 34 / 0.14),
+      var(--shadow-xl);
   }
 
   .eyebrow {
@@ -1000,9 +1108,7 @@ html[data-loader="seen"] .loader-root {
   overflow: hidden;
   /* رنگ‌های پس‌زمینهٔ هیرو تا شیدر زنده بارگذاری شود؛ در تم روشن هم تیره می‌ماند */
   background:
-    radial-gradient(55% 50% at 28% 30%, rgb(164 82 42 / 0.42), transparent 70%),
-    radial-gradient(45% 45% at 78% 72%, rgb(224 145 94 / 0.22), transparent 70%),
-    radial-gradient(40% 40% at 70% 20%, rgb(58 26 12 / 0.6), transparent 70%),
+    var(--scene-dark, url("/images/backgrounds/ambient-copper-dark.png")) center / cover no-repeat,
     #0b0b0c;
   animation: loader-failsafe 0s linear 8s forwards;
 }
@@ -1025,6 +1131,8 @@ html[data-loader="seen"] .loader-root {
 }
 
 .loader-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1040,6 +1148,18 @@ html[data-loader="seen"] .loader-root {
   width: min(78vw, 380px);
   aspect-ratio: 1;
   margin-bottom: 0.5rem;
+}
+
+.account-mobile-nav {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: inline proximity;
+}
+.account-mobile-nav::-webkit-scrollbar {
+  display: none;
+}
+.account-mobile-nav a {
+  scroll-snap-align: start;
 }
 .loader-spinner {
   position: relative;
@@ -1108,17 +1228,11 @@ html[data-loader="seen"] .loader-root {
   to { opacity: 0; transform: scale(1.08); filter: blur(6px); }
 }
 /* پرده‌ای تیره روی پس‌زمینهٔ زنده تا لوگو جلوه کند */
-.loader-veil {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* گرمای مسی هیرو از همان لحظهٔ اول، پیش از آماده‌شدن شیدر زنده */
-  background:
-    radial-gradient(55% 50% at 26% 28%, rgb(164 82 42 / 0.3), transparent 70%),
-    radial-gradient(45% 45% at 80% 75%, rgb(224 145 94 / 0.14), transparent 70%),
-    radial-gradient(70% 65% at 50% 45%, transparent, rgb(8 8 9 / 0.4));
-}
-
+/*
+  حرکت اولیهٔ سبک برای زمانی که شیدر هنوز در حال آماده‌شدن است. این fallback
+  از همان فریم اول دیده می‌شود و اجازه نمی‌دهد پس‌زمینه بین دو canvas بی‌حرکت
+  یا کاملاً خالی به نظر برسد.
+*/
 /* حرکت کاهش‌یافته: بدون چرخش و بالا رفتن، فقط محو */
 @media (prefers-reduced-motion: reduce) {
   .loader-content,
@@ -1277,8 +1391,8 @@ html:has(.ember-scope),
   --plate-from: var(--graphite-800);
   --plate-to: var(--graphite-750);
   /* همان نور مسی طرح‌های SVG قطعات، تا عکس و طرح کنار هم یک خانواده باشند */
-  --plate-grid: rgb(224 145 94 / 0.06);
-  --plate-glow: rgb(208 138 91 / 0.17);
+  --plate-grid: rgb(var(--brand-rgb, 224 145 94) / 0.06);
+  --plate-glow: rgb(var(--brand-mid-rgb, 208 138 91) / 0.17);
 }
 /* سایهٔ نرم زیر محصول تا روی قاب تیره معلق به نظر نرسد */
 :root:not([data-theme="light"]) .product-plate[data-fit="alpha"] img {
@@ -1296,8 +1410,8 @@ html:has(.ember-scope),
 :root:not([data-theme="light"]) .product-plate:is([data-fit="plain"], [data-fit="multiply"]):has(> img) {
   --plate-from: var(--graphite-800);
   --plate-to: var(--graphite-750);
-  --plate-grid: rgb(224 145 94 / 0.06);
-  --plate-glow: rgb(208 138 91 / 0.17);
+  --plate-grid: rgb(var(--brand-rgb, 224 145 94) / 0.06);
+  --plate-glow: rgb(var(--brand-mid-rgb, 208 138 91) / 0.17);
 }
 :root:not([data-theme="light"]) .product-plate:is([data-fit="plain"], [data-fit="multiply"]) > img:not([src*=".svg"]) {
   inset: 10% !important;
@@ -1656,12 +1770,13 @@ html:has(.ember-scope),
   --lg-shadow: 0 18px 50px -18px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.35);
 }
 [data-theme="light"] {
-  --lg-tint: rgb(255 252 248 / 0.5);
-  --lg-tint-strong: rgb(255 252 248 / 0.72);
-  --lg-rim: rgb(255 255 255 / 0.9);
-  --lg-rim-soft: rgb(80 50 30 / 0.1);
-  --lg-sheen: rgb(255 255 255 / 0.45);
-  --lg-shadow: 0 18px 50px -20px rgb(60 36 20 / 0.35), 0 2px 6px rgb(60 36 20 / 0.08);
+  /* روشن، اما شیشه‌ای: سفیدِ مات روی زمینهٔ سفید عمق و شکست نور را حذف می‌کرد. */
+  --lg-tint: rgb(255 248 240 / 0.44);
+  --lg-tint-strong: rgb(255 248 240 / 0.64);
+  --lg-rim: rgb(255 255 255 / 0.82);
+  --lg-rim-soft: rgb(105 61 34 / 0.16);
+  --lg-sheen: rgb(255 255 255 / 0.34);
+  --lg-shadow: 0 20px 52px -20px rgb(70 40 20 / 0.3), 0 3px 10px rgb(70 40 20 / 0.1);
 }
 
 @layer components {
@@ -1684,6 +1799,21 @@ html:has(.ember-scope),
   .liquid-glass-strong {
     background:
       linear-gradient(160deg, var(--lg-sheen), transparent 38%),
+      var(--lg-tint-strong);
+  }
+  html[data-theme="light"] .liquid-glass,
+  html[data-theme="light"] .liquid-glass-strong,
+  html[data-theme="light"] .liquid-glass-sm {
+    border: 1px solid color-mix(in oklab, var(--border-default) 72%, white);
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.42), transparent 48%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.18), rgb(var(--brand-deep-rgb, 150 82 48) / 0.1) 58%, rgb(255 255 255 / 0.12)),
+      var(--lg-tint);
+  }
+  html[data-theme="light"] .liquid-glass-strong {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.5), transparent 48%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(var(--brand-deep-rgb, 150 82 48) / 0.12) 58%, rgb(255 255 255 / 0.16)),
       var(--lg-tint-strong);
   }
   /* specular rim — the bright curved edge that sells "liquid" */
@@ -1719,6 +1849,15 @@ html:has(.ember-scope),
   html[data-lg="refract"] .liquid-glass-sm {
     -webkit-backdrop-filter: url(#lg-refract-sm) blur(4px) saturate(180%);
     backdrop-filter: url(#lg-refract-sm) blur(4px) saturate(180%);
+  }
+  html[data-theme="light"][data-lg="refract"] .liquid-glass,
+  html[data-theme="light"][data-lg="refract"] .liquid-glass-strong {
+    -webkit-backdrop-filter: url(#lg-refract) blur(8px) saturate(160%) brightness(1.02);
+    backdrop-filter: url(#lg-refract) blur(8px) saturate(160%) brightness(1.02);
+  }
+  html[data-theme="light"][data-lg="refract"] .liquid-glass-sm {
+    -webkit-backdrop-filter: url(#lg-refract-sm) blur(5px) saturate(165%);
+    backdrop-filter: url(#lg-refract-sm) blur(5px) saturate(165%);
   }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -2076,36 +2215,9 @@ html:has(.ember-scope),
     .exploded3d-label[data-side="up"] .exploded3d-card { bottom: 16px; }
     .exploded3d-label[data-side="down"] .exploded3d-card { top: 16px; }
     .exploded3d-card::before { height: 12px; }
-  }
-}
-
-/* --------------------------------------------------------------------------
-   HERO INTRO — hidden until <HeroIntro/> takes over. Seen this session or
-   reduced motion: shown at once. Failsafe reveals after 7s if JS never runs.
-   -------------------------------------------------------------------------- */
-@layer components {
-  .hero[data-hero-pending] [data-hero] {
-    opacity: 0;
-    animation: hero-failsafe 0s 7s forwards;
-  }
-  html[data-hero-seen] .hero[data-hero-pending] [data-hero] {
-    opacity: 1;
-    animation: none;
-  }
-  @keyframes hero-failsafe {
-    to { opacity: 1; }
-  }
-}
-
-/* first intro question — a temporary copy centred in the hero (HeroIntro) */
-@layer components {
-  .hero-ghost {
-    position: absolute;
-    z-index: 30;
-    white-space: nowrap;
-    pointer-events: none;
-    color: var(--fg-primary);
-    transform-origin: center;
+    /* «مکانیکال سیل» و «بلبرینگ» کنار هم‌اند؛ یکی یک پله بالاتر تا روی هم نیفتند */
+    .exploded3d-label[data-key="bearing"] .exploded3d-card { bottom: 56px; }
+    .exploded3d-label[data-key="bearing"] .exploded3d-card::before { height: 52px; }
   }
 }
 
@@ -2389,6 +2501,28 @@ html:has(.ember-scope),
   padding-top: calc(var(--header-h) + var(--topbar-h));
 }
 
+/* این تصویر از اولین paint حاضر است؛ شیدر بعداً فقط روی آن fade می‌شود. */
+.hero {
+  background: var(--scene-dark, url("/images/backgrounds/ambient-copper-dark.png")) center / cover no-repeat;
+}
+
+/* Light mode keeps the technical-paper mood, but needs a little more ink and
+   depth than the dark surface to preserve the hero's visual anchor. */
+html[data-theme="light"] .hero {
+  background:
+    radial-gradient(58% 72% at 78% 24%, rgb(112 67 50 / 0.1), transparent 72%),
+    radial-gradient(48% 58% at 8% 78%, rgb(95 124 145 / 0.09), transparent 74%),
+    var(--scene-light, url("/images/backgrounds/ambient-copper-light.png")) center / cover no-repeat;
+}
+
+html[data-theme="light"] .hero .blueprint {
+  opacity: 0.82;
+}
+
+html[data-theme="light"] [data-hero-pump] {
+  filter: drop-shadow(0 22px 24px rgb(60 36 20 / 0.24));
+}
+
 /* --------------------------------------------------------------------------
    LENS — ذره‌بین روی عکس محصول (21st.dev «Lens»، manuarora700)
    --lx/--ly جای نشانگر، --lens-r شعاع، --lens-z بزرگ‌نمایی.
@@ -2534,7 +2668,7 @@ html:has(.ember-scope),
   transition: opacity 400ms ease;
 }
 .exploded3d-chapters li > span:first-child {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   color: var(--fg-subtle);
 }
 .exploded3d-ch-title {
@@ -2602,8 +2736,8 @@ html:has(.ember-scope),
   border-inline-end: 0;
 }
 .exploded3d-readout dt {
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--fg-subtle);
 }
 .exploded3d-readout dd {
@@ -2813,8 +2947,10 @@ html.lenis.lenis-stopped {
 }
 [data-theme="light"] .bs-glass-veil {
   background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 30%),
-    rgb(244 241 236 / 0.55);
+    linear-gradient(180deg, rgb(255 255 255 / 0.42), transparent 34%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.16), rgb(var(--brand-deep-rgb, 150 82 48) / 0.06)),
+    rgb(244 241 236 / 0.28);
+  border: 1px solid color-mix(in oklab, var(--border-default) 62%, white);
 }
 
 /* کارت‌های شیشه‌ای نوار برندها */
@@ -2827,9 +2963,11 @@ html.lenis.lenis-stopped {
      ولی روی ۴۸ کارتِ در حال حرکت هر فریم GPU را درگیر می‌کرد */
 }
 [data-theme="light"] .brand-glass {
-  border-color: rgb(0 0 0 / 0.08);
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.45));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9);
+  border-color: color-mix(in oklab, var(--border-default) 72%, white);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.46), rgb(var(--brand-deep-rgb, 150 82 48) / 0.08)),
+    rgb(255 248 240 / 0.34);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.82), 0 8px 22px -20px rgb(70 40 20 / 0.26);
 }
 
 /* پردهٔ روی پس‌زمینهٔ زندهٔ کارت خبرنامه */
@@ -2839,7 +2977,11 @@ html.lenis.lenis-stopped {
     rgb(8 8 9 / 0.38);
 }
 [data-theme="light"] .newsletter-veil {
-  background: rgb(244 241 236 / 0.45);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.3), transparent 42%),
+    linear-gradient(135deg, rgb(var(--brand-deep-rgb, 150 82 48) / 0.08), rgb(255 255 255 / 0.08));
+  -webkit-backdrop-filter: blur(5px) saturate(135%);
+  backdrop-filter: blur(5px) saturate(135%);
 }
 
 /* ویترین کارتی صفحهٔ برند */
@@ -2853,8 +2995,11 @@ html.lenis.lenis-stopped {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 30px 60px -28px rgb(0 0 0 / 0.85);
 }
 [data-theme="light"] .profile-card {
-  border-color: rgb(0 0 0 / 0.08);
-  background: rgb(255 255 255 / 0.86);
+  border-color: color-mix(in oklab, var(--border-default) 72%, white);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.44), transparent 40%),
+    rgb(255 248 240 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.78), 0 30px 60px -28px rgb(70 40 20 / 0.28);
 }
 .profile-fade { animation: profile-fade 520ms var(--ease-out-expo) both; }
 @keyframes profile-fade {
@@ -2863,43 +3008,58 @@ html.lenis.lenis-stopped {
 }
 @media (prefers-reduced-motion: reduce) { .profile-fade { animation: none; } }
 
-/* پرشدن مس الکتروپمپ در ورود هیرو (hero-intro.tsx) */
-@property --pump-fill {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 112%;
+/* Persian dates (dir=rtl) must stay right-to-left */
+time[dir="rtl"],
+.num[dir="rtl"] {
+  direction: rtl;
+  font-family: inherit;
 }
-[data-hero-pump][data-filling] {
-  -webkit-mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
-  mask-image: linear-gradient(to top, #000 calc(var(--pump-fill) - 12%), transparent var(--pump-fill));
+
+/* dates and numbers next to Persian text follow the text direction; pure numbers stay LTR */
+time,
+.num,
+[data-numeric] {
+  unicode-bidi: plaintext;
 }
-.pump-intro-glow {
-  position: absolute;
-  inset: 4%;
-  pointer-events: none;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, rgb(255 150 80 / 0.42), rgb(200 90 40 / 0.18) 55%, transparent 100%);
+
+/*
+  گوشی: آیفون با فیلد کوچک‌تر از ۱۶px خودکار روی صفحه زوم می‌کند. پنل مدیریت
+  اندازه‌های خودش را دارد و بیرون می‌ماند.
+*/
+@media (max-width: 767.98px) {
+  body:not(:has(.admin-root)) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    font-size: 16px !important;
+  }
 }
-.pump-intro-hot {
-  position: absolute;
-  inset: 9%;
-  pointer-events: none;
-  filter: drop-shadow(0 0 4px rgb(255 190 120 / 0.95)) drop-shadow(0 0 16px rgb(255 120 40 / 0.7));
+
+/* --------------------------------------------------------------------------
+   تابلوی برند (brand-sign.tsx) — لوگوی کامل در «درباره ما» و «تماس با ما»
+   -------------------------------------------------------------------------- */
+.brand-sign {
+  background:
+    radial-gradient(70% 90% at 78% 0%, rgb(var(--brand-rgb, 224 145 94) / 0.16), transparent 70%),
+    #060910;
 }
-.pump-intro-hot > i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, #ff9a4a, #ffe2c2 60%, #fff8ee);
-  -webkit-mask-image: url(/images/hero/electropump-mask.svg),
-    linear-gradient(to top, transparent calc(var(--pump-fill) - 16%), #000 calc(var(--pump-fill) - 7%), transparent var(--pump-fill));
-  mask-image: url(/images/hero/electropump-mask.svg),
-    linear-gradient(to top, transparent calc(var(--pump-fill) - 16%), #000 calc(var(--pump-fill) - 7%), transparent var(--pump-fill));
-  -webkit-mask-size: contain, 100% 100%;
-  mask-size: contain, 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+.brand-sign-art {
+  mix-blend-mode: screen;
+}
+.brand-pin {
+  transition: background-color 0.25s, color 0.25s, scale 0.25s;
+}
+.brand-part {
+  transition: opacity 0.25s;
+}
+/* رفتن روی هر توضیح، شمارهٔ همان قطعه را روی لوگو روشن می‌کند */
+@media (hover: hover) {
+  .brand-sign:has(.brand-part:hover) .brand-part:not(:hover) {
+    opacity: 0.55;
+  }
+  .brand-sign:has([data-part="1"]:hover) [data-pin="1"],
+  .brand-sign:has([data-part="2"]:hover) [data-pin="2"],
+  .brand-sign:has([data-part="3"]:hover) [data-pin="3"],
+  .brand-sign:has([data-part="4"]:hover) [data-pin="4"] {
+    scale: 1.35;
+    background: var(--brand);
+    color: var(--fg-on-brand);
+  }
 }

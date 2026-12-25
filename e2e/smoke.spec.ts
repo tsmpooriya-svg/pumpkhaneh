@@ -100,8 +100,39 @@ test("مشتری می‌تواند از صفحهٔ محصول استعلام ث�
   await modal.getByRole("button", { name: /ثبت|ارسال/ }).first().click();
 
   // شمارهٔ درخواست یعنی تراکنش تا انتها رفته، نه فقط فرم اعتبارسنجی شده
-  await expect(page.getByText("درخواست شما ثبت شد")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("سفارش شما ثبت شد")).toBeVisible({ timeout: 20_000 });
   await expect(modal).toContainText(/AR[QO]-/);
+});
+
+test("مشتری می‌تواند از صفحهٔ محصول به سبد و ثبت سفارش برود", async ({ page }) => {
+  await page.goto("/products");
+  await page.locator('main a[href^="/products/"]:not([aria-hidden="true"])').first().click();
+  await page.waitForURL(/\/products\/.+/);
+
+  await page.getByRole("button", { name: /افزودن .* به سبد خرید/ }).first().click();
+  await page.getByRole("button", { name: /سبد خرید/ }).first().click();
+
+  const cart = page.getByRole("dialog", { name: "سبد خرید" });
+  await expect(cart).toBeVisible();
+  await cart.getByRole("link", { name: "ثبت سفارش" }).click();
+  await page.waitForURL(/\/quote$/);
+
+  await page.getByLabel(/نام و نام خانوادگی/).fill("آزمون سبد");
+  await page.getByLabel(/شماره تماس/).fill("09120000002");
+  await page.getByRole("button", { name: /ثبت سفارش/ }).click();
+
+  await expect(page.getByText("سفارش شما ثبت شد")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator("main")).toContainText(/AR[QO]-/);
+});
+
+test("محصول بدون مشخصه مسیر تطبیق فنی را نشان می‌دهد", async ({ page }) => {
+  await page.goto("/products/rain-b616c453");
+
+  await expect(page.getByText("مشخصات فنی این محصول هنوز کامل ثبت نشده")).toBeVisible();
+  await expect(page.getByRole("link", { name: "درخواست تطبیق مشخصات" })).toHaveAttribute(
+    "href",
+    /\/contact\?subject=/,
+  );
 });
 
 test("فرم تماس پیام را می‌پذیرد", async ({ page }) => {
@@ -151,6 +182,10 @@ test("رمز درست به پنل می‌رساند", async ({ page }) => {
   test.skip(outcome === "throttled", "محدودکنندهٔ نرخ ورود فعال است — سرور را تازه کنید");
   expect(outcome).toBe("ok");
   await expect(page.getByRole("heading", { name: /داشبورد/ })).toBeVisible();
+
+  await page.goto("/admin/catalog-health");
+  await expect(page.getByRole("heading", { name: "سلامت کاتالوگ" })).toBeVisible();
+  await expect(page.getByText("توضیح‌های تکراری", { exact: true })).toBeVisible();
 });
 
 test("پنل بدون ورود در دسترس نیست", async ({ page }) => {

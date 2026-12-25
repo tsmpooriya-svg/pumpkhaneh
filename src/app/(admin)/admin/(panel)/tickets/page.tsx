@@ -6,16 +6,16 @@ import Link from "next/link";
 
 import { TicketStatusPicker } from "@/components/admin/ticket-actions";
 import { AdminPageHeader, EmptyState, Panel } from "@/components/admin/ui";
-import { ReplyForm } from "@/components/support/reply-form";
-import { TicketThread } from "@/components/support/ticket-thread";
+import { TicketChat } from "@/components/support/ticket-chat";
 import { Badge } from "@/components/ui/badge";
 import { Pagination } from "@/components/ui/pagination";
 import type { TicketStatus } from "@/db/schema";
 import { requirePageAccess } from "@/lib/auth";
 import { canWrite } from "@/lib/constants";
-import { buildQuery, cn, formatDateTime, formatRelative, toFaDigits } from "@/lib/utils";
+import { buildQuery, cn, formatDate, formatRelative, toFaDigits } from "@/lib/utils";
 import { STAFF_TICKET_STATUS, TICKET_CATEGORIES } from "@/modules/support/copy";
 import { countTicketsByStatus, getTicket, listTickets, markTicketRead } from "@/modules/support/queries";
+import { listReplyTemplates } from "@/modules/support/templates";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export const dynamic = "force-dynamic";
@@ -31,10 +31,11 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
   const id = first(params.id);
   const q = first(params.q)?.trim() || undefined;
 
-  const [{ items, total, pageCount }, counts, ticket] = await Promise.all([
+  const [{ items, total, pageCount }, counts, ticket, templates] = await Promise.all([
     listTickets({ status, q, page }),
     countTicketsByStatus(),
     id ? getTicket(id) : Promise.resolve(null),
+    listReplyTemplates(),
   ]);
   if (ticket) await markTicketRead(ticket.id, "staff");
 
@@ -48,6 +49,11 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
       <AdminPageHeader
         title="تیکت‌های پشتیبانی"
         description={`${toFaDigits(counts.OPEN)} تیکت منتظر جواب ما · ${toFaDigits(all)} تیکت در کل`}
+        actions={
+          <Link href="/admin/tickets/templates" className="inline-flex h-10 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3.5 text-meta font-medium text-[var(--fg-secondary)] transition-[color,background-color,border-color] hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]">
+            قالب‌های پاسخ
+          </Link>
+        }
       />
 
       <div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
@@ -61,7 +67,7 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
               defaultValue={q}
               aria-label="جستجوی تیکت‌ها"
               placeholder="شماره، موضوع، مشتری یا متن پیام…"
-              className="h-10 min-w-0 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 text-sm outline-none focus:border-[var(--brand)]"
+              className="h-10 min-w-0 flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-3.5 text-sm focus:border-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)]"
             />
             <button type="submit" className="h-10 rounded-md bg-[var(--brand)] px-4 text-sm font-medium text-[var(--fg-on-brand)] hover:bg-[var(--brand-hover)]">
               جستجو
@@ -146,17 +152,39 @@ export default async function AdminTicketsPage({ searchParams }: { searchParams:
                         سفارش <span dir="ltr" className="font-mono">{ticket.orderNumber}</span>
                       </Link>
                     )}
-                    <span className="num">{formatDateTime(ticket.createdAt)}</span>
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap" dir="rtl">
+                      <span>تاریخ ثبت:</span>
+                      <time dateTime={new Date(ticket.createdAt).toISOString()} className="num">{formatDate(ticket.createdAt)}</time>
+                    </span>
+                    {ticket.satisfactionRating !== null && (
+                      <span className="inline-flex items-center gap-1 whitespace-nowrap" aria-label={`رضایت مشتری: ${toFaDigits(ticket.satisfactionRating)} از ۵`}>
+                        <span>رضایت مشتری:</span>
+                        <span className="tracking-[0.12em] text-[var(--brand)]" aria-hidden>
+                          {"★".repeat(ticket.satisfactionRating)}
+                          <span className="text-[var(--fg-subtle)]">{"☆".repeat(5 - ticket.satisfactionRating)}</span>
+                        </span>
+                      </span>
+                    )}
                   </p>
+                  {ticket.satisfactionRating !== null && ticket.satisfactionComment && (
+                    <p className="mt-2 max-w-full break-words rounded-lg border border-[color-mix(in_oklab,var(--border-brand)_45%,var(--border-subtle))] bg-[color-mix(in_oklab,var(--brand-soft)_35%,transparent)] px-3 py-2 text-micro text-[var(--fg-secondary)]">
+                      <span className="font-medium text-[var(--brand-text)]">نظر مشتری: </span>
+                      «{ticket.satisfactionComment}»
+                    </p>
+                  )}
                 </div>
                 <TicketStatusPicker ticketId={ticket.id} status={ticket.status} disabled={readOnly} />
               </header>
-              <div className="max-h-[60vh] overflow-y-auto px-5 py-5">
-                <TicketThread messages={ticket.messages} viewer="staff" />
-              </div>
-              <div className="border-t border-[var(--border-hairline)] px-5 py-4">
-                <ReplyForm side="staff" ticketId={ticket.id} readOnly={readOnly} />
-              </div>
+              <TicketChat
+                key={ticket.id}
+                viewer="staff"
+                messages={ticket.messages}
+                ticketId={ticket.id}
+                customerName={ticket.customerName}
+                templates={templates}
+                readOnly={readOnly}
+                presence={ticket.presence}
+              />
             </Panel>
           )}
         </div>
@@ -170,7 +198,7 @@ function Chip({ href, active, children }: { href: string; active: boolean; child
     <Link
       href={href}
       className={
-        "rounded-full border px-3 py-1.5 text-micro font-medium transition-all " +
+        "rounded-full border px-3 py-1.5 text-micro font-medium transition-[color,background-color,border-color,box-shadow,transform] " +
         (active
           ? "border-[var(--brand)] bg-[var(--brand-soft)] text-[var(--brand)]"
           : "border-[var(--border-subtle)] text-[var(--fg-muted)] hover:border-[var(--border-brand)] hover:text-[var(--brand)]")

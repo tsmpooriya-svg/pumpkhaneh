@@ -165,7 +165,7 @@ export default async function ProductPage({ params }: { params: Params }) {
             />
             {/* دسکتاپ: ویترین اشاره‌ای؛ گوشی و تبلت: همان کارت‌ها */}
             {related.length >= 3 && <ProductHoverShowcase products={related} className="hidden lg:block" />}
-            <div className={cn("grid gap-4 sm:grid-cols-2", related.length >= 3 ? "lg:hidden" : "lg:grid-cols-4")}>
+            <div className={cn("grid grid-cols-2 gap-3 sm:gap-4", related.length >= 3 ? "lg:hidden" : "lg:grid-cols-4")}>
               {related.slice(0, 4).map((item, index) => (
                 <Reveal key={item.id} delay={index * 70}>
                   <ProductCard product={item} />

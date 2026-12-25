@@ -34,7 +34,7 @@ export function NewsletterForm() {
       }
     } catch {
       setState("idle");
-      toast({ title: "خطای شبکه", description: "اینترنت قطع و وصل شد. یه بار دیگه بزنید.", tone: "error" });
+      toast({ title: "خطای شبکه", description: "ارتباط با سایت قطع شد. لطفاً دوباره امتحان کنید.", tone: "error" });
     }
   }
 

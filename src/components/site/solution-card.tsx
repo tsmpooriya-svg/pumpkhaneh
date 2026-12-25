@@ -76,7 +76,7 @@ export function SolutionCard({
 
           {typeof index === "number" && (
             <span className="font-mono text-micro tracking-[0.2em] text-[var(--fg-subtle)]" aria-hidden>
-              {String(index + 1).padStart(2, "0")}
+              {toFaDigits(String(index + 1).padStart(2, "0"))}
             </span>
           )}
         </div>

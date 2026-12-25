@@ -52,6 +52,9 @@ const API_BASE = (process.env.SMS_API_BASE ?? "https://api.sms.ir").replace(/\/$
 /** قالب کد ورود مشتری؛ یک پارامتر به نام CODE */
 const OTP_TEMPLATE = (process.env.SMSIR_TEMPLATE_OTP ?? "").trim();
 
+const EMAIL_OTP_API_KEY = (process.env.RESEND_API_KEY ?? "").trim();
+const EMAIL_OTP_FROM = (process.env.ACCOUNT_OTP_FROM_EMAIL ?? "no-reply@pumpkhaneh.ir").trim();
+
 /** قالب تأیید ثبت برای خود مشتری؛ پارامترها: KIND و ORDER_NUMBER */
 const CUSTOMER_ORDER_TEMPLATE = (process.env.SMSIR_TEMPLATE_ORDER_CUSTOMER ?? "").trim();
 
@@ -412,6 +415,34 @@ export async function sendOtpSms(mobile: string, code: string): Promise<boolean>
     mobile,
   );
   return send.ok;
+}
+
+/** ارسال کد ایمیلی اختیاری؛ در توسعه بدون provider کد در لاگ سرور چاپ می‌شود. */
+export function otpEmailConfigured(): boolean {
+  return Boolean(EMAIL_OTP_API_KEY && EMAIL_OTP_FROM);
+}
+
+export async function sendOtpEmail(email: string, code: string): Promise<boolean> {
+  if (!otpEmailConfigured()) return false;
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${EMAIL_OTP_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: EMAIL_OTP_FROM,
+        to: [email],
+        subject: "کد ورود به حساب پمپ‌خانه",
+        html: `<div dir="rtl"><p>کد ورود شما:</p><strong style="font-size:24px;letter-spacing:5px">${code}</strong><p>این کد پنج دقیقه اعتبار دارد.</p></div>`,
+      }),
+      cache: "no-store",
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 /* -------------------------------------------------------------------------- */

@@ -228,7 +228,7 @@ export function ExplodedPump({ parts }: { parts: ExplodedPart[] }) {
                 یک الکتروپمپ، هفت قطعهٔ یدکی
               </h2>
               <p className="mt-3 max-w-[52ch] text-[var(--fg-muted)]">
-                <span className="max-sm:hidden">اسکرول کنید تا پمپ از روی محورش باز بشه. </span>
+                <span className="max-sm:hidden">صفحه رو پایین ببرید تا پمپ باز بشه. </span>
                 روی هر قطعه بزنید تا همهٔ مدل‌هاش رو ببینید.
               </p>
             </div>

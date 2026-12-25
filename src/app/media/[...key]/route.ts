@@ -41,6 +41,26 @@ const PUBLIC_VARIANTS: Record<string, string> = {
   "card.webp": "image/webp",
 };
 
+const TICKET_VARIANTS: Record<string, string> = {
+  webp: "image/webp",
+  webm: "audio/webm",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
+  mp4: "audio/mp4",
+  wav: "audio/wav",
+  pdf: "application/pdf",
+  txt: "text/plain; charset=utf-8",
+  csv: "text/csv; charset=utf-8",
+  json: "application/json; charset=utf-8",
+  zip: "application/zip",
+  doc: "application/msword",
+  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  xls: "application/vnd.ms-excel",
+  xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+};
+
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ key: string[] }> },
@@ -56,7 +76,10 @@ export async function GET(
     نسخهٔ مادر وجود دارد یا نه.
   */
   const filename = key.slice(key.lastIndexOf("/") + 1).toLowerCase();
-  const contentType = PUBLIC_VARIANTS[filename];
+  const ticketAttachment = /^tickets\/(?:[0-9a-f-]{36}|pending)\/[0-9a-f-]{36}\.([a-z0-9]+)$/i.exec(key);
+  const contentType =
+    PUBLIC_VARIANTS[filename] ??
+    (ticketAttachment ? TICKET_VARIANTS[ticketAttachment[1].toLowerCase()] : undefined);
   if (!contentType) return new Response("Not found", { status: 404 });
 
   // بیرون از try: خطای پیکربندی (نبودن MEDIA_STORAGE_ROOT) باید بالا برود و ۵۰۰

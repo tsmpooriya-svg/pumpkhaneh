@@ -66,7 +66,7 @@ export async function sendContactMessage(
   if (!attempt.success) {
     return {
       status: "error",
-      message: `درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(attempt.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
+      message: `تعداد درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(attempt.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
       values: echo(formData),
     };
   }
@@ -83,7 +83,7 @@ export async function sendContactMessage(
   if (!parsed.success) {
     return {
       status: "error",
-      message: "چندتا از خونه‌های فرم درست پر نشده؛ قرمزها رو یه نگاه بندازید.",
+      message: "بعضی از قسمت‌های فرم درست پر نشده. قسمت‌های قرمز رو اصلاح کنید.",
       errors: toFieldErrors(parsed.error),
       values: echo(formData),
     };
@@ -124,13 +124,13 @@ export async function sendContactMessage(
 
     return {
       status: "success",
-      message: "پیامتون رسید. اولین فرصت کاری جواب می‌دیم.",
+      message: "پیامتون به دستمون رسید. در اولین ساعت کاری جواب می‌دیم.",
     };
   } catch (error) {
     console.error("[contact]", error);
     return {
       status: "error",
-      message: "پیامتون نرسید. لطفاً زنگ بزنید تا از دست نره.",
+      message: "پیام ارسال نشد. لطفاً دوباره امتحان کنید یا تلفنی تماس بگیرید.",
       values: echo(formData),
     };
   }

@@ -19,6 +19,36 @@ export function toFaDigits(input: string | number): string {
   return String(input).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
 }
 
+/** واحدهای لاتین پایگاه داده به شکلی که در سایت خوانده می‌شود */
+const FA_UNITS: Record<string, string> = {
+  kW: "کیلووات",
+  HP: "اسب",
+  W: "وات",
+  m: "متر",
+  mm: "میلی‌متر",
+  in: "اینچ",
+  "m³/h": "مترمکعب/ساعت",
+  "L/min": "لیتر/دقیقه",
+  bar: "بار",
+  L: "لیتر",
+  V: "ولت",
+  kg: "کیلوگرم",
+  rpm: "دور/دقیقه",
+};
+
+export function faUnit(unit: string): string {
+  return FA_UNITS[unit] ?? unit;
+}
+
+/**
+ * مقدار مشخصات فنی با ارقام فارسی. مقدارهایی که حرف لاتین دارند (DN50، IP55،
+ * 0-10 Sec) کد یا نوشتهٔ خود سازنده‌اند و دست نمی‌خورند.
+ */
+export function faSpec(value: string): string {
+  if (/[A-Za-z]/.test(value)) return value;
+  return toFaDigits(value.replace(/(\d)\.(\d)/g, "$1٫$2"));
+}
+
 /** تبدیل ارقام فارسی/عربی به لاتین — برای ورودی فرم‌ها ضروری است */
 export function toEnDigits(input: string): string {
   return input
@@ -99,6 +129,16 @@ export function formatDateShort(value: Date | string | null | undefined): string
 export function formatDateTime(value: Date | string | null | undefined): string {
   if (!value) return "—";
   return jalaliDateTime.format(new Date(value));
+}
+
+export function formatTime(value: Date | string | null | undefined): string {
+  if (!value) return "—";
+  return new Intl.DateTimeFormat("fa-IR", {
+    timeZone: TEHRAN,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(value));
 }
 
 /** «۳ ساعت پیش» — برای خط زمانی سفارش‌ها و لاگ‌ها */

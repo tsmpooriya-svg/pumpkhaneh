@@ -7,7 +7,7 @@ import { canUseWebGL } from "@/lib/shaders/can-use-webgl";
 import { useMounted } from "@/lib/use-mounted";
 
 /**
- * الکتروپمپ مس مذاب — لحظهٔ اصلی صفحه (قبلاً پروانهٔ پمپ بود؛ همان شیدر و رنگ).
+ * الکتروپمپ فلز مایع — لحظهٔ اصلی صفحه. رنگش آبیِ بدنهٔ پمپ‌های واقعی است، نه مسی.
  *
  * شیدر Liquid Metal از Paper Shaders (Apache-2.0)، همان چیزی که کامپوننت‌های
  * «Liquid Metal» در 21st.dev رویش ساخته شده‌اند، روی سیلوئت یک الکتروپمپ.
@@ -23,7 +23,7 @@ import { useMounted } from "@/lib/use-mounted";
  *   toProcessedLiquidMetal از @paper-design/shaders دوباره بسازید.
  *
  * تا آماده‌شدن تصویر و WebGL (و برای «کاهش حرکت» یا مرورگر بدون WebGL)،
- * همان سیلوئت با گرادیان مسی ثابت نمایش داده می‌شود.
+ * همان سیلوئت با گرادیان آبی ثابت نمایش داده می‌شود.
  */
 const ShaderMount = dynamic(() => import("@/lib/shaders/liquid-metal").then((m) => m.ShaderMount), {
   ssr: false,
@@ -31,6 +31,31 @@ const ShaderMount = dynamic(() => import("@/lib/shaders/liquid-metal").then((m) 
 
 const MASK = "/images/hero/electropump-mask.svg";
 const PROCESSED = "/images/hero/electropump-processed.webp";
+
+/**
+ * رنگ بدنه: روشنایی فلز روی طیف سرمه‌ای → آبی صنعتی → برق روشن نگاشت می‌شود.
+ * u_colorTint برای این کار بس نیست؛ جاهای روشن را سفید و جاهای تیره را
+ * سرمه‌ایِ تند می‌کرد و به رنگ بدنهٔ پمپ نمی‌رسید.
+ * برای عوض‌کردن رنگ همین سه عدد (RGB بین ۰ و ۱) را تغییر دهید.
+ */
+const PAINT_GLSL = `
+  {
+    float a = max(fragColor.a, 0.0001);
+    float l = clamp(dot(fragColor.rgb / a, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
+    vec3 deep = vec3(0.05, 0.17, 0.42);
+    vec3 body = vec3(0.17, 0.44, 0.84);
+    vec3 shine = vec3(0.66, 0.84, 1.0);
+    vec3 paint = mix(deep, body, smoothstep(0.0, 0.62, l));
+    paint = mix(paint, shine, smoothstep(0.72, 1.0, l));
+    fragColor.rgb = paint * fragColor.a;
+  }
+`;
+
+/** بخش رنگ را به انتهای main شیدر آماده اضافه می‌کند */
+function withPaint(shader: string) {
+  const end = shader.lastIndexOf("}");
+  return shader.slice(0, end) + PAINT_GLSL + shader.slice(end);
+}
 
 /** شیدر و ثابت‌هایش یک‌بار برای کل صفحه، و جدا از کد اولیهٔ صفحه بار می‌شوند */
 type ShaderBits = {
@@ -40,10 +65,10 @@ type ShaderBits = {
 let shaderBits: Promise<ShaderBits> | null = null;
 function loadShaderBits() {
   shaderBits ??= import("@/lib/shaders/liquid-metal").then((m) => ({
-    fragmentShader: m.liquidMetalFragmentShader,
+    fragmentShader: withPaint(m.liquidMetalFragmentShader),
     uniforms: {
       u_colorBack: m.getShaderColorFromString("#00000000"),
-      u_colorTint: m.getShaderColorFromString("#f2a272"),
+      u_colorTint: m.getShaderColorFromString("#ffffff"),
       u_repetition: 3,
       u_softness: 0.3,
       u_shiftRed: 0.22,
@@ -103,15 +128,7 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
     return () => io.disconnect();
   }, [live]);
 
-  // تا پایان ورود هیرو روی همان فریم روشن می‌ماند تا مس با چهرهٔ تمیزش پر شود
-  const [introDone, setIntroDone] = React.useState(false);
-  React.useEffect(() => {
-    const done = () => setIntroDone(true);
-    if ((window as unknown as { __pkHeroDone?: boolean }).__pkHeroDone) done();
-    window.addEventListener("pk:hero-intro-done", done);
-    return () => window.removeEventListener("pk:hero-intro-done", done);
-  }, []);
-
+  // تا پایان ورود هیرو روی همان فریم روشن می‌ماند تا فلز با چهرهٔ تمیزش پر شود
   const ready = Boolean(assets);
   // یک شیء پایدار تا ShaderMount با هر رندر تصویر را دوباره بارگذاری نکند
   const uniforms = React.useMemo(
@@ -134,7 +151,7 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
           WebkitMaskPosition: "center",
           maskPosition: "center",
           background:
-            "conic-gradient(from 210deg, #6b341a, #f3c09a 18%, #a4522a 34%, #fbe3cf 52%, #8a4321 68%, #eaa577 84%, #6b341a)",
+            "conic-gradient(from 210deg, #123a7a, #5b9bea 18%, #2461b8 34%, #a8d6ff 52%, #1b4d9c 68%, #4a8ce0 84%, #123a7a)",
         }}
       />
       {assets && uniforms && (
@@ -143,8 +160,8 @@ export function MoltenImpeller({ className = "" }: { className?: string }) {
           fragmentShader={assets.bits.fragmentShader}
           uniforms={uniforms}
           mipmaps={["u_image"]}
-          speed={visible && introDone ? 0.6 : 0}
-          // از لحظهٔ روشن و تمیز چرخه شروع کن؛ فریم صفر مسِ تیرهٔ لکه‌دار است
+          speed={visible ? 0.6 : 0}
+          // از لحظهٔ روشن و تمیز چرخه شروع کن؛ فریم صفر تیره و لکه‌دار است
           frame={2600}
           // سیستم ضعیف: ۱x به‌جای ۲x (لبه‌ها روی صفحهٔ معمولی همان دیده می‌شوند)
           minPixelRatio={lowPerf ? 1 : 2}

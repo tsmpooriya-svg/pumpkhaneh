@@ -624,6 +624,12 @@ export const categorySpecSeeds: Record<string, { key: string; isKey?: boolean }[
  * اسلاگشان فرق دارد؛ همان تعریف‌های دستهٔ قدیمی را می‌گیرند.
  */
 Object.assign(categorySpecSeeds, {
+  // دسته‌های عملیاتی فعلی، نام‌های متفاوتی از نگاشت قدیمی کاتالوگ دارند.
+  // این aliasها باعث می‌شوند فیلترها و وضعیت مشخصات برای همان دسته‌های واقعی هم فعال بماند.
+  "check-valve": categorySpecSeeds["check-valves"],
+  "garden-valve": categorySpecSeeds.valves,
+  "pisvar-valve": categorySpecSeeds.valves,
+  "pool-chlorine": categorySpecSeeds.filtration,
   "pressure-switch": categorySpecSeeds["pressure-switches"],
   "smart-controller": categorySpecSeeds["control-sets"],
   diaphragm: categorySpecSeeds["vessel-diaphragms"],

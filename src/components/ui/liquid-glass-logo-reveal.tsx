@@ -2,6 +2,7 @@
 
 /* eslint-disable */
 import * as React from "react"
+import { pal } from "@/lib/palette";
 
 import { cn } from "@/lib/utils"
 
@@ -1188,13 +1189,13 @@ export function PumpkhanehGlassReveal({ tuning, ...props }: PumpkhanehGlassRevea
     <GlassIconReveal
       // همان p-icon.png به‌صورت WebP بی‌اتلاف (پیکسل‌به‌پیکسل یکی، ۵۸KB به‌جای ۷۶KB)؛
       // لایهٔ بارگذاری تا رسیدن همین بافت صبر می‌کند
-      logo="/brand/p-icon.webp"
+      logo={pal("/brand/p-icon.webp", "/brand/p-icon-blue.webp")}
       label="پمپ خانه"
       look="dark"
       originalColors
-      background="#0b0b0c"
-      plateColor="#140d09"
-      logoColor="#e0915e"
+      background={pal("#0b0b0c", "#090c11")}
+      plateColor={pal("#140d09", "#09101c")}
+      logoColor={pal("#e0915e", "#5f9ff5")}
       logoScale={0.66}
       finalScale={0.82}
       loop={false}

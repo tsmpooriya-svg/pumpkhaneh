@@ -88,6 +88,18 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
 
   const open = cards[-column]?.slide ?? 0;
 
+  // ردیف نام‌ها (گوشی): نام نوع باز همیشه وسط دید می‌ماند. فقط خود ردیف اسکرول
+  // می‌شود؛ scrollIntoView صفحه را هم جابه‌جا می‌کرد.
+  const railRef = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    const rail = railRef.current;
+    const chip = rail?.children[open] as HTMLElement | undefined;
+    if (!rail || !chip || rail.scrollWidth <= rail.clientWidth) return;
+    const r = rail.getBoundingClientRect();
+    const c = chip.getBoundingClientRect();
+    rail.scrollBy({ left: c.left + c.width / 2 - (r.left + r.width / 2), behavior: "smooth" });
+  }, [open]);
+
   React.useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   // بعد از هر حرکت، نوار به کارت‌های دیده‌شده کوتاه می‌شود — همان تصویر، بی‌حرکت
@@ -242,6 +254,29 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
           <ArrowButton label="نوع قبلی" dir="next" onClick={() => step(-1)} />
         </div>
       </div>
+
+      {/*
+        انتخاب مستقیم. روی گوشی ستون‌های کناری نوار ۸ تا ۱۶ پیکسل‌اند و با انگشت
+        زده نمی‌شوند؛ همین ردیف جای آن‌ها را می‌گیرد. از sm به بالا فقط برای
+        صفحه‌خوان و صفحه‌کلید است.
+      */}
+      <nav
+        ref={railRef}
+        aria-label="پرش به نوع پمپ"
+        className="relative -mx-[var(--gutter)] mb-3 flex gap-2 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] sm:sr-only [&::-webkit-scrollbar]:hidden"
+      >
+        {types.map((t, i) => (
+          <button
+            key={t.slug}
+            type="button"
+            onClick={() => go(i)}
+            aria-current={i === open || undefined}
+            className="h-10 shrink-0 whitespace-nowrap rounded-full border border-[var(--border-default)] px-3.5 text-micro text-[var(--fg-secondary)] transition-colors aria-[current]:border-[var(--border-brand)] aria-[current]:bg-[var(--brand-soft)] aria-[current]:text-[var(--brand-text)]"
+          >
+            {t.name}
+          </button>
+        ))}
+      </nav>
 
       {/*
         نوار — چیدمان چپ‌به‌راست. منطق جابه‌جایی (translateX منفی برای جلو رفتن)
@@ -460,14 +495,6 @@ export function PumpShowcase({ types }: { types: PumpShowcaseType[] }) {
         })}
       </div>
 
-      {/* انتخاب مستقیم برای صفحه‌خوان و صفحه‌کلید */}
-      <nav aria-label="پرش به نوع پمپ" className="sr-only">
-        {types.map((t, i) => (
-          <button key={t.slug} type="button" onClick={() => go(i)}>
-            {t.name}
-          </button>
-        ))}
-      </nav>
     </div>
   );
 }

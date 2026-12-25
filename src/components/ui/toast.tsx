@@ -76,7 +76,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     ({ title, description, tone = "info" }) => {
       const id = ++counter.current;
       setToasts((current) => [...current.slice(-3), { id, title, description, tone }]);
-      window.setTimeout(() => dismiss(id), 5500);
+      window.setTimeout(() => dismiss(id), tone === "error" || tone === "warning" ? 5500 : 3200);
     },
     [dismiss],
   );
@@ -87,7 +87,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex flex-col items-center gap-2.5 p-4 sm:items-end sm:p-6"
+        className="pointer-events-none fixed inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top))] z-[100] flex flex-col items-center gap-2.5 p-3 sm:top-auto sm:bottom-0 sm:items-end sm:p-6"
         role="region"
         aria-live="polite"
         aria-label="اعلان‌ها"
@@ -96,8 +96,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={item.id}
             className={cn(
+              // روی گوشی بالای صفحه: پایین صفحه جای «ثبت سفارش» و نوار خرید است
               "anim-pop pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border",
-              "glass p-4 shadow-[var(--shadow-lg)]",
+              "bg-[var(--bg-elev-2)] p-3 shadow-[var(--shadow-lg)]",
               toneStyles[item.tone].ring,
             )}
           >

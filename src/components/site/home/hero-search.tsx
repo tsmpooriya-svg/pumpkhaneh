@@ -254,7 +254,7 @@ export function HeroSearch({ className = "", groups }: { className?: string; gro
 
             {q && !loading && hits.length === 0 && (
               <p className="px-5 py-6 text-sm text-[var(--fg-muted)]">
-                چیزی با «{q}» پیدا نشد. همهٔ کالاهای انبار روی سایت نیست؛ کد رو تلفنی هم می‌تونید بپرسید.
+                چیزی با «{q}» پیدا نشد. همهٔ کالاهامون هنوز روی سایت نیست؛ می‌تونید تلفنی هم بپرسید.
               </p>
             )}
 
@@ -275,7 +275,7 @@ export function HeroSearch({ className = "", groups }: { className?: string; gro
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="text-micro text-[var(--fg-subtle)]">پرجستجو:</span>
+        <span className="text-micro text-[var(--fg-subtle)]">جستجوهای رایج:</span>
         {QUICK.map((term) => (
           <button
             key={term}

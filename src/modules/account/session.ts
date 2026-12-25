@@ -32,6 +32,8 @@ export type CurrentCustomer = {
   hasPassword: boolean;
   googleEmail: string | null;
   hasGoogle: boolean;
+  /** شماره با پیامک تأیید شده؛ بدون آن سفارش‌های مهمان این شماره نشان داده نمی‌شوند */
+  phoneVerified: boolean;
 };
 
 function hashToken(token: string): string {
@@ -109,6 +111,7 @@ export const getCurrentCustomer = cache(async (): Promise<CurrentCustomer | null
       googleEmail: customers.googleEmail,
       googleSub: customers.googleSub,
       isBlocked: customers.isBlocked,
+      phoneVerifiedAt: customers.phoneVerifiedAt,
     })
     .from(customerSessions)
     .innerJoin(customers, eq(customerSessions.customerId, customers.id))
@@ -128,6 +131,7 @@ export const getCurrentCustomer = cache(async (): Promise<CurrentCustomer | null
     googleEmail: row.googleEmail,
     hasPassword: Boolean(row.passwordHash),
     hasGoogle: Boolean(row.googleSub),
+    phoneVerified: Boolean(row.phoneVerifiedAt),
   };
 });
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import * as React from "react";
 
 import { STOCK_STATUS } from "@/lib/constants";
-import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { cn, faSpec, faUnit, formatPrice, toFaDigits } from "@/lib/utils";
 import type { ProductCardData } from "@/modules/catalog/queries";
 
 import { ProductPhoto } from "./product-photo";
@@ -93,8 +93,8 @@ export function ProductProfileCarousel({
                 >
                   <dt className="inline text-[var(--fg-subtle)]">{spec.label}: </dt>
                   <dd className="inline font-semibold text-[var(--fg-primary)]">
-                    {spec.value}
-                    {spec.unit && ` ${spec.unit}`}
+                    {faSpec(spec.value)}
+                    {spec.unit && ` ${faUnit(spec.unit)}`}
                   </dd>
                 </div>
               ))}

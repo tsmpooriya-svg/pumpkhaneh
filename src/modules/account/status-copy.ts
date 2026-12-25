@@ -8,14 +8,14 @@ import type { OrderStatus } from "@/db/schema";
 import type { ToneKey } from "@/lib/constants";
 
 export const CUSTOMER_STATUS: Record<OrderStatus, { label: string; tone: ToneKey; hint: string }> = {
-  NEW: { label: "ثبت شد", tone: "info", hint: "سفارشتون رسید. به‌زودی یه کارشناس بررسیش می‌کنه و قیمت رو می‌گه." },
-  REVIEWING: { label: "در حال بررسی", tone: "warn", hint: "داریم موجودی و قیمت رو درمیاریم." },
-  QUOTED: { label: "قیمت اعلام شد", tone: "brand", hint: "قیمت پایین همین صفحه‌ست. برای نهایی کردن بهمون زنگ بزنید." },
-  AWAITING_CUSTOMER: { label: "منتظر جواب شما", tone: "warn", hint: "یه سؤال یا تأیید از طرف شما مونده. لطفاً تماس بگیرید." },
+  NEW: { label: "ثبت شد", tone: "info", hint: "سفارشتون ثبت شده. بعد از بررسی، قیمت رو بهتون اعلام می‌کنیم." },
+  REVIEWING: { label: "در حال بررسی", tone: "warn", hint: "داریم موجودی و قیمت رو بررسی می‌کنیم." },
+  QUOTED: { label: "قیمت اعلام شد", tone: "brand", hint: "قیمت رو پایین همین صفحه می‌بینید. برای تأیید نهایی با ما تماس بگیرید." },
+  AWAITING_CUSTOMER: { label: "منتظر جواب شما", tone: "warn", hint: "برای ادامهٔ کار به جواب یا تأیید شما نیاز داریم. لطفاً تماس بگیرید." },
   CONFIRMED: { label: "تأیید شد", tone: "ok", hint: "سفارش نهایی شد و داره آماده می‌شه." },
   IN_PROGRESS: { label: "در حال آماده‌سازی", tone: "brand", hint: "قطعه‌ها دارن جمع و بسته‌بندی می‌شن." },
-  SHIPPED: { label: "ارسال شد", tone: "brand", hint: "بسته تو راهه." },
-  COMPLETED: { label: "تحویل شد", tone: "ok", hint: "این سفارش تموم شد. ممنون که از ما خرید کردید." },
+  SHIPPED: { label: "ارسال شد", tone: "brand", hint: "سفارشتون ارسال شده و توی راهه." },
+  COMPLETED: { label: "تحویل شد", tone: "ok", hint: "سفارش تحویل داده شد. ممنون از خریدتون." },
   CANCELLED: { label: "لغو شد", tone: "neutral", hint: "این سفارش لغو شده." },
   REJECTED: { label: "بسته شد", tone: "neutral", hint: "این سفارش بسته شده. اگه سؤالی دارید تماس بگیرید." },
 };

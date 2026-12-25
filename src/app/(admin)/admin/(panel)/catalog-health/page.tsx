@@ -46,7 +46,7 @@ function GapTag({ children }: { children: React.ReactNode }) {
 export default async function CatalogHealthPage() {
   await requirePageAccess("products");
 
-  const { totals, byBrand, topIncomplete, drafts } = await getCatalogHealth();
+  const { totals, byBrand, topIncomplete, repeatedDescriptions, drafts } = await getCatalogHealth();
   const completePercent = percent(totals.complete, totals.published);
 
   return (
@@ -57,7 +57,7 @@ export default async function CatalogHealthPage() {
         breadcrumb={[{ label: "محصولات", href: "/admin/products" }]}
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
           label="محصولات کامل"
           value={completePercent === null ? "—" : `${toFaDigits(completePercent)}٪`}
@@ -84,6 +84,12 @@ export default async function CatalogHealthPage() {
           hint={totals.noBrand > 0 ? `${toFaDigits(totals.noBrand)} محصول هم برند ندارد` : "توضیح کامل خالی است"}
           tone={totals.noDescription > 0 ? "warn" : "ok"}
           href={productsHref({ gap: "description" })}
+        />
+        <StatCard
+          label="توضیح‌های تکراری"
+          value={totals.repeatedDescription}
+          hint="متن مشترک بین حداقل پنج محصول"
+          tone={totals.repeatedDescription > 0 ? "warn" : "ok"}
         />
       </div>
 
@@ -166,6 +172,35 @@ export default async function CatalogHealthPage() {
                 </li>
               ))}
             </ul>
+          )}
+        </Panel>
+      </div>
+
+      <div className="mt-4">
+        <Panel
+          title="توضیح‌های تکراری — برای بازنویسی محصول‌به‌محصول"
+          action={<span className="text-micro text-[var(--fg-subtle)]">۵ محصول یا بیشتر با یک متن</span>}
+        >
+          {repeatedDescriptions.length === 0 ? (
+            <EmptyState title="متن تکراری پیدا نشد" description="توضیح‌های محصولات منتشرشده به‌اندازهٔ کافی مستقل هستند." />
+          ) : (
+            <div className="space-y-4">
+              {repeatedDescriptions.map((group) => (
+                <article key={group.description ?? "empty"} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-2)] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-micro font-medium text-[var(--warn)]">
+                      {toFaDigits(group.productCount)} محصول با این متن
+                    </span>
+                    <span className="text-micro text-[var(--fg-subtle)]">نیازمند بازنویسی اختصاصی</span>
+                  </div>
+                  <p className="mt-2 line-clamp-3 text-meta leading-7 text-[var(--fg-secondary)]">{group.description}</p>
+                  <p className="mt-2 text-micro leading-6 text-[var(--fg-subtle)]">
+                    محصولات: {group.productNames.slice(0, 3).join("، ")}
+                    {group.productNames.length > 3 ? " و ..." : ""}
+                  </p>
+                </article>
+              ))}
+            </div>
           )}
         </Panel>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { siteConfig } from "@/config/site";
+import { pal } from "@/lib/palette";
 import { absoluteUrl, stripHtml, truncate } from "@/lib/utils";
 
 /**
@@ -49,7 +50,7 @@ function siteVerification(): Metadata["verification"] {
 
 /** تصویر پیش‌فرض — همان طرح عمومی کاتالوگ، رستر شده */
 /** لوگوی کامل پمپ خانه، برش ۱۲۰۰×۶۳۰ */
-const OG_FALLBACK = "/brand/og.jpg";
+const OG_FALLBACK = pal("/brand/og.jpg", "/brand/og-blue.jpg");
 
 /** متادیتای پایه — مقادیر پیش‌فرض؛ `buildBaseMetadata` آن را با تنظیمات ترکیب می‌کند */
 export const baseMetadata: Metadata = {
@@ -60,6 +61,14 @@ export const baseMetadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  // آیکن تب مرورگر و صفحهٔ اصلی گوشی؛ با رنگ سایت عوض می‌شود (src/lib/palette.ts)
+  icons: {
+    icon: [
+      { url: pal("/favicon.ico", "/brand/favicon-blue.ico"), sizes: "48x48" },
+      { url: pal("/brand/app-icon.png", "/brand/icon-512-blue.png"), sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: pal("/brand/apple-icon.png", "/brand/apple-icon-blue.png"), sizes: "180x180" }],
+  },
   keywords: [
     "پمپ آب",
     "الکتروپمپ صنعتی",
@@ -240,7 +249,7 @@ export function organizationJsonLd(settings?: {
     alternateName: settings?.name ?? siteConfig.name,
     url: siteConfig.url,
     // لوگوی خود سایت (همان آیکن ۵۱۲ مانیفست): گوگل آن را کنار نام فروشگاه در نتایج نشان می‌دهد
-    logo: absoluteUrl("/brand/icon-512.png", siteConfig.url),
+    logo: absoluteUrl(pal("/brand/icon-512.png", "/brand/icon-512-blue.png"), siteConfig.url),
     description: settings?.description ?? siteConfig.description,
     // فقط وقتی سال تأسیس واقعی ثبت شده باشد در داده ساختاریافته منتشر می‌شود
     ...(siteConfig.foundedYear ? { foundingDate: String(siteConfig.foundedYear) } : {}),

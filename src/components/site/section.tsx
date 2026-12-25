@@ -85,7 +85,7 @@ export function Section({
   blueprint?: boolean;
 }) {
   return (
-    <section id={id} className={cn("relative py-12 sm:py-20 lg:py-24", blueprint && "blueprint", className)}>
+    <section id={id} className={cn("relative py-10 sm:py-20 lg:py-24", blueprint && "blueprint", className)}>
       {children}
     </section>
   );

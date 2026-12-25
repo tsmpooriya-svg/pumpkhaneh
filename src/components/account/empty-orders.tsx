@@ -3,8 +3,8 @@ import { ButtonLink } from "@/components/ui/button";
 export function EmptyOrders() {
   return (
     <div className="flex flex-col items-center py-8 text-center">
-      <p className="text-sm text-[var(--fg-secondary)]">هنوز سفارشی با این شماره ثبت نشده.</p>
-      <p className="mt-1.5 text-meta text-[var(--fg-muted)]">قطعه رو پیدا کنید و «ثبت سفارش» بزنید؛ این‌جا پیگیریش می‌کنید.</p>
+      <p className="text-sm text-[var(--fg-secondary)]">هنوز سفارشی ثبت نکردید.</p>
+      <p className="mt-1.5 text-meta text-[var(--fg-muted)]">قطعه رو پیدا کنید و «ثبت سفارش» بزنید تا بتونید از اینجا پیگیریش کنید.</p>
       <ButtonLink href="/products" className="mt-5">
         رفتن به محصولات
       </ButtonLink>

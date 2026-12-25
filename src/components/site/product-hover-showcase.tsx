@@ -6,7 +6,7 @@ import * as React from "react";
 import { useSiteSettings } from "@/components/site/settings-provider";
 import { useToast } from "@/components/ui/toast";
 import { STOCK_STATUS } from "@/lib/constants";
-import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { cn, faSpec, faUnit, formatPrice, toFaDigits } from "@/lib/utils";
 import { useCart } from "@/modules/cart/store";
 import type { ProductCardData } from "@/modules/catalog/queries";
 
@@ -191,7 +191,17 @@ export function ProductHoverShowcase({
                 {/* قیمت سمت راست کارت، نقطهٔ موجودی سمت چپ */}
                 <span className="mt-1 flex items-center justify-between gap-2 text-micro">
                   <span className={cn("truncate font-semibold", selected ? "text-[var(--brand-text)]" : "text-[var(--fg-secondary)]")}>
-                    {item.priceMode === "PUBLIC" && item.price ? formatPrice(item.price) : "قیمت بعد از سفارش"}
+                    {item.priceMode === "PUBLIC" && item.price ? (
+                      formatPrice(item.price)
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        <svg viewBox="0 0 20 20" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                          <path d="M2.5 10s2.7-4.5 7.5-4.5 7.5 4.5 7.5 4.5-2.7 4.5-7.5 4.5S2.5 10 2.5 10Z" strokeLinecap="round" strokeLinejoin="round" />
+                          <circle cx="10" cy="10" r="2.2" />
+                        </svg>
+                        مشاهده محصول
+                      </span>
+                    )}
                   </span>
                   <span
                     className={cn("size-1.5 shrink-0 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")}
@@ -281,8 +291,18 @@ function ShowcaseHeader({ product }: { product: ProductCardData }) {
       <div className="flex shrink-0 flex-col items-end gap-4 pt-1">
         <div key={`${product.id}-price`} className="showcase-swap text-end">
           <p className="text-micro text-[var(--fg-subtle)]">{hasPrice ? "قیمت" : "قیمت روز"}</p>
-          <p className="mt-1 font-display text-2xl font-light tabular-nums xl:text-3xl">
-            {hasPrice ? formatPrice(product.price) : "قیمت بعد از سفارش"}
+          <p className={cn("mt-1 font-display font-light tabular-nums", hasPrice ? "text-2xl xl:text-3xl" : "text-lg xl:text-xl")}>
+            {hasPrice ? (
+              formatPrice(product.price)
+            ) : (
+              <span className="inline-flex items-center gap-1.5">
+                <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                  <path d="M2.5 10s2.7-4.5 7.5-4.5 7.5 4.5 7.5 4.5-2.7 4.5-7.5 4.5S2.5 10 2.5 10Z" strokeLinecap="round" strokeLinejoin="round" />
+                  <circle cx="10" cy="10" r="2.2" />
+                </svg>
+                مشاهده محصول
+              </span>
+            )}
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 text-micro text-[var(--fg-secondary)]">
             <span className={cn("size-1.5 rounded-full", inStock ? "bg-[var(--ok)]" : "bg-[var(--fg-subtle)]")} aria-hidden />
@@ -336,8 +356,8 @@ function SpecCallouts({ product }: { product: ProductCardData }) {
           <div className="min-w-0 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-glass-strong)] px-3 py-1.5 backdrop-blur-sm">
             <div className="text-micro text-[var(--fg-subtle)]">{spec.label}</div>
             <div className="mt-0.5 truncate font-display text-base font-bold text-[var(--fg-primary)]">
-              {spec.value}
-              {spec.unit && <span className="ms-1 text-micro font-normal text-[var(--fg-muted)]">{spec.unit}</span>}
+              {faSpec(spec.value)}
+              {spec.unit && <span className="ms-1 text-micro font-normal text-[var(--fg-muted)]">{faUnit(spec.unit)}</span>}
             </div>
           </div>
           <span aria-hidden className="h-px min-w-6 flex-1 bg-gradient-to-l from-[var(--border-brand)] to-transparent" />

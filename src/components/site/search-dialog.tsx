@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import * as React from "react";
 
 import { cn, formatPrice } from "@/lib/utils";
+import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { ProductThumb } from "./product-photo";
 
 const FOCUSABLE =
@@ -65,11 +66,9 @@ export function SearchDialog() {
 
   React.useEffect(() => {
     if (open) window.setTimeout(() => inputRef.current?.focus(), 60);
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
   }, [open]);
+
+  useBodyScrollLock(open);
 
   // هنگام بستن، کانون به همان دکمه‌ای برمی‌گردد که دیالوگ را باز کرده بود
   React.useEffect(() => {
@@ -153,7 +152,7 @@ export function SearchDialog() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+K"
-        className="group flex h-10 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3 text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)] md:w-56 lg:w-64 2xl:w-80"
+        className="group flex size-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] p-0 text-[var(--fg-muted)] transition-all duration-300 hover:border-[var(--border-brand)] hover:text-[var(--brand)] md:h-11 md:w-56 md:justify-start md:px-3 lg:w-64 2xl:w-80"
       >
         <svg viewBox="0 0 20 20" className="size-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6">
           <circle cx="9" cy="9" r="6" />
@@ -167,7 +166,7 @@ export function SearchDialog() {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[90] flex items-start justify-center p-4 pt-[12vh]">
+        <div className="fixed inset-0 z-[90] flex items-start justify-center p-2 pt-[max(0.5rem,env(safe-area-inset-top))] sm:p-4 sm:pt-[12vh]">
           <div
             className="absolute inset-0 bg-[var(--bg-scrim)] backdrop-blur-sm anim-fade-in"
             onClick={() => setOpen(false)}
@@ -177,9 +176,9 @@ export function SearchDialog() {
             role="dialog"
             aria-modal="true"
             aria-label="جستجوی محصولات"
-            className="anim-pop liquid-glass-strong relative w-full max-w-2xl overflow-hidden rounded-2xl"
+            className="anim-pop liquid-glass-strong relative flex h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl sm:h-auto sm:max-h-[76vh]"
           >
-            <form onSubmit={submit} className="flex items-center gap-3 border-b border-[var(--border-hairline)] px-5">
+            <form onSubmit={submit} className="flex shrink-0 items-center gap-2 border-b border-[var(--border-hairline)] px-3 sm:gap-3 sm:px-5">
               <svg viewBox="0 0 20 20" className="size-5 shrink-0 text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="1.6">
                 <circle cx="9" cy="9" r="6" />
                 <path d="m13.5 13.5 3.5 3.5" strokeLinecap="round" />
@@ -200,7 +199,7 @@ export function SearchDialog() {
                 }}
                 placeholder="نام محصول، مدل یا کد کالا…"
                 aria-label="جستجو"
-                className="h-16 flex-1 bg-transparent text-base outline-none placeholder:text-[var(--fg-subtle)]"
+                className="h-16 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-[var(--fg-subtle)] focus-visible:outline-2 focus-visible:outline-[var(--brand)] focus-visible:outline-offset-2"
               />
               {loading && (
                 <span className="anim-spin size-4 shrink-0 rounded-full border-2 border-[var(--brand)] border-t-transparent" />
@@ -208,16 +207,19 @@ export function SearchDialog() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="shrink-0 rounded-xs border border-[var(--border-subtle)] px-2 py-1 font-mono text-micro text-[var(--fg-subtle)] transition-colors hover:text-[var(--fg-primary)]"
+                aria-label="بستن جست‌وجو"
+                className="grid size-11 shrink-0 place-items-center rounded-xl border border-[var(--border-subtle)] text-[var(--fg-muted)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--fg-primary)]"
               >
-                ESC
+                <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                  <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                </svg>
               </button>
             </form>
 
-            <div className="max-h-[52vh] overflow-y-auto">
+            <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain sm:max-h-[52vh]">
               {query.trim() && !loading && rateLimited && (
                 <div className="px-5 py-12 text-center">
-                  <p className="text-sm text-[var(--fg-muted)]">جستجوتون موقتاً محدود شده.</p>
+                  <p className="text-sm text-[var(--fg-muted)]">تعداد جستجوهاتون زیاد شده.</p>
                   <p className="mt-2 text-meta text-[var(--fg-subtle)]">
                     چند لحظه صبر کنید و دوباره امتحان کنید.
                   </p>
@@ -228,7 +230,7 @@ export function SearchDialog() {
                 <div className="px-5 py-12 text-center">
                   <p className="text-sm text-[var(--fg-muted)]">نتیجه‌ای برای «{query}» پیدا نشد.</p>
                   <p className="mt-2 text-meta text-[var(--fg-subtle)]">
-                    همهٔ انبار روی سایت نیست. درخواست بدید، می‌گردیم براتون.
+                    همهٔ کالاهامون هنوز روی سایت نیست. درخواستتون رو بنویسید تا براتون پیداش کنیم.
                   </p>
                 </div>
               )}
@@ -240,7 +242,7 @@ export function SearchDialog() {
                   onClick={() => setOpen(false)}
                   onMouseEnter={() => setActiveIndex(index)}
                   className={cn(
-                    "flex items-center gap-4 border-b border-[var(--border-hairline)] px-5 py-3.5 transition-colors last:border-0",
+                    "flex min-h-16 items-center gap-3 border-b border-[var(--border-hairline)] px-4 py-3 transition-colors last:border-0 sm:gap-4 sm:px-5 sm:py-3.5",
                     index === activeIndex ? "bg-[var(--brand-soft)]" : "hover:bg-[var(--bg-elev-3)]",
                   )}
                 >
@@ -248,18 +250,16 @@ export function SearchDialog() {
                     <ProductThumb src={hit.imageUrl} className="size-11 rounded-sm" />
                   )}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-[var(--fg-primary)]">
+                    <span className="line-clamp-2 text-sm font-medium leading-6 text-[var(--fg-primary)] sm:line-clamp-1">
                       {hit.name}
                     </span>
                     <span className="mt-0.5 block truncate font-mono text-micro text-[var(--fg-subtle)]">
                       {[hit.brandName, hit.model, hit.categoryName].filter(Boolean).join(" · ")}
                     </span>
                   </span>
-                  <span className="shrink-0 text-meta text-[var(--fg-muted)]">
-                    {hit.priceMode === "PUBLIC" && hit.price
-                      ? formatPrice(hit.price)
-                      : "قیمت بعد از سفارش"}
-                  </span>
+                  {hit.priceMode === "PUBLIC" && hit.price ? (
+                    <span className="shrink-0 text-meta text-[var(--fg-muted)]">{formatPrice(hit.price)}</span>
+                  ) : null}
                 </Link>
               ))}
 

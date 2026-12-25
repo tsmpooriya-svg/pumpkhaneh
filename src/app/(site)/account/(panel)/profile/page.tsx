@@ -25,7 +25,7 @@ export default async function AccountProfilePage({
         <h1 className="font-display text-2xl font-bold">{welcome ? "خوش اومدید!" : "مشخصات و رمز"}</h1>
         <p className="mt-1.5 text-meta leading-7 text-[var(--fg-muted)]">
           {welcome
-            ? "حسابتون ساخته شد. اسمتون رو بنویسید تا کارشناس بدونه با کی صحبت می‌کنه."
+            ? "حسابتون ساخته شد. لطفاً اسمتون رو وارد کنید."
             : "این اطلاعات توی فرم سفارش خودکار پر می‌شه."}
         </p>
       </header>
@@ -49,11 +49,12 @@ export default async function AccountProfilePage({
       </Panel>
 
       <Panel
+        id="password"
         title="رمز عبور"
         description={
           customer.hasPassword
-            ? "با شماره و رمز هم می‌تونید وارد بشید. اگه یادتون رفت، با کد پیامکی وارد بشید و این‌جا عوضش کنید."
-            : "لازم نیست؛ با کد پیامکی وارد می‌شید. اگه دوست دارید بدون پیامک هم وارد بشید، یه رمز بذارید."
+            ? "با شماره یا ایمیل و همین رمز وارد حسابتون می‌شید. از اینجا می‌تونید عوضش کنید."
+            : "اگه رمز بذارید، می‌تونید بدون کد تأیید هم وارد حسابتون بشید."
         }
       >
         <PasswordForm hasPassword={customer.hasPassword} />
@@ -79,7 +80,7 @@ export default async function AccountProfilePage({
             )}
           </Panel>
         )}
-        <Panel title="دستگاه‌های دیگه" description="اگه روی گوشی یا کامپیوتر کس دیگه‌ای وارد شدید، از همه‌جا بیرونش کنید.">
+        <Panel id="devices" title="دستگاه‌های دیگه" description="اگه با دستگاه دیگه‌ای وارد حسابتون شدید، از اینجا می‌تونید ازش خارج بشید.">
           <form action={logoutOtherDevices}>
             <Button type="submit" variant="outline" size="sm">خروج از بقیهٔ دستگاه‌ها</Button>
           </form>
@@ -89,9 +90,9 @@ export default async function AccountProfilePage({
   );
 }
 
-function Panel({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+function Panel({ id, title, description, children }: { id?: string; title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6">
+    <section id={id} className="glass scroll-mt-28 rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-6">
       <h2 className="font-display text-base font-bold">{title}</h2>
       {description && <p className="mt-1 text-meta leading-7 text-[var(--fg-muted)]">{description}</p>}
       <div className="mt-5">{children}</div>

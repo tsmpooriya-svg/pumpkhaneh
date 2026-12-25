@@ -1,9 +1,11 @@
 import Image from "next/image";
 
+import { pal } from "@/lib/palette";
 import { cn } from "@/lib/utils";
 
 /**
  * نشان پمپ خانه — حرف P لوله‌ای با قطرهٔ مسی (لوگوی تازهٔ صاحب سایت، ۱۴۰۵).
+ * با پالت آبی، نسخهٔ آبی همین لوگو (قطرهٔ آب) می‌آید.
  * PNG شفاف است؛ اندازه را با className (size-*) بدهید.
  *
  * `sizes` بزرگ‌ترین اندازهٔ نمایش (پیکسل CSS) است تا مرورگر نسخهٔ هم‌اندازه را
@@ -23,7 +25,7 @@ export function BrandMark({
 }) {
   return (
     <Image
-      src="/brand/p-icon.png"
+      src={pal("/brand/p-icon.png", "/brand/p-icon-blue.png")}
       alt=""
       aria-hidden
       width={256}

@@ -18,7 +18,7 @@ export function AuthPanel() {
       {/* یه پرتو ملایم مسی از گوشه، که پنل از هیرو کمی متمایز شود */}
       <div
         className="pointer-events-none absolute inset-0 -z-[5]"
-        style={{ background: "radial-gradient(70% 55% at 90% 5%, rgb(224 145 94 / 0.22), transparent 70%)" }}
+        style={{ background: "radial-gradient(70% 55% at 90% 5%, rgb(var(--brand-rgb, 224 145 94) / 0.22), transparent 70%)" }}
         aria-hidden
       />
 

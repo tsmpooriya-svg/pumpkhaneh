@@ -114,7 +114,7 @@ export async function createOrder(
   if (!attempt.success) {
     return {
       status: "error",
-      message: `درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(attempt.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
+      message: `تعداد درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(attempt.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
       values: echo(formData),
     };
   }
@@ -123,7 +123,7 @@ export async function createOrder(
   try {
     itemsRaw = JSON.parse(String(formData.get("items") ?? "[]"));
   } catch {
-    return { status: "error", message: "اطلاعات سبد به‌هم ریخته. صفحه رو تازه کنید و دوباره بزنید.", values: echo(formData) };
+    return { status: "error", message: "اطلاعات سبد خرید درست خونده نشد. صفحه رو دوباره باز کنید و سفارش رو ثبت کنید.", values: echo(formData) };
   }
 
   const parsed = orderInputSchema.safeParse({
@@ -142,7 +142,7 @@ export async function createOrder(
   if (!parsed.success) {
     return {
       status: "error",
-      message: "چندتا از خونه‌های فرم درست پر نشده؛ قرمزها رو یه نگاه بندازید.",
+      message: "بعضی از قسمت‌های فرم درست پر نشده. قسمت‌های قرمز رو اصلاح کنید.",
       errors: toFieldErrors(parsed.error),
       values: echo(formData),
     };
@@ -160,7 +160,7 @@ export async function createOrder(
   if (!limit.success) {
     return {
       status: "error",
-      message: `درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(limit.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
+      message: `تعداد درخواست‌هاتون زیاد شده. لطفاً ${toFaDigits(Math.ceil(limit.retryAfterSeconds / 60))} دقیقهٔ دیگه دوباره امتحان کنید.`,
       values: echo(formData),
     };
   }
@@ -205,7 +205,7 @@ export async function createOrder(
       return {
         status: "error",
         message:
-          "بعضی از محصولات سبدتون دیگه موجود نیستن. سبد رو یه نگاه بندازید و دوباره امتحان کنید.",
+          "بعضی از محصولات سبدتون دیگه موجود نیستن. سبد خرید رو بررسی کنید و دوباره سفارش بدید.",
         values: echo(formData),
       };
     }
@@ -304,7 +304,7 @@ export async function createOrder(
           input.type === "QUOTE"
             ? "سفارش از سایت ثبت شد."
             : "سفارش جدید از سایت ثبت شد.",
-        meta: { itemCount: lines.length, subtotal },
+        meta: { itemCount: lines.length, subtotal, signedIn: Boolean(signedIn) },
       });
 
       // شمارنده سفارش محصولات — برای گزارش «پرفروش‌ترین‌ها»
@@ -345,7 +345,7 @@ export async function createOrder(
       status: "success",
       message:
         input.type === "QUOTE"
-          ? "سفارشتون رسید. اولین فرصت کاری زنگ می‌زنیم و قیمت رو می‌گیم."
+          ? "سفارشتون ثبت شد. در اولین ساعت کاری زنگ می‌زنیم و قیمت رو اعلام می‌کنیم."
           : "سفارشتون ثبت شد. برای هماهنگی نهایی باهاتون تماس می‌گیریم.",
       orderNumber: number,
     };

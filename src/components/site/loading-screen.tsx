@@ -32,52 +32,40 @@ import { siteConfig } from "@/config/site";
  * ثانیه) جلوی صفحه‌ای را می‌گرفت که در ۰.۴ ثانیه آماده بود؛ همین‌قدر کافی است
  * که برای بارگذاری از کش فلش زشت دیده نشود.
  */
-const MIN_VISIBLE_MS = 800;
+const MIN_VISIBLE_MS = 1200;
+const REVEAL_BUFFER_MS = 1100;
+const REVEAL_FAILSAFE_MS = 2800;
 /** باید با طول انیمیشن خروج `loader-dissolve` در globals.css یکی باشد */
 const EXIT_MS = 700;
-
-const SEEN_KEY = "pumpkhaneh-loader-seen";
-
-function hasSeen() {
-  try {
-    return sessionStorage.getItem(SEEN_KEY) === "1";
-  } catch {
-    // حالت خصوصی مرورگر یا مسدودبودن ذخیره‌سازی — مثل «ندیده» رفتار می‌کنیم
-    return false;
-  }
-}
-
-function markSeen() {
-  try {
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    /* بی‌اهمیت */
-  }
-}
 
 /**
  * پیش از اولین رنگ‌آمیزی اجرا می‌شود و اگر لایه در همین نشست قبلاً دیده شده،
  * روی <html> نشان می‌گذارد تا CSS آن را از همان ابتدا مخفی کند.
  */
-export const loaderGateScript = `(function(){try{if(sessionStorage.getItem("${SEEN_KEY}")==="1"){document.documentElement.setAttribute("data-loader","seen")}}catch(e){}})();`;
-
-/** هیچ‌وقت تغییر نمی‌کند؛ خواندن یک‌باره است و نیازی به اشتراک واقعی ندارد */
-const noopSubscribe = () => () => {};
+const SEEN_KEY = "pumpkhaneh-loader-seen";
+export const loaderGateScript = `try{if(sessionStorage.getItem("${SEEN_KEY}")==="1")document.documentElement.setAttribute("data-loader","seen")}catch(e){}`;
 
 export function LoadingScreen() {
   const [phase, setPhase] = React.useState<"visible" | "exiting" | "done">("visible");
   const rootRef = React.useRef<HTMLDivElement>(null);
   const revealDone = React.useRef<() => void>(() => {});
 
-  /*
-   * آیا لایه در همین نشست قبلاً دیده شده؟ با useSyncExternalStore خوانده
-   * می‌شود تا HTML سرور و اولین رندر کلاینت یکی باشند (بدون hydration mismatch).
-   */
-  const seen = React.useSyncExternalStore(noopSubscribe, hasSeen, () => false);
-
   React.useEffect(() => {
-    if (seen) return;
-    markSeen();
+    // در همین نشست قبلاً دیده شده: لایه همان لحظه کنار می‌رود
+    if (document.documentElement.dataset.loader === "seen") {
+      let live = true;
+      queueMicrotask(() => {
+        if (live) setPhase("done");
+      });
+      return () => {
+        live = false;
+      };
+    }
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      /* حالت خصوصی بعضی مرورگرها اجازهٔ ذخیره نمی‌دهد؛ لایه فقط دوباره دیده می‌شود */
+    }
 
     const root = rootRef.current;
     const startedAt = performance.now();
@@ -115,8 +103,8 @@ export function LoadingScreen() {
 
     // شیشه تا وقتی لوگو را رها نکرده پرده بالا نمی‌رود؛ اگر WebGL نبود، سقف ۲ ثانیه
     const revealed = new Promise<void>((resolve) => {
-      revealDone.current = () => window.setTimeout(resolve, PK_REVEAL_RELEASE_MS + 300);
-      window.setTimeout(resolve, 2000 + PK_REVEAL_RELEASE_MS);
+      revealDone.current = () => window.setTimeout(resolve, PK_REVEAL_RELEASE_MS + REVEAL_BUFFER_MS);
+      window.setTimeout(resolve, REVEAL_FAILSAFE_MS + PK_REVEAL_RELEASE_MS);
     });
 
     void Promise.all([fonts, loaded, revealed]).then(() => {
@@ -138,14 +126,14 @@ export function LoadingScreen() {
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [seen]);
+  }, []);
 
   /*
    * قفل اسکرول فقط از سمت جاوااسکریپت اعمال می‌شود و در cleanup حتماً برمی‌گردد.
    * اگر با CSS و از سمت سرور قفل می‌شد، نبودِ JS صفحه را برای همیشه قفل می‌کرد.
    */
   React.useEffect(() => {
-    if (seen || phase === "done") return;
+    if (phase === "done") return;
     const previous = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     // اگر رویداد load هرگز نیاید (منبع هنگ‌کرده)، قفل اسکرول نباید برای همیشه بماند
@@ -156,9 +144,13 @@ export function LoadingScreen() {
       window.clearTimeout(release);
       document.documentElement.style.overflow = previous;
     };
-  }, [seen, phase]);
+  }, [phase]);
 
-  if (seen || phase === "done") return null;
+  React.useEffect(() => {
+    if (phase === "done") window.dispatchEvent(new Event("pk:loader-done"));
+  }, [phase]);
+
+  if (phase === "done") return null;
 
   return (
     <div
@@ -173,8 +165,7 @@ export function LoadingScreen() {
       aria-hidden="true"
     >
       {/* همان پس‌زمینهٔ زندهٔ مسی هیرو، تیره‌تر */}
-      <AmbientBackdrop contained intensity={0.85} />
-      <div aria-hidden className="loader-veil" />
+      <AmbientBackdrop foreground contained staticOnly veil={false} intensity={1} />
 
       <div className="loader-content">
         {/* قطرهٔ شیشه‌ای که لوگو را نشان می‌دهد (21st: Liquid Glass Logo Reveal) */}

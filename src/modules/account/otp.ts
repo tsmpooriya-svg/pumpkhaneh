@@ -13,7 +13,7 @@ import { and, desc, eq, gt, isNull } from "drizzle-orm";
 
 import { db } from "@/db";
 import { customerOtps } from "@/db/schema";
-import { otpSmsConfigured, sendOtpSms } from "@/lib/notify";
+import { otpEmailConfigured, otpSmsConfigured, sendOtpEmail, sendOtpSms } from "@/lib/notify";
 
 const CODE_TTL_MS = 5 * 60_000;
 const MAX_ATTEMPTS = 5;
@@ -21,40 +21,41 @@ export const RESEND_AFTER_SECONDS = 60;
 export const OTP_LENGTH = 5;
 
 /**
- * بدون قالب پیامک، کد فقط در لاگ سرور چاپ می‌شود؛ آن هم فقط در توسعه یا وقتی
- * ACCOUNT_OTP_DEBUG=1 صریحاً روشن شده باشد. روی سایت اصلی هیچ‌وقت.
+ * بدون قالب پیامک، حساب با رمز ساخته می‌شود (signup در actions.ts)؛ در توسعه هم همین‌طور تا
+ * رفتارش با سایت اصلی یکی باشد. با ACCOUNT_OTP_DEBUG=1 کد در لاگ سرور چاپ می‌شود؛ روی سایت اصلی هیچ‌وقت.
  */
 function debugOtp(): boolean {
-  return process.env.NODE_ENV !== "production" || process.env.ACCOUNT_OTP_DEBUG === "1";
+  return process.env.ACCOUNT_OTP_DEBUG === "1";
 }
 
 export function otpAvailable(): boolean {
-  return otpSmsConfigured() || debugOtp();
+  return otpSmsConfigured() || otpEmailConfigured() || debugOtp();
 }
 
-function hashCode(phone: string, code: string): string {
-  return createHash("sha256").update(`${phone}:${code}`).digest("hex");
+function hashCode(identifier: string, code: string): string {
+  return createHash("sha256").update(`${identifier}:${code}`).digest("hex");
 }
 
-export async function issueOtp(phone: string, ip: string | null): Promise<boolean> {
+export async function issueOtp(identifier: string, ip: string | null): Promise<boolean> {
   const code = String(randomInt(0, 10 ** OTP_LENGTH)).padStart(OTP_LENGTH, "0");
 
   // کد قبلی این شماره باطل می‌شود تا فقط آخرین پیامک معتبر باشد
   await db
     .update(customerOtps)
     .set({ consumedAt: new Date() })
-    .where(and(eq(customerOtps.phone, phone), isNull(customerOtps.consumedAt)));
+    .where(and(eq(customerOtps.phone, identifier), isNull(customerOtps.consumedAt)));
 
   await db.insert(customerOtps).values({
-    phone,
-    codeHash: hashCode(phone, code),
+    phone: identifier,
+    codeHash: hashCode(identifier, code),
     expiresAt: new Date(Date.now() + CODE_TTL_MS),
     ip,
   });
 
-  if (otpSmsConfigured()) return sendOtpSms(phone, code);
+  if (/^09\d{9}$/.test(identifier) && otpSmsConfigured()) return sendOtpSms(identifier, code);
+  if (identifier.includes("@") && otpEmailConfigured()) return sendOtpEmail(identifier, code);
   if (debugOtp()) {
-    console.info(`[account] کد ورود ${phone}: ${code}`);
+    console.info(`[account] کد ورود ${identifier}: ${code}`);
     return true;
   }
   return false;
@@ -62,13 +63,13 @@ export async function issueOtp(phone: string, ip: string | null): Promise<boolea
 
 export type OtpCheck = "ok" | "wrong" | "expired" | "locked";
 
-export async function checkOtp(phone: string, code: string): Promise<OtpCheck> {
+export async function checkOtp(identifier: string, code: string): Promise<OtpCheck> {
   const [row] = await db
     .select()
     .from(customerOtps)
     .where(
       and(
-        eq(customerOtps.phone, phone),
+        eq(customerOtps.phone, identifier),
         isNull(customerOtps.consumedAt),
         gt(customerOtps.expiresAt, new Date()),
       ),
@@ -80,7 +81,7 @@ export async function checkOtp(phone: string, code: string): Promise<OtpCheck> {
   if (row.attempts >= MAX_ATTEMPTS) return "locked";
 
   const expected = Buffer.from(row.codeHash);
-  const actual = Buffer.from(hashCode(phone, code));
+  const actual = Buffer.from(hashCode(identifier, code));
   const match = expected.length === actual.length && timingSafeEqual(expected, actual);
 
   if (!match) {

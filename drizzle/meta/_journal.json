@@ -78,6 +78,69 @@
       "when": 1796741349181,
       "tag": "0010_site_events",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796742000000,
+      "tag": "0011_customer_otp_identifier",
+      "breakpoints": false
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796745600000,
+      "tag": "0012_ticket_attachments_reply_templates",
+      "breakpoints": false
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796749200000,
+      "tag": "0013_seed_reply_templates",
+      "breakpoints": false
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796835600000,
+      "tag": "0014_expand_reply_templates",
+      "breakpoints": false
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796922000000,
+      "tag": "0015_ticket_satisfaction",
+      "breakpoints": false
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797008400000,
+      "tag": "0016_ticket_satisfaction_comment",
+      "breakpoints": false
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797094800000,
+      "tag": "0017_ticket_message_replies",
+      "breakpoints": false
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797181200000,
+      "tag": "0018_ticket_chat_presence",
+      "breakpoints": false
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797267600000,
+      "tag": "0019_ticket_chat_realtime",
+      "breakpoints": false
     }
   ]
 }

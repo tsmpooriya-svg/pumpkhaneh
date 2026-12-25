@@ -51,7 +51,7 @@ export function QuoteClient() {
         </span>
         <h2 className="font-display text-lg font-bold">سبد خرید خالیه</h2>
         <p className="mt-3 max-w-md text-sm leading-8 text-[var(--fg-muted)]">
-          محصولاتی که می‌خواید رو از کاتالوگ انتخاب کنید تا همه رو یه‌جا سفارش بدید.
+          محصولات مورد نظرتون رو از کاتالوگ انتخاب کنید و همه رو با هم سفارش بدید.
         </p>
         <Link
           href="/products"
@@ -167,7 +167,7 @@ export function QuoteClient() {
 
         {subtotal > 0 && (
           <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-elev-2)] px-5 py-4">
-            <span className="text-sm text-[var(--fg-muted)]">جمع محصولاتی که قیمت دارن</span>
+            <span className="text-sm text-[var(--fg-muted)]">جمع کالاهای قیمت‌دار</span>
             <span className="font-display text-lg font-bold">{formatPrice(subtotal)}</span>
           </div>
         )}

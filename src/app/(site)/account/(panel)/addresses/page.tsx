@@ -15,7 +15,7 @@ export default async function AccountAddressesPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold">آدرس‌ها</h1>
-          <p className="mt-1.5 text-meta text-[var(--fg-muted)]">آدرس مغازه یا کارگاه رو یه بار بنویسید، برای ارسال‌های بعدی می‌مونه.</p>
+          <p className="mt-1.5 text-meta text-[var(--fg-muted)]">آدرس‌هاتون رو ذخیره کنید تا موقع سفارش دوباره واردشون نکنید.</p>
         </div>
       </header>
 

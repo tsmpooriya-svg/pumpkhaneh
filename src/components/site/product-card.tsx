@@ -9,11 +9,19 @@ import { useSiteSettings } from "@/components/site/settings-provider";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/components/ui/toast";
 import { STOCK_STATUS } from "@/lib/constants";
-import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { cn, faSpec, faUnit, formatPrice, toFaDigits } from "@/lib/utils";
 import { useCart } from "@/modules/cart/store";
 import type { ProductCardData } from "@/modules/catalog/queries";
 
 import { ProductPhoto, isIllustration } from "./product-photo";
+
+const SHORT_STOCK: Record<ProductCardData["stockStatus"], string> = {
+  IN_STOCK: "موجود",
+  LOW_STOCK: "محدود",
+  ORDER_ONLY: "سفارشی",
+  OUT_OF_STOCK: "ناموجود",
+  DISCONTINUED: "توقف تولید",
+};
 
 export function ProductCard({
   product,
@@ -172,7 +180,7 @@ export function ProductCard({
         </Link>
 
         {/* وضعیت موجودی: یک نقطه و متن آرام، نه نشان پررنگ */}
-        <span className="pointer-events-none absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-glass-strong)] px-2 py-1 text-micro text-[var(--fg-secondary)] backdrop-blur-sm">
+        <span className="pointer-events-none absolute start-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-glass-strong)] px-1.5 py-0.5 text-xs sm:start-4 sm:top-4 sm:px-2 sm:py-1 sm:text-micro text-[var(--fg-secondary)] backdrop-blur-sm">
           <span
             className={cn(
               "size-1.5 rounded-full",
@@ -182,7 +190,9 @@ export function ProductCard({
             )}
             aria-hidden
           />
-          {stock.label}
+          {/* در کارت دو‌ستونی گوشی برچسب کامل روی عکس محصول می‌افتاد */}
+          <span className="sm:hidden">{SHORT_STOCK[product.stockStatus]}</span>
+          <span className="max-sm:hidden">{stock.label}</span>
         </span>
 
         <span className="pointer-events-none absolute end-4 top-4 hidden flex-col items-end gap-1.5 sm:flex">
@@ -247,11 +257,11 @@ export function ProductCard({
           <dl className="mt-3 space-y-1.5">
             {product.keySpecs.slice(0, 2).map((spec) => (
               <div key={spec.label} className="flex items-baseline gap-2 text-micro">
-                <dt className="shrink-0 text-[var(--fg-subtle)]">{spec.label}</dt>
-                <span className="mb-1 min-w-3 flex-1 border-b border-dotted border-[var(--border-default)]" aria-hidden />
-                <dd className="truncate font-medium text-[var(--fg-secondary)]">
-                  {spec.value}
-                  {spec.unit && <span className="font-normal text-[var(--fg-subtle)]"> {spec.unit}</span>}
+                <dt className="min-w-0 truncate text-[var(--fg-subtle)] sm:shrink-0">{spec.label}</dt>
+                <span className="mb-1 min-w-1 flex-1 border-b sm:min-w-3 border-dotted border-[var(--border-default)]" aria-hidden />
+                <dd className="max-w-[70%] shrink-0 truncate font-medium sm:max-w-none sm:shrink text-[var(--fg-secondary)]">
+                  {faSpec(spec.value)}
+                  {spec.unit && <span className="font-normal text-[var(--fg-subtle)]"> {faUnit(spec.unit)}</span>}
                 </dd>
               </div>
             ))}
@@ -271,19 +281,18 @@ export function ProductCard({
               </span>
             </div>
           ) : (
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-meta font-medium text-[var(--brand-text)] sm:text-sm">
-              ثبت سفارش
-              <svg
-                viewBox="0 0 16 16"
-                className="size-3 transition-transform duration-200 group-hover:-translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden
-              >
-                <path d="M10 3 5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+            <Link
+              href={`/products/${product.slug}`}
+              className="relative z-[2] inline-flex min-h-10 min-w-0 items-center gap-1.5 whitespace-nowrap text-meta font-medium text-[var(--brand-text)] sm:text-sm"
+            >
+              <svg viewBox="0 0 20 20" className="size-3.5 max-sm:hidden" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                <path d="M2.5 10s2.7-4.5 7.5-4.5 7.5 4.5 7.5 4.5-2.7 4.5-7.5 4.5S2.5 10 2.5 10Z" strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx="10" cy="10" r="2.2" />
               </svg>
-            </span>
+              <span>
+                مشاهده<span className="max-[379px]:hidden"> محصول</span>
+              </span>
+            </Link>
           )}
 
           {cartEnabled && (

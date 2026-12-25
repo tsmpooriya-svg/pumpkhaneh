@@ -9,7 +9,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export default async function NewTicketPage({ searchParams }: { searchParams: SearchParams }) {
   const customer = await requireCustomerPage("/account/tickets/new");
   const params = await searchParams;
-  const orders = await listCustomerOrders(customer.id, 30);
+  const orders = await listCustomerOrders(customer, 30);
   const wanted = typeof params.order === "string" ? params.order : undefined;
   const defaultOrder = orders.some((o) => o.number === wanted) ? wanted : undefined;
 
@@ -21,7 +21,7 @@ export default async function NewTicketPage({ searchParams }: { searchParams: Se
       <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 sm:p-7">
         <h1 className="font-display text-2xl font-bold">تیکت تازه</h1>
         <p className="mt-1.5 mb-6 text-meta leading-7 text-[var(--fg-muted)]">
-          جواب رو همین‌جا تو «پشتیبانی» می‌بینید. معمولاً همون روز کاری جواب می‌دیم.
+          جواب رو توی بخش «پشتیبانی» می‌بینید. معمولاً همون روز کاری جواب می‌دیم.
         </p>
         <NewTicketForm
           defaultOrder={defaultOrder}

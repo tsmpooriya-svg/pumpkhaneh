@@ -178,7 +178,7 @@ export function PressureDial() {
                 <g key={i}>
                   <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={i + MIN <= floors ? "var(--brand)" : "var(--fg-subtle)"} strokeWidth={major ? 1.8 : 1} strokeLinecap="round" />
                   {major && (
-                    <text x={lbl.x} y={lbl.y + 3.5} textAnchor="middle" fontSize="10" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
+                    <text x={lbl.x} y={lbl.y + 3.5} textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-mono)">
                       {toFaDigits(i + MIN)}
                     </text>
                   )}
@@ -193,7 +193,7 @@ export function PressureDial() {
             <text x="100" y="107" textAnchor="middle" fontSize="22" fontWeight="800" fill="var(--fg-primary)" fontFamily="var(--font-display)">
               {toFaDigits(floors)}
             </text>
-            <text x="100" y="150" textAnchor="middle" fontSize="10" fill="var(--fg-muted)" fontFamily="var(--font-sans)">
+            <text x="100" y="150" textAnchor="middle" fontSize="12" fill="var(--fg-muted)" fontFamily="var(--font-sans)">
               طبقه
             </text>
           </svg>
@@ -284,7 +284,7 @@ export function PressureDial() {
 
         {tall ? (
           <p className="mt-5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-inset)] p-4 text-sm leading-7 text-[var(--fg-secondary)]">
-            ساختمون بالای ۱۰ طبقه یا ۸ واحد معمولاً بوستر پمپ می‌خواد و باید دقیق حساب بشه.{" "}
+            ساختمون بالای ۱۰ طبقه یا ۸ واحد معمولاً به بوستر پمپ نیاز داره و باید دقیق محاسبه بشه.{" "}
             <Link href="/contact" className="font-medium text-[var(--brand-text)] underline underline-offset-4">
               مشخصات ساختمون رو بفرستید
             </Link>
@@ -312,7 +312,7 @@ export function PressureDial() {
         )}
 
         <p className="mt-5 text-micro leading-6 text-[var(--fg-subtle)]">
-          قاعدهٔ سرانگشتی: هر طبقه حدود ۰٫۳ بار، به‌علاوهٔ ۱ بار برای بالاترین شیر. لوله‌کشی طولانی یا آبگرمکن روی پشت‌بوم عدد رو بالا می‌بره.
+          قاعدهٔ سرانگشتی: هر طبقه حدود ۰٫۳ بار، به‌علاوهٔ ۱ بار برای بالاترین شیر. لوله‌کشی طولانی یا آبگرمکن روی پشت‌بوم این عددها رو بیشتر می‌کنه.
         </p>
       </div>
     </div>

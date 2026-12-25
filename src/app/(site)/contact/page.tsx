@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Reveal } from "@/components/motion/reveal";
+import { BrandCard } from "@/components/site/brand-sign";
 import { PageHeader } from "@/components/site/breadcrumb";
 import { ContactForm } from "@/components/site/contact-form";
 import { siteConfig } from "@/config/site";
@@ -39,11 +40,15 @@ export default async function ContactPage({
     <>
       <PageHeader
         title="تماس با ما"
-        description="قیمت می‌خواید، کد قطعه رو نمی‌دونید یا فقط یه سؤال دارید؟ هر راهی که راحت‌ترید."
+        description="قیمت می‌خواید، برای پیدا کردن قطعه کمک لازم دارید یا سؤالی دارید؟ از هر راهی که براتون راحت‌تره با ما در تماس باشید."
         crumbs={[{ name: "تماس با ما", href: "/contact" }]}
       />
 
-      <div className="shell py-12">
+      <div className="shell py-10 sm:py-12">
+        <Reveal className="mb-8 lg:mb-12">
+          <BrandCard settings={settings} />
+        </Reveal>
+
         <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           {/* اطلاعات تماس */}
           <Reveal>
@@ -166,10 +171,10 @@ export default async function ContactPage({
 
           {/* فرم */}
           <Reveal delay={120}>
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 sm:p-8">
+            <div id="contact-form" className="scroll-mt-[calc(var(--header-h)+1rem)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-6 sm:p-8">
               <h2 className="font-display text-lg font-bold">ارسال پیام</h2>
               <p className="mt-2 text-meta leading-7 text-[var(--fg-muted)]">
-                پیامتون مستقیم به دست همکارهای فروش می‌رسه و از همون‌جا پیگیری می‌شه.
+                پیامتون به بخش فروش می‌رسه و از همون‌جا پیگیری می‌شه.
               </p>
               <div className="mt-6">
                 <ContactForm defaultSubject={defaultSubject} />

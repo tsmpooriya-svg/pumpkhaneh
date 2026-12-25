@@ -623,13 +623,13 @@ export function ProductToolbar({
   return (
     <>
       {/* دکمهٔ فیلتر (گوشی) سر ردیف؛ تعداد کالا کنار مرتب‌سازی */}
-      <div className="mb-6 flex items-center justify-between gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-3">
+      <div className="mb-6 flex items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elev-1)] p-2.5 sm:gap-3 sm:p-3">
         <button
           ref={triggerRef}
           type="button"
           onClick={() => setMobileOpen(true)}
           aria-haspopup="dialog"
-          className="flex h-11 items-center gap-2.5 rounded-md border border-[var(--border-default)] px-4 text-sm font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)] lg:hidden"
+          className="flex h-11 shrink-0 items-center gap-2 rounded-md border border-[var(--border-default)] px-3 text-sm sm:gap-2.5 sm:px-4 font-medium text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)] lg:hidden"
         >
           <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
             <path d="M2 4h12M4 8h8M6.5 12h3" strokeLinecap="round" />
@@ -637,10 +637,10 @@ export function ProductToolbar({
           فیلترها
         </button>
 
-        <div className="flex items-center gap-3 lg:w-full lg:justify-between">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3 lg:w-full lg:justify-between">
           <p
             className={cn(
-              "text-meta text-[var(--fg-muted)] transition-opacity duration-200",
+              "whitespace-nowrap text-meta text-[var(--fg-muted)] transition-opacity duration-200 max-[359px]:hidden",
               sorting && "opacity-50",
             )}
             aria-busy={sorting}
@@ -648,13 +648,13 @@ export function ProductToolbar({
             <span className="font-mono text-[var(--fg-primary)]">{toFaDigits(total)}</span> کالا
           </p>
 
-          <label className="flex items-center gap-2">
+          <label className="flex min-w-0 items-center gap-2">
             <span className="sr-only">مرتب‌سازی</span>
             <select
               value={sort}
               disabled={sorting}
               onChange={(e) => onSortChange(e.target.value)}
-              className="h-11 min-w-36 cursor-pointer rounded-md border border-[var(--border-default)] bg-[var(--bg-inset)] px-4 text-sm font-medium outline-none transition-colors hover:border-[var(--border-brand)] focus:border-[var(--brand)]"
+              className="h-11 min-w-0 cursor-pointer rounded-md border border-[var(--border-default)] bg-[var(--bg-inset)] px-2.5 sm:min-w-36 sm:px-4 text-sm font-medium outline-none transition-colors hover:border-[var(--border-brand)] focus:border-[var(--brand)]"
             >
               {SORT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>

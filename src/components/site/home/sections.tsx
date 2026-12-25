@@ -36,8 +36,8 @@ export function CategoriesSection({ categories }: { categories: CategoryNode[] }
       <div className="shell">
         <SectionHeading
           eyebrow="دسته‌بندی محصولات"
-          title="از بلبرینگ تا مشعل، همه توی یه قفسه"
-          description="کاتالوگ بر اساس جای قطعه توی سیستم دسته‌بندی شده، نه برند. یعنی زودتر به قطعه‌ای که لازم دارید می‌رسید."
+          title="قطعات پمپ و لوازم موتورخونه"
+          description="دستهٔ مورد نظرتون رو انتخاب کنید و کد فنی و مشخصات قطعه‌ها رو ببینید."
           action={{ label: "همه محصولات", href: "/products" }}
         />
 
@@ -104,9 +104,9 @@ function GroupTile({ group, lead }: { group: CategoryNode; lead?: boolean }) {
       )}
 
       {lead && group.children.length > 0 && (
-        <ul className="relative z-10 mt-auto flex max-w-lg flex-wrap gap-2 pt-8">
+        <ul className="relative z-10 mt-auto flex max-w-lg flex-wrap gap-2 pt-8 max-sm:w-0 max-sm:min-w-full max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pt-5 max-sm:[scrollbar-width:none]">
           {group.children.map((child) => (
-            <li key={child.id}>
+            <li key={child.id} className="shrink-0">
               <Link
                 href={`/products?category=${child.slug}`}
                 className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-base)] py-1.5 ps-2 pe-3 text-micro transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand-text)]"
@@ -144,8 +144,8 @@ export function SolutionsSection({ summaries }: { summaries: SolutionSummary[] }
       <div className="shell">
         <SectionHeading
           eyebrow="راهکارها"
-          title="اسم محصول رو نمی‌دونید؟ از مشکلش شروع کنید"
-          description="از علامتی که می‌بینید یا صدایی که می‌شنوید شروع کنید؛ قطعه‌هایی که احتمالاً مقصرن رو کنار هم نشونتون می‌دیم."
+          title="انتخاب قطعه بر اساس مشکل دستگاه"
+          description="مشکل دستگاهتون رو انتخاب کنید تا علت‌های احتمالی و قطعه‌های مربوط به اون رو ببینید."
           action={{ label: "همه راهکارها", href: "/solutions" }}
         />
 
@@ -194,22 +194,22 @@ const advantages = [
   {
     icon: "gauge",
     title: "قطعه با کد فنی",
-    body: "هر قطعه با کد فنی و ابعاد ثبت شده. اگه کد ندارید، از روی عکس دستگاه یا خود قطعه معادلش رو پیدا می‌کنیم.",
+    body: "کد فنی و ابعاد هر قطعه توی صفحه‌ش نوشته شده. اگه کد رو ندارید، عکس دستگاه یا قطعه رو بفرستید تا راهنماییتون کنیم.",
   },
   {
     icon: "certificate",
     title: "جدول مشخصات برای هر قطعه",
-    body: "قطر، جنس، بازهٔ فشار و دما رو قبل از خرید می‌بینید؛ لازم نیست اول بخرید بعد ببینید جا می‌افته یا نه.",
+    body: "قطر، جنس، فشار و دمای کاری هر قطعه رو قبل از خرید می‌بینید و با قطعهٔ خودتون مقایسه می‌کنید.",
   },
   {
     icon: "install",
-    title: "موجوده یا باید سفارش داد؟",
-    body: "کنار هر قطعه نوشتیم. اگه سفارشیه، چند روز طول می‌کشه رو هم نوشتیم.",
+    title: "وضعیت موجودی مشخصه",
+    body: "کنار هر قطعه نوشته شده موجوده یا سفارشی.",
   },
   {
     icon: "support",
-    title: "یک‌جا برای تعمیرکار",
-    body: "قطعات پمپ، کنترل مشعل و لوازم موتورخانه توی یه سبد خرید؛ یه تماس به‌جای پنج‌تا مغازه.",
+    title: "همه‌چیز یک‌جا برای تعمیرکار",
+    body: "قطعات پمپ، کنترل مشعل و لوازم موتورخونه رو با هم سفارش بدید؛ لازم نیست برای هر کدوم به یه مغازه سر بزنید.",
   },
 ] as const;
 
@@ -237,8 +237,8 @@ export function AdvantagesSection() {
             <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
               <SectionHeading
                 eyebrow="چرا ما"
-                title="قطعه رو با کد می‌فروشیم، نه با حدس"
-                description="قطعهٔ یدکی وقتی به درد می‌خوره که دقیقاً جا بیفته. کل کار ما همینه."
+                title="کمک می‌کنیم قطعهٔ درست رو بخرید"
+                description="قطعهٔ یدکی باید دقیقاً با دستگاه شما جور باشه. برای همین قبل از خرید، کد و ابعادش رو با شما بررسی می‌کنیم."
                 align="stack"
               />
               <Link
@@ -261,7 +261,7 @@ export function AdvantagesSection() {
                     className="shrink-0 font-mono text-[1.75rem] font-bold leading-none text-[var(--fg-subtle)] transition-colors duration-500 group-hover:text-[var(--brand-text)] sm:text-[2.25rem]"
                     aria-hidden
                   >
-                    {String(index + 1).padStart(2, "0")}
+                    {toFaDigits(String(index + 1).padStart(2, "0"))}
                   </span>
 
                   <div className="min-w-0 flex-1">
@@ -291,9 +291,9 @@ export function AdvantagesSection() {
 
 const steps = [
   { title: "انتخاب و ثبت سفارش", body: "قطعه‌ها رو به سبد خرید اضافه کنید. اگه مطمئن نیستید، مدل پمپ یا مشعل رو بنویسید." },
-  { title: "چک کردن سازگاری", body: "می‌بینیم قطعه به دستگاهتون می‌خوره یا نه. اگه نخوره، معادلش رو می‌گیم." },
-  { title: "قیمت و تأیید", body: "قیمت همون روز و زمان تحویل رو براتون پیامک می‌کنیم. تا تأیید نکنید، چیزی قطعی نیست." },
-  { title: "تحویل", body: "حضوری بیاید ببرید، یا با پست و باربری می‌فرستیم." },
+  { title: "بررسی سفارش", body: "بررسی می‌کنیم قطعه با دستگاهتون سازگاره یا نه. اگه نبود، قطعهٔ مناسب رو پیشنهاد می‌دیم." },
+  { title: "قیمت و تأیید", body: "باهاتون تماس می‌گیریم و قیمت روز و زمان تحویل رو اعلام می‌کنیم. سفارش با تأیید شما نهایی می‌شه." },
+  { title: "تحویل", body: "می‌تونید حضوری تحویل بگیرید یا سفارش رو با پست و باربری بفرستیم." },
 ] as const;
 
 export function ProcessSection() {
@@ -301,9 +301,9 @@ export function ProcessSection() {
     <Section>
       <div className="shell">
         <SectionHeading
-          eyebrow="مراحل خرید"
-          title="خرید از ما چطوریه؟"
-          description="قیمت قطعه‌های تأسیساتی هر هفته عوض می‌شه. برای همین اول مطمئن می‌شیم قطعه درسته، بعد قیمت همون روز رو می‌دیم."
+          eyebrow="ثبت سفارش"
+          title="مراحل خرید از پمپ خانه"
+          description="قیمت قطعات تأسیساتی مرتب تغییر می‌کنه. برای همین اول سفارش رو بررسی می‌کنیم و بعد قیمت همون روز رو اعلام می‌کنیم."
         />
 
         <AutoRail
@@ -439,7 +439,7 @@ function BrandMarqueeRow({ brands, reverse }: { brands: MarqueeBrand[]; reverse:
         >
           <span className="font-display text-[0.95rem] font-bold text-[var(--fg-primary)]">{brand.name}</span>
           {brand.latinName && (
-            <span className="font-mono text-[0.7rem] tracking-[0.16em] text-[var(--fg-subtle)]">
+            <span className="font-mono text-xs tracking-[0.16em] text-[var(--fg-subtle)]">
               {brand.latinName.toUpperCase()}
             </span>
           )}
@@ -476,7 +476,7 @@ export function ProjectsSection({
         <SectionHeading
           eyebrow="کارهای ما"
           title="پروژه‌هایی که تحویل دادیم"
-          description="موتورخونه‌ها و ساختمون‌هایی که قطعه‌شون رو از ما گرفتن."
+          description="موتورخونه‌ها و ساختمون‌هایی که قطعات و تجهیزاتشون رو تأمین کردیم."
           action={{ label: "همه پروژه‌ها", href: "/projects" }}
         />
 
@@ -603,12 +603,12 @@ export function CtaSection({ settings }: { settings: SiteSettings }) {
             {/* پس‌زمینهٔ زندهٔ مسی هیرو، کم‌رنگ‌تر */}
             <AmbientBackdrop contained intensity={0.75} />
 
-            <p className="eyebrow mb-5">کد قطعه رو ندارید؟</p>
+            <p className="eyebrow mb-5">کمک برای پیدا کردن قطعه</p>
             <h2 className="mx-auto max-w-2xl font-display text-[1.75rem] font-extrabold leading-tight sm:text-[2.25rem]">
-              مدل دستگاه رو بنویسید یا از خودش عکس بفرستید، پیدا کردن قطعه‌ش با ما
+              کد قطعه رو نمی‌دونید؟ مدل دستگاه رو بفرستید
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-[var(--fg-muted)]">
-              یه بلبرینگ باشه یا قطعه‌های یه موتورخونهٔ کامل، می‌گیم چی می‌خوره، چند درمیاد و کی می‌رسه.
+              مدل یا عکس دستگاه رو برامون بفرستید تا قطعهٔ مناسب، قیمت و زمان تحویل رو بهتون بگیم.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">

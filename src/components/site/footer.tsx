@@ -43,7 +43,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const { contact } = settings;
 
   return (
-    <footer className="relative mt-32 border-t border-[var(--border-subtle)] bg-[var(--bg-elev-1)]">
+    <footer className="relative mt-24 border-t sm:mt-32 border-[var(--border-subtle)] bg-[var(--bg-elev-1)]">
       {/* کارت خبرنامه — نیمی بیرون از فوتر */}
       <div className="shell">
         <section
@@ -118,7 +118,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </ul>
       </div>
 
-      <div className="shell grid gap-6 py-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)] lg:gap-10">
+      <div className="shell grid gap-5 py-7 sm:gap-6 sm:py-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,2fr)] lg:gap-10">
         {/* کارت برند — شیشه‌ای، با نشانگر زندهٔ باز/بسته و داک شبکه‌ها */}
         <div className="flex flex-col gap-5">
           <div className="liquid-glass relative overflow-hidden rounded-2xl p-5 sm:p-6">
@@ -138,7 +138,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </Link>
             </div>
 
-            <p className="relative mt-3 max-w-sm text-sm leading-7 text-[var(--fg-muted)] max-sm:line-clamp-3 sm:mt-4">
+            <p className="relative mt-3 max-w-sm text-sm leading-7 text-[var(--fg-muted)] max-sm:hidden sm:mt-4">
               {settings.description}
             </p>
 
@@ -181,11 +181,11 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               className={cn(
                 "relative py-2 sm:px-6 sm:first:ps-0",
                 ci > 0 && "sm:border-s sm:border-[var(--border-hairline)]",
-                ci === 2 && "col-span-2 mt-6 border-t border-[var(--border-hairline)] pt-6 sm:col-span-1 sm:mt-0 sm:border-t-0 sm:pt-2",
+                ci === 2 && "col-span-2 mt-3 border-t border-[var(--border-hairline)] pt-4 sm:col-span-1 sm:mt-0 sm:border-t-0 sm:pt-2",
               )}
             >
               {ci > 0 && <span className="rail-cross hidden sm:block" aria-hidden />}
-              <div className="mb-5 flex items-center gap-2.5">
+              <div className="mb-2 flex items-center gap-2.5 sm:mb-5">
                 <DomainIcon name={COLUMN_ICONS[ci]} className="size-7 text-[var(--brand)]" strokeWidth={6} />
                 <h3 className="text-sm font-semibold text-[var(--fg-primary)]">{column.title}</h3>
               </div>
@@ -193,7 +193,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 {column.links.map((link, li) => (
                   <li key={link.href + link.title}>
                     <Link href={link.href} className="roll-link group flex items-center gap-2.5 py-1.5 text-meta">
-                      <span className="w-5 shrink-0 font-mono text-label text-[var(--fg-subtle)] transition-colors group-hover:text-[var(--brand)]">
+                      <span className="w-5 shrink-0 font-mono text-label max-sm:hidden text-[var(--fg-subtle)] transition-colors group-hover:text-[var(--brand)]">
                         {toFaDigits(String(li + 1).padStart(2, "0"))}
                       </span>
                       <span className="roll-text">
@@ -212,7 +212,9 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
       </div>
 
       {/* نام‌نشان غول‌پیکر */}
-      <FooterWordmark text={siteConfig.latinName.toUpperCase()} />
+      <div className="max-sm:hidden">
+        <FooterWordmark text={siteConfig.latinName.toUpperCase()} />
+      </div>
 
       <div className="border-t border-[var(--border-hairline)]">
         <div className="shell flex flex-col items-center justify-between gap-3 py-5 text-xs text-[var(--fg-subtle)] sm:flex-row">

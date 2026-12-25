@@ -11,6 +11,7 @@ import { mainNav, siteConfig } from "@/config/site";
 import type { CategoryNode } from "@/modules/catalog/queries";
 import type { SiteSettings } from "@/modules/settings/queries";
 import { cn, toFaDigits } from "@/lib/utils";
+import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 
 import { AccountButton } from "@/components/account/account-button";
 
@@ -71,12 +72,7 @@ export function SiteHeader({
     setMoreOpen(false);
   }
 
-  React.useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileOpen]);
+  useBodyScrollLock(mobileOpen);
 
   /*
    * تأخیر بستن ۱۳۰ms است تا نشانگر فرصت کند از آیتم ناوبری به داخل پنل برسد
@@ -203,7 +199,10 @@ export function SiteHeader({
         onClick={() => setMegaOpen(false)}
         className={cn(
           "fixed inset-0 z-[45] hidden bg-[var(--bg-scrim-soft)] lg:block",
-          "backdrop-blur-[5px] transition-opacity duration-200",
+          // The scrim separates the open menu from the page without blurring the
+          // entire product surface underneath it. A full-screen backdrop blur
+          // made the page look broken whenever the pointer crossed the header.
+          "transition-opacity duration-200",
           "[transition-timing-function:var(--ease-out-quint)]",
           megaOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
@@ -215,26 +214,26 @@ export function SiteHeader({
           "sticky top-0 z-50 border-b transition-all duration-500",
           "[transition-timing-function:var(--ease-out-expo)]",
           scrolled
-            ? "glass border-[var(--border-subtle)] shadow-[var(--shadow-md)]"
+            ? "glass border-[var(--border-subtle)] shadow-[var(--shadow-md)] max-lg:bg-[var(--bg-base)]!"
             : overHero
               ? "border-transparent bg-transparent"
               : "border-transparent bg-[var(--bg-base)]",
         )}
       >
-        <div className="shell flex h-[var(--header-h)] items-center gap-4">
+        <div className="shell flex h-[var(--header-h)] min-w-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 lg:gap-4">
           {/* لوگو */}
           {/*
             بی aria-label: نام دسترس‌پذیر همان متن دیدنی («پمپ خانه Pumpkhaneh») است.
             برچسب جدا فقط نام فارسی را داشت و با متن دیدنی نمی‌خواند (WCAG 2.5.3)؛
             کسی که با فرمان صوتی «Pumpkhaneh» را صدا می‌زد به پیوند نمی‌رسید.
           */}
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
-            <BrandMark priority className="size-10 transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:scale-105 sm:size-11" />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[1.0625rem] font-extrabold tracking-tight text-[var(--fg-primary)] sm:text-lg">
+          <Link href="/" className="group flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <BrandMark priority className="size-10 shrink-0 transition-transform duration-500 [transition-timing-function:var(--ease-spring)] group-hover:scale-105 sm:size-11" />
+            <span className="hidden min-w-0 flex-col leading-none min-[360px]:flex">
+              <span className="max-w-20 truncate font-display text-sm font-extrabold tracking-tight text-[var(--fg-primary)] min-[430px]:max-w-none min-[430px]:text-base sm:text-lg">
                 {settings.name}
               </span>
-              <span className="mt-1.5 font-mono text-[0.78rem] tracking-[0.18em] text-[var(--fg-subtle)]">
+              <span className="mt-1.5 hidden font-mono text-[0.7rem] tracking-[0.16em] text-[var(--fg-subtle)] min-[480px]:block sm:text-[0.78rem] sm:tracking-[0.18em]">
                 {siteConfig.latinName}
               </span>
             </span>
@@ -364,7 +363,7 @@ export function SiteHeader({
           </nav>
 
           {/* ابزارها */}
-          <div className="ms-auto flex items-center gap-2 lg:ms-0">
+          <div className="ms-auto flex min-w-0 shrink-0 items-center gap-1 min-[360px]:gap-1.5 sm:gap-2 lg:ms-0">
             <SearchDialog />
             {/* سبد استعلام با کلید features.cart در تنظیمات مدیر خاموش می‌شود */}
             {settings.features.cart && <CartButton />}
@@ -393,7 +392,7 @@ export function SiteHeader({
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "بستن منو" : "باز کردن منو"}
               aria-expanded={mobileOpen}
-              className="grid size-10 place-items-center rounded-md border border-[var(--border-subtle)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)] lg:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-xl border border-[var(--border-subtle)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)] lg:hidden"
             >
               <span className="relative block h-3.5 w-5">
                 {[0, 1, 2].map((i) => (
@@ -480,7 +479,7 @@ export function SiteHeader({
           <div className="border-t border-[var(--border-hairline)] bg-[var(--bg-sunken)]/60">
             <div className="shell flex items-center justify-between py-3.5 text-meta">
               <span className="text-[var(--fg-muted)]">
-                چیزی که می‌خواید اینجا نیست؟ بپرسید، شاید توی انبار داشته باشیم.
+                قطعهٔ مورد نظرتون رو پیدا نکردید؟ از ما بپرسید تا موجودیش رو بررسی کنیم.
               </span>
               <Link
                 href="/products"
@@ -499,7 +498,7 @@ export function SiteHeader({
       {/* منوی موبایل */}
       <div
         className={cn(
-          "fixed inset-0 z-40 lg:hidden",
+            "fixed inset-0 z-[60] lg:hidden",
           mobileOpen ? "pointer-events-auto" : "pointer-events-none",
         )}
         aria-hidden={!mobileOpen}
@@ -514,12 +513,12 @@ export function SiteHeader({
           )}
         />
         {/*
-          کارت شیشه‌ای هم‌شکل کادر برند فوتر. زیر هدر شروع می‌شود تا لوگو و دکمهٔ
-          بستن هدر (که بالای این لایه‌اند) روی سربرگ منو و دکمهٔ تم نیفتند.
+          کارت شیشه‌ای هم‌شکل کادر برند فوتر. تمام ارتفاع را می‌گیرد؛ لایهٔ تار روی
+          هدر می‌افتد، پس لوگو و دکمهٔ بستن داخل خود منو هستند.
         */}
         <nav
           className={cn(
-            "liquid-glass-strong absolute bottom-3 end-3 top-[calc(var(--header-h)+0.5rem)] flex w-[min(21rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl",
+            "liquid-glass-strong absolute inset-x-2 bottom-[max(0.5rem,env(safe-area-inset-bottom))] top-[max(0.5rem,env(safe-area-inset-top))] flex flex-col overflow-hidden rounded-2xl min-[430px]:inset-x-auto min-[430px]:end-3 min-[430px]:w-[min(22rem,calc(100vw-1.5rem))]",
             "transition-[translate,opacity] duration-500",
             "[transition-timing-function:var(--ease-out-expo)]",
             mobileOpen
@@ -528,13 +527,28 @@ export function SiteHeader({
           )}
           aria-label="ناوبری موبایل"
         >
-          <div className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-5">
-            <span className="font-display text-xl font-bold">منو</span>
-            <ThemeToggle />
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--border-hairline)] px-4 sm:px-5">
+            <Link href="/" onClick={() => setMobileOpen(false)} className="flex min-w-0 items-center gap-2">
+              <BrandMark className="size-9 shrink-0" />
+              <span className="truncate font-display text-base font-extrabold">{settings.name}</span>
+            </Link>
+            <div className="flex shrink-0 items-center gap-2">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="بستن منو"
+                className="grid size-10 place-items-center rounded-xl border border-[var(--border-subtle)] text-[var(--fg-secondary)] transition-colors hover:border-[var(--border-brand)] hover:text-[var(--brand)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-ring)]"
+              >
+                <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden>
+                  <path d="m5 5 10 10M15 5 5 15" strokeLinecap="round" />
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-5">
-            <ul className="space-y-1">
+          <div data-lenis-prevent className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 [scrollbar-width:none] sm:p-5 [&::-webkit-scrollbar]:hidden">
+            <ul>
               {mainNav.map((item, index) => (
                 <li
                   key={item.href}
@@ -546,7 +560,7 @@ export function SiteHeader({
                 >
                   <Link
                     href={item.href}
-                    className="flex items-center justify-between rounded-md px-3 py-3 text-base font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
+                    className="flex min-h-12 items-center justify-between rounded-xl px-3 py-3 text-base font-medium text-[var(--fg-secondary)] transition-colors hover:bg-[var(--bg-elev-3)] hover:text-[var(--brand)]"
                   >
                     {item.title}
                     <svg viewBox="0 0 16 16" className="size-3.5 opacity-40" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -557,7 +571,7 @@ export function SiteHeader({
               ))}
             </ul>
 
-            <div className="mt-6 border-t border-[var(--border-hairline)] pt-6">
+            <div className="mt-3 border-t border-[var(--border-hairline)] pt-4">
               <p className="eyebrow mb-3 text-sm">دسته‌بندی‌ها</p>
               <ul className="grid grid-cols-2 gap-2">
                 {categories.slice(0, 6).map((category) => (
@@ -575,7 +589,7 @@ export function SiteHeader({
             </div>
           </div>
 
-          <div className="border-t border-[var(--border-hairline)] p-5">
+          <div className="shrink-0 border-t border-[var(--border-hairline)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <a
               href={`tel:${settings.contact.mobileRaw}`}
               className="flex h-12 items-center justify-center gap-2 rounded-md bg-[var(--brand)] font-medium text-[var(--fg-on-brand)]"

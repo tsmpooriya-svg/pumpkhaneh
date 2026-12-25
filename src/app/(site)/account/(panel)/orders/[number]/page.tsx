@@ -13,7 +13,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
   const { number: raw } = await params;
   const number = decodeURIComponent(raw);
   const customer = await requireCustomerPage(`/account/orders/${encodeURIComponent(number)}`);
-  const [order, settings] = await Promise.all([getCustomerOrder(customer.id, number), getSiteSettings()]);
+  const [order, settings] = await Promise.all([getCustomerOrder(customer, number), getSiteSettings()]);
   if (!order) notFound();
 
   const status = CUSTOMER_STATUS[order.status];
@@ -51,7 +51,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
             </div>
             <ol className="mt-4 grid grid-cols-4 gap-y-3 sm:grid-cols-7">
               {PROGRESS_STEPS.map((label, i) => (
-                <li key={label} className="flex items-center gap-2 text-micro">
+                <li key={label} className="flex items-center gap-2 text-micro max-sm:flex-col max-sm:gap-1.5 max-sm:text-center">
                   <span
                     className={cn(
                       "grid size-5 shrink-0 place-items-center rounded-full border",
@@ -142,7 +142,7 @@ export default async function AccountOrderPage({ params }: { params: Promise<{ n
           <section className="glass rounded-2xl border border-[var(--border-subtle)] p-5 text-meta leading-7">
             <p className="font-medium">سؤالی دربارهٔ این سفارش دارید؟</p>
             <p className="text-[var(--fg-muted)]">
-              شمارهٔ <span dir="ltr" className="font-mono">{order.number}</span> رو بگید تا زودتر پیداش کنیم.
+              شمارهٔ <span dir="ltr" className="font-mono">{order.number}</span> رو موقع تماس بگید تا سریع‌تر پیداش کنیم.
             </p>
             <a
               href={`tel:${settings.contact.mobileRaw}`}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { pal } from "@/lib/palette";
 
 import { cn, toFaDigits } from "@/lib/utils";
 
@@ -369,7 +370,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
       const gridTex = canvasTex(1024, 640, (g) => {
         const step = 32;
         for (let x = 0; x <= 1024; x += step) {
-          g.strokeStyle = x % (step * 4) === 0 ? "rgba(224,145,94,0.55)" : "rgba(224,145,94,0.22)";
+          g.strokeStyle = x % (step * 4) === 0 ? pal("rgba(224,145,94,0.55)", "rgba(95,159,245,0.5)") : pal("rgba(224,145,94,0.22)", "rgba(95,159,245,0.2)");
           g.lineWidth = x % (step * 4) === 0 ? 1.4 : 0.8;
           g.beginPath();
           g.moveTo(x, 0);
@@ -377,7 +378,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
           g.stroke();
         }
         for (let y = 0; y <= 640; y += step) {
-          g.strokeStyle = y % (step * 4) === 0 ? "rgba(224,145,94,0.55)" : "rgba(224,145,94,0.22)";
+          g.strokeStyle = y % (step * 4) === 0 ? pal("rgba(224,145,94,0.55)", "rgba(95,159,245,0.5)") : pal("rgba(224,145,94,0.22)", "rgba(95,159,245,0.2)");
           g.lineWidth = y % (step * 4) === 0 ? 1.4 : 0.8;
           g.beginPath();
           g.moveTo(0, y);
@@ -726,18 +727,18 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
     <section
       ref={sectionRef}
       aria-labelledby="exploded3d-title"
-      className="relative motion-safe:h-[230vh] sm:motion-safe:h-[290vh]"
+      className="relative motion-safe:h-[180vh] sm:motion-safe:h-[290vh]"
     >
-      <div className="flex flex-col overflow-hidden py-8 motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:py-10">
+      <div className="flex flex-col overflow-hidden pb-6 pt-8 motion-safe:pt-[calc(var(--header-h)+1rem)] motion-safe:sticky motion-safe:top-0 motion-safe:h-svh sm:pb-10">
         <div className="shell flex min-h-0 flex-1 flex-col">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow mb-3">پمپ باز شده، سه‌بعدی</p>
+              <p className="eyebrow mb-3">مدل سه‌بعدی پمپ</p>
               <h2 id="exploded3d-title" className="font-display text-section font-bold">
-                یه الکتروپمپ خطی، باز شده تا آخرین قطعه
+                قطعه‌های داخلی الکتروپمپ
               </h2>
               <p className="mt-2 max-w-[52ch] text-[var(--fg-muted)]">
-                اسکرول کنید تا پمپ از روی محورش باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
+                صفحه رو پایین ببرید تا پمپ باز بشه. روی هر برچسب بزنید تا مدل‌های اون قطعه رو ببینید.
               </p>
             </div>
             <div ref={meterRef} dir="ltr" className="hidden font-mono text-label tracking-[0.2em] text-[var(--fg-subtle)] sm:block">
@@ -751,9 +752,9 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
             محتوا می‌مانند.
           */}
           {/* لبهٔ پایین صحنه (کف شبکه‌ای) نرم در پس‌زمینه محو می‌شود؛ قبلاً با یک خط تیز به بخش بعد می‌رسید */}
-          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1 [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]">
+          <div className="relative mx-[calc(50%-50vw)] mt-2 min-h-0 flex-1">
             {/* pan-y: روی گوشی کشیدن عمودی صفحه را اسکرول می‌کند، کشیدن افقی پمپ را می‌چرخاند */}
-            <div ref={hostRef} className="absolute inset-0 touch-pan-y select-none" />
+            <div ref={hostRef} className="absolute inset-0 touch-pan-y select-none [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]" />
 
             {/* فصل‌ها و خوانش فنی (HUD) */}
             <div
@@ -772,22 +773,22 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
               </ol>
               <dl dir="ltr" className="exploded3d-readout">
                 <div>
-                  <dt>MODEL</dt>
+                  <dt>مدل</dt>
                   <dd>KSB COMEO G 2/2</dd>
                 </div>
                 <div>
-                  <dt>EXPLODE</dt>
+                  <dt>باز شدن</dt>
                   <dd>
-                    <span data-pct>۰۰۰</span>%
+                    <span data-pct>۰۰۰</span>٪
                   </dd>
                 </div>
                 <div>
-                  <dt>PARTS</dt>
+                  <dt>قطعه</dt>
                   <dd>{toFaDigits(String(Object.keys(EXPLODE).length).padStart(2, "0"))}</dd>
                 </div>
                 <div className="hidden lg:block">
-                  <dt>DRAG</dt>
-                  <dd>⟷ ROTATE</dd>
+                  <dt>چرخاندن</dt>
+                  <dd>با کشیدن ⟷</dd>
                 </div>
               </dl>
             </div>
@@ -809,6 +810,7 @@ export function ExplodedPump3D({ parts }: { parts: ExplodedPart[] }) {
                     labelRefs.current[label.key] = el;
                   }}
                   className="exploded3d-label absolute left-0 top-0"
+                  data-key={label.key}
                   data-side={label.side === 1 ? "up" : "down"}
                   onPointerEnter={() => (labelHoverRef.current = label.key)}
                   onPointerLeave={() => (labelHoverRef.current = null)}

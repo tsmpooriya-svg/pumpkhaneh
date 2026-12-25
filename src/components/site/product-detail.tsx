@@ -10,7 +10,7 @@ import { Lens } from "@/components/ui/lens";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 import { STOCK_STATUS } from "@/lib/constants";
-import { cn, formatPrice, toFaDigits } from "@/lib/utils";
+import { cn, faSpec, faUnit, formatPrice, toFaDigits } from "@/lib/utils";
 import { useCart } from "@/modules/cart/store";
 
 import { OrderForm } from "./order-form";
@@ -66,6 +66,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
       : null;
 
   const keySpecs = specGroups.flatMap((g) => g.items).filter((s) => s.isKey).slice(0, 4);
+  const hasTechnicalContent = specGroups.length > 0;
 
   /*
    * نوار اقدام چسبان موبایل.
@@ -174,7 +175,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   aria-label={`نمایش تصویر ${toFaDigits(index + 1)}`}
                   aria-pressed={index === activeImage}
                   className={cn(
-                    "relative size-20 shrink-0 overflow-hidden rounded-md border transition-all duration-300",
+                    "relative size-20 shrink-0 overflow-hidden rounded-md border transition-[color,background-color,border-color,box-shadow,transform] duration-300",
                     index === activeImage
                       ? "border-[var(--brand)] shadow-[0_0_0_3px_var(--brand-soft)]"
                       : "border-[var(--border-subtle)] opacity-60 hover:opacity-100",
@@ -219,6 +220,22 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               </p>
             )}
 
+            {!hasTechnicalContent && (
+              <div className="mt-5 rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4">
+                <p className="text-sm font-semibold text-[var(--brand)]">مشخصات فنی این محصول هنوز کامل ثبت نشده</p>
+                <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
+                  کد کالا و کاربردش رو توی سفارش بنویسید تا قبل از تأیید، مشخصات رو با شما هماهنگ کنیم.
+                </p>
+                <Link
+                  href={`/contact?subject=${encodeURIComponent(`تطبیق مشخصات ${product.name}`)}`}
+                  className="mt-2 inline-flex min-h-11 items-center gap-1 text-meta font-medium text-[var(--brand)] transition-opacity hover:opacity-80"
+                >
+                  درخواست تطبیق مشخصات
+                  <span aria-hidden>←</span>
+                </Link>
+              </div>
+            )}
+
             {/* مشخصات کلیدی */}
             {keySpecs.length > 0 && (
               <dl className="mt-5 grid grid-cols-2 gap-3 border-y border-[var(--border-hairline)] py-4">
@@ -229,10 +246,10 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                         تا عدد جلو بیفتد بدون اینکه واحد گم شود. */}
                     <dt className="text-micro text-[var(--fg-subtle)]">{spec.label}</dt>
                     <dd className="mt-1 text-base font-semibold text-[var(--fg-primary)]">
-                      {spec.value}
+                      {faSpec(spec.value)}
                       {spec.unit && (
                         <span className="text-meta font-normal text-[var(--fg-muted)]">
-                          {withUnitGap(spec.value, spec.unit)}
+                          {withUnitGap(spec.value, faUnit(spec.unit))}
                         </span>
                       )}
                     </dd>
@@ -265,16 +282,18 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   </p>
                 </>
               ) : (
-                <div className="rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-4">
-                  <p className="text-sm font-semibold text-[var(--brand)]">قیمت بعد از ثبت سفارش</p>
+                <div className="rounded-lg border border-[var(--border-brand)] bg-[var(--brand-soft)] p-3.5">
+                  <p className="text-sm font-semibold text-[var(--brand)]">
+                    قیمت بعد از سفارش
+                  </p>
                   <p className="mt-1.5 text-meta leading-7 text-[var(--fg-secondary)]">
-                    قیمتش به مشخصات و تعداد بستگی داره. سفارش رو ثبت کنید، قیمت همون روز رو بهتون می‌گیم.
+                    سفارش رو ثبت کنید؛ موجودی و قیمت روز رو بررسی می‌کنیم و بهتون خبر می‌دیم.
                   </p>
                   <Link
                     href={`/contact?subject=${encodeURIComponent(`سؤال دربارهٔ ${product.name}`)}`}
                     className="mt-2 inline-flex min-h-11 items-center gap-1 text-meta font-medium text-[var(--brand)] transition-opacity hover:opacity-80"
                   >
-                    سؤال فنی دارید؟ اول بپرسید
+                    سؤال فنی دارید؟ از ما بپرسید
                     <span aria-hidden>←</span>
                   </Link>
                 </div>
@@ -315,7 +334,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               <button
                 type="button"
                 onClick={() => setOrderOpen(true)}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[var(--brand)] text-sm font-medium text-[var(--fg-on-brand)] transition-all duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[var(--brand)] text-sm font-medium text-[var(--fg-on-brand)] transition-[color,background-color,border-color,box-shadow,transform] duration-300 hover:bg-[var(--brand-hover)] hover:shadow-[var(--shadow-brand)]"
               >
                 ثبت سفارش
               </button>
@@ -323,7 +342,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               <button
                 type="button"
                 onClick={addToCart}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[var(--border-default)] text-sm font-medium transition-all duration-300 hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-[var(--border-default)] text-sm font-medium transition-[color,background-color,border-color,box-shadow,transform] duration-300 hover:border-[var(--border-brand)] hover:bg-[var(--brand-soft)] hover:text-[var(--brand)]"
               >
                 <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M3 3h2l1.6 8.4a1.5 1.5 0 0 0 1.5 1.2h6.3a1.5 1.5 0 0 0 1.5-1.2L17 6H5.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -344,7 +363,7 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                   <circle cx="15" cy="15.5" r="2" />
                   <path d="m6.8 9 6.4-3.5M6.8 11l6.4 3.5" strokeLinecap="round" />
                 </svg>
-                فرستادن این محصول برای تعمیرکار یا همکار
+                ارسال لینک این محصول برای دیگران
               </button>
             </div>
 
@@ -422,12 +441,12 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               )}
             </div>
 
-            <div className="pt-6">
+            <div className="pt-4">
               {activeTab === "specs" && specGroups.length > 0 && (
-                <div role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" className="space-y-8">
+                <div role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" className="space-y-5">
                   {specGroups.map((group) => (
                     <section key={group.name}>
-                      <h3 className="eyebrow mb-4 flex items-center gap-2.5">
+                      <h3 className="eyebrow mb-2.5 flex items-center gap-2.5">
                         <span className="inline-block h-px w-6 bg-[var(--brand)]" aria-hidden />
                         {group.name}
                       </h3>
@@ -436,16 +455,16 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
                           <div
                             key={spec.id}
                             className={cn(
-                              "flex items-start gap-4 px-4 py-3 text-meta",
+                              "flex items-start gap-4 px-3 py-2 text-meta sm:px-4",
                               index % 2 === 0 ? "bg-[var(--bg-elev-1)]" : "bg-[var(--bg-elev-2)]",
                             )}
                           >
                             <dt className="w-40 shrink-0 text-[var(--fg-muted)]">{spec.label}</dt>
                             <dd className="flex-1 font-medium text-[var(--fg-primary)]">
-                              {spec.value}
+                              {faSpec(spec.value)}
                               {spec.unit && (
                                 <span className="font-normal text-[var(--fg-muted)]">
-                                  {withUnitGap(spec.value, spec.unit)}
+                                  {withUnitGap(spec.value, faUnit(spec.unit))}
                                 </span>
                               )}
                             </dd>
@@ -539,7 +558,9 @@ export function ProductDetail({ product, category, brand, images, specGroups }: 
               </>
             ) : (
               <>
-                <p className="text-meta font-semibold text-[var(--brand-text)]">قیمت بعد از سفارش</p>
+                <p className="truncate text-meta font-semibold text-[var(--brand-text)]">
+                  قیمت بعد از سفارش
+                </p>
                 <p className="mt-0.5 truncate text-micro text-[var(--fg-subtle)]">{stock.label}</p>
               </>
             )}
@@ -603,7 +624,7 @@ function TabButton({
       aria-selected={active}
       onClick={onClick}
       className={cn(
-        "relative px-5 py-3 text-sm font-medium transition-colors duration-200",
+        "relative px-3.5 py-2.5 text-sm font-medium transition-colors duration-200 sm:px-4",
         active ? "text-[var(--brand)]" : "text-[var(--fg-muted)] hover:text-[var(--fg-primary)]",
       )}
     >

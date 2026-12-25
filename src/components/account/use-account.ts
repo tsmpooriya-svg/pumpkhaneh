@@ -9,6 +9,9 @@ export type AccountSummary = {
   email: string | null;
   companyName: string | null;
   city: string | null;
+  /** نشان‌های منوی حساب */
+  openOrders?: number;
+  unreadTickets?: number;
 };
 
 export type LoginOptions = { otp: boolean; google: boolean };
